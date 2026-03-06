@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Campaign Metrics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            color: #856404;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #0067b8;
+        }
+
+        .metric-card h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .metric-card .value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0067b8;
+        }
+
+        .credentials-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .credentials-table th {
+            background: #0067b8;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .credentials-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .credentials-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .refresh-btn {
+            background: #0067b8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .refresh-btn:hover {
+            background: #005a9e;
+        }
+
+        .export-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .export-btn:hover {
+            background: #218838;
+        }
+
+        .password {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        .timestamp {
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎣 Phishing Campaign Dashboard</h1>
+        <p style="color: #666; margin-bottom: 20px;">Internal Penetration Test - Authorized Personnel Only</p>
+
+        <div class="warning">
+            ⚠️ <strong>Confidential:</strong> This data contains sensitive information from an authorized security assessment. 
+            Do not share outside the engagement team.
+        </div>
+
+        <button class="refresh-btn" onclick="loadMetrics()">🔄 Refresh</button>
+        <button class="export-btn" onclick="exportCSV()">📥 Export CSV</button>
+
+        <div class="metrics-grid" id="metrics">
+            <div class="metric-card">
+                <h3>Total Submissions</h3>
+                <div class="value" id="total-submissions">-</div>
+            </div>
+            <div class="metric-card">
+                <h3>Unique Users</h3>
+                <div class="value" id="unique-users">-</div>
+            </div>
+            <div class="metric-card">
+                <h3>Unique IPs</h3>
+                <div class="value" id="unique-ips">-</div>
+            </div>
+            <div class="metric-card">
+                <h3>Success Rate</h3>
+                <div class="value" id="success-rate">-</div>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 30px; margin-bottom: 15px;">Captured Credentials</h2>
+        <table class="credentials-table" id="credentials-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>IP Address</th>
+                    <th>User Agent</th>
+                </tr>
+            </thead>
+            <tbody id="credentials-body">
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
+                        Loading credentials...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        let allCredentials = [];
+
+        async function loadMetrics() {
+            try {
+                // Load metrics
+                const metricsResponse = await fetch('logs/metrics.json');
+                if (metricsResponse.ok) {
+                    const metrics = await metricsResponse.json();
+                    document.getElementById('total-submissions').textContent = metrics.total_submissions || 0;
+                    document.getElementById('unique-users').textContent = metrics.unique_user_count || 0;
+                    document.getElementById('unique-ips').textContent = metrics.unique_ip_count || 0;
+                    
+                    // Calculate success rate
+                    const rate = metrics.total_submissions > 0 
+                        ? Math.round((metrics.unique_user_count / metrics.total_submissions) * 100) 
+                        : 0;
+                    document.getElementById('success-rate').textContent = rate + '%';
+                }
+
+                // Load credentials log
+                const credsResponse = await fetch('logs/credentials.txt');
+                if (credsResponse.ok) {
+                    const text = await credsResponse.text();
+                    parseCredentials(text);
+                }
+            } catch (error) {
+                console.error('Error loading metrics:', error);
+            }
+        }
+
+        function parseCredentials(text) {
+            const lines = text.trim().split('\n').reverse(); // Newest first
+            allCredentials = [];
+            
+            const tbody = document.getElementById('credentials-body');
+            tbody.innerHTML = '';
+
+            if (lines.length === 0 || !lines[0]) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: #999;">No submissions yet</td></tr>';
+                return;
+            }
+
+            lines.forEach(line => {
+                // Parse log format: [timestamp] EMAIL: ... | PASS: ... | IP: ... | UA: ... | REFERER: ...
+                const match = line.match(/\[(.*?)\] EMAIL: (.*?) \| PASS: (.*?) \| IP: (.*?) \| UA: (.*?) \| REFERER: (.*)/);
+                if (match) {
+                    const [, timestamp, email, password, ip, userAgent, referer] = match;
+                    allCredentials.push({ timestamp, email, password, ip, userAgent, referer });
+                    
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td class="timestamp">${timestamp}</td>
+                        <td>${email}</td>
+                        <td><span class="password">${password}</span></td>
+                        <td>${ip}</td>
+                        <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">${userAgent}</td>
+                    `;
+                }
+            });
+        }
+
+        function exportCSV() {
+            if (allCredentials.length === 0) {
+                alert('No data to export');
+                return;
+            }
+
+            let csv = 'Timestamp,Email,Password,IP Address,User Agent,Referer\n';
+            allCredentials.forEach(cred => {
+                csv += `"${cred.timestamp}","${cred.email}","${cred.password}","${cred.ip}","${cred.userAgent}","${cred.referer}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `phishing-results-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Auto-refresh every 30 seconds
+        setInterval(loadMetrics, 30000);
+
+        // Load on page load
+        loadMetrics();
+    </script>
+</body>
+</html>
