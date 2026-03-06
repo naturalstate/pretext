@@ -3,276 +3,805 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phishing Campaign Metrics</title>
+    <title>Pretext — Campaign Setup</title>
     <style>
-        * {
+        *, *::before, *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f5f5;
-            padding: 20px;
+            background: #f0f2f5;
+            color: #1b1b1b;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        /* ── Header ── */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #dde1e7;
+            padding: 0 40px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
+        header h1 {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #1b1b1b;
         }
 
-        .warning {
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            padding: 15px;
-            border-radius: 4px;
-            margin-bottom: 20px;
-            color: #856404;
+        header .header-sub {
+            font-size: 12px;
+            color: #888;
+            margin-top: 1px;
         }
 
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+        .header-left {
+            display: flex;
+            flex-direction: column;
         }
 
-        .metric-card {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #0067b8;
-        }
-
-        .metric-card h3 {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .metric-card .value {
-            font-size: 32px;
-            font-weight: bold;
+        .header-right a {
+            font-size: 13px;
             color: #0067b8;
+            text-decoration: none;
         }
 
-        .credentials-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
+        .header-right a:hover {
+            text-decoration: underline;
         }
 
-        .credentials-table th {
-            background: #0067b8;
-            color: white;
-            padding: 12px;
-            text-align: left;
+        /* ── Layout ── */
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 36px 40px;
+        }
+
+        .notice {
+            background: #fff8e1;
+            border: 1px solid #f0c040;
+            border-left: 4px solid #f0c040;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #6b4f00;
+            margin-bottom: 32px;
+            border-radius: 2px;
+        }
+
+        /* ── Steps ── */
+        .steps {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .step-indicator.active {
+            color: #0067b8;
             font-weight: 600;
         }
 
-        .credentials-table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #e0e0e0;
+        .step-indicator.done {
+            color: #2a7a2a;
         }
 
-        .credentials-table tr:hover {
-            background: #f8f9fa;
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
-        .refresh-btn {
+        .step-indicator.active .step-num {
             background: #0067b8;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
+            color: #fff;
+        }
+
+        .step-indicator.done .step-num {
+            background: #2a7a2a;
+            color: #fff;
+        }
+
+        .step-divider {
+            flex: 1;
+            height: 1px;
+            background: #dde1e7;
+            align-self: center;
+            max-width: 48px;
+        }
+
+        /* ── Section heading ── */
+        .section-heading {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1b1b1b;
+        }
+
+        .section-sub {
+            font-size: 13px;
+            color: #666;
             margin-bottom: 20px;
         }
 
-        .refresh-btn:hover {
+        /* ── Page panels ── */
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* ── Login page cards ── */
+        .login-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .login-card {
+            background: #fff;
+            border: 2px solid #dde1e7;
+            border-radius: 4px;
+            padding: 24px 20px;
+            cursor: pointer;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            position: relative;
+        }
+
+        .login-card:hover {
+            border-color: #0067b8;
+            box-shadow: 0 2px 8px rgba(0,103,184,0.1);
+        }
+
+        .login-card.selected {
+            border-color: #0067b8;
+            box-shadow: 0 0 0 3px rgba(0,103,184,0.12);
+        }
+
+        .login-card.selected::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #0067b8;
+        }
+
+        .login-card .card-logo {
+            margin-bottom: 14px;
+        }
+
+        .login-card .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .login-card .card-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .login-card .card-file {
+            font-size: 11px;
+            color: #999;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+
+        /* Microsoft logo squares */
+        .ms-logo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            width: 24px;
+            height: 24px;
+        }
+
+        .ms-logo span {
+            display: block;
+            width: 11px;
+            height: 11px;
+        }
+
+        /* ── Pretext selection ── */
+        .pretext-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .category-list {
+            background: #fff;
+            border: 1px solid #dde1e7;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .category-item {
+            padding: 11px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            color: #444;
+            transition: background 0.1s;
+        }
+
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        .category-item:hover {
+            background: #f5f8fc;
+        }
+
+        .category-item.active {
+            background: #e8f0fb;
+            color: #0067b8;
+            font-weight: 600;
+            border-left: 3px solid #0067b8;
+            padding-left: 13px;
+        }
+
+        .pretext-list {
+            background: #fff;
+            border: 1px solid #dde1e7;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .pretext-item {
+            padding: 14px 18px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.1s;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .pretext-item:last-child {
+            border-bottom: none;
+        }
+
+        .pretext-item:hover {
+            background: #f5f8fc;
+        }
+
+        .pretext-item.selected {
+            background: #e8f0fb;
+            border-left: 3px solid #0067b8;
+            padding-left: 15px;
+        }
+
+        .pretext-radio {
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: #0067b8;
+        }
+
+        .pretext-item .item-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: #1b1b1b;
+        }
+
+        .pretext-item .item-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* ── Summary panel ── */
+        .summary-card {
+            background: #fff;
+            border: 1px solid #dde1e7;
+            border-radius: 4px;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #888;
+            margin-bottom: 16px;
+        }
+
+        .summary-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .summary-label {
+            color: #666;
+            min-width: 130px;
+            flex-shrink: 0;
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: #1b1b1b;
+        }
+
+        .summary-value a {
+            color: #0067b8;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+
+        .summary-value a:hover {
+            text-decoration: underline;
+        }
+
+        .config-block {
+            background: #f5f5f5;
+            border: 1px solid #dde1e7;
+            border-radius: 3px;
+            padding: 16px 18px;
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 16px;
+            white-space: pre-wrap;
+            color: #333;
+        }
+
+        /* ── Buttons ── */
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 9px 22px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            border-radius: 2px;
+            font-family: inherit;
+            transition: background 0.1s;
+        }
+
+        .btn-primary {
+            background: #0067b8;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
             background: #005a9e;
         }
 
-        .export-btn {
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-left: 10px;
+        .btn-primary:disabled {
+            background: #c8d8e8;
+            cursor: not-allowed;
         }
 
-        .export-btn:hover {
-            background: #218838;
+        .btn-secondary {
+            background: #fff;
+            color: #1b1b1b;
+            border: 1px solid #8a8886;
         }
 
-        .password {
-            font-family: monospace;
-            background: #f8f9fa;
-            padding: 4px 8px;
-            border-radius: 3px;
+        .btn-secondary:hover {
+            background: #f3f2f1;
         }
 
-        .timestamp {
-            color: #666;
+        /* ── Checklist ── */
+        .checklist {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .checklist li {
             font-size: 13px;
+            color: #444;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checklist li::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #0067b8;
+            flex-shrink: 0;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🎣 Phishing Campaign Dashboard</h1>
-        <p style="color: #666; margin-bottom: 20px;">Internal Penetration Test - Authorized Personnel Only</p>
 
-        <div class="warning">
-            ⚠️ <strong>Confidential:</strong> This data contains sensitive information from an authorized security assessment. 
-            Do not share outside the engagement team.
-        </div>
+<header>
+    <div class="header-left">
+        <h1>Pretext</h1>
+        <span class="header-sub">Social Engineering Framework — Authorized Use Only</span>
+    </div>
+    <div class="header-right">
+        <a href="dashboard-backup.html">Campaign Metrics</a>
+    </div>
+</header>
 
-        <button class="refresh-btn" onclick="loadMetrics()">🔄 Refresh</button>
-        <button class="export-btn" onclick="exportCSV()">📥 Export CSV</button>
+<div class="page">
 
-        <div class="metrics-grid" id="metrics">
-            <div class="metric-card">
-                <h3>Total Submissions</h3>
-                <div class="value" id="total-submissions">-</div>
-            </div>
-            <div class="metric-card">
-                <h3>Unique Users</h3>
-                <div class="value" id="unique-users">-</div>
-            </div>
-            <div class="metric-card">
-                <h3>Unique IPs</h3>
-                <div class="value" id="unique-ips">-</div>
-            </div>
-            <div class="metric-card">
-                <h3>Success Rate</h3>
-                <div class="value" id="success-rate">-</div>
-            </div>
-        </div>
-
-        <h2 style="margin-top: 30px; margin-bottom: 15px;">Captured Credentials</h2>
-        <table class="credentials-table" id="credentials-table">
-            <thead>
-                <tr>
-                    <th>Timestamp</th>
-                    <th>Email</th>
-                    <th>Password</th>
-                    <th>IP Address</th>
-                    <th>User Agent</th>
-                </tr>
-            </thead>
-            <tbody id="credentials-body">
-                <tr>
-                    <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
-                        Loading credentials...
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="notice">
+        This tool is for use on authorized penetration tests only. Ensure a signed SOW and written client authorization are in place before deploying any campaign.
     </div>
 
-    <script>
-        let allCredentials = [];
+    <!-- Step indicators -->
+    <div class="steps">
+        <div class="step-indicator active" id="step-ind-1">
+            <div class="step-num">1</div>
+            <span>Login Page</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step-indicator" id="step-ind-2">
+            <div class="step-num">2</div>
+            <span>Email Pretext</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step-indicator" id="step-ind-3">
+            <div class="step-num">3</div>
+            <span>Summary</span>
+        </div>
+    </div>
 
-        async function loadMetrics() {
-            try {
-                // Load metrics
-                const metricsResponse = await fetch('logs/metrics.json');
-                if (metricsResponse.ok) {
-                    const metrics = await metricsResponse.json();
-                    document.getElementById('total-submissions').textContent = metrics.total_submissions || 0;
-                    document.getElementById('unique-users').textContent = metrics.unique_user_count || 0;
-                    document.getElementById('unique-ips').textContent = metrics.unique_ip_count || 0;
-                    
-                    // Calculate success rate
-                    const rate = metrics.total_submissions > 0 
-                        ? Math.round((metrics.unique_user_count / metrics.total_submissions) * 100) 
-                        : 0;
-                    document.getElementById('success-rate').textContent = rate + '%';
-                }
+    <!-- ── Panel 1: Login Page ── -->
+    <div class="panel active" id="panel-1">
+        <div class="section-heading">Select a login page</div>
+        <div class="section-sub">Choose the platform your targets will see when they click the phishing link.</div>
 
-                // Load credentials log
-                const credsResponse = await fetch('logs/credentials.txt');
-                if (credsResponse.ok) {
-                    const text = await credsResponse.text();
-                    parseCredentials(text);
-                }
-            } catch (error) {
-                console.error('Error loading metrics:', error);
-            }
+        <div class="login-cards" id="login-cards">
+            <!-- Populated by JS -->
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-primary" id="btn-to-step2" onclick="goToStep(2)" disabled>Next: Email Pretext</button>
+        </div>
+    </div>
+
+    <!-- ── Panel 2: Email Pretext ── -->
+    <div class="panel" id="panel-2">
+        <div class="section-heading">Select an email pretext</div>
+        <div class="section-sub">Choose the scenario your phishing email will use. Filter by category on the left.</div>
+
+        <div class="pretext-layout">
+            <div class="category-list" id="category-list">
+                <!-- Populated by JS -->
+            </div>
+            <div class="pretext-list" id="pretext-list">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="goToStep(1)">Back</button>
+            <button class="btn btn-primary" id="btn-to-step3" onclick="goToStep(3)" disabled>Next: Summary</button>
+        </div>
+    </div>
+
+    <!-- ── Panel 3: Summary ── -->
+    <div class="panel" id="panel-3">
+        <div class="section-heading">Campaign Summary</div>
+        <div class="section-sub">Review your selections before deployment.</div>
+
+        <div class="summary-card">
+            <h3>Selections</h3>
+            <div class="summary-row">
+                <span class="summary-label">Login Page</span>
+                <span class="summary-value" id="sum-login"></span>
+            </div>
+            <div class="summary-row">
+                <span class="summary-label">Email Pretext</span>
+                <span class="summary-value" id="sum-pretext"></span>
+            </div>
+            <div class="summary-row">
+                <span class="summary-label">Category</span>
+                <span class="summary-value" id="sum-category"></span>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h3>Deployment</h3>
+            <div class="summary-row">
+                <span class="summary-label">Login file</span>
+                <span class="summary-value" id="sum-file">
+                    <!-- set by JS -->
+                </span>
+            </div>
+            <div class="summary-row">
+                <span class="summary-label">MFA page</span>
+                <span class="summary-value">mfa-page.html <a href="mfa-page.html" target="_blank">preview</a></span>
+            </div>
+            <div class="summary-row">
+                <span class="summary-label">Capture endpoint</span>
+                <span class="summary-value">capture.php / capture-mfa.php</span>
+            </div>
+
+            <div class="config-block" id="sum-config"></div>
+        </div>
+
+        <div class="summary-card">
+            <h3>Pre-deployment Checklist</h3>
+            <ul class="checklist">
+                <li>Written authorization obtained from client</li>
+                <li>Scope and target list confirmed</li>
+                <li>SSL certificate active on deployment server</li>
+                <li>Login page tested end-to-end (credentials capture correctly)</li>
+                <li>Dashboard protected with .htaccess or VPN</li>
+                <li>Redirect URL points to the real platform after capture</li>
+                <li>Incident response plan is in place</li>
+            </ul>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="goToStep(2)">Back</button>
+            <button class="btn btn-primary" onclick="startOver()">Start New Campaign</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ── Data ──────────────────────────────────────────────────────────────────
+
+    const loginPages = [
+        {
+            id: 'microsoft365',
+            title: 'Microsoft 365',
+            desc: 'Realistic two-step sign-in page. Captures email and password, then optionally redirects to MFA.',
+            file: 'index.html',
+            logo: 'microsoft'
+        }
+    ];
+
+    const pretextData = {
+        'Authority-Based': [
+            { id: 'ceo-request',       title: 'CEO Urgent Request',        desc: 'Impersonate CEO requesting urgent document review or immediate action.' },
+            { id: 'manager-review',    title: 'Manager Document Review',   desc: 'Fake request from direct manager to review confidential documents.' },
+            { id: 'it-audit',          title: 'IT Director Security Audit', desc: 'IT leadership requesting security questionnaire completion for an audit.' },
+            { id: 'excel-boss',        title: 'Excel from Boss',           desc: 'Attachment appearing to come from a supervisor, requiring file open.' }
+        ],
+        'Time-Sensitive / Urgency': [
+            { id: 'package-delivery',  title: 'Package Delivery Failure',  desc: 'Failed delivery notification requiring address confirmation or redelivery fee.' },
+            { id: 'parking',           title: 'Parking Violation',         desc: 'Citation notice with payment deadline and escalating late fees.' },
+            { id: 'pto-expiring',      title: 'PTO / Vacation Expiring',   desc: 'Unused vacation time expiration warning requiring immediate action.' },
+            { id: 'mfa-enroll',        title: 'M365 MFA Enrollment',       desc: 'Mandatory multi-factor authentication setup with a hard deadline.' }
+        ],
+        'Financial / Compensation': [
+            { id: 'bonus',             title: 'Bonus / Raise Notification', desc: 'Compensation adjustment requiring electronic signature to confirm.' },
+            { id: 'w2',                title: 'W-2 / Tax Document',        desc: 'Annual tax form availability requiring portal login to retrieve.' },
+            { id: '401k',              title: '401k / Retirement Account', desc: 'Beneficiary designation update request from HR or plan administrator.' },
+            { id: 'hr-benefits',       title: 'HR Benefits Portal',        desc: 'Benefits enrollment or mid-year change requiring account login.' }
+        ],
+        'Professional Development': [
+            { id: 'mandatory-training', title: 'Mandatory Training',       desc: 'Required compliance or security awareness training with completion deadline.' },
+            { id: 'conference',        title: 'Industry Conference / Event', desc: 'Complimentary VIP pass to a relevant industry conference.' },
+            { id: 'webinar',           title: 'Webinar Registration',      desc: 'Free professional development webinar requiring signup.' },
+            { id: 'license-renewal',   title: 'Professional License Renewal', desc: 'State or professional board license expiration requiring action.' }
+        ],
+        'Company-Specific Events': [
+            { id: 'survey',            title: 'Employee Survey',           desc: 'Anonymous feedback survey about company culture or satisfaction.' },
+            { id: 'system-rollout',    title: 'New System Rollout',        desc: 'IT system migration or upgrade requiring user account setup.' },
+            { id: 'merger',            title: 'Company Merger / Acquisition', desc: 'Account integration or re-verification following M&A activity.' }
+        ],
+        'Personal / Lifestyle': [
+            { id: 'healthcare',        title: 'Healthcare Open Enrollment', desc: 'Annual health insurance selection period requiring portal login.' },
+            { id: 'perks',             title: 'Company Perks / Discounts', desc: 'Exclusive employee discount activation requiring account verification.' },
+            { id: 'charity',           title: 'Charity / Volunteer Event', desc: 'Corporate volunteer day signup with limited spots and a deadline.' }
+        ]
+    };
+
+    // ── State ─────────────────────────────────────────────────────────────────
+
+    let selectedLogin    = null;
+    let selectedPretext  = null;
+    let selectedCategory = Object.keys(pretextData)[0];
+    let currentStep      = 1;
+
+    // ── Init ──────────────────────────────────────────────────────────────────
+
+    function init() {
+        renderLoginCards();
+        renderCategories();
+        renderPretexts(selectedCategory);
+    }
+
+    // ── Login cards ───────────────────────────────────────────────────────────
+
+    function renderLoginCards() {
+        const container = document.getElementById('login-cards');
+        container.innerHTML = '';
+
+        loginPages.forEach(page => {
+            const card = document.createElement('div');
+            card.className = 'login-card' + (selectedLogin === page.id ? ' selected' : '');
+            card.onclick = () => selectLoginPage(page.id);
+
+            card.innerHTML = `
+                <div class="card-logo">${logoHtml(page.logo)}</div>
+                <div class="card-title">${page.title}</div>
+                <div class="card-desc">${page.desc}</div>
+                <div class="card-file">${page.file}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function logoHtml(type) {
+        if (type === 'microsoft') {
+            return `
+                <div class="ms-logo">
+                    <span style="background:#f25022;"></span>
+                    <span style="background:#7fba00;"></span>
+                    <span style="background:#00a4ef;"></span>
+                    <span style="background:#ffb900;"></span>
+                </div>`;
+        }
+        return '';
+    }
+
+    function selectLoginPage(id) {
+        selectedLogin = id;
+        renderLoginCards();
+        document.getElementById('btn-to-step2').disabled = false;
+    }
+
+    // ── Categories ────────────────────────────────────────────────────────────
+
+    function renderCategories() {
+        const container = document.getElementById('category-list');
+        container.innerHTML = '';
+
+        Object.keys(pretextData).forEach(cat => {
+            const item = document.createElement('div');
+            item.className = 'category-item' + (cat === selectedCategory ? ' active' : '');
+            item.textContent = cat;
+            item.onclick = () => {
+                selectedCategory = cat;
+                renderCategories();
+                renderPretexts(cat);
+            };
+            container.appendChild(item);
+        });
+    }
+
+    // ── Pretext list ──────────────────────────────────────────────────────────
+
+    function renderPretexts(category) {
+        const container = document.getElementById('pretext-list');
+        container.innerHTML = '';
+
+        pretextData[category].forEach(p => {
+            const item = document.createElement('div');
+            item.className = 'pretext-item' + (selectedPretext && selectedPretext.id === p.id ? ' selected' : '');
+            item.onclick = () => selectPretext(category, p);
+
+            item.innerHTML = `
+                <input type="radio" class="pretext-radio" name="pretext"
+                    ${selectedPretext && selectedPretext.id === p.id ? 'checked' : ''} readonly>
+                <div>
+                    <div class="item-title">${p.title}</div>
+                    <div class="item-desc">${p.desc}</div>
+                </div>
+            `;
+            container.appendChild(item);
+        });
+    }
+
+    function selectPretext(category, pretext) {
+        selectedPretext = { ...pretext, category };
+        renderPretexts(category);
+        document.getElementById('btn-to-step3').disabled = false;
+    }
+
+    // ── Navigation ────────────────────────────────────────────────────────────
+
+    function goToStep(n) {
+        document.getElementById('panel-' + currentStep).classList.remove('active');
+        document.getElementById('panel-' + n).classList.add('active');
+
+        // Update step indicators
+        for (let i = 1; i <= 3; i++) {
+            const ind = document.getElementById('step-ind-' + i);
+            ind.classList.remove('active', 'done');
+            if (i < n)  ind.classList.add('done');
+            if (i === n) ind.classList.add('active');
         }
 
-        function parseCredentials(text) {
-            const lines = text.trim().split('\n').reverse(); // Newest first
-            allCredentials = [];
-            
-            const tbody = document.getElementById('credentials-body');
-            tbody.innerHTML = '';
+        currentStep = n;
 
-            if (lines.length === 0 || !lines[0]) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: #999;">No submissions yet</td></tr>';
-                return;
-            }
+        if (n === 3) buildSummary();
+    }
 
-            lines.forEach(line => {
-                // Parse log format: [timestamp] EMAIL: ... | PASS: ... | IP: ... | UA: ... | REFERER: ...
-                const match = line.match(/\[(.*?)\] EMAIL: (.*?) \| PASS: (.*?) \| IP: (.*?) \| UA: (.*?) \| REFERER: (.*)/);
-                if (match) {
-                    const [, timestamp, email, password, ip, userAgent, referer] = match;
-                    allCredentials.push({ timestamp, email, password, ip, userAgent, referer });
-                    
-                    const row = tbody.insertRow();
-                    row.innerHTML = `
-                        <td class="timestamp">${timestamp}</td>
-                        <td>${email}</td>
-                        <td><span class="password">${password}</span></td>
-                        <td>${ip}</td>
-                        <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">${userAgent}</td>
-                    `;
-                }
-            });
-        }
+    // ── Summary ───────────────────────────────────────────────────────────────
 
-        function exportCSV() {
-            if (allCredentials.length === 0) {
-                alert('No data to export');
-                return;
-            }
+    function buildSummary() {
+        const page = loginPages.find(p => p.id === selectedLogin);
 
-            let csv = 'Timestamp,Email,Password,IP Address,User Agent,Referer\n';
-            allCredentials.forEach(cred => {
-                csv += `"${cred.timestamp}","${cred.email}","${cred.password}","${cred.ip}","${cred.userAgent}","${cred.referer}"\n`;
-            });
+        document.getElementById('sum-login').textContent    = page.title;
+        document.getElementById('sum-pretext').textContent  = selectedPretext.title;
+        document.getElementById('sum-category').textContent = selectedPretext.category;
 
-            const blob = new Blob([csv], { type: 'text/csv' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `phishing-results-${new Date().toISOString().split('T')[0]}.csv`;
-            a.click();
-            window.URL.revokeObjectURL(url);
-        }
+        document.getElementById('sum-file').innerHTML =
+            `${page.file} <a href="${page.file}" target="_blank">preview</a>`;
 
-        // Auto-refresh every 30 seconds
-        setInterval(loadMetrics, 30000);
+        const config = [
+            `Campaign config`,
+            `─────────────────────────────────`,
+            `Login page  : ${page.file}`,
+            `MFA page    : mfa-page.html`,
+            `Pretext     : ${selectedPretext.title}`,
+            `Category    : ${selectedPretext.category}`,
+            ``,
+            `Capture endpoints`,
+            `  Credentials : capture.php`,
+            `  MFA codes   : capture-mfa.php`,
+            ``,
+            `Log files`,
+            `  logs/credentials.txt`,
+            `  logs/captured_mfa.csv`,
+            `  logs/metrics.json`,
+        ].join('\n');
 
-        // Load on page load
-        loadMetrics();
-    </script>
+        document.getElementById('sum-config').textContent = config;
+    }
+
+    function startOver() {
+        selectedLogin    = null;
+        selectedPretext  = null;
+        selectedCategory = Object.keys(pretextData)[0];
+
+        document.getElementById('btn-to-step2').disabled = true;
+        document.getElementById('btn-to-step3').disabled = true;
+
+        renderLoginCards();
+        renderCategories();
+        renderPretexts(selectedCategory);
+
+        goToStep(1);
+    }
+
+    // ── Boot ──────────────────────────────────────────────────────────────────
+
+    init();
+</script>
 </body>
 </html>
