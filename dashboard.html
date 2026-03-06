@@ -14,7 +14,7 @@
             min-height: 100vh;
         }
 
-        /* ── Header ───────────────────────────────────────── */
+        /* ── Header ── */
         header {
             background: #fff;
             border-bottom: 1px solid #dde1e7;
@@ -27,28 +27,22 @@
             top: 0;
             z-index: 100;
         }
-
         .header-brand { font-size: 16px; font-weight: 700; letter-spacing: 0.4px; }
         .header-sub   { font-size: 11px; color: #999; margin-top: 1px; }
         .header-left  { display: flex; flex-direction: column; }
         .header-right { display: flex; align-items: center; gap: 20px; }
-        .header-right a {
-            font-size: 13px; color: #0067b8; text-decoration: none;
-        }
+        .header-right a { font-size: 13px; color: #0067b8; text-decoration: none; }
         .header-right a:hover { text-decoration: underline; }
 
-        /* ── Page container ──────────────────────────────── */
-        .page {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 36px 40px;
-        }
-
-        /* ── View toggling ───────────────────────────────── */
+        /* ── Views ── */
         .view { display: none; }
         .view.active { display: block; }
 
-        /* ── Notice bar ──────────────────────────────────── */
+        /* ── Page ── */
+        .page { max-width: 1100px; margin: 0 auto; padding: 36px 40px; }
+        .page-full { max-width: 100%; margin: 0; padding: 0; }
+
+        /* ── Notice ── */
         .notice {
             background: #fff8e1;
             border: 1px solid #f0c040;
@@ -60,7 +54,38 @@
             border-radius: 2px;
         }
 
-        /* ── Home view ───────────────────────────────────── */
+        /* ── Buttons ── */
+        .btn {
+            padding: 9px 22px;
+            font-size: 13px;
+            cursor: pointer;
+            border: none;
+            border-radius: 2px;
+            font-family: inherit;
+            font-weight: 500;
+            transition: background 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary   { background: #0067b8; color: #fff; }
+        .btn-primary:hover   { background: #005a9e; }
+        .btn-primary:disabled { background: #c8d8e8; cursor: not-allowed; }
+        .btn-secondary { background: #fff; color: #1b1b1b; border: 1px solid #8a8886; }
+        .btn-secondary:hover { background: #f3f2f1; }
+        .btn-ghost  { background: none; color: #666; border: none; cursor: pointer; font-size: 13px; font-family: inherit; }
+        .btn-ghost:hover { color: #1b1b1b; }
+        .btn-danger { background: #fff; color: #c00; border: 1px solid #e0b0b0; }
+        .btn-danger:hover { background: #fff5f5; }
+        .btn-row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+        .btn-icon {
+            background: none; border: none; cursor: pointer;
+            color: #bbb; font-size: 14px; padding: 4px 6px;
+            border-radius: 3px; transition: background 0.1s, color 0.1s;
+        }
+        .btn-icon:hover { background: #f5f5f5; color: #c00; }
+
+        /* ── Home view ── */
         .home-header {
             display: flex;
             align-items: flex-end;
@@ -69,9 +94,19 @@
         }
         .home-header h2 { font-size: 20px; font-weight: 600; }
         .home-header p  { font-size: 13px; color: #666; margin-top: 3px; }
+        .home-actions   { display: flex; gap: 10px; }
+
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #aaa;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
 
         /* Campaign grid */
-        .campaign-grid {
+        .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 16px;
@@ -84,458 +119,466 @@
             padding: 20px 22px;
             position: relative;
         }
+        .campaign-card-name { font-size: 15px; font-weight: 600; margin-bottom: 10px; padding-right: 36px; }
+        .campaign-card-row  { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #555; margin-bottom: 6px; }
+        .campaign-card-row .label { color: #999; min-width: 90px; flex-shrink: 0; }
+        .campaign-card-date { font-size: 11px; color: #aaa; margin-top: 12px; }
+        .campaign-card-actions { position: absolute; top: 14px; right: 14px; }
 
-        .campaign-card-name {
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            padding-right: 60px;
+        /* Template card */
+        .template-card {
+            background: #fff;
+            border: 1px solid #dde1e7;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
         }
-
-        .campaign-card-row {
+        .template-card-preview {
+            width: 100%;
+            height: 140px;
+            background: #f0f2f5;
+            border-bottom: 1px solid #eee;
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .template-card-preview iframe {
+            width: 200%;
+            height: 200%;
+            transform: scale(0.5);
+            transform-origin: top left;
+            border: none;
+            pointer-events: none;
+        }
+        .template-card-preview .no-preview {
             font-size: 12px;
-            color: #555;
-            margin-bottom: 6px;
+            color: #bbb;
         }
+        .template-card-body { padding: 14px 16px; }
+        .template-card-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .template-card-url  { font-size: 11px; color: #888; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .template-card-meta { display: flex; align-items: center; justify-content: space-between; }
+        .template-card-date { font-size: 11px; color: #aaa; }
+        .template-card-actions { position: absolute; top: 8px; right: 8px; }
 
-        .campaign-card-row .label {
-            color: #999;
-            min-width: 90px;
-            flex-shrink: 0;
-        }
-
+        /* Tags/badges */
         .tag {
             display: inline-block;
-            background: #e8f0fb;
-            color: #0067b8;
             font-size: 11px;
             padding: 2px 8px;
             border-radius: 10px;
         }
-
-        .tag-set {
-            background: #eaf5ea;
-            color: #2a7a2a;
-        }
-
-        .tag-custom {
-            background: #f0eaf8;
-            color: #6b35b8;
-        }
-
-        .campaign-card-date {
-            font-size: 11px;
-            color: #aaa;
-            margin-top: 12px;
-        }
-
-        .campaign-card-actions {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-        }
-
-        .btn-icon {
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: #aaa;
-            font-size: 14px;
-            padding: 4px 6px;
-            border-radius: 3px;
-            transition: background 0.1s, color 0.1s;
-        }
-
-        .btn-icon:hover { background: #f5f5f5; color: #c00; }
+        .tag-set      { background: #eaf5ea; color: #2a7a2a; }
+        .tag-custom   { background: #f0eaf8; color: #6b35b8; }
+        .tag-cloned   { background: #fef0e6; color: #c05f00; }
+        .tag-builtin  { background: #e8f0fb; color: #0067b8; }
+        .tag-override { background: #f0eaf8; color: #6b35b8; }
 
         /* Empty state */
-        .empty-state {
-            text-align: center;
-            padding: 80px 20px;
-            color: #999;
-        }
-        .empty-state h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; color: #666; }
-        .empty-state p  { font-size: 13px; margin-bottom: 24px; }
+        .empty-state { text-align: center; padding: 60px 20px; color: #999; }
+        .empty-state h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; color: #666; }
+        .empty-state p  { font-size: 13px; margin-bottom: 20px; }
 
-        /* ── Wizard step bar ─────────────────────────────── */
-        .wizard-bar {
-            display: flex;
-            align-items: center;
-            margin-bottom: 32px;
+        /* ── Cloner view ── */
+        .cloner-wrap {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            height: calc(100vh - 54px);
+            overflow: hidden;
         }
 
-        .wstep {
+        /* Settings panel */
+        .cloner-settings {
+            background: #fff;
+            border-right: 1px solid #dde1e7;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cloner-settings-header {
+            padding: 20px 24px 16px;
+            border-bottom: 1px solid #eee;
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 13px;
+            gap: 12px;
+        }
+
+        .cloner-settings-header h2 { font-size: 15px; font-weight: 600; }
+
+        .cloner-settings-body { padding: 20px 24px; flex: 1; }
+
+        .setting-group { margin-bottom: 20px; }
+
+        .setting-group-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
             color: #aaa;
-        }
-
-        .wstep.active { color: #0067b8; font-weight: 600; }
-        .wstep.done   { color: #2a7a2a; }
-
-        .wstep-num {
-            width: 24px; height: 24px;
-            border-radius: 50%;
-            background: #e0e0e0;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 11px; font-weight: 700; flex-shrink: 0;
-        }
-
-        .wstep.active .wstep-num { background: #0067b8; color: #fff; }
-        .wstep.done   .wstep-num { background: #2a7a2a; color: #fff; }
-
-        .wstep-line {
-            flex: 1; max-width: 56px;
-            height: 1px; background: #dde1e7;
-            margin: 0 4px;
-        }
-
-        /* ── Wizard panels ───────────────────────────────── */
-        .wizard-panel { display: none; }
-        .wizard-panel.active { display: block; }
-
-        .panel-heading {
-            font-size: 17px;
             font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .panel-sub {
-            font-size: 13px;
-            color: #666;
-            margin-bottom: 24px;
-        }
-
-        /* ── Name panel ──────────────────────────────────── */
-        .name-input-wrap { max-width: 460px; margin-bottom: 32px; }
-
-        .field-label {
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             display: block;
         }
 
+        .url-input-wrap { display: flex; gap: 0; margin-bottom: 0; }
+        .url-input-wrap input[type="text"] {
+            flex: 1;
+            padding: 9px 12px;
+            font-size: 13px;
+            border: 1px solid #8a8886;
+            border-right: none;
+            border-radius: 2px 0 0 2px;
+            font-family: inherit;
+            outline: none;
+        }
+        .url-input-wrap input[type="text"]:focus {
+            border-color: #0067b8;
+            border-width: 2px;
+            padding: 8px 11px;
+        }
+        .url-input-wrap .btn-clone {
+            background: #0067b8;
+            color: #fff;
+            border: none;
+            padding: 9px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 0 2px 2px 0;
+            font-family: inherit;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background 0.1s;
+        }
+        .url-input-wrap .btn-clone:hover { background: #005a9e; }
+        .url-input-wrap .btn-clone:disabled { background: #c8d8e8; cursor: not-allowed; }
+
+        .url-hint { font-size: 11px; color: #aaa; margin-top: 6px; }
+
+        /* Chip-style radio buttons */
+        .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip { position: relative; }
+        .chip input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+        .chip label {
+            display: block;
+            padding: 5px 12px;
+            border: 1px solid #dde1e7;
+            border-radius: 2px;
+            font-size: 12px;
+            cursor: pointer;
+            background: #fff;
+            color: #444;
+            transition: all 0.1s;
+            user-select: none;
+        }
+        .chip label:hover { border-color: #0067b8; color: #0067b8; }
+        .chip input:checked + label {
+            background: #0067b8;
+            color: #fff;
+            border-color: #0067b8;
+        }
+
+        .chip-desc {
+            font-size: 11px;
+            color: #888;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .setting-divider { border: none; border-top: 1px solid #eee; margin: 20px 0; }
+
+        .field-label { font-size: 13px; font-weight: 600; margin-bottom: 6px; display: block; }
         input[type="text"] {
             width: 100%;
             padding: 9px 12px;
-            font-size: 14px;
+            font-size: 13px;
             border: 1px solid #8a8886;
             border-radius: 2px;
             font-family: inherit;
             outline: none;
         }
-
         input[type="text"]:focus { border-color: #0067b8; border-width: 2px; padding: 8px 11px; }
+        .field-hint { font-size: 11px; color: #aaa; margin-top: 5px; }
 
-        .field-hint { font-size: 12px; color: #999; margin-top: 5px; }
-
-        /* ── Approach cards ──────────────────────────────── */
-        .approach-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            max-width: 700px;
-            margin-bottom: 32px;
-        }
-
-        .approach-card {
-            background: #fff;
-            border: 2px solid #dde1e7;
-            border-radius: 4px;
-            padding: 28px 24px;
-            cursor: pointer;
-            transition: border-color 0.15s, box-shadow 0.15s;
-            position: relative;
-        }
-
-        .approach-card:hover {
-            border-color: #0067b8;
-            box-shadow: 0 2px 8px rgba(0,103,184,0.1);
-        }
-
-        .approach-card.selected {
-            border-color: #0067b8;
-            box-shadow: 0 0 0 3px rgba(0,103,184,0.12);
-        }
-
-        .approach-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-        .approach-card p  { font-size: 13px; color: #666; line-height: 1.5; }
-
-        .approach-badge {
-            display: inline-block;
-            font-size: 10px;
-            padding: 2px 7px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-
-        .badge-recommended { background: #eaf5ea; color: #2a7a2a; }
-        .badge-advanced     { background: #f0eaf8; color: #6b35b8; }
-
-        /* ── Set cards ───────────────────────────────────── */
-        .set-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .set-card {
-            background: #fff;
-            border: 2px solid #dde1e7;
-            border-radius: 4px;
-            padding: 18px 20px;
-            cursor: pointer;
-            transition: border-color 0.15s, box-shadow 0.15s;
-            position: relative;
-        }
-
-        .set-card:hover   { border-color: #0067b8; }
-        .set-card.selected {
-            border-color: #0067b8;
-            box-shadow: 0 0 0 3px rgba(0,103,184,0.12);
-        }
-
-        .set-card-name { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
-        .set-card-desc { font-size: 12px; color: #666; line-height: 1.5; margin-bottom: 12px; }
-
-        .set-card-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #f3f5f8;
-            border: 1px solid #dde1e7;
-            border-radius: 3px;
-            font-size: 11px;
-            color: #444;
-            padding: 3px 8px;
-        }
-
-        .pill-dot {
-            width: 7px; height: 7px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        /* ── Component override area ─────────────────────── */
-        .override-area {
-            background: #fff;
-            border: 1px solid #dde1e7;
-            border-radius: 4px;
-            padding: 20px 22px;
-            margin-bottom: 20px;
-        }
-
-        .override-area h4 {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #888;
-            margin-bottom: 14px;
-        }
-
-        .component-slot {
+        .cloner-actions {
+            padding: 16px 24px;
+            border-top: 1px solid #eee;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid #f0f0f0;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .component-slot:last-of-type { border-bottom: none; }
+        .cloner-actions .btn { justify-content: center; width: 100%; }
 
-        .component-slot-left {
+        /* Preview panel */
+        .cloner-preview {
             display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .component-slot-label {
-            font-size: 11px;
-            color: #999;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            min-width: 100px;
-        }
-
-        .component-slot-value { font-size: 13px; font-weight: 600; }
-        .component-slot-value.overridden { color: #6b35b8; }
-
-        .overridden-badge {
-            font-size: 10px;
-            background: #f0eaf8;
-            color: #6b35b8;
-            padding: 1px 6px;
-            border-radius: 8px;
-            margin-left: 6px;
-            font-weight: 500;
-        }
-
-        .btn-override {
-            font-size: 12px;
-            color: #0067b8;
-            background: none;
-            border: 1px solid #dde1e7;
-            border-radius: 2px;
-            padding: 4px 10px;
-            cursor: pointer;
-            font-family: inherit;
-            transition: background 0.1s;
-        }
-
-        .btn-override:hover { background: #f0f2f5; }
-        .btn-override.cancel { color: #c00; }
-
-        /* Inline override selector */
-        .override-selector {
-            background: #f7f9fc;
-            border: 1px solid #dde1e7;
-            border-radius: 3px;
-            margin-top: 8px;
+            flex-direction: column;
+            background: #f0f2f5;
             overflow: hidden;
         }
 
-        .override-selector-heading {
-            font-size: 12px;
-            color: #666;
-            padding: 10px 14px 6px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .override-row {
+        .preview-toolbar {
+            background: #fff;
+            border-bottom: 1px solid #dde1e7;
+            padding: 0 20px;
+            height: 46px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            border-bottom: 1px solid #eee;
-            cursor: pointer;
-            transition: background 0.1s;
+            justify-content: space-between;
+            flex-shrink: 0;
         }
 
+        .preview-toolbar-left  { display: flex; align-items: center; gap: 12px; }
+        .preview-toolbar-right { display: flex; align-items: center; gap: 8px; }
+
+        .device-btn {
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            border: 1px solid #dde1e7;
+            background: #fff;
+            color: #666;
+            border-radius: 2px;
+            font-family: inherit;
+            transition: all 0.1s;
+        }
+        .device-btn.active { background: #0067b8; color: #fff; border-color: #0067b8; }
+        .device-btn:hover:not(.active) { border-color: #0067b8; color: #0067b8; }
+
+        .preview-status {
+            font-size: 12px;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #ccc;
+            flex-shrink: 0;
+        }
+        .status-dot.loading { background: #f0a020; animation: pulse 1s infinite; }
+        .status-dot.done    { background: #2a7a2a; }
+        .status-dot.error   { background: #c00; }
+
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+        /* iframe wrapper */
+        .preview-body {
+            flex: 1;
+            overflow: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .iframe-container {
+            background: #fff;
+            border: 1px solid #dde1e7;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: width 0.2s;
+            flex-shrink: 0;
+        }
+        .iframe-container.desktop { width: 100%; }
+        .iframe-container.mobile  { width: 390px; margin: 0 auto; }
+
+        .iframe-container iframe {
+            width: 100%;
+            height: 540px;
+            border: none;
+            display: block;
+        }
+
+        .preview-placeholder {
+            width: 100%;
+            height: 540px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+            color: #bbb;
+            background: #fafafa;
+        }
+        .preview-placeholder p { font-size: 13px; }
+
+        /* Resource report */
+        .resource-report {
+            background: #fff;
+            border: 1px solid #dde1e7;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .resource-report-header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.1s;
+        }
+        .resource-report-header.open { border-bottom-color: #eee; }
+        .resource-report-title { font-size: 13px; font-weight: 600; }
+        .resource-report-toggle { font-size: 11px; color: #888; }
+
+        .resource-report-body { display: none; padding: 12px 16px; }
+        .resource-report-body.open { display: block; }
+
+        .resource-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 12px;
+        }
+        .resource-row:last-child { border-bottom: none; }
+        .resource-row-label { color: #555; }
+        .resource-row-value { font-weight: 600; }
+        .resource-row-value.good { color: #2a7a2a; }
+        .resource-row-value.warn { color: #c05f00; }
+        .resource-row-value.none { color: #bbb; font-weight: 400; }
+
+        .external-urls-list {
+            margin-top: 8px;
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 3px;
+            padding: 8px 10px;
+        }
+        .external-url-item {
+            font-size: 11px;
+            font-family: monospace;
+            color: #888;
+            padding: 2px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .warning-list { margin-top: 10px; }
+        .warning-item {
+            font-size: 12px;
+            color: #c05f00;
+            padding: 5px 0;
+            border-bottom: 1px solid #fef0e6;
+            display: flex;
+            gap: 6px;
+        }
+        .warning-item:last-child { border-bottom: none; }
+
+        /* ── Wizard step bar ── */
+        .wizard-bar { display: flex; align-items: center; margin-bottom: 32px; }
+        .wstep { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #aaa; }
+        .wstep.active { color: #0067b8; font-weight: 600; }
+        .wstep.done   { color: #2a7a2a; }
+        .wstep-num {
+            width: 24px; height: 24px; border-radius: 50%; background: #e0e0e0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700; flex-shrink: 0;
+        }
+        .wstep.active .wstep-num { background: #0067b8; color: #fff; }
+        .wstep.done   .wstep-num { background: #2a7a2a; color: #fff; }
+        .wstep-line { flex: 1; max-width: 56px; height: 1px; background: #dde1e7; margin: 0 4px; }
+
+        /* ── Wizard panels ── */
+        .wizard-panel { display: none; }
+        .wizard-panel.active { display: block; }
+        .panel-heading { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+        .panel-sub     { font-size: 13px; color: #666; margin-bottom: 24px; }
+
+        /* Name panel */
+        .name-input-wrap { max-width: 460px; margin-bottom: 32px; }
+
+        /* Approach cards */
+        .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px; margin-bottom: 32px; }
+        .approach-card {
+            background: #fff; border: 2px solid #dde1e7; border-radius: 4px;
+            padding: 28px 24px; cursor: pointer;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .approach-card:hover { border-color: #0067b8; box-shadow: 0 2px 8px rgba(0,103,184,0.1); }
+        .approach-card.selected { border-color: #0067b8; box-shadow: 0 0 0 3px rgba(0,103,184,0.12); }
+        .approach-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .approach-card p  { font-size: 13px; color: #666; line-height: 1.5; }
+        .approach-badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 10px; margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+        .badge-recommended { background: #eaf5ea; color: #2a7a2a; }
+        .badge-advanced    { background: #f0eaf8; color: #6b35b8; }
+
+        /* Set cards */
+        .set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .set-card { background: #fff; border: 2px solid #dde1e7; border-radius: 4px; padding: 18px 20px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
+        .set-card:hover    { border-color: #0067b8; }
+        .set-card.selected { border-color: #0067b8; box-shadow: 0 0 0 3px rgba(0,103,184,0.12); }
+        .set-card-name { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+        .set-card-desc { font-size: 12px; color: #666; line-height: 1.5; margin-bottom: 12px; }
+        .set-card-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+        .pill { display: inline-flex; align-items: center; gap: 5px; background: #f3f5f8; border: 1px solid #dde1e7; border-radius: 3px; font-size: 11px; color: #444; padding: 3px 8px; }
+        .pill-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+        /* Override area */
+        .override-area { background: #fff; border: 1px solid #dde1e7; border-radius: 4px; padding: 20px 22px; margin-bottom: 20px; }
+        .override-area h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #888; margin-bottom: 14px; }
+        .component-slot { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+        .component-slot:last-of-type { border-bottom: none; }
+        .component-slot-left { display: flex; align-items: center; gap: 12px; }
+        .component-slot-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.4px; min-width: 100px; }
+        .component-slot-value { font-size: 13px; font-weight: 600; }
+        .component-slot-value.overridden { color: #6b35b8; }
+        .overridden-badge { font-size: 10px; background: #f0eaf8; color: #6b35b8; padding: 1px 6px; border-radius: 8px; margin-left: 6px; font-weight: 500; }
+        .btn-override { font-size: 12px; color: #0067b8; background: none; border: 1px solid #dde1e7; border-radius: 2px; padding: 4px 10px; cursor: pointer; font-family: inherit; transition: background 0.1s; }
+        .btn-override:hover { background: #f0f2f5; }
+
+        /* Override selector */
+        .override-selector { background: #f7f9fc; border: 1px solid #dde1e7; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+        .override-selector-heading { font-size: 12px; color: #666; padding: 10px 14px 6px; border-bottom: 1px solid #eee; }
+        .override-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.1s; }
         .override-row:last-child { border-bottom: none; }
         .override-row:hover { background: #eef2fb; }
         .override-row.selected { background: #e8f0fb; }
-
         .override-row input[type="radio"] { accent-color: #0067b8; flex-shrink: 0; }
         .override-row-text { font-size: 13px; }
         .override-row-sub  { font-size: 11px; color: #888; margin-top: 1px; }
 
-        /* ── Custom panel ─────────────────────────────────── */
-        .custom-cols {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 24px;
-        }
+        /* Custom panel */
+        .custom-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+        .custom-col-heading { font-size: 13px; font-weight: 600; margin-bottom: 10px; color: #444; }
+        .custom-scroll { max-height: 420px; overflow-y: auto; background: #fff; border: 1px solid #dde1e7; border-radius: 4px; }
 
-        .custom-col-heading {
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: #444;
-        }
-
-        .custom-scroll {
-            max-height: 420px;
-            overflow-y: auto;
-            background: #fff;
-            border: 1px solid #dde1e7;
-            border-radius: 4px;
-        }
-
-        /* Login page rows */
-        .login-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 16px;
-            border-bottom: 1px solid #eee;
-            cursor: pointer;
-            transition: background 0.1s;
-        }
-
+        /* Login rows */
+        .login-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.1s; }
         .login-row:last-child { border-bottom: none; }
         .login-row:hover { background: #f5f8fc; }
         .login-row.selected { background: #e8f0fb; border-left: 3px solid #0067b8; padding-left: 13px; }
-
         .login-row-title { font-size: 13px; font-weight: 600; }
         .login-row-desc  { font-size: 12px; color: #666; margin-top: 2px; }
         .login-row-file  { font-size: 11px; color: #aaa; font-family: monospace; margin-top: 3px; }
+        .login-row-badge { margin-top: 4px; }
 
-        /* Template/pretext tabs */
-        .tab-bar {
-            display: flex;
-            border-bottom: 1px solid #dde1e7;
-            background: #fff;
-        }
-
-        .tab {
-            padding: 10px 16px;
-            font-size: 13px;
-            cursor: pointer;
-            color: #666;
-            border-bottom: 2px solid transparent;
-            margin-bottom: -1px;
-            transition: color 0.1s;
-        }
-
+        /* Tabs */
+        .tab-bar { display: flex; border-bottom: 1px solid #dde1e7; background: #fff; }
+        .tab { padding: 10px 16px; font-size: 13px; cursor: pointer; color: #666; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.1s; }
         .tab:hover { color: #0067b8; }
         .tab.active { color: #0067b8; font-weight: 600; border-bottom-color: #0067b8; }
 
-        /* Category filter in pretext tab */
-        .pretext-layout {
-            display: flex;
-            border: 1px solid #dde1e7;
-            border-top: none;
-            border-radius: 0 0 4px 4px;
-            overflow: hidden;
-            max-height: 380px;
-        }
-
-        .cat-col {
-            width: 150px;
-            flex-shrink: 0;
-            border-right: 1px solid #eee;
-            overflow-y: auto;
-            background: #fafafa;
-        }
-
-        .cat-item {
-            padding: 9px 12px;
-            font-size: 12px;
-            cursor: pointer;
-            border-bottom: 1px solid #eee;
-            color: #555;
-            transition: background 0.1s;
-        }
-
+        /* Pretext layout */
+        .pretext-layout { display: flex; border: 1px solid #dde1e7; border-top: none; border-radius: 0 0 4px 4px; overflow: hidden; max-height: 380px; }
+        .cat-col { width: 150px; flex-shrink: 0; border-right: 1px solid #eee; overflow-y: auto; background: #fafafa; }
+        .cat-item { padding: 9px 12px; font-size: 12px; cursor: pointer; border-bottom: 1px solid #eee; color: #555; transition: background 0.1s; }
         .cat-item:last-child { border-bottom: none; }
-        .cat-item:hover { background: #f0f2f5; }
+        .cat-item:hover  { background: #f0f2f5; }
         .cat-item.active { background: #e8f0fb; color: #0067b8; font-weight: 600; }
-
         .pretext-col { flex: 1; overflow-y: auto; }
-
-        .pretext-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 12px 14px;
-            border-bottom: 1px solid #eee;
-            cursor: pointer;
-            transition: background 0.1s;
-        }
-
+        .pretext-row { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.1s; }
         .pretext-row:last-child { border-bottom: none; }
         .pretext-row:hover { background: #f5f8fc; }
         .pretext-row.selected { background: #e8f0fb; }
@@ -543,19 +586,9 @@
         .pretext-row-title { font-size: 13px; font-weight: 600; }
         .pretext-row-desc  { font-size: 11px; color: #666; margin-top: 2px; line-height: 1.4; }
 
-        /* Template rows */
+        /* Template list */
         .tpl-list { border: 1px solid #dde1e7; border-radius: 4px; background: #fff; }
-
-        .tpl-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 13px 14px;
-            border-bottom: 1px solid #eee;
-            cursor: pointer;
-            transition: background 0.1s;
-        }
-
+        .tpl-row { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.1s; }
         .tpl-row:last-child { border-bottom: none; }
         .tpl-row:hover { background: #f5f8fc; }
         .tpl-row.selected { background: #e8f0fb; border-left: 3px solid #0067b8; padding-left: 11px; }
@@ -564,118 +597,28 @@
         .tpl-row-category { font-size: 11px; color: #888; margin-top: 2px; }
         .tpl-row-desc     { font-size: 11px; color: #666; margin-top: 3px; line-height: 1.4; }
 
-        /* ── Summary panel ───────────────────────────────── */
-        .summary-section {
-            background: #fff;
-            border: 1px solid #dde1e7;
-            border-radius: 4px;
-            padding: 22px 26px;
-            margin-bottom: 16px;
-        }
-
-        .summary-section h3 {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #aaa;
-            margin-bottom: 14px;
-        }
-
-        .sum-row {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 10px;
-            font-size: 13px;
-            align-items: baseline;
-        }
-
+        /* Summary */
+        .summary-section { background: #fff; border: 1px solid #dde1e7; border-radius: 4px; padding: 22px 26px; margin-bottom: 16px; }
+        .summary-section h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #aaa; margin-bottom: 14px; }
+        .sum-row { display: flex; gap: 16px; margin-bottom: 10px; font-size: 13px; align-items: baseline; }
         .sum-row:last-child { margin-bottom: 0; }
         .sum-label { color: #888; min-width: 120px; flex-shrink: 0; }
         .sum-value { font-weight: 600; }
         .sum-value a { color: #0067b8; text-decoration: none; font-weight: 400; font-size: 12px; margin-left: 8px; }
         .sum-value a:hover { text-decoration: underline; }
-
-        .config-block {
-            background: #f5f5f5;
-            border: 1px solid #dde1e7;
-            border-radius: 3px;
-            padding: 14px 16px;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            line-height: 1.75;
-            white-space: pre;
-            color: #333;
-            margin-top: 14px;
-            overflow-x: auto;
-        }
-
+        .config-block { background: #f5f5f5; border: 1px solid #dde1e7; border-radius: 3px; padding: 14px 16px; font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.75; white-space: pre; color: #333; margin-top: 14px; overflow-x: auto; }
         .checklist { list-style: none; }
+        .checklist li { font-size: 13px; color: #444; padding: 5px 0; display: flex; align-items: center; gap: 8px; }
+        .checklist li::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #0067b8; flex-shrink: 0; }
 
-        .checklist li {
-            font-size: 13px;
-            color: #444;
-            padding: 5px 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .checklist li::before {
-            content: '';
-            display: inline-block;
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: #0067b8;
-            flex-shrink: 0;
-        }
-
-        /* ── Buttons ─────────────────────────────────────── */
-        .btn-row {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-            margin-top: 8px;
-        }
-
-        .btn {
-            padding: 9px 22px;
-            font-size: 13px;
-            cursor: pointer;
-            border: none;
-            border-radius: 2px;
-            font-family: inherit;
-            font-weight: 500;
-            transition: background 0.1s;
-        }
-
-        .btn-primary  { background: #0067b8; color: #fff; }
-        .btn-primary:hover  { background: #005a9e; }
-        .btn-primary:disabled  { background: #c8d8e8; cursor: not-allowed; }
-
-        .btn-secondary { background: #fff; color: #1b1b1b; border: 1px solid #8a8886; }
-        .btn-secondary:hover { background: #f3f2f1; }
-
-        .btn-ghost { background: none; color: #666; border: none; cursor: pointer; font-size: 13px; font-family: inherit; }
-        .btn-ghost:hover { color: #1b1b1b; }
-
-        /* Microsoft logo mini */
-        .ms-logo-mini {
-            display: inline-grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1px;
-            width: 16px; height: 16px;
-            flex-shrink: 0;
-        }
+        /* MS logo helpers */
+        .ms-logo-mini { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 1px; width: 16px; height: 16px; flex-shrink: 0; }
         .ms-logo-mini span { display: block; }
-
-        .ms-logo-sm {
-            display: inline-grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2px;
-            width: 24px; height: 24px;
-            flex-shrink: 0;
-        }
+        .ms-logo-sm { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 24px; height: 24px; flex-shrink: 0; }
         .ms-logo-sm span { display: block; }
+
+        /* Cloned page icon */
+        .clone-icon { width: 24px; height: 24px; background: #fef0e6; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
     </style>
 </head>
 <body>
@@ -702,14 +645,221 @@
 
         <div class="home-header">
             <div>
-                <h2>Campaigns</h2>
-                <p>Select a saved campaign to review, or create a new one.</p>
+                <h2>Pretext</h2>
+                <p>Manage campaigns and login page templates.</p>
             </div>
-            <button class="btn btn-primary" onclick="startWizard()">New Campaign</button>
+            <div class="home-actions">
+                <button class="btn btn-secondary" onclick="showCloner()">Clone Page</button>
+                <button class="btn btn-primary" onclick="startWizard()">New Campaign</button>
+            </div>
         </div>
 
-        <div id="campaign-list">
-            <!-- populated by renderCampaigns() -->
+        <!-- Campaigns section -->
+        <div style="margin-bottom: 36px;">
+            <div class="section-label">Campaigns</div>
+            <div id="campaign-list"></div>
+        </div>
+
+        <!-- Cloned templates section -->
+        <div id="templates-section" style="display:none;">
+            <div class="section-label">Login Page Templates</div>
+            <div class="card-grid" id="template-list"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CLONER VIEW
+══════════════════════════════════════════════════════════ -->
+<div id="view-cloner" class="view">
+    <div class="cloner-wrap">
+
+        <!-- ── Settings panel (left) ── -->
+        <div class="cloner-settings">
+            <div class="cloner-settings-header">
+                <button class="btn btn-ghost" onclick="goHome()" style="padding:0;font-size:13px;">&#8592; Back</button>
+                <h2>Clone Page</h2>
+            </div>
+
+            <div class="cloner-settings-body">
+
+                <!-- URL -->
+                <div class="setting-group">
+                    <span class="setting-group-label">Target URL</span>
+                    <div class="url-input-wrap">
+                        <input type="text" id="clone-url"
+                            placeholder="https://login.example.com"
+                            oninput="onUrlInput()"
+                            onkeydown="if(event.key==='Enter') runClone()" />
+                        <button class="btn-clone" id="btn-run-clone" onclick="runClone()" disabled>Clone</button>
+                    </div>
+                    <div class="url-hint">HTTPS recommended. JavaScript-heavy pages may not render fully.</div>
+                </div>
+
+                <hr class="setting-divider">
+
+                <!-- Fetch method -->
+                <div class="setting-group">
+                    <span class="setting-group-label">Fetch Method</span>
+                    <div class="chip-group">
+                        <div class="chip">
+                            <input type="radio" name="fetchMethod" id="fm-simple" value="simple" checked onchange="updateCloner('fetchMethod','simple')">
+                            <label for="fm-simple">Simple</label>
+                        </div>
+                        <div class="chip">
+                            <input type="radio" name="fetchMethod" id="fm-rendered" value="rendered" onchange="updateCloner('fetchMethod','rendered')">
+                            <label for="fm-rendered">Rendered</label>
+                        </div>
+                    </div>
+                    <div class="chip-desc" id="fetch-desc">cURL fetch. Works for most server-rendered login pages.</div>
+                </div>
+
+                <!-- Cleanup level -->
+                <div class="setting-group">
+                    <span class="setting-group-label">Cleanup Level</span>
+                    <div class="chip-group">
+                        <div class="chip">
+                            <input type="radio" name="cleanupLevel" id="cl-standard" value="standard" checked onchange="updateCloner('cleanupLevel','standard')">
+                            <label for="cl-standard">Standard</label>
+                        </div>
+                        <div class="chip">
+                            <input type="radio" name="cleanupLevel" id="cl-aggressive" value="aggressive" onchange="updateCloner('cleanupLevel','aggressive')">
+                            <label for="cl-aggressive">Aggressive</label>
+                        </div>
+                        <div class="chip">
+                            <input type="radio" name="cleanupLevel" id="cl-max" value="maximum" onchange="updateCloner('cleanupLevel','maximum')">
+                            <label for="cl-max">Maximum</label>
+                        </div>
+                    </div>
+                    <div class="chip-desc" id="cleanup-desc">Removes known trackers (GA, GTM, Pixel, Hotjar). Keeps functional JS.</div>
+                </div>
+
+                <!-- Image handling -->
+                <div class="setting-group">
+                    <span class="setting-group-label">Images</span>
+                    <div class="chip-group">
+                        <div class="chip">
+                            <input type="radio" name="imageHandling" id="ih-base64" value="base64" checked onchange="updateCloner('imageHandling','base64')">
+                            <label for="ih-base64">Base64 inline</label>
+                        </div>
+                        <div class="chip">
+                            <input type="radio" name="imageHandling" id="ih-download" value="download" onchange="updateCloner('imageHandling','download')">
+                            <label for="ih-download">Download</label>
+                        </div>
+                        <div class="chip">
+                            <input type="radio" name="imageHandling" id="ih-external" value="external" onchange="updateCloner('imageHandling','external')">
+                            <label for="ih-external">Keep external</label>
+                        </div>
+                    </div>
+                    <div class="chip-desc" id="image-desc">Encodes images as base64 and inlines them. Fully self-contained output.</div>
+                </div>
+
+                <!-- Font handling -->
+                <div class="setting-group">
+                    <span class="setting-group-label">Fonts</span>
+                    <div class="chip-group">
+                        <div class="chip">
+                            <input type="radio" name="fontHandling" id="fh-cdn" value="cdn" checked onchange="updateCloner('fontHandling','cdn')">
+                            <label for="fh-cdn">Keep CDN</label>
+                        </div>
+                        <div class="chip">
+                            <input type="radio" name="fontHandling" id="fh-inline" value="inline" onchange="updateCloner('fontHandling','inline')">
+                            <label for="fh-inline">Inline</label>
+                        </div>
+                        <div class="chip">
+                            <input type="radio" name="fontHandling" id="fh-strip" value="strip" onchange="updateCloner('fontHandling','strip')">
+                            <label for="fh-strip">Strip</label>
+                        </div>
+                    </div>
+                    <div class="chip-desc" id="font-desc">Keeps external font CDN references. Note: loads call back to Google/Adobe.</div>
+                </div>
+
+                <!-- Output format -->
+                <div class="setting-group">
+                    <span class="setting-group-label">Output Format</span>
+                    <div class="chip-group">
+                        <div class="chip">
+                            <input type="radio" name="outputFormat" id="of-php" value="php" checked onchange="updateCloner('outputFormat','php')">
+                            <label for="of-php">PHP</label>
+                        </div>
+                        <div class="chip">
+                            <input type="radio" name="outputFormat" id="of-html" value="html" onchange="updateCloner('outputFormat','html')">
+                            <label for="of-html">HTML</label>
+                        </div>
+                    </div>
+                    <div class="chip-desc" id="output-desc">PHP file with capture code included. Requires PHP server.</div>
+                </div>
+
+                <hr class="setting-divider">
+
+                <!-- Template name -->
+                <div class="setting-group">
+                    <label class="field-label" for="clone-template-name">Template Name</label>
+                    <input type="text" id="clone-template-name" placeholder="e.g. Okta Login Clone" oninput="updateCloner('templateName', this.value)" />
+                    <div class="field-hint">Required to save as a template.</div>
+                </div>
+
+            </div>
+
+            <!-- Action buttons -->
+            <div class="cloner-actions">
+                <button class="btn btn-primary" id="btn-save-template" onclick="saveAsTemplate()" disabled>
+                    Save as Template
+                </button>
+                <button class="btn btn-secondary" id="btn-download-clone" onclick="downloadClone()" disabled>
+                    Download File
+                </button>
+            </div>
+        </div>
+
+        <!-- ── Preview panel (right) ── -->
+        <div class="cloner-preview">
+
+            <!-- Toolbar -->
+            <div class="preview-toolbar">
+                <div class="preview-toolbar-left">
+                    <button class="device-btn active" id="btn-desktop" onclick="setDevice('desktop')">Desktop</button>
+                    <button class="device-btn" id="btn-mobile" onclick="setDevice('mobile')">Mobile</button>
+                </div>
+                <div class="preview-toolbar-right">
+                    <div class="preview-status">
+                        <span class="status-dot" id="status-dot"></span>
+                        <span id="status-text">Enter a URL and click Clone</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview body -->
+            <div class="preview-body" id="preview-body">
+
+                <!-- Placeholder (shown before first clone) -->
+                <div class="iframe-container desktop" id="iframe-wrap">
+                    <div class="preview-placeholder" id="preview-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="8" width="40" height="32" rx="3" stroke="#dde1e7" stroke-width="2" fill="none"/>
+                            <line x1="4" y1="16" x2="44" y2="16" stroke="#dde1e7" stroke-width="2"/>
+                            <circle cx="10" cy="12" r="2" fill="#dde1e7"/>
+                            <circle cx="16" cy="12" r="2" fill="#dde1e7"/>
+                            <circle cx="22" cy="12" r="2" fill="#dde1e7"/>
+                        </svg>
+                        <p>Preview will appear here after cloning</p>
+                    </div>
+                    <iframe id="clone-iframe" style="display:none;"></iframe>
+                </div>
+
+                <!-- Resource report (hidden until clone runs) -->
+                <div class="resource-report" id="resource-report" style="display:none;">
+                    <div class="resource-report-header" id="report-header" onclick="toggleReport()">
+                        <span class="resource-report-title">Resource Report</span>
+                        <span class="resource-report-toggle" id="report-toggle">Show</span>
+                    </div>
+                    <div class="resource-report-body" id="report-body">
+                        <!-- populated by renderResourceReport() -->
+                    </div>
+                </div>
+
+            </div>
         </div>
 
     </div>
@@ -721,16 +871,12 @@
 <div id="view-wizard" class="view">
     <div class="page">
 
-        <!-- Step bar -->
-        <div class="wizard-bar" id="wizard-bar">
-            <!-- populated by renderWizardBar() -->
-        </div>
+        <div class="wizard-bar" id="wizard-bar"></div>
 
-        <!-- ── Step 1: Name ── -->
+        <!-- Step 1: Name -->
         <div class="wizard-panel" id="panel-name">
             <div class="panel-heading">Name your campaign</div>
             <div class="panel-sub">Give this campaign a name you can reference in your report.</div>
-
             <div class="name-input-wrap">
                 <label class="field-label" for="campaign-name-input">Campaign name</label>
                 <input type="text" id="campaign-name-input"
@@ -739,20 +885,16 @@
                     onkeydown="if(event.key==='Enter') toPanel('approach')" />
                 <div class="field-hint">Client name, department, and quarter makes a good format.</div>
             </div>
-
             <div class="btn-row">
                 <button class="btn btn-ghost" onclick="goHome()">Cancel</button>
-                <button class="btn btn-primary" id="btn-name-next" onclick="toPanel('approach')" disabled>
-                    Next: Choose Approach
-                </button>
+                <button class="btn btn-primary" id="btn-name-next" onclick="toPanel('approach')" disabled>Next: Choose Approach</button>
             </div>
         </div>
 
-        <!-- ── Step 2: Approach ── -->
+        <!-- Step 2: Approach -->
         <div class="wizard-panel" id="panel-approach">
             <div class="panel-heading">Choose your approach</div>
             <div class="panel-sub">Sets pair a login page and email template together. You can override either component after selecting a set.</div>
-
             <div class="approach-grid">
                 <div class="approach-card" id="card-approach-set" onclick="selectApproach('set')">
                     <span class="approach-badge badge-recommended">Recommended</span>
@@ -762,28 +904,23 @@
                 <div class="approach-card" id="card-approach-custom" onclick="selectApproach('custom')">
                     <span class="approach-badge badge-advanced">Custom</span>
                     <h3>Build Custom</h3>
-                    <p>Choose login page and email template independently. Use any combination.</p>
+                    <p>Choose login page and email template independently. Includes cloned templates.</p>
                 </div>
             </div>
-
             <div class="btn-row">
                 <button class="btn btn-secondary" onclick="toPanel('name')">Back</button>
             </div>
         </div>
 
-        <!-- ── Step 3a: Set Selection ── -->
+        <!-- Step 3a: Set selection -->
         <div class="wizard-panel" id="panel-set">
             <div class="panel-heading">Select a set</div>
             <div class="panel-sub">Each set bundles a login page with a matching email template. Override either after selecting.</div>
 
-            <div class="set-grid" id="set-cards-container">
-                <!-- populated by renderSetCards() -->
-            </div>
+            <div class="set-grid" id="set-cards-container"></div>
 
-            <!-- Override area — shown once a set is selected -->
             <div class="override-area" id="override-area" style="display:none">
                 <h4>Selected components</h4>
-
                 <div class="component-slot" id="slot-login">
                     <div class="component-slot-left">
                         <span class="component-slot-label">Login Page</span>
@@ -794,13 +931,10 @@
                     </div>
                     <button class="btn-override" id="btn-override-login" onclick="toggleOverride('login')">Override</button>
                 </div>
-
-                <!-- Inline login override selector -->
                 <div class="override-selector" id="override-selector-login" style="display:none">
                     <div class="override-selector-heading">Choose a different login page</div>
-                    <div id="override-login-list"><!-- populated --></div>
+                    <div id="override-login-list"></div>
                 </div>
-
                 <div class="component-slot" id="slot-email">
                     <div class="component-slot-left">
                         <span class="component-slot-label">Email Template</span>
@@ -811,115 +945,70 @@
                     </div>
                     <button class="btn-override" id="btn-override-email" onclick="toggleOverride('email')">Override</button>
                 </div>
-
-                <!-- Inline email override selector -->
                 <div class="override-selector" id="override-selector-email" style="display:none">
                     <div class="override-selector-heading">Choose a different email template</div>
-                    <div id="override-email-list"><!-- populated --></div>
+                    <div id="override-email-list"></div>
                 </div>
             </div>
 
             <div class="btn-row">
                 <button class="btn btn-secondary" onclick="toPanel('approach')">Back</button>
-                <button class="btn btn-primary" id="btn-set-next" onclick="toPanel('summary')" disabled>
-                    Next: Summary
-                </button>
+                <button class="btn btn-primary" id="btn-set-next" onclick="toPanel('summary')" disabled>Next: Summary</button>
             </div>
         </div>
 
-        <!-- ── Step 3b: Custom ── -->
+        <!-- Step 3b: Custom -->
         <div class="wizard-panel" id="panel-custom">
             <div class="panel-heading">Choose components</div>
             <div class="panel-sub">Select a login page and an email template or pretext scenario independently.</div>
 
             <div class="custom-cols">
-
-                <!-- Login page column -->
                 <div>
                     <div class="custom-col-heading">Login Page</div>
-                    <div class="custom-scroll" id="custom-login-list">
-                        <!-- populated by renderCustomLoginList() -->
-                    </div>
+                    <div class="custom-scroll" id="custom-login-list"></div>
                 </div>
-
-                <!-- Email template / pretext column -->
                 <div>
                     <div class="custom-col-heading">Email Template / Pretext</div>
-
-                    <div style="border:1px solid #dde1e7; border-radius:4px; overflow:hidden;">
+                    <div style="border:1px solid #dde1e7;border-radius:4px;overflow:hidden;">
                         <div class="tab-bar">
                             <div class="tab active" id="tab-templates" onclick="switchTab('templates')">Written Templates</div>
                             <div class="tab" id="tab-pretexts" onclick="switchTab('pretexts')">Pretext Scenarios</div>
                         </div>
-
-                        <!-- Written templates tab -->
-                        <div id="tab-content-templates" class="tpl-list" style="border:none;border-radius:0;">
-                            <!-- populated by renderTemplateList() -->
-                        </div>
-
-                        <!-- Pretext scenarios tab -->
+                        <div id="tab-content-templates" class="tpl-list" style="border:none;border-radius:0;"></div>
                         <div id="tab-content-pretexts" style="display:none;">
                             <div class="pretext-layout" style="border:none;max-height:380px;">
-                                <div class="cat-col" id="custom-cat-col"><!-- populated --></div>
-                                <div class="pretext-col" id="custom-pretext-col"><!-- populated --></div>
+                                <div class="cat-col" id="custom-cat-col"></div>
+                                <div class="pretext-col" id="custom-pretext-col"></div>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
 
             <div class="btn-row">
                 <button class="btn btn-secondary" onclick="toPanel('approach')">Back</button>
-                <button class="btn btn-primary" id="btn-custom-next" onclick="toPanel('summary')" disabled>
-                    Next: Summary
-                </button>
+                <button class="btn btn-primary" id="btn-custom-next" onclick="toPanel('summary')" disabled>Next: Summary</button>
             </div>
         </div>
 
-        <!-- ── Step 4: Summary ── -->
+        <!-- Step 4: Summary -->
         <div class="wizard-panel" id="panel-summary">
             <div class="panel-heading">Campaign Summary</div>
-            <div class="panel-sub">Review your selections, then save. Saved campaigns appear on the home screen.</div>
+            <div class="panel-sub">Review your selections, then save.</div>
 
             <div class="summary-section">
                 <h3>Campaign</h3>
-                <div class="sum-row">
-                    <span class="sum-label">Name</span>
-                    <span class="sum-value" id="sum-name"></span>
-                </div>
-                <div class="sum-row">
-                    <span class="sum-label">Approach</span>
-                    <span class="sum-value" id="sum-approach"></span>
-                </div>
-                <div class="sum-row" id="sum-set-row">
-                    <span class="sum-label">Set</span>
-                    <span class="sum-value" id="sum-set"></span>
-                </div>
+                <div class="sum-row"><span class="sum-label">Name</span><span class="sum-value" id="sum-name"></span></div>
+                <div class="sum-row"><span class="sum-label">Approach</span><span class="sum-value" id="sum-approach"></span></div>
+                <div class="sum-row" id="sum-set-row"><span class="sum-label">Set</span><span class="sum-value" id="sum-set"></span></div>
             </div>
 
             <div class="summary-section">
                 <h3>Components</h3>
-                <div class="sum-row">
-                    <span class="sum-label">Login Page</span>
-                    <span class="sum-value" id="sum-login-page"></span>
-                </div>
-                <div class="sum-row">
-                    <span class="sum-label">Email Template</span>
-                    <span class="sum-value" id="sum-email-tpl"></span>
-                </div>
-                <div class="sum-row">
-                    <span class="sum-label">MFA Page</span>
-                    <span class="sum-value">
-                        mfa-page.html
-                        <a href="mfa-page.html" target="_blank">preview</a>
-                    </span>
-                </div>
-                <div class="sum-row">
-                    <span class="sum-label">Capture</span>
-                    <span class="sum-value">capture.php / capture-mfa.php</span>
-                </div>
-
+                <div class="sum-row"><span class="sum-label">Login Page</span><span class="sum-value" id="sum-login-page"></span></div>
+                <div class="sum-row"><span class="sum-label">Email Template</span><span class="sum-value" id="sum-email-tpl"></span></div>
+                <div class="sum-row"><span class="sum-label">MFA Page</span><span class="sum-value">mfa-page.html <a href="mfa-page.html" target="_blank">preview</a></span></div>
+                <div class="sum-row"><span class="sum-label">Capture</span><span class="sum-value">capture.php / capture-mfa.php</span></div>
                 <div class="config-block" id="sum-config"></div>
             </div>
 
@@ -929,7 +1018,7 @@
                     <li>Written authorization obtained from client</li>
                     <li>Scope and target list confirmed</li>
                     <li>SSL certificate active on deployment server</li>
-                    <li>Login page tested end-to-end (credentials capturing correctly)</li>
+                    <li>Login page tested end-to-end</li>
                     <li>Dashboard protected with .htaccess or VPN</li>
                     <li>Redirect URL after capture points to real platform</li>
                     <li>Incident response plan in place</li>
@@ -950,206 +1039,103 @@
 ══════════════════════════════════════════════════════════ -->
 <script>
 
-// ── Data ─────────────────────────────────────────────────────────────────────
+// ── Static Data ───────────────────────────────────────────────────────────────
 
-const loginPages = [
+const builtinLoginPages = [
     {
         id: 'microsoft365',
         title: 'Microsoft 365',
         desc: 'Two-step sign-in capturing email, password, and optionally MFA.',
         file: 'index.html',
         mfaFile: 'mfa-page.html',
-        logo: 'microsoft'
+        logo: 'microsoft',
+        isClone: false
     }
-    // Add more login pages here as they are built
 ];
 
 const emailTemplates = [
-    {
-        id: 'tpl-password-expiry',
-        title: 'Password Expiration',
-        category: 'Time-Sensitive',
-        desc: 'Password expires in 2 days. Common scenario, consistently high submission rate.',
-        ref: 'Template 1 — email-templates.md'
-    },
-    {
-        id: 'tpl-shared-doc',
-        title: 'Shared Document',
-        category: 'Authority-Based',
-        desc: 'Colleague shared a file via OneDrive. High click-through rate.',
-        ref: 'Template 2 — email-templates.md'
-    },
-    {
-        id: 'tpl-it-security',
-        title: 'IT Security Notice',
-        category: 'Authority-Based',
-        desc: 'Mandatory security training with compliance deadline and consequences.',
-        ref: 'Template 3 — email-templates.md'
-    },
-    {
-        id: 'tpl-hr-benefits',
-        title: 'HR Benefits Enrollment',
-        category: 'Financial',
-        desc: 'Annual benefits open enrollment with new options including 401k matching.',
-        ref: 'Template 4 — email-templates.md'
-    },
-    {
-        id: 'tpl-security-alert',
-        title: 'Account Security Alert',
-        category: 'Urgency / Fear',
-        desc: 'Unusual sign-in from a foreign location — fear-based prompt.',
-        ref: 'Template 5 — email-templates.md'
-    },
-    {
-        id: 'tpl-calendar-invite',
-        title: 'Calendar Invite',
-        category: 'Company Events',
-        desc: 'Executive meeting request. Leverages authority and FOMO.',
-        ref: 'Template 6 — email-templates.md'
-    }
+    { id: 'tpl-password-expiry',  title: 'Password Expiration',    category: 'Time-Sensitive',  desc: 'Password expires in 2 days. Consistently high submission rate.',       ref: 'Template 1 — email-templates.md' },
+    { id: 'tpl-shared-doc',       title: 'Shared Document',        category: 'Authority-Based', desc: 'Colleague shared a file via OneDrive. High click-through rate.',       ref: 'Template 2 — email-templates.md' },
+    { id: 'tpl-it-security',      title: 'IT Security Notice',     category: 'Authority-Based', desc: 'Mandatory security training with compliance deadline.',                ref: 'Template 3 — email-templates.md' },
+    { id: 'tpl-hr-benefits',      title: 'HR Benefits Enrollment', category: 'Financial',       desc: 'Annual benefits open enrollment with new options.',                   ref: 'Template 4 — email-templates.md' },
+    { id: 'tpl-security-alert',   title: 'Account Security Alert', category: 'Urgency / Fear',  desc: 'Unusual sign-in from a foreign location.',                           ref: 'Template 5 — email-templates.md' },
+    { id: 'tpl-calendar-invite',  title: 'Calendar Invite',        category: 'Company Events',  desc: 'Executive meeting request. Leverages authority and FOMO.',            ref: 'Template 6 — email-templates.md' }
 ];
 
 const sets = [
-    {
-        id: 'set-password-expiry',
-        name: 'M365 Password Expiry',
-        desc: 'Urgency-driven. Consistently high submission rates across most demographics.',
-        loginPageId: 'microsoft365',
-        emailTemplateId: 'tpl-password-expiry'
-    },
-    {
-        id: 'set-shared-doc',
-        name: 'M365 Shared Document',
-        desc: 'Colleague trust angle. More effective when you know a manager name.',
-        loginPageId: 'microsoft365',
-        emailTemplateId: 'tpl-shared-doc'
-    },
-    {
-        id: 'set-it-security',
-        name: 'M365 IT Security Notice',
-        desc: 'Authority plus consequence framing. Effective in compliance-heavy organizations.',
-        loginPageId: 'microsoft365',
-        emailTemplateId: 'tpl-it-security'
-    },
-    {
-        id: 'set-hr-benefits',
-        name: 'M365 HR Benefits',
-        desc: 'Personal financial interest. Best deployed during actual open enrollment season.',
-        loginPageId: 'microsoft365',
-        emailTemplateId: 'tpl-hr-benefits'
-    },
-    {
-        id: 'set-security-alert',
-        name: 'M365 Security Alert',
-        desc: 'Fear-based with foreign location detail. Works well on less-trained users.',
-        loginPageId: 'microsoft365',
-        emailTemplateId: 'tpl-security-alert'
-    },
-    {
-        id: 'set-calendar-invite',
-        name: 'M365 Calendar Invite',
-        desc: 'Executive authority and FOMO. Best paired with OSINT on exec names.',
-        loginPageId: 'microsoft365',
-        emailTemplateId: 'tpl-calendar-invite'
-    }
+    { id: 'set-password-expiry',  name: 'M365 Password Expiry',       desc: 'Urgency-driven. High submission rates across most demographics.',                     loginPageId: 'microsoft365', emailTemplateId: 'tpl-password-expiry' },
+    { id: 'set-shared-doc',       name: 'M365 Shared Document',        desc: 'Colleague trust angle. More effective with a known manager name.',                   loginPageId: 'microsoft365', emailTemplateId: 'tpl-shared-doc' },
+    { id: 'set-it-security',      name: 'M365 IT Security Notice',     desc: 'Authority plus consequence framing. Effective in compliance-heavy organizations.',   loginPageId: 'microsoft365', emailTemplateId: 'tpl-it-security' },
+    { id: 'set-hr-benefits',      name: 'M365 HR Benefits',            desc: 'Personal financial interest. Best during actual open enrollment season.',            loginPageId: 'microsoft365', emailTemplateId: 'tpl-hr-benefits' },
+    { id: 'set-security-alert',   name: 'M365 Security Alert',         desc: 'Fear-based with foreign location detail. Works well on less-trained users.',         loginPageId: 'microsoft365', emailTemplateId: 'tpl-security-alert' },
+    { id: 'set-calendar-invite',  name: 'M365 Calendar Invite',        desc: 'Executive authority and FOMO. Best with OSINT on exec names.',                      loginPageId: 'microsoft365', emailTemplateId: 'tpl-calendar-invite' }
 ];
 
 const pretextScenarios = {
-    'Authority-Based': [
-        { id: 'ceo-request',        title: 'CEO Urgent Request',          desc: 'Impersonate CEO requesting urgent document review or immediate action.' },
-        { id: 'manager-review',     title: 'Manager Document Review',     desc: 'Fake request from direct manager to review confidential documents.' },
-        { id: 'it-audit',           title: 'IT Director Security Audit',  desc: 'IT leadership requesting security questionnaire completion for an audit.' },
-        { id: 'excel-boss',         title: 'Excel from Boss',             desc: 'Attachment appearing to come from a supervisor, requiring file open.' }
-    ],
-    'Time-Sensitive / Urgency': [
-        { id: 'package-delivery',   title: 'Package Delivery Failure',    desc: 'Failed delivery requiring address confirmation or redelivery fee.' },
-        { id: 'parking',            title: 'Parking Violation',           desc: 'Citation with payment deadline and escalating late fees.' },
-        { id: 'pto-expiring',       title: 'PTO / Vacation Expiring',     desc: 'Unused vacation time expiration requiring immediate action.' },
-        { id: 'mfa-enroll',         title: 'M365 MFA Enrollment',         desc: 'Mandatory MFA setup with a hard deadline.' }
-    ],
-    'Financial / Compensation': [
-        { id: 'bonus',              title: 'Bonus / Raise Notification',  desc: 'Compensation adjustment requiring electronic signature.' },
-        { id: 'w2',                 title: 'W-2 / Tax Document',          desc: 'Annual tax form availability requiring portal login.' },
-        { id: '401k',               title: '401k / Retirement Account',   desc: 'Beneficiary designation update from HR or plan administrator.' },
-        { id: 'hr-benefits',        title: 'HR Benefits Portal',          desc: 'Benefits enrollment or mid-year change requiring account login.' }
-    ],
-    'Professional Development': [
-        { id: 'mandatory-training', title: 'Mandatory Training',          desc: 'Required compliance training with completion deadline.' },
-        { id: 'conference',         title: 'Industry Conference / Event', desc: 'Complimentary VIP pass to a relevant industry conference.' },
-        { id: 'webinar',            title: 'Webinar Registration',        desc: 'Free professional development webinar requiring signup.' },
-        { id: 'license-renewal',    title: 'Professional License Renewal',desc: 'State or professional board license expiration requiring action.' }
-    ],
-    'Company-Specific Events': [
-        { id: 'survey',             title: 'Employee Survey',             desc: 'Anonymous feedback survey about company culture or satisfaction.' },
-        { id: 'system-rollout',     title: 'New System Rollout',          desc: 'IT system migration requiring user account setup.' },
-        { id: 'merger',             title: 'Company Merger / Acquisition',desc: 'Account integration or re-verification following M&A activity.' }
-    ],
-    'Personal / Lifestyle': [
-        { id: 'healthcare',         title: 'Healthcare Open Enrollment',  desc: 'Annual health insurance selection requiring portal login.' },
-        { id: 'perks',              title: 'Company Perks / Discounts',   desc: 'Exclusive employee discount activation requiring account verification.' },
-        { id: 'charity',            title: 'Charity / Volunteer Event',   desc: 'Corporate volunteer day signup with limited spots and a deadline.' }
-    ]
+    'Authority-Based':           [ { id: 'ceo-request',         title: 'CEO Urgent Request',           desc: 'Impersonate CEO requesting urgent document review or immediate action.' }, { id: 'manager-review', title: 'Manager Document Review', desc: 'Fake request from direct manager to review confidential documents.' }, { id: 'it-audit', title: 'IT Director Security Audit', desc: 'IT leadership requesting security questionnaire completion for an audit.' }, { id: 'excel-boss', title: 'Excel from Boss', desc: 'Attachment appearing to come from a supervisor, requiring file open.' } ],
+    'Time-Sensitive / Urgency':  [ { id: 'package-delivery',    title: 'Package Delivery Failure',     desc: 'Failed delivery requiring address confirmation or redelivery fee.' }, { id: 'parking', title: 'Parking Violation', desc: 'Citation with payment deadline and escalating late fees.' }, { id: 'pto-expiring', title: 'PTO / Vacation Expiring', desc: 'Unused vacation time expiration requiring immediate action.' }, { id: 'mfa-enroll', title: 'M365 MFA Enrollment', desc: 'Mandatory MFA setup with a hard deadline.' } ],
+    'Financial / Compensation':  [ { id: 'bonus',               title: 'Bonus / Raise Notification',   desc: 'Compensation adjustment requiring electronic signature.' }, { id: 'w2', title: 'W-2 / Tax Document', desc: 'Annual tax form availability requiring portal login.' }, { id: '401k', title: '401k / Retirement Account', desc: 'Beneficiary designation update from HR or plan administrator.' }, { id: 'hr-benefits', title: 'HR Benefits Portal', desc: 'Benefits enrollment or mid-year change requiring account login.' } ],
+    'Professional Development':  [ { id: 'mandatory-training',  title: 'Mandatory Training',           desc: 'Required compliance training with completion deadline.' }, { id: 'conference', title: 'Industry Conference / Event', desc: 'Complimentary VIP pass to a relevant industry conference.' }, { id: 'webinar', title: 'Webinar Registration', desc: 'Free professional development webinar requiring signup.' }, { id: 'license-renewal', title: 'Professional License Renewal', desc: 'State or professional board license expiration requiring action.' } ],
+    'Company-Specific Events':   [ { id: 'survey',              title: 'Employee Survey',              desc: 'Anonymous feedback survey about company culture or satisfaction.' }, { id: 'system-rollout', title: 'New System Rollout', desc: 'IT system migration requiring user account setup.' }, { id: 'merger', title: 'Company Merger / Acquisition', desc: 'Account integration or re-verification following M&A activity.' } ],
+    'Personal / Lifestyle':      [ { id: 'healthcare',          title: 'Healthcare Open Enrollment',   desc: 'Annual health insurance selection requiring portal login.' }, { id: 'perks', title: 'Company Perks / Discounts', desc: 'Exclusive employee discount activation requiring account verification.' }, { id: 'charity', title: 'Charity / Volunteer Event', desc: 'Corporate volunteer day signup with limited spots and a deadline.' } ]
 };
 
-// ── State ─────────────────────────────────────────────────────────────────────
+// ── Storage keys ──────────────────────────────────────────────────────────────
 
-const STORAGE_KEY = 'pretext_campaigns';
-
-const wiz = {
-    name:            '',
-    approach:        null,   // 'set' | 'custom'
-    selectedSet:     null,
-    loginPage:       null,   // loginPage object
-    emailTemplate:   null,   // emailTemplate object (or pretext scenario object)
-    loginOverridden: false,
-    emailOverridden: false,
-    activeOverride:  null,   // 'login' | 'email' | null
-    customTab:       'templates',
-    customCategory:  Object.keys(pretextScenarios)[0]
-};
+const CAMPAIGNS_KEY = 'pretext_campaigns';
+const TEMPLATES_KEY = 'pretext_templates';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-function getLoginPage(id)     { return loginPages.find(p => p.id === id); }
-function getTemplate(id)      { return emailTemplates.find(t => t.id === id); }
-function getSet(id)           { return sets.find(s => s.id === id); }
+function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
 function msLogo(size) {
     const s = size === 'sm' ? 11 : 7;
     const g = size === 'sm' ? 2 : 1;
     const cls = size === 'sm' ? 'ms-logo-sm' : 'ms-logo-mini';
-    return `<span class="${cls}" style="gap:${g}px">
-        <span style="background:#f25022;width:${s}px;height:${s}px"></span>
-        <span style="background:#7fba00;width:${s}px;height:${s}px"></span>
-        <span style="background:#00a4ef;width:${s}px;height:${s}px"></span>
-        <span style="background:#ffb900;width:${s}px;height:${s}px"></span>
-    </span>`;
+    return `<span class="${cls}" style="gap:${g}px"><span style="background:#f25022;width:${s}px;height:${s}px"></span><span style="background:#7fba00;width:${s}px;height:${s}px"></span><span style="background:#00a4ef;width:${s}px;height:${s}px"></span><span style="background:#ffb900;width:${s}px;height:${s}px"></span></span>`;
 }
 
-function logoFor(loginPageId) {
-    if (loginPageId === 'microsoft365') return msLogo('sm');
-    return '';
+function allLoginPages() {
+    const cloned = loadTemplates().map(t => ({
+        id:       t.id,
+        title:    t.name,
+        desc:     'Cloned from ' + t.sourceUrl,
+        file:     'templates/' + t.id + '.' + t.outputFormat,
+        mfaFile:  'mfa-page.html',
+        logo:     'cloned',
+        isClone:  true,
+        sourceUrl: t.sourceUrl
+    }));
+    return [...builtinLoginPages, ...cloned];
 }
+
+function getLoginPage(id)  { return allLoginPages().find(p => p.id === id); }
+function getTemplate(id)   { return emailTemplates.find(t => t.id === id); }
+function getSet(id)        { return sets.find(s => s.id === id); }
 
 // ── LocalStorage ──────────────────────────────────────────────────────────────
 
-function loadCampaigns() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
-    catch { return []; }
-}
-
-function saveCampaigns(campaigns) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(campaigns));
-}
+function loadCampaigns()            { try { return JSON.parse(localStorage.getItem(CAMPAIGNS_KEY) || '[]'); } catch { return []; } }
+function saveCampaigns(c)           { localStorage.setItem(CAMPAIGNS_KEY, JSON.stringify(c)); }
+function loadTemplates()            { try { return JSON.parse(localStorage.getItem(TEMPLATES_KEY) || '[]'); } catch { return []; } }
+function saveTemplates(t)           { localStorage.setItem(TEMPLATES_KEY, JSON.stringify(t)); }
 
 function deleteCampaign(id) {
     if (!confirm('Delete this campaign?')) return;
-    const campaigns = loadCampaigns().filter(c => c.id !== id);
-    saveCampaigns(campaigns);
+    saveCampaigns(loadCampaigns().filter(c => c.id !== id));
     renderCampaigns();
 }
 
-// ── Home view ─────────────────────────────────────────────────────────────────
+function deleteTemplate(id) {
+    if (!confirm('Delete this login page template?')) return;
+    saveTemplates(loadTemplates().filter(t => t.id !== id));
+    renderTemplates();
+}
+
+// ── View management ───────────────────────────────────────────────────────────
 
 function showView(id) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -1159,7 +1145,10 @@ function showView(id) {
 function goHome() {
     showView('home');
     renderCampaigns();
+    renderTemplates();
 }
+
+// ── Home: campaigns ───────────────────────────────────────────────────────────
 
 function renderCampaigns() {
     const list      = document.getElementById('campaign-list');
@@ -1175,165 +1164,380 @@ function renderCampaigns() {
         return;
     }
 
-    list.innerHTML = `<div class="campaign-grid">${campaigns.map(campaignCardHtml).join('')}</div>`;
+    list.innerHTML = `<div class="card-grid">${campaigns.map(campaignCardHtml).join('')}</div>`;
 }
 
 function campaignCardHtml(c) {
     const date  = new Date(c.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    const badge = c.approach === 'set'
-        ? `<span class="tag tag-set">Set</span>`
-        : `<span class="tag tag-custom">Custom</span>`;
-
-    const overrideNote = (c.loginOverridden || c.emailOverridden)
-        ? `<span class="tag" style="background:#f0eaf8;color:#6b35b8;">Overridden</span>`
-        : '';
+    const badge = c.approach === 'set' ? `<span class="tag tag-set">Set</span>` : `<span class="tag tag-custom">Custom</span>`;
+    const ov    = (c.loginOverridden || c.emailOverridden) ? `<span class="tag tag-override">Overridden</span>` : '';
 
     return `
     <div class="campaign-card">
         <div class="campaign-card-actions">
-            <button class="btn-icon" title="Delete" onclick="deleteCampaign('${c.id}')">&#x2715;</button>
+            <button class="btn-icon" onclick="deleteCampaign('${c.id}')">&#x2715;</button>
         </div>
         <div class="campaign-card-name">${escHtml(c.name)}</div>
-        <div class="campaign-card-row">
-            <span class="label">Login Page</span>
-            ${logoFor(c.loginPage.id)}
-            ${escHtml(c.loginPage.title)}
-        </div>
-        <div class="campaign-card-row">
-            <span class="label">Email Template</span>
-            ${escHtml(c.emailTemplate.title)}
-        </div>
-        <div class="campaign-card-row" style="gap:6px;margin-top:4px">
-            ${badge}
-            ${overrideNote}
-        </div>
+        <div class="campaign-card-row"><span class="label">Login Page</span>${escHtml(c.loginPage.title)}</div>
+        <div class="campaign-card-row"><span class="label">Email Template</span>${escHtml(c.emailTemplate.title)}</div>
+        <div class="campaign-card-row" style="gap:6px;margin-top:4px">${badge}${ov}</div>
         <div class="campaign-card-date">Created ${date}</div>
     </div>`;
 }
 
-function escHtml(s) {
-    return String(s)
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// ── Home: templates ───────────────────────────────────────────────────────────
+
+function renderTemplates() {
+    const section   = document.getElementById('templates-section');
+    const list      = document.getElementById('template-list');
+    const templates = loadTemplates();
+
+    if (templates.length === 0) { section.style.display = 'none'; return; }
+
+    section.style.display = 'block';
+    list.innerHTML = templates.map(templateCardHtml).join('');
+
+    // Render mini previews into iframes
+    templates.forEach(t => {
+        const iframe = document.getElementById('tpl-iframe-' + t.id);
+        if (iframe && t.html) {
+            const blob = new Blob([t.html], { type: 'text/html' });
+            iframe.src = URL.createObjectURL(blob);
+        }
+    });
+}
+
+function templateCardHtml(t) {
+    const date = new Date(t.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return `
+    <div class="template-card">
+        <div class="template-card-actions">
+            <button class="btn-icon" onclick="deleteTemplate('${t.id}')">&#x2715;</button>
+        </div>
+        <div class="template-card-preview">
+            ${t.html
+                ? `<iframe id="tpl-iframe-${t.id}" sandbox="allow-same-origin" scrolling="no"></iframe>`
+                : `<span class="no-preview">No preview</span>`}
+        </div>
+        <div class="template-card-body">
+            <div class="template-card-name">${escHtml(t.name)}</div>
+            <div class="template-card-url">${escHtml(t.sourceUrl)}</div>
+            <div class="template-card-meta">
+                <span class="tag tag-cloned">Cloned</span>
+                <span class="template-card-date">${date}</span>
+            </div>
+        </div>
+    </div>`;
+}
+
+// ── Cloner ────────────────────────────────────────────────────────────────────
+
+const clonerState = {
+    url:          '',
+    fetchMethod:  'simple',
+    cleanupLevel: 'standard',
+    imageHandling:'base64',
+    fontHandling: 'cdn',
+    outputFormat: 'php',
+    templateName: '',
+    result:       null,
+    device:       'desktop',
+    reportOpen:   false
+};
+
+const settingDescriptions = {
+    fetchMethod: {
+        simple:   'cURL fetch. Works for most server-rendered login pages.',
+        rendered: 'Headless browser fetch. Required for JavaScript-rendered pages (Okta, Google, etc.).'
+    },
+    cleanupLevel: {
+        standard:   'Removes known trackers (GA, GTM, Pixel, Hotjar). Keeps functional JS.',
+        aggressive: 'Removes all JS except form handling. Strips comments and unused CSS.',
+        maximum:    'Pure HTML and CSS only. No scripts. Form posts directly to capture endpoint.'
+    },
+    imageHandling: {
+        base64:   'Encodes images as base64 and inlines them. Fully self-contained output.',
+        download: 'Downloads images into an /assets folder. Requires folder on deployment server.',
+        external: 'Keeps original image URLs. Calls back to source server at page load.'
+    },
+    fontHandling: {
+        cdn:    'Keeps external font CDN references. Note: loads call back to Google/Adobe.',
+        inline: 'Downloads and base64 encodes font files. Fully self-contained but larger file.',
+        strip:  'Removes custom fonts. Falls back to system fonts.'
+    },
+    outputFormat: {
+        php:  'PHP file with capture code included. Requires PHP server.',
+        html: 'Static HTML file. Capture must be handled by a separate mechanism.'
+    }
+};
+
+function showCloner() {
+    showView('cloner');
+}
+
+function onUrlInput() {
+    clonerState.url = document.getElementById('clone-url').value.trim();
+    document.getElementById('btn-run-clone').disabled = clonerState.url.length === 0;
+}
+
+function updateCloner(key, value) {
+    clonerState[key] = value;
+
+    // Update description text for chip groups
+    const descMap = {
+        fetchMethod:   'fetch-desc',
+        cleanupLevel:  'cleanup-desc',
+        imageHandling: 'image-desc',
+        fontHandling:  'font-desc',
+        outputFormat:  'output-desc'
+    };
+
+    if (descMap[key]) {
+        const el = document.getElementById(descMap[key]);
+        if (el && settingDescriptions[key]) {
+            el.textContent = settingDescriptions[key][value] || '';
+        }
+    }
+
+    // Update save button state
+    checkClonerActions();
+}
+
+function checkClonerActions() {
+    const hasResult = !!clonerState.result;
+    const hasName   = clonerState.templateName.trim().length > 0;
+    document.getElementById('btn-download-clone').disabled = !hasResult;
+    document.getElementById('btn-save-template').disabled  = !(hasResult && hasName);
+}
+
+async function runClone() {
+    const url = clonerState.url;
+    if (!url) return;
+
+    setCloneStatus('loading', 'Cloning...');
+    document.getElementById('btn-run-clone').disabled = true;
+
+    try {
+        const response = await fetch('cloner.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                url:           url,
+                fetchMethod:   clonerState.fetchMethod,
+                cleanupLevel:  clonerState.cleanupLevel,
+                imageHandling: clonerState.imageHandling,
+                fontHandling:  clonerState.fontHandling,
+                outputFormat:  clonerState.outputFormat
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            clonerState.result = data;
+            setCloneResult(data);
+            setCloneStatus('done', data.stub ? 'Stub response (backend not implemented)' : 'Done — review preview below');
+        } else {
+            setCloneStatus('error', data.error || 'Clone failed');
+        }
+
+    } catch (err) {
+        setCloneStatus('error', 'Could not reach cloner.php — is the PHP server running?');
+    }
+
+    document.getElementById('btn-run-clone').disabled = false;
+    checkClonerActions();
+}
+
+function setCloneResult(data) {
+    // Populate iframe
+    const iframe      = document.getElementById('clone-iframe');
+    const placeholder = document.getElementById('preview-placeholder');
+    const blob        = new Blob([data.html], { type: 'text/html' });
+
+    iframe.src          = URL.createObjectURL(blob);
+    iframe.style.display = 'block';
+    placeholder.style.display = 'none';
+
+    // Show resource report
+    document.getElementById('resource-report').style.display = 'block';
+    renderResourceReport(data.resources, data.warnings);
+}
+
+function setCloneStatus(state, text) {
+    const dot = document.getElementById('status-dot');
+    dot.className = 'status-dot ' + state;
+    document.getElementById('status-text').textContent = text;
+}
+
+function setDevice(device) {
+    clonerState.device = device;
+    document.getElementById('iframe-wrap').className = 'iframe-container ' + device;
+    document.getElementById('btn-desktop').classList.toggle('active', device === 'desktop');
+    document.getElementById('btn-mobile').classList.toggle('active',  device === 'mobile');
+}
+
+function toggleReport() {
+    clonerState.reportOpen = !clonerState.reportOpen;
+    document.getElementById('report-header').classList.toggle('open', clonerState.reportOpen);
+    document.getElementById('report-body').classList.toggle('open',   clonerState.reportOpen);
+    document.getElementById('report-toggle').textContent = clonerState.reportOpen ? 'Hide' : 'Show';
+}
+
+function renderResourceReport(resources, warnings) {
+    if (!resources) return;
+
+    const rows = [
+        { label: 'Images inlined',          value: resources.imagesInlined,           good: true  },
+        { label: 'Scripts removed',         value: resources.scriptsRemoved,          good: true  },
+        { label: 'Trackers stripped',       value: resources.trackersStripped,        good: true  },
+        { label: 'External URLs remaining', value: resources.externalUrlsRemaining,   good: false }
+    ];
+
+    let html = rows.map(r => {
+        const cls = r.value === 0 && !r.good ? 'none' : (r.good ? 'good' : (r.value > 0 ? 'warn' : 'none'));
+        return `<div class="resource-row">
+            <span class="resource-row-label">${r.label}</span>
+            <span class="resource-row-value ${cls}">${r.value}</span>
+        </div>`;
+    }).join('');
+
+    if (resources.externalUrls && resources.externalUrls.length > 0) {
+        html += `<div class="external-urls-list">${resources.externalUrls.map(u =>
+            `<div class="external-url-item">${escHtml(u)}</div>`
+        ).join('')}</div>`;
+    }
+
+    if (warnings && warnings.length > 0) {
+        html += `<div class="warning-list">${warnings.map(w =>
+            `<div class="warning-item"><span>!</span><span>${escHtml(w)}</span></div>`
+        ).join('')}</div>`;
+    }
+
+    document.getElementById('report-body').innerHTML = html;
+
+    // Auto-open report when there are warnings or external URLs
+    if (!clonerState.reportOpen && (resources.externalUrlsRemaining > 0 || (warnings && warnings.length > 0))) {
+        toggleReport();
+    }
+}
+
+function downloadClone() {
+    if (!clonerState.result) return;
+    const ext      = clonerState.outputFormat;
+    const name     = (clonerState.templateName || 'cloned-page') + '.' + ext;
+    const blob     = new Blob([clonerState.result.html], { type: 'text/' + (ext === 'php' ? 'plain' : 'html') });
+    const url      = URL.createObjectURL(blob);
+    const a        = document.createElement('a');
+    a.href         = url;
+    a.download     = name;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function saveAsTemplate() {
+    if (!clonerState.result || !clonerState.templateName.trim()) return;
+
+    const templates = loadTemplates();
+    const id        = 'clone-' + Date.now();
+
+    templates.unshift({
+        id:           id,
+        name:         clonerState.templateName.trim(),
+        sourceUrl:    clonerState.url,
+        createdAt:    new Date().toISOString(),
+        outputFormat: clonerState.outputFormat,
+        html:         clonerState.result.html,
+        resources:    clonerState.result.resources
+    });
+
+    saveTemplates(templates);
+
+    // Reset cloner state for next use
+    clonerState.result = null;
+    clonerState.templateName = '';
+    document.getElementById('clone-template-name').value = '';
+    checkClonerActions();
+
+    setCloneStatus('done', 'Saved as template "' + templates[0].name + '"');
+
+    goHome();
 }
 
 // ── Wizard ────────────────────────────────────────────────────────────────────
 
 const STEPS_SET    = ['name', 'approach', 'set',    'summary'];
 const STEPS_CUSTOM = ['name', 'approach', 'custom', 'summary'];
-
-const STEP_LABELS = {
-    name:     'Name',
-    approach: 'Approach',
-    set:      'Configure',
-    custom:   'Components',
-    summary:  'Summary'
-};
+const STEP_LABELS  = { name: 'Name', approach: 'Approach', set: 'Configure', custom: 'Components', summary: 'Summary' };
 
 let activePanel = 'name';
 
-function startWizard() {
-    // Reset state
-    Object.assign(wiz, {
-        name: '', approach: null, selectedSet: null,
-        loginPage: null, emailTemplate: null,
-        loginOverridden: false, emailOverridden: false,
-        activeOverride: null, customTab: 'templates',
-        customCategory: Object.keys(pretextScenarios)[0]
-    });
+const wiz = {
+    name: '', approach: null, selectedSet: null,
+    loginPage: null, emailTemplate: null,
+    loginOverridden: false, emailOverridden: false,
+    activeOverride: null, customTab: 'templates',
+    customCategory: Object.keys(pretextScenarios)[0]
+};
 
+function startWizard() {
+    Object.assign(wiz, { name: '', approach: null, selectedSet: null, loginPage: null, emailTemplate: null, loginOverridden: false, emailOverridden: false, activeOverride: null, customTab: 'templates', customCategory: Object.keys(pretextScenarios)[0] });
     document.getElementById('campaign-name-input').value = '';
     document.getElementById('btn-name-next').disabled = true;
-
     showView('wizard');
     toPanel('name');
 }
 
-function currentSteps() {
-    return wiz.approach === 'custom' ? STEPS_CUSTOM : STEPS_SET;
-}
+function currentSteps() { return wiz.approach === 'custom' ? STEPS_CUSTOM : STEPS_SET; }
 
 function renderWizardBar() {
-    const steps  = currentSteps();
-    const bar    = document.getElementById('wizard-bar');
+    const steps = currentSteps();
+    const bar   = document.getElementById('wizard-bar');
     bar.innerHTML = '';
-
     steps.forEach((step, i) => {
         const el  = document.createElement('div');
         el.className = 'wstep';
         const idx = steps.indexOf(activePanel);
-        if (i < idx)       el.classList.add('done');
+        if (i < idx)        el.classList.add('done');
         else if (i === idx) el.classList.add('active');
-
         el.innerHTML = `<div class="wstep-num">${i + 1}</div><span>${STEP_LABELS[step]}</span>`;
         bar.appendChild(el);
-
-        if (i < steps.length - 1) {
-            const line = document.createElement('div');
-            line.className = 'wstep-line';
-            bar.appendChild(line);
-        }
+        if (i < steps.length - 1) { const l = document.createElement('div'); l.className = 'wstep-line'; bar.appendChild(l); }
     });
 }
 
 function toPanel(id) {
-    // Hide all panels
     document.querySelectorAll('.wizard-panel').forEach(p => p.classList.remove('active'));
-
-    // Show target
     document.getElementById('panel-' + id).classList.add('active');
     activePanel = id;
-
     renderWizardBar();
-
-    // Trigger panel-specific renders
     if (id === 'set')     renderSetPanel();
     if (id === 'custom')  renderCustomPanel();
     if (id === 'summary') renderSummary();
 }
-
-// ── Step 1: Name ──────────────────────────────────────────────────────────────
 
 function onNameInput() {
     wiz.name = document.getElementById('campaign-name-input').value.trim();
     document.getElementById('btn-name-next').disabled = wiz.name.length === 0;
 }
 
-// ── Step 2: Approach ──────────────────────────────────────────────────────────
-
 function selectApproach(approach) {
     wiz.approach = approach;
-
-    // Reset downstream state when approach changes
-    wiz.selectedSet   = null;
-    wiz.loginPage     = null;
-    wiz.emailTemplate = null;
-    wiz.loginOverridden = false;
-    wiz.emailOverridden = false;
-
+    Object.assign(wiz, { selectedSet: null, loginPage: null, emailTemplate: null, loginOverridden: false, emailOverridden: false });
     document.getElementById('card-approach-set').classList.toggle('selected',    approach === 'set');
     document.getElementById('card-approach-custom').classList.toggle('selected', approach === 'custom');
-
-    // Auto-advance
     setTimeout(() => toPanel(approach === 'set' ? 'set' : 'custom'), 150);
 }
 
-// ── Step 3a: Set Selection ────────────────────────────────────────────────────
-
-function renderSetPanel() {
-    renderSetCards();
-    renderOverrideArea();
-}
+// Set panel
+function renderSetPanel() { renderSetCards(); renderOverrideArea(); }
 
 function renderSetCards() {
-    const container = document.getElementById('set-cards-container');
-    container.innerHTML = sets.map(s => {
-        const lp  = getLoginPage(s.loginPageId);
+    document.getElementById('set-cards-container').innerHTML = sets.map(s => {
+        const lp  = builtinLoginPages.find(p => p.id === s.loginPageId);
         const tpl = getTemplate(s.emailTemplateId);
         const sel = wiz.selectedSet && wiz.selectedSet.id === s.id;
-
-        return `
-        <div class="set-card ${sel ? 'selected' : ''}" onclick="selectSet('${s.id}')">
+        return `<div class="set-card ${sel ? 'selected' : ''}" onclick="selectSet('${s.id}')">
             <div class="set-card-name">${escHtml(s.name)}</div>
             <div class="set-card-desc">${escHtml(s.desc)}</div>
             <div class="set-card-pills">
@@ -1347,12 +1551,11 @@ function renderSetCards() {
 function selectSet(id) {
     const set = getSet(id);
     wiz.selectedSet     = set;
-    wiz.loginPage       = getLoginPage(set.loginPageId);
+    wiz.loginPage       = builtinLoginPages.find(p => p.id === set.loginPageId);
     wiz.emailTemplate   = getTemplate(set.emailTemplateId);
     wiz.loginOverridden = false;
     wiz.emailOverridden = false;
     wiz.activeOverride  = null;
-
     renderSetCards();
     renderOverrideArea();
     document.getElementById('btn-set-next').disabled = false;
@@ -1360,59 +1563,43 @@ function selectSet(id) {
 
 function renderOverrideArea() {
     const area = document.getElementById('override-area');
-
     if (!wiz.selectedSet) { area.style.display = 'none'; return; }
-
     area.style.display = 'block';
 
-    // Login slot
-    const lp = wiz.loginPage;
-    const loginEl = document.getElementById('slot-login-value');
-    loginEl.textContent = lp.title;
-    loginEl.className   = 'component-slot-value' + (wiz.loginOverridden ? ' overridden' : '');
-    document.getElementById('slot-login-file').textContent = lp.file;
-    document.getElementById('btn-override-login').textContent =
-        wiz.activeOverride === 'login' ? 'Cancel' : (wiz.loginOverridden ? 'Change' : 'Override');
-
-    // Email slot
+    const lp  = wiz.loginPage;
     const tpl = wiz.emailTemplate;
-    const emailEl = document.getElementById('slot-email-value');
-    emailEl.textContent = tpl.title + (wiz.emailOverridden ? '' : '');
-    emailEl.className   = 'component-slot-value' + (wiz.emailOverridden ? ' overridden' : '');
-    document.getElementById('slot-email-category').textContent = tpl.category || tpl.ref || '';
-    document.getElementById('btn-override-email').textContent =
-        wiz.activeOverride === 'email' ? 'Cancel' : (wiz.emailOverridden ? 'Change' : 'Override');
 
-    // Inline selectors
+    const lv = document.getElementById('slot-login-value');
+    lv.textContent = lp.title;
+    lv.className   = 'component-slot-value' + (wiz.loginOverridden ? ' overridden' : '');
+    document.getElementById('slot-login-file').textContent = lp.file;
+    document.getElementById('btn-override-login').textContent = wiz.activeOverride === 'login' ? 'Cancel' : (wiz.loginOverridden ? 'Change' : 'Override');
+
+    const ev = document.getElementById('slot-email-value');
+    ev.textContent = tpl.title;
+    ev.className   = 'component-slot-value' + (wiz.emailOverridden ? ' overridden' : '');
+    document.getElementById('slot-email-category').textContent = tpl.category || '';
+    document.getElementById('btn-override-email').textContent = wiz.activeOverride === 'email' ? 'Cancel' : (wiz.emailOverridden ? 'Change' : 'Override');
+
     renderOverrideLoginSelector();
     renderOverrideEmailSelector();
 }
 
 function toggleOverride(type) {
-    if (wiz.activeOverride === type) {
-        wiz.activeOverride = null;
-    } else {
-        wiz.activeOverride = type;
-    }
+    wiz.activeOverride = wiz.activeOverride === type ? null : type;
     renderOverrideArea();
 }
 
 function renderOverrideLoginSelector() {
     const el = document.getElementById('override-selector-login');
     el.style.display = wiz.activeOverride === 'login' ? 'block' : 'none';
-
     if (wiz.activeOverride !== 'login') return;
-
-    const list = document.getElementById('override-login-list');
-    list.innerHTML = loginPages.map(lp => {
+    document.getElementById('override-login-list').innerHTML = allLoginPages().map(lp => {
         const sel = wiz.loginPage.id === lp.id;
-        return `
-        <div class="override-row ${sel ? 'selected' : ''}" onclick="overrideLogin('${lp.id}')">
+        const badge = lp.isClone ? ' <span class="tag tag-cloned" style="font-size:10px;padding:1px 5px;">Cloned</span>' : '';
+        return `<div class="override-row ${sel ? 'selected' : ''}" onclick="overrideLogin('${lp.id}')">
             <input type="radio" name="ovr-login" ${sel ? 'checked' : ''} readonly>
-            <div>
-                <div class="override-row-text">${escHtml(lp.title)}</div>
-                <div class="override-row-sub">${escHtml(lp.file)}</div>
-            </div>
+            <div><div class="override-row-text">${escHtml(lp.title)}${badge}</div><div class="override-row-sub">${escHtml(lp.file)}</div></div>
         </div>`;
     }).join('');
 }
@@ -1420,41 +1607,31 @@ function renderOverrideLoginSelector() {
 function renderOverrideEmailSelector() {
     const el = document.getElementById('override-selector-email');
     el.style.display = wiz.activeOverride === 'email' ? 'block' : 'none';
-
     if (wiz.activeOverride !== 'email') return;
-
-    const list = document.getElementById('override-email-list');
-    list.innerHTML = emailTemplates.map(tpl => {
+    document.getElementById('override-email-list').innerHTML = emailTemplates.map(tpl => {
         const sel = wiz.emailTemplate.id === tpl.id;
-        return `
-        <div class="override-row ${sel ? 'selected' : ''}" onclick="overrideEmail('${tpl.id}')">
+        return `<div class="override-row ${sel ? 'selected' : ''}" onclick="overrideEmail('${tpl.id}')">
             <input type="radio" name="ovr-email" ${sel ? 'checked' : ''} readonly>
-            <div>
-                <div class="override-row-text">${escHtml(tpl.title)}</div>
-                <div class="override-row-sub">${escHtml(tpl.category)}</div>
-            </div>
+            <div><div class="override-row-text">${escHtml(tpl.title)}</div><div class="override-row-sub">${escHtml(tpl.category)}</div></div>
         </div>`;
     }).join('');
 }
 
 function overrideLogin(id) {
-    const original = getLoginPage(wiz.selectedSet.loginPageId);
     wiz.loginPage       = getLoginPage(id);
-    wiz.loginOverridden = wiz.loginPage.id !== original.id;
+    wiz.loginOverridden = wiz.loginPage.id !== wiz.selectedSet.loginPageId;
     wiz.activeOverride  = null;
     renderOverrideArea();
 }
 
 function overrideEmail(id) {
-    const original = getTemplate(wiz.selectedSet.emailTemplateId);
     wiz.emailTemplate   = getTemplate(id);
-    wiz.emailOverridden = wiz.emailTemplate.id !== original.id;
+    wiz.emailOverridden = wiz.emailTemplate.id !== wiz.selectedSet.emailTemplateId;
     wiz.activeOverride  = null;
     renderOverrideArea();
 }
 
-// ── Step 3b: Custom ───────────────────────────────────────────────────────────
-
+// Custom panel
 function renderCustomPanel() {
     renderCustomLoginList();
     renderTemplateList();
@@ -1463,21 +1640,21 @@ function renderCustomPanel() {
 }
 
 function checkCustomComplete() {
-    document.getElementById('btn-custom-next').disabled =
-        !(wiz.loginPage && wiz.emailTemplate);
+    document.getElementById('btn-custom-next').disabled = !(wiz.loginPage && wiz.emailTemplate);
 }
 
 function renderCustomLoginList() {
-    const el = document.getElementById('custom-login-list');
-    el.innerHTML = loginPages.map(lp => {
-        const sel = wiz.loginPage && wiz.loginPage.id === lp.id;
-        return `
-        <div class="login-row ${sel ? 'selected' : ''}" onclick="selectCustomLogin('${lp.id}')">
-            ${msLogo('sm')}
+    document.getElementById('custom-login-list').innerHTML = allLoginPages().map(lp => {
+        const sel   = wiz.loginPage && wiz.loginPage.id === lp.id;
+        const logo  = lp.isClone ? `<div class="clone-icon">&#128203;</div>` : msLogo('sm');
+        const badge = lp.isClone ? `<div class="login-row-badge"><span class="tag tag-cloned">Cloned</span></div>` : `<div class="login-row-badge"><span class="tag tag-builtin">Built-in</span></div>`;
+        return `<div class="login-row ${sel ? 'selected' : ''}" onclick="selectCustomLogin('${lp.id}')">
+            ${logo}
             <div>
                 <div class="login-row-title">${escHtml(lp.title)}</div>
                 <div class="login-row-desc">${escHtml(lp.desc)}</div>
                 <div class="login-row-file">${escHtml(lp.file)}</div>
+                ${badge}
             </div>
         </div>`;
     }).join('');
@@ -1498,11 +1675,9 @@ function switchTab(tab) {
 }
 
 function renderTemplateList() {
-    const el = document.getElementById('tab-content-templates');
-    el.innerHTML = emailTemplates.map(tpl => {
+    document.getElementById('tab-content-templates').innerHTML = emailTemplates.map(tpl => {
         const sel = wiz.emailTemplate && wiz.emailTemplate.id === tpl.id;
-        return `
-        <div class="tpl-row ${sel ? 'selected' : ''}" onclick="selectCustomTemplate('${tpl.id}')">
+        return `<div class="tpl-row ${sel ? 'selected' : ''}" onclick="selectCustomTemplate('${tpl.id}')">
             <input type="radio" name="custom-tpl" ${sel ? 'checked' : ''} readonly>
             <div>
                 <div class="tpl-row-title">${escHtml(tpl.title)}</div>
@@ -1516,16 +1691,14 @@ function renderTemplateList() {
 function selectCustomTemplate(id) {
     wiz.emailTemplate = getTemplate(id);
     renderTemplateList();
-    renderCustomPretexts(); // deselect pretext
+    renderCustomPretexts();
     checkCustomComplete();
 }
 
 function renderCustomCats() {
-    const el = document.getElementById('custom-cat-col');
-    el.innerHTML = Object.keys(pretextScenarios).map(cat => `
-        <div class="cat-item ${cat === wiz.customCategory ? 'active' : ''}"
-             onclick="selectCustomCat('${escHtml(cat)}')">${escHtml(cat)}</div>
-    `).join('');
+    document.getElementById('custom-cat-col').innerHTML = Object.keys(pretextScenarios).map(cat =>
+        `<div class="cat-item ${cat === wiz.customCategory ? 'active' : ''}" onclick="selectCustomCat('${escHtml(cat)}')">${escHtml(cat)}</div>`
+    ).join('');
 }
 
 function selectCustomCat(cat) {
@@ -1535,46 +1708,36 @@ function selectCustomCat(cat) {
 }
 
 function renderCustomPretexts() {
-    const el  = document.getElementById('custom-pretext-col');
     const pts = pretextScenarios[wiz.customCategory] || [];
-
-    el.innerHTML = pts.map(p => {
+    document.getElementById('custom-pretext-col').innerHTML = pts.map(p => {
         const sel = wiz.emailTemplate && wiz.emailTemplate.id === p.id;
-        return `
-        <div class="pretext-row ${sel ? 'selected' : ''}" onclick="selectCustomPretext('${wiz.customCategory}','${p.id}')">
+        return `<div class="pretext-row ${sel ? 'selected' : ''}" onclick="selectCustomPretext('${wiz.customCategory}','${p.id}')">
             <input type="radio" name="custom-pretext" ${sel ? 'checked' : ''} readonly>
-            <div>
-                <div class="pretext-row-title">${escHtml(p.title)}</div>
-                <div class="pretext-row-desc">${escHtml(p.desc)}</div>
-            </div>
+            <div><div class="pretext-row-title">${escHtml(p.title)}</div><div class="pretext-row-desc">${escHtml(p.desc)}</div></div>
         </div>`;
     }).join('');
 }
 
 function selectCustomPretext(cat, id) {
     const pt = pretextScenarios[cat].find(p => p.id === id);
-    // Wrap pretext as a pseudo-template object for unified state
     wiz.emailTemplate = { id: pt.id, title: pt.title, category: cat, desc: pt.desc, ref: 'Pretext Scenario — pretext-reference.md' };
-    renderTemplateList();     // deselect any written template
+    renderTemplateList();
     renderCustomPretexts();
     checkCustomComplete();
 }
 
-// ── Step 4: Summary ───────────────────────────────────────────────────────────
-
+// Summary
 function renderSummary() {
     const lp  = wiz.loginPage;
     const tpl = wiz.emailTemplate;
 
     document.getElementById('sum-name').textContent     = wiz.name;
-    document.getElementById('sum-approach').textContent =
-        wiz.approach === 'set' ? 'Set' : 'Custom';
+    document.getElementById('sum-approach').textContent = wiz.approach === 'set' ? 'Set' : 'Custom';
 
     const setRow = document.getElementById('sum-set-row');
     if (wiz.approach === 'set' && wiz.selectedSet) {
         setRow.style.display = 'flex';
-        document.getElementById('sum-set').textContent = wiz.selectedSet.name +
-            (wiz.loginOverridden || wiz.emailOverridden ? ' (with overrides)' : '');
+        document.getElementById('sum-set').textContent = wiz.selectedSet.name + (wiz.loginOverridden || wiz.emailOverridden ? ' (with overrides)' : '');
     } else {
         setRow.style.display = 'none';
     }
@@ -1582,6 +1745,7 @@ function renderSummary() {
     document.getElementById('sum-login-page').innerHTML =
         `${escHtml(lp.title)} &mdash; <span style="font-family:monospace;font-weight:400;font-size:12px">${escHtml(lp.file)}</span>` +
         (wiz.loginOverridden ? '<span class="overridden-badge">Overridden</span>' : '') +
+        (lp.isClone ? ' <span class="tag tag-cloned" style="font-size:10px">Cloned</span>' : '') +
         ` <a href="${escHtml(lp.file)}" target="_blank">preview</a>`;
 
     document.getElementById('sum-email-tpl').innerHTML =
@@ -1607,15 +1771,9 @@ function renderSummary() {
         `MFA log         : logs/captured_mfa.csv`,
         `Metrics         : logs/metrics.json`
     ].filter(l => l !== null).join('\n');
-
-    // Back button targets the right panel
-    document.getElementById('btn-summary-back').onclick =
-        () => toPanel(wiz.approach === 'set' ? 'set' : 'custom');
 }
 
-function summaryBack() {
-    toPanel(wiz.approach === 'set' ? 'set' : 'custom');
-}
+function summaryBack() { toPanel(wiz.approach === 'set' ? 'set' : 'custom'); }
 
 function saveCampaign() {
     const campaigns = loadCampaigns();
@@ -1637,6 +1795,7 @@ function saveCampaign() {
 // ── Boot ──────────────────────────────────────────────────────────────────────
 
 renderCampaigns();
+renderTemplates();
 
 </script>
 </body>
