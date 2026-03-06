@@ -148,8 +148,7 @@
             display: flex;
             align-items: center;
             gap: 2px;
-            flex: 1;
-            justify-content: center;
+            margin-left: auto;
         }
 
         .nav-item {
@@ -666,6 +665,156 @@
         .ms-logo-sm { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 24px; height: 24px; flex-shrink: 0; }
         .ms-logo-sm span { display: block; }
         .clone-icon { width: 24px; height: 24px; background: var(--tag-cloned-bg); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+
+        /* ── Email Preview Button ── */
+        .btn-preview-email {
+            background: none; border: 1px solid var(--accent); color: var(--accent);
+            font-family: inherit; font-size: 11px; padding: 2px 8px;
+            border-radius: 3px; cursor: pointer; margin-left: 8px;
+            vertical-align: middle;
+        }
+        .btn-preview-email:hover { background: var(--accent-dim); }
+
+        /* ── Email Preview Modal ── */
+        .ep-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            padding: 24px;
+        }
+        .ep-modal {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 10px; box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+            width: 100%; max-width: 900px; max-height: 90vh;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .ep-modal-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 20px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+        }
+        .ep-modal-title { font-size: 14px; font-weight: 600; }
+        .ep-modal-close {
+            background: none; border: none; color: var(--text2);
+            font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+        }
+        .ep-modal-close:hover { background: var(--danger-dim); color: var(--danger); }
+        .ep-toolbar {
+            display: flex; align-items: center; gap: 10px; padding: 10px 20px;
+            border-bottom: 1px solid var(--border); flex-shrink: 0; flex-wrap: wrap;
+        }
+        .ep-client-tabs { display: flex; gap: 4px; }
+        .ep-client-btn {
+            padding: 5px 14px; font-size: 12px; font-family: inherit;
+            border: 1px solid var(--border); border-radius: 20px;
+            background: var(--bg-elevated); color: var(--text2); cursor: pointer;
+        }
+        .ep-client-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .ep-client-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+        .ep-theme-btns { display: flex; gap: 3px; margin-left: auto; }
+        .ep-theme-btn {
+            padding: 4px 10px; font-size: 11px; font-family: inherit;
+            border: 1px solid var(--border); border-radius: 3px;
+            background: var(--bg-elevated); color: var(--text2); cursor: pointer;
+        }
+        .ep-theme-btn.active { background: var(--bg-input); color: var(--text); border-color: var(--accent); }
+
+        /* Subject length bar */
+        .ep-subject-bar-wrap { padding: 10px 20px 0; flex-shrink: 0; }
+        .ep-subject-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 5px; }
+        .ep-subject-text { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ep-subject-bar-track { height: 6px; background: var(--border); border-radius: 3px; position: relative; margin-bottom: 4px; }
+        .ep-subject-bar-fill { height: 100%; border-radius: 3px; transition: width 0.2s; }
+        .ep-subject-markers { display: flex; font-size: 10px; color: var(--text3); justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border-sub); margin-bottom: 0; }
+        .ep-subject-marker { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .ep-subject-marker span:first-child { font-weight: 700; }
+
+        /* Preview scroll area */
+        .ep-preview-area { flex: 1; overflow-y: auto; padding: 20px; background: var(--bg); }
+
+        /* ── Default email client ── */
+        .ep-default { background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,0.12); }
+        .ep-default.dark { background: #1e1e1e; }
+        .ep-default-header { padding: 16px 20px; border-bottom: 1px solid #e8eaed; }
+        .ep-default.dark .ep-default-header { border-bottom-color: #333; }
+        .ep-meta-row { display: flex; gap: 10px; font-size: 13px; margin-bottom: 6px; }
+        .ep-meta-label { color: #888; min-width: 70px; flex-shrink: 0; }
+        .ep-meta-value { color: #1a1a1a; }
+        .ep-default.dark .ep-meta-value { color: #e8eaed; }
+        .ep-default.dark .ep-meta-label { color: #9aa0a6; }
+        .ep-subject-display { font-size: 18px; font-weight: 600; color: #1a1a1a; padding: 12px 20px; border-bottom: 1px solid #e8eaed; }
+        .ep-default.dark .ep-subject-display { color: #e8eaed; border-bottom-color: #333; }
+        .ep-body-area { padding: 20px; font-size: 14px; line-height: 1.6; color: #202020; }
+        .ep-default.dark .ep-body-area { color: #e8eaed; }
+
+        /* ── Gmail client ── */
+        .ep-gmail { border-radius: 6px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,0.12); }
+        .ep-gmail-chrome { background: #f1f3f4; padding: 8px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #e0e0e0; }
+        .ep-gmail.dark .ep-gmail-chrome { background: #1f1f1f; border-bottom-color: #333; }
+        .ep-gmail-logo { display: flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 300; color: #5f6368; }
+        .ep-gmail.dark .ep-gmail-logo { color: #9aa0a6; }
+        .ep-gmail-logo-m { color: #EA4335; font-weight: 700; }
+        .ep-gmail-logo-a { color: #4285F4; }
+        .ep-gmail-logo-i { color: #FBBC05; }
+        .ep-gmail-logo-l { color: #34A853; }
+        .ep-gmail-searchbar { flex: 1; background: #fff; border-radius: 24px; padding: 6px 14px; font-size: 13px; color: #3c4043; max-width: 460px; }
+        .ep-gmail.dark .ep-gmail-searchbar { background: #303134; color: #e8eaed; }
+        .ep-gmail-reading { background: #fff; }
+        .ep-gmail.dark .ep-gmail-reading { background: #1e1e1e; }
+        .ep-gmail-subject { font-size: 22px; font-weight: 400; padding: 16px 20px 8px; color: #202124; display: flex; align-items: center; gap: 10px; }
+        .ep-gmail.dark .ep-gmail-subject { color: #e8eaed; }
+        .ep-gmail-actions { padding: 0 20px 10px; display: flex; gap: 8px; border-bottom: 1px solid #e8eaed; }
+        .ep-gmail.dark .ep-gmail-actions { border-bottom-color: #333; }
+        .ep-gmail-action-btn { font-size: 12px; color: #5f6368; background: none; border: 1px solid #dadce0; border-radius: 4px; padding: 4px 10px; cursor: default; font-family: 'Google Sans', Roboto, sans-serif; }
+        .ep-gmail.dark .ep-gmail-action-btn { color: #9aa0a6; border-color: #5f6368; }
+        .ep-gmail-sender-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 20px; }
+        .ep-gmail-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #fff; flex-shrink: 0; }
+        .ep-gmail-sender-name { font-size: 14px; font-weight: 600; color: #202124; }
+        .ep-gmail.dark .ep-gmail-sender-name { color: #e8eaed; }
+        .ep-gmail-sender-email { font-size: 12px; color: #5f6368; }
+        .ep-gmail.dark .ep-gmail-sender-email { color: #9aa0a6; }
+        .ep-gmail-date { font-size: 12px; color: #5f6368; margin-left: auto; white-space: nowrap; }
+        .ep-gmail.dark .ep-gmail-date { color: #9aa0a6; }
+        .ep-gmail-body { padding: 4px 20px 24px 68px; font-size: 13.5px; line-height: 1.65; color: #202124; font-family: Roboto, Arial, sans-serif; }
+        .ep-gmail.dark .ep-gmail-body { color: #e8eaed; }
+        .ep-gmail-body a { color: #1155CC; }
+        .ep-gmail.dark .ep-gmail-body a { color: #8ab4f8; }
+        .ep-gmail-reply-bar { display: flex; gap: 8px; padding: 12px 20px 12px 68px; border-top: 1px solid #e8eaed; }
+        .ep-gmail.dark .ep-gmail-reply-bar { border-top-color: #333; }
+        .ep-gmail-reply-btn { font-size: 13px; color: #444746; border: 1px solid #dadce0; background: none; border-radius: 4px; padding: 6px 16px; cursor: default; font-family: inherit; }
+        .ep-gmail.dark .ep-gmail-reply-btn { color: #e8eaed; border-color: #5f6368; }
+        .ep-quirk-note { font-size: 11px; color: var(--text3); background: var(--bg-elevated); border: 1px solid var(--border-sub); border-radius: 4px; padding: 8px 12px; margin-top: 12px; line-height: 1.5; }
+        .ep-quirk-note strong { color: var(--text2); }
+
+        /* ── Outlook client ── */
+        .ep-outlook { border-radius: 6px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,0.12); }
+        .ep-outlook-titlebar { background: #0078D4; padding: 8px 14px; display: flex; align-items: center; gap: 10px; }
+        .ep-outlook.dark .ep-outlook-titlebar { background: #104A84; }
+        .ep-outlook-logo { color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+        .ep-outlook-logo-icon { width: 20px; height: 20px; background: rgba(255,255,255,0.25); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; }
+        .ep-outlook-ribbon { background: #f3f2f1; border-bottom: 1px solid #edebe9; padding: 6px 14px; display: flex; gap: 6px; }
+        .ep-outlook.dark .ep-outlook-ribbon { background: #292827; border-bottom-color: #3d3c3b; }
+        .ep-outlook-ribbon-btn { font-size: 12px; color: #323130; background: none; border: none; padding: 4px 10px; border-radius: 2px; cursor: default; font-family: Calibri, Arial, sans-serif; }
+        .ep-outlook.dark .ep-outlook-ribbon-btn { color: #d2d0ce; }
+        .ep-outlook-ribbon-btn:hover { background: #edebe9; }
+        .ep-outlook.dark .ep-outlook-ribbon-btn:hover { background: #3d3c3b; }
+        .ep-outlook-reading { background: #fff; }
+        .ep-outlook.dark .ep-outlook-reading { background: #201f1e; }
+        .ep-outlook-subj { font-size: 20px; font-weight: 600; color: #323130; padding: 16px 20px 4px; font-family: Calibri, Arial, sans-serif; }
+        .ep-outlook.dark .ep-outlook-subj { color: #f3f2f1; }
+        .ep-outlook-sender-row { display: flex; align-items: center; gap: 10px; padding: 6px 20px 12px; border-bottom: 1px solid #edebe9; }
+        .ep-outlook.dark .ep-outlook-sender-row { border-bottom-color: #3d3c3b; }
+        .ep-outlook-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #fff; flex-shrink: 0; }
+        .ep-outlook-sender-name { font-size: 13px; font-weight: 600; color: #323130; font-family: Calibri, Arial, sans-serif; }
+        .ep-outlook.dark .ep-outlook-sender-name { color: #f3f2f1; }
+        .ep-outlook-to { font-size: 12px; color: #605e5c; }
+        .ep-outlook.dark .ep-outlook-to { color: #8a8886; }
+        .ep-outlook-date { font-size: 12px; color: #605e5c; margin-left: auto; }
+        .ep-outlook.dark .ep-outlook-date { color: #8a8886; }
+        .ep-outlook-body { padding: 16px 20px; font-size: 14px; line-height: 1.6; color: #323130; font-family: Calibri, Arial, sans-serif; }
+        .ep-outlook.dark .ep-outlook-body { color: #f3f2f1; }
+        .ep-outlook-body a { color: #0563C1; }
+        .ep-outlook.dark .ep-outlook-body a { color: #6cb4f5; }
+        .ep-outlook-body table { width: 100%; border-collapse: collapse; }
+        .ep-outlook-body td { padding: 4px 8px; font-size: 13px; }
     </style>
 </head>
 <body>
@@ -681,7 +830,7 @@
     <nav class="nav-center">
         <button class="nav-item" onclick="showCloner()">Clone Page</button>
         <button class="nav-item nav-item-primary" onclick="startWizard()">+ New Campaign</button>
-        <a class="nav-item" href="dashboard-backup.html" target="_blank">Metrics</a>
+        <a class="nav-item" href="dashboard-backup.html">Metrics</a>
     </nav>
 
     <!-- Right: theme + settings -->
@@ -1078,6 +1227,55 @@
     </div>
 </div>
 
+<!-- ═══════════════════════════════════════════
+     EMAIL PREVIEW MODAL
+═══════════════════════════════════════════ -->
+<div id="email-preview-modal" class="ep-overlay" style="display:none;" onclick="if(event.target===this)closeEmailPreview()">
+    <div class="ep-modal">
+
+        <!-- Modal header -->
+        <div class="ep-modal-header">
+            <span class="ep-modal-title">Email Preview &mdash; <span id="ep-template-name"></span></span>
+            <button class="ep-modal-close" onclick="closeEmailPreview()">&#10005;</button>
+        </div>
+
+        <!-- Client + theme toolbar -->
+        <div class="ep-toolbar">
+            <div class="ep-client-tabs">
+                <button class="ep-client-btn active" onclick="setEmailClient('default')">Default</button>
+                <button class="ep-client-btn" onclick="setEmailClient('gmail')">Gmail / G Suite</button>
+                <button class="ep-client-btn" onclick="setEmailClient('outlook')">Outlook</button>
+            </div>
+            <div class="ep-theme-btns">
+                <button class="ep-theme-btn active" id="ep-light-btn" onclick="setPreviewTheme('light')">&#9788; Light</button>
+                <button class="ep-theme-btn" id="ep-dark-btn" onclick="setPreviewTheme('dark')">&#9790; Dark</button>
+            </div>
+        </div>
+
+        <!-- Subject length analysis -->
+        <div class="ep-subject-bar-wrap">
+            <div class="ep-subject-label">Subject Line</div>
+            <div class="ep-subject-text" id="ep-subject-text"></div>
+            <div class="ep-subject-bar-track">
+                <div class="ep-subject-bar-fill" id="ep-subject-bar"></div>
+            </div>
+            <div class="ep-subject-markers">
+                <div class="ep-subject-marker"><span id="ep-char-count">0</span><span>chars</span></div>
+                <div class="ep-subject-marker"><span>40</span><span style="color:#f59e0b">&#9650; Mobile</span></div>
+                <div class="ep-subject-marker"><span>60</span><span style="color:#f59e0b">&#9650; Gmail</span></div>
+                <div class="ep-subject-marker"><span>70</span><span style="color:#ef4444">&#9650; Outlook</span></div>
+                <div class="ep-subject-marker"><span id="ep-truncation-note"></span><span>&nbsp;</span></div>
+            </div>
+        </div>
+
+        <!-- Preview area -->
+        <div class="ep-preview-area" id="ep-preview-area">
+            <!-- rendered by JS -->
+        </div>
+
+    </div>
+</div>
+
 <script>
 
 // ── Static Data ────────────────────────────────────────────────────────────────
@@ -1336,7 +1534,8 @@ function renderCampaignDetail(c) {
     document.getElementById('detail-email').innerHTML =
         `${escHtml(c.emailTemplate.title)}` +
         (c.emailOverridden ? '<span class="overridden-badge">Overridden</span>' : '') +
-        ` <span style="font-weight:400;color:var(--text2);font-size:12px">&mdash; ${escHtml(c.emailTemplate.ref || c.emailTemplate.category)}</span>`;
+        ` <span style="font-weight:400;color:var(--text2);font-size:12px">&mdash; ${escHtml(c.emailTemplate.ref || c.emailTemplate.category)}</span>` +
+        ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(c.emailTemplate.id)}')">Preview Email &rarr;</button>`;
 
     document.getElementById('detail-config').textContent = buildConfigText(c);
 }
@@ -1898,7 +2097,8 @@ function renderSummary() {
     document.getElementById('sum-email-tpl').innerHTML =
         `${escHtml(tpl.title)}` +
         (wiz.emailOverridden ? '<span class="overridden-badge">Overridden</span>' : '') +
-        ` <span style="font-weight:400;color:var(--text2);font-size:12px">&mdash; ${escHtml(tpl.ref || tpl.category)}</span>`;
+        ` <span style="font-weight:400;color:var(--text2);font-size:12px">&mdash; ${escHtml(tpl.ref || tpl.category)}</span>` +
+        ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(tpl.id)}')">Preview Email &rarr;</button>`;
 
     document.getElementById('sum-config').textContent = buildConfigText({
         name: wiz.name, approach: wiz.approach,
@@ -1948,6 +2148,343 @@ function saveCampaign() {
     resetWizardLabels();
     goHome();
 }
+
+// ── Email Preview ──────────────────────────────────────────────────────────────
+
+const emailContent = {
+    'tpl-password-expiry': {
+        fromName: 'IT Service Desk',
+        fromEmail: 'no-reply@contoso.com',
+        subject: 'Action Required: Your password expires in 2 days',
+        previewText: 'Your Microsoft 365 password will expire soon. Update it now to avoid losing access.',
+        avatarColor: '#0067b8',
+        body: `<p>Hello [FirstName],</p>
+<p>Your Microsoft 365 password will expire in <strong>2 days</strong>. To avoid interruption to your email and applications, please update your password now.</p>
+<p style="text-align:center;margin:24px 0;">
+  <a href="#" style="background:#0067b8;color:#fff;padding:12px 28px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Update Password</a>
+</p>
+<p>If you don't update your password before [Date], you will be locked out of your account and will need to contact IT Support for assistance.</p>
+<p style="color:#888;font-size:12px;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">This is an automated message. Please do not reply to this email.</p>
+<p><strong>IT Service Desk</strong><br>[Company Name]</p>`
+    },
+    'tpl-shared-doc': {
+        fromName: 'Microsoft OneDrive',
+        fromEmail: 'no-reply@microsoft.com',
+        subject: '[Colleague Name] shared "Q4 Budget - Final.xlsx" with you',
+        previewText: 'Q4 Budget - Final.xlsx · Click to view the document that was shared with you.',
+        avatarColor: '#0078d4',
+        body: `<p>Hi [FirstName],</p>
+<p><strong>[Colleague Name]</strong> has shared a document with you in Microsoft OneDrive.</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f8f9fa;border-radius:4px;overflow:hidden;">
+  <tr><td style="padding:10px 14px;color:#888;width:120px;">Document</td><td style="padding:10px 14px;font-weight:600;">&#128196; Q4 Budget - Final.xlsx</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:10px 14px;color:#888;">Shared by</td><td style="padding:10px 14px;">[Colleague Name]</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:10px 14px;color:#888;">Date</td><td style="padding:10px 14px;">[Today's Date]</td></tr>
+</table>
+<p style="text-align:center;margin:24px 0;">
+  <a href="#" style="background:#0078d4;color:#fff;padding:12px 28px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">View Document</a>
+</p>
+<p style="color:#888;font-size:12px;">This link will expire in 7 days.</p>
+<p><strong>Microsoft OneDrive Team</strong></p>`
+    },
+    'tpl-it-security': {
+        fromName: 'IT Security Team',
+        fromEmail: 'security@contoso.com',
+        subject: '[URGENT] Complete Mandatory Security Training by [Date]',
+        previewText: 'Your completion status: NOT STARTED — Action required before deadline.',
+        avatarColor: '#d13438',
+        body: `<p>Dear [FirstName],</p>
+<p>As part of our annual compliance requirements, all employees must complete the updated <strong>Security Awareness Training</strong> by <strong>[Date]</strong>.</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;background:#fff3cd;border:1px solid #f0c040;border-radius:4px;overflow:hidden;">
+  <tr><td style="padding:12px 16px;">Your completion status: <strong style="color:#c00;">NOT STARTED</strong></td></tr>
+</table>
+<p style="text-align:center;margin:24px 0;">
+  <a href="#" style="background:#d13438;color:#fff;padding:12px 28px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Access Training Portal</a>
+</p>
+<p>Failure to complete this training by the deadline will result in:</p>
+<ul style="margin:8px 0 16px 20px;">
+  <li>Loss of network access</li>
+  <li>Manager notification</li>
+  <li>Possible disciplinary action</li>
+</ul>
+<p style="color:#888;font-size:12px;">Estimated completion time: 15 minutes &nbsp;|&nbsp; Questions? Contact <a href="#">security@contoso.com</a></p>
+<p><strong>[Company Name] Information Security</strong></p>`
+    },
+    'tpl-hr-benefits': {
+        fromName: 'Human Resources',
+        fromEmail: 'hr@contoso.com',
+        subject: 'Update Your Benefits Selections — Open Enrollment Now Open',
+        previewText: 'New this year: enhanced 401(k) matching, additional PTO options, and flexible spending.',
+        avatarColor: '#107c10',
+        body: `<p>Hi [FirstName],</p>
+<p>It's time for annual benefits open enrollment. Please review and update your selections by <strong>[Date]</strong>.</p>
+<p style="text-align:center;margin:24px 0;">
+  <a href="#" style="background:#107c10;color:#fff;padding:12px 28px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Access Benefits Portal</a>
+</p>
+<p><strong>New this year:</strong></p>
+<ul style="margin:8px 0 16px 20px;">
+  <li>Enhanced 401(k) matching up to 6%</li>
+  <li>Additional PTO options</li>
+  <li>Flexible spending accounts</li>
+</ul>
+<p style="color:#888;font-size:12px;border-top:1px solid #e8eaed;margin-top:16px;padding-top:12px;">Missing the deadline means your current elections will automatically renew. &nbsp;|&nbsp; Questions? <a href="#">hr@contoso.com</a></p>
+<p><strong>Human Resources Department</strong><br>[Company Name]</p>`
+    },
+    'tpl-security-alert': {
+        fromName: 'Microsoft Account Team',
+        fromEmail: 'account-security-noreply@accountprotection.microsoft.com',
+        subject: 'Unusual sign-in activity detected on your account',
+        previewText: 'We detected a sign-in from an unusual location. If this was not you, secure your account now.',
+        avatarColor: '#767676',
+        body: `<p>Hello,</p>
+<p>We detected an unusual sign-in attempt to your Microsoft account from:</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f8f9fa;border-radius:4px;overflow:hidden;border:1px solid #e8eaed;">
+  <tr><td style="padding:9px 14px;color:#888;width:130px;">Location</td><td style="padding:9px 14px;">[Foreign Country / City]</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:9px 14px;color:#888;">Device</td><td style="padding:9px 14px;">[Device Type]</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:9px 14px;color:#888;">IP Address</td><td style="padding:9px 14px;">[Random IP]</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:9px 14px;color:#888;">Time</td><td style="padding:9px 14px;">[Recent Timestamp]</td></tr>
+</table>
+<p>If this was you, you can disregard this message. If this <strong>wasn't you</strong>, your account may be compromised. Secure your account immediately:</p>
+<p style="text-align:center;margin:24px 0;">
+  <a href="#" style="background:#c00;color:#fff;padding:12px 28px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Verify Sign-in Activity</a>
+</p>
+<p><strong>Microsoft Account Team</strong></p>`
+    },
+    'tpl-calendar-invite': {
+        fromName: 'Microsoft Outlook Calendar',
+        fromEmail: 'calendar-noreply@microsoft.com',
+        subject: 'Meeting Request: [Department] Strategy Session — [Date/Time]',
+        previewText: 'You have been invited to a meeting by [Manager/Executive Name].',
+        avatarColor: '#0078d4',
+        body: `<p>You've been invited to a meeting:</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f8f9fa;border-radius:4px;overflow:hidden;border:1px solid #e8eaed;">
+  <tr><td style="padding:9px 14px;color:#888;width:130px;">Title</td><td style="padding:9px 14px;font-weight:600;">[Department] Strategy Session</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:9px 14px;color:#888;">Organizer</td><td style="padding:9px 14px;">[Manager/Executive Name]</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:9px 14px;color:#888;">Date</td><td style="padding:9px 14px;">[Next Week Date]</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:9px 14px;color:#888;">Time</td><td style="padding:9px 14px;">[Business Hours]</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:9px 14px;color:#888;">Location</td><td style="padding:9px 14px;">Conference Room B / Microsoft Teams</td></tr>
+</table>
+<p style="text-align:center;margin:20px 0;display:flex;gap:10px;justify-content:center;">
+  <a href="#" style="background:#107c10;color:#fff;padding:10px 20px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Accept</a>
+  <a href="#" style="background:#888;color:#fff;padding:10px 20px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Tentative</a>
+  <a href="#" style="background:#c00;color:#fff;padding:10px 20px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Decline</a>
+</p>
+<p><strong>Agenda:</strong></p>
+<ol style="margin:8px 0 16px 20px;">
+  <li>Q4 Performance Review</li>
+  <li>2025 Strategic Planning</li>
+  <li>Budget Allocations</li>
+  <li>Team Restructuring</li>
+</ol>
+<p style="color:#888;font-size:12px;">Please confirm your attendance by [Date].</p>
+<p><strong>Microsoft Outlook Calendar</strong></p>`
+    }
+};
+
+// Fallback for pretext scenarios
+function getEmailForTemplate(tplId) {
+    if (emailContent[tplId]) return emailContent[tplId];
+    // Generic fallback for pretext scenarios
+    const tpl = getEmailTpl(tplId);
+    const name = tpl ? tpl.title : (tplId || 'Unknown');
+    return {
+        fromName: '[Sender Name]',
+        fromEmail: 'noreply@[company].com',
+        subject: `[Action Required] ${name}`,
+        previewText: 'Please review and take action on this important notice.',
+        avatarColor: '#555',
+        body: `<p>Dear [FirstName],</p>
+<p>This is a placeholder preview for the <strong>${escHtml(name)}</strong> pretext scenario.</p>
+<p>In a real campaign, this template would be fully written and personalized based on your OSINT research on the target organization.</p>
+<p style="text-align:center;margin:24px 0;">
+  <a href="#" style="background:#0067b8;color:#fff;padding:12px 28px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Take Action</a>
+</p>
+<p>Refer to <code>email-templates.md</code> and <code>pretext-reference.md</code> for guidance on writing this template.</p>
+<p><strong>[Sender Name]</strong><br>[Company Name]</p>`
+    };
+}
+
+// Email preview state
+const epState = { client: 'default', theme: 'light', templateId: null };
+
+function openEmailPreview(tplId) {
+    epState.templateId = tplId;
+    epState.client = 'default';
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+    epState.theme = savedTheme === 'dark' ? 'dark' : 'light';
+
+    const data = getEmailForTemplate(tplId);
+    const tpl  = getEmailTpl(tplId);
+    const name = tpl ? tpl.title : (tplId || 'Pretext Scenario');
+
+    document.getElementById('ep-template-name').textContent = name;
+    renderSubjectBar(data.subject);
+    renderEmailPreview();
+    setPreviewThemeBtns(epState.theme);
+
+    // Set active client tab
+    document.querySelectorAll('.ep-client-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+
+    document.getElementById('email-preview-modal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeEmailPreview() {
+    document.getElementById('email-preview-modal').style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+function setEmailClient(client) {
+    epState.client = client;
+    document.querySelectorAll('.ep-client-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent.toLowerCase().includes(client));
+    });
+    renderEmailPreview();
+}
+
+function setPreviewTheme(theme) {
+    epState.theme = theme;
+    setPreviewThemeBtns(theme);
+    renderEmailPreview();
+}
+
+function setPreviewThemeBtns(theme) {
+    document.getElementById('ep-light-btn').classList.toggle('active', theme === 'light');
+    document.getElementById('ep-dark-btn').classList.toggle('active',  theme === 'dark');
+}
+
+function renderSubjectBar(subject) {
+    const len  = (subject || '').length;
+    const max  = 90;
+    const pct  = Math.min((len / max) * 100, 100);
+    // Color: green <40, yellow 40-60, orange 61-70, red >70
+    const color = len <= 40 ? '#22c55e' : len <= 60 ? '#f59e0b' : len <= 70 ? '#f97316' : '#ef4444';
+
+    document.getElementById('ep-subject-text').textContent = subject || '';
+    document.getElementById('ep-char-count').textContent   = len;
+    const bar = document.getElementById('ep-subject-bar');
+    bar.style.width = pct + '%';
+    bar.style.background = color;
+
+    let note = '';
+    if (len > 70) note = 'Truncated on all clients';
+    else if (len > 60) note = 'Truncated on mobile';
+    else if (len > 40) note = 'Truncated on mobile';
+    else note = 'Fits all clients';
+    document.getElementById('ep-truncation-note').textContent = note;
+    document.getElementById('ep-truncation-note').style.color = color;
+}
+
+function renderEmailPreview() {
+    const data = getEmailForTemplate(epState.templateId);
+    const dark = epState.theme === 'dark';
+    const area = document.getElementById('ep-preview-area');
+    const now  = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const initial = (data.fromName || 'S').charAt(0).toUpperCase();
+
+    if (epState.client === 'default') {
+        area.innerHTML = `
+        <div class="ep-default${dark ? ' dark' : ''}">
+            <div class="ep-default-header">
+                <div class="ep-meta-row"><span class="ep-meta-label">From</span><span class="ep-meta-value"><strong>${escHtml(data.fromName)}</strong> &lt;${escHtml(data.fromEmail)}&gt;</span></div>
+                <div class="ep-meta-row"><span class="ep-meta-label">To</span><span class="ep-meta-value">[Recipient Name] &lt;[recipient@company.com]&gt;</span></div>
+                <div class="ep-meta-row"><span class="ep-meta-label">Date</span><span class="ep-meta-value">${new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})} at ${now}</span></div>
+                <div class="ep-meta-row"><span class="ep-meta-label">Preview</span><span class="ep-meta-value" style="color:#888;font-style:italic;font-size:12px;">${escHtml(data.previewText)}</span></div>
+            </div>
+            <div class="ep-subject-display">${escHtml(data.subject)}</div>
+            <div class="ep-body-area">${data.body}</div>
+        </div>
+        <div class="ep-quirk-note" style="margin-top:10px;"><strong>Default view:</strong> Clean rendering with no client-specific quirks. Shows all CSS and inline styles as authored. Use this as your baseline reference.</div>`;
+
+    } else if (epState.client === 'gmail') {
+        area.innerHTML = `
+        <div class="ep-gmail${dark ? ' dark' : ''}">
+            <div class="ep-gmail-chrome">
+                <div class="ep-gmail-logo">
+                    <span class="ep-gmail-logo-m">M</span><span class="ep-gmail-logo-a">a</span><span class="ep-gmail-logo-i">i</span><span class="ep-gmail-logo-l">l</span>
+                </div>
+                <div class="ep-gmail-searchbar">Search in mail</div>
+                <span style="margin-left:auto;font-size:18px;color:#5f6368;">&#9881;</span>
+            </div>
+            <div class="ep-gmail-reading">
+                <div class="ep-gmail-subject">
+                    ${escHtml(data.subject)}
+                    <span style="font-size:13px;color:#5f6368;background:${dark?'#303134':'#f1f3f4'};padding:2px 8px;border-radius:4px;font-weight:400;white-space:nowrap;">Inbox</span>
+                </div>
+                <div class="ep-gmail-actions">
+                    <button class="ep-gmail-action-btn">&#8592; Reply</button>
+                    <button class="ep-gmail-action-btn">Reply All</button>
+                    <button class="ep-gmail-action-btn">Forward</button>
+                    <button class="ep-gmail-action-btn">&#8942; More</button>
+                </div>
+                <div class="ep-gmail-sender-row">
+                    <div class="ep-gmail-avatar" style="background:${data.avatarColor}">${initial}</div>
+                    <div style="flex:1;min-width:0;">
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <span class="ep-gmail-sender-name">${escHtml(data.fromName)}</span>
+                            <span class="ep-gmail-sender-email">&lt;${escHtml(data.fromEmail)}&gt;</span>
+                        </div>
+                        <div class="ep-gmail-sender-email">to me &#9660;</div>
+                    </div>
+                    <div class="ep-gmail-date">${now}</div>
+                </div>
+                <div class="ep-gmail-body">${data.body}</div>
+                <div class="ep-gmail-reply-bar">
+                    <button class="ep-gmail-reply-btn">&#8592; Reply</button>
+                    <button class="ep-gmail-reply-btn">Forward</button>
+                </div>
+            </div>
+        </div>
+        <div class="ep-quirk-note" style="margin-top:10px;">
+            <strong>Gmail / G Suite quirks:</strong>
+            Gmail strips CSS from &lt;style&gt; blocks in &lt;head&gt; — only inline styles survive. Gmail clips emails over ~102KB and shows a "Message clipped" link.
+            ${dark ? 'In <strong>dark mode</strong>, Gmail auto-inverts light backgrounds which can cause color conflicts with branded elements. Force-dark can break logos and buttons.' : ''}
+            Gmail wraps content at 600px and displays sender avatar as a colored initial. Link color is <span style="color:#1155CC">#1155CC</span> (light) or <span style="color:#8ab4f8">#8AB4F8</span> (dark).
+        </div>`;
+
+    } else if (epState.client === 'outlook') {
+        area.innerHTML = `
+        <div class="ep-outlook${dark ? ' dark' : ''}">
+            <div class="ep-outlook-titlebar">
+                <div class="ep-outlook-logo">
+                    <div class="ep-outlook-logo-icon">O</div>
+                    Outlook
+                </div>
+                <span style="margin-left:auto;color:rgba(255,255,255,0.7);font-size:12px;">Reading Pane</span>
+            </div>
+            <div class="ep-outlook-ribbon">
+                <button class="ep-outlook-ribbon-btn">&#8592; Reply</button>
+                <button class="ep-outlook-ribbon-btn">Reply All</button>
+                <button class="ep-outlook-ribbon-btn">Forward</button>
+                <button class="ep-outlook-ribbon-btn">&#128065; Read / Unread</button>
+                <button class="ep-outlook-ribbon-btn">&#128465; Delete</button>
+                <button class="ep-outlook-ribbon-btn">&#8942; More</button>
+            </div>
+            <div class="ep-outlook-reading">
+                <div class="ep-outlook-subj">${escHtml(data.subject)}</div>
+                <div class="ep-outlook-sender-row">
+                    <div class="ep-outlook-avatar" style="background:${data.avatarColor}">${initial}</div>
+                    <div style="flex:1;min-width:0;">
+                        <div class="ep-outlook-sender-name">${escHtml(data.fromName)}</div>
+                        <div class="ep-outlook-to">To: [Recipient Name]</div>
+                    </div>
+                    <div class="ep-outlook-date">${now}</div>
+                </div>
+                <div class="ep-outlook-body">${data.body}</div>
+            </div>
+        </div>
+        <div class="ep-quirk-note" style="margin-top:10px;">
+            <strong>Outlook quirks (Word rendering engine, 2007–2021):</strong>
+            No CSS <code>border-radius</code>, <code>flexbox</code>, or <code>grid</code> — use tables for layout. Background images in divs are ignored. Max-width on <code>&lt;td&gt;</code> is unreliable; use <code>width</code> attribute. Font falls back to Calibri.
+            ${dark ? '<strong>Dark mode:</strong> Outlook 365 dark mode inverts light backgrounds but attempts to preserve text readability. Brand colors may shift unpredictably.' : ''}
+            Link color defaults to <span style="color:#0563C1">#0563C1</span>. Use <code>mso-</code> specific CSS for Outlook-only adjustments.
+        </div>`;
+    }
+}
+
+// Close on Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeEmailPreview();
+});
 
 // ── Boot ───────────────────────────────────────────────────────────────────────
 

@@ -1,172 +1,247 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="root">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phishing Campaign Metrics</title>
+    <title>Pretext — Metrics</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* ── CSS Variables — Dark (default) ── */
+        :root {
+            --bg:         #141618;
+            --bg-surface: #1c1f23;
+            --bg-card:    #222629;
+            --bg-input:   #1c1f23;
+            --border:     #333840;
+            --border-sub: #2a2e34;
+            --text:       #e6e8ed;
+            --text2:      #8b939e;
+            --text3:      #5a6270;
+            --accent:     #4d9cf5;
+            --accent-h:   #3a8ae0;
+            --accent-dim: rgba(77,156,245,0.13);
+            --success:    #3fb950;
+            --danger:     #f47067;
+            --warn-text:  #d29922;
+            --warn-bg:    rgba(210,153,34,0.08);
+            --warn-border:rgba(210,153,34,0.3);
+            --header-bg:  #0f1115;
+            --header-border: #222629;
+            --shadow:     0 2px 16px rgba(0,0,0,0.4);
+            --mono-bg:    #1c1f23;
         }
+        html.light {
+            --bg:         #f0f2f5;
+            --bg-surface: #fff;
+            --bg-card:    #fff;
+            --bg-input:   #fff;
+            --border:     #dde1e7;
+            --border-sub: #eaedf0;
+            --text:       #1b1b1b;
+            --text2:      #555;
+            --text3:      #999;
+            --accent:     #0067b8;
+            --accent-h:   #005a9e;
+            --accent-dim: rgba(0,103,184,0.08);
+            --success:    #2a7a2a;
+            --danger:     #c82020;
+            --warn-text:  #6b4f00;
+            --warn-bg:    #fff8e1;
+            --warn-border:#e8b800;
+            --header-bg:  #fff;
+            --header-border: #dde1e7;
+            --shadow:     0 2px 8px rgba(0,0,0,0.08);
+            --mono-bg:    #f8f9fa;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f5f5;
-            padding: 20px;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        /* Dark scrollbars */
+        :root:not(.light) ::-webkit-scrollbar { width: 6px; }
+        :root:not(.light) ::-webkit-scrollbar-track { background: var(--bg); }
+        :root:not(.light) ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        /* ── Header ── */
+        header {
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--header-border);
+            padding: 0 32px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-brand {
+            font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
+            color: var(--text); text-decoration: none;
+            display: flex; align-items: center; gap: 9px;
+        }
+        .header-brand:hover { color: var(--accent); }
+        .header-brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .header-title { font-size: 13px; color: var(--text2); }
+        .header-right { display: flex; align-items: center; gap: 8px; }
+        .theme-toggle {
+            background: none; border: 1px solid var(--border); border-radius: 4px;
+            color: var(--text2); font-family: inherit; font-size: 12px;
+            padding: 5px 10px; cursor: pointer;
+        }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ── Page ── */
+        .page { max-width: 1200px; margin: 0 auto; padding: 36px 40px; }
+
+        /* ── Notice ── */
+        .notice {
+            background: var(--warn-bg); border: 1px solid var(--warn-border);
+            border-left: 3px solid var(--warn-text); padding: 10px 16px;
+            font-size: 13px; color: var(--warn-text); margin-bottom: 28px; border-radius: 3px;
         }
 
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-        }
+        /* ── Page heading ── */
+        .page-heading { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+        .page-sub { font-size: 13px; color: var(--text2); margin-bottom: 28px; }
 
-        .warning {
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            padding: 15px;
-            border-radius: 4px;
-            margin-bottom: 20px;
-            color: #856404;
+        /* ── Buttons ── */
+        .btn {
+            padding: 8px 18px; font-size: 13px; cursor: pointer; border: none;
+            border-radius: 4px; font-family: inherit; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 6px;
         }
+        .btn-primary   { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: var(--accent-h); }
+        .btn-success   { background: #107c10; color: #fff; }
+        .btn-success:hover { background: #0a5e0a; }
 
+        /* ── Metric cards ── */
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
         }
-
         .metric-card {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #0067b8;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 6px;
+            padding: 20px 22px;
         }
-
         .metric-card h3 {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 10px;
-            text-transform: uppercase;
+            font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px;
+            color: var(--text3); font-weight: 700; margin-bottom: 10px;
         }
+        .metric-value { font-size: 32px; font-weight: 700; color: var(--accent); }
 
-        .metric-card .value {
-            font-size: 32px;
-            font-weight: bold;
-            color: #0067b8;
+        /* ── Table ── */
+        .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .table-title { font-size: 16px; font-weight: 600; }
+        .table-wrap {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 6px; overflow: hidden;
         }
+        .creds-table { width: 100%; border-collapse: collapse; }
+        .creds-table th {
+            background: var(--accent); color: #fff;
+            padding: 11px 14px; text-align: left; font-size: 12px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .creds-table td {
+            padding: 10px 14px; border-bottom: 1px solid var(--border-sub);
+            font-size: 13px; color: var(--text);
+        }
+        .creds-table tr:last-child td { border-bottom: none; }
+        .creds-table tr:hover td { background: var(--accent-dim); }
+        .creds-table .timestamp { color: var(--text2); font-size: 12px; }
+        .creds-table .password-cell {
+            font-family: 'Courier New', monospace; background: var(--mono-bg);
+            padding: 3px 7px; border-radius: 3px; font-size: 12px;
+            display: inline-block;
+        }
+        .creds-table .ua-cell {
+            max-width: 260px; overflow: hidden; text-overflow: ellipsis;
+            white-space: nowrap; color: var(--text2); font-size: 12px;
+        }
+        .empty-row td { text-align: center; padding: 40px; color: var(--text3); }
 
-        .credentials-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
+        /* ── Auto-refresh indicator ── */
+        .refresh-indicator {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; color: var(--text3);
         }
-
-        .credentials-table th {
-            background: #0067b8;
-            color: white;
-            padding: 12px;
-            text-align: left;
-            font-weight: 600;
+        .refresh-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--success); animation: blink 2s infinite;
         }
-
-        .credentials-table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .credentials-table tr:hover {
-            background: #f8f9fa;
-        }
-
-        .refresh-btn {
-            background: #0067b8;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .refresh-btn:hover {
-            background: #005a9e;
-        }
-
-        .export-btn {
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-left: 10px;
-        }
-
-        .export-btn:hover {
-            background: #218838;
-        }
-
-        .password {
-            font-family: monospace;
-            background: #f8f9fa;
-            padding: 4px 8px;
-            border-radius: 3px;
-        }
-
-        .timestamp {
-            color: #666;
-            font-size: 13px;
-        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🎣 Phishing Campaign Dashboard</h1>
-        <p style="color: #666; margin-bottom: 20px;">Internal Penetration Test - Authorized Personnel Only</p>
 
-        <div class="warning">
-            ⚠️ <strong>Confidential:</strong> This data contains sensitive information from an authorized security assessment. 
-            Do not share outside the engagement team.
+<header>
+    <div style="display:flex;align-items:center;gap:20px;">
+        <a class="header-brand" href="dashboard.html">
+            <span class="header-brand-dot"></span>
+            Pretext
+        </a>
+        <span class="header-title">/ Metrics</span>
+    </div>
+    <div class="header-right">
+        <div class="refresh-indicator">
+            <span class="refresh-dot"></span>
+            <span id="refresh-label">Auto-refresh every 30s</span>
         </div>
+        <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">&#9788; Light Mode</button>
+    </div>
+</header>
 
-        <button class="refresh-btn" onclick="loadMetrics()">🔄 Refresh</button>
-        <button class="export-btn" onclick="exportCSV()">📥 Export CSV</button>
+<div class="page">
 
-        <div class="metrics-grid" id="metrics">
-            <div class="metric-card">
-                <h3>Total Submissions</h3>
-                <div class="value" id="total-submissions">-</div>
-            </div>
-            <div class="metric-card">
-                <h3>Unique Users</h3>
-                <div class="value" id="unique-users">-</div>
-            </div>
-            <div class="metric-card">
-                <h3>Unique IPs</h3>
-                <div class="value" id="unique-ips">-</div>
-            </div>
-            <div class="metric-card">
-                <h3>Success Rate</h3>
-                <div class="value" id="success-rate">-</div>
-            </div>
+    <div class="notice">
+        &#9888; Confidential: This data contains sensitive information from an authorized security assessment. Do not share outside the engagement team.
+    </div>
+
+    <div class="page-heading">Campaign Metrics</div>
+    <div class="page-sub">Authorized penetration test data &mdash; internal use only.</div>
+
+    <!-- Summary cards -->
+    <div class="metrics-grid" id="metrics-grid">
+        <div class="metric-card">
+            <h3>Total Submissions</h3>
+            <div class="metric-value" id="total-submissions">—</div>
         </div>
+        <div class="metric-card">
+            <h3>Unique Users</h3>
+            <div class="metric-value" id="unique-users">—</div>
+        </div>
+        <div class="metric-card">
+            <h3>Unique IPs</h3>
+            <div class="metric-value" id="unique-ips">—</div>
+        </div>
+        <div class="metric-card">
+            <h3>Submission Rate</h3>
+            <div class="metric-value" id="success-rate">—</div>
+        </div>
+    </div>
 
-        <h2 style="margin-top: 30px; margin-bottom: 15px;">Captured Credentials</h2>
-        <table class="credentials-table" id="credentials-table">
+    <!-- Credentials table -->
+    <div class="table-header">
+        <span class="table-title">Captured Credentials</span>
+        <div style="display:flex;gap:10px;">
+            <button class="btn btn-primary" onclick="loadMetrics()">&#8635; Refresh</button>
+            <button class="btn btn-success" onclick="exportCSV()">&#8595; Export CSV</button>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="creds-table" id="creds-table">
             <thead>
                 <tr>
                     <th>Timestamp</th>
@@ -176,103 +251,112 @@
                     <th>User Agent</th>
                 </tr>
             </thead>
-            <tbody id="credentials-body">
-                <tr>
-                    <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
-                        Loading credentials...
-                    </td>
-                </tr>
+            <tbody id="creds-body">
+                <tr class="empty-row"><td colspan="5">Loading credentials...</td></tr>
             </tbody>
         </table>
     </div>
 
-    <script>
-        let allCredentials = [];
+</div>
 
-        async function loadMetrics() {
-            try {
-                // Load metrics
-                const metricsResponse = await fetch('logs/metrics.json');
-                if (metricsResponse.ok) {
-                    const metrics = await metricsResponse.json();
-                    document.getElementById('total-submissions').textContent = metrics.total_submissions || 0;
-                    document.getElementById('unique-users').textContent = metrics.unique_user_count || 0;
-                    document.getElementById('unique-ips').textContent = metrics.unique_ip_count || 0;
-                    
-                    // Calculate success rate
-                    const rate = metrics.total_submissions > 0 
-                        ? Math.round((metrics.unique_user_count / metrics.total_submissions) * 100) 
-                        : 0;
-                    document.getElementById('success-rate').textContent = rate + '%';
-                }
+<script>
+    const THEME_KEY = 'pretext_theme';
+    let allCredentials = [];
 
-                // Load credentials log
-                const credsResponse = await fetch('logs/credentials.txt');
-                if (credsResponse.ok) {
-                    const text = await credsResponse.text();
-                    parseCredentials(text);
-                }
-            } catch (error) {
-                console.error('Error loading metrics:', error);
-            }
+    // ── Theme ──
+    function initTheme() {
+        const saved = localStorage.getItem(THEME_KEY) || 'dark';
+        applyTheme(saved);
+    }
+    function applyTheme(theme) {
+        if (theme === 'light') {
+            document.documentElement.classList.add('light');
+            document.getElementById('theme-btn').textContent = '\u263D Dark Mode';
+        } else {
+            document.documentElement.classList.remove('light');
+            document.getElementById('theme-btn').textContent = '\u2600 Light Mode';
         }
+        localStorage.setItem(THEME_KEY, theme);
+    }
+    function toggleTheme() {
+        const isLight = document.documentElement.classList.contains('light');
+        applyTheme(isLight ? 'dark' : 'light');
+    }
 
-        function parseCredentials(text) {
-            const lines = text.trim().split('\n').reverse(); // Newest first
-            allCredentials = [];
-            
-            const tbody = document.getElementById('credentials-body');
-            tbody.innerHTML = '';
-
-            if (lines.length === 0 || !lines[0]) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: #999;">No submissions yet</td></tr>';
-                return;
-            }
-
-            lines.forEach(line => {
-                // Parse log format: [timestamp] EMAIL: ... | PASS: ... | IP: ... | UA: ... | REFERER: ...
-                const match = line.match(/\[(.*?)\] EMAIL: (.*?) \| PASS: (.*?) \| IP: (.*?) \| UA: (.*?) \| REFERER: (.*)/);
-                if (match) {
-                    const [, timestamp, email, password, ip, userAgent, referer] = match;
-                    allCredentials.push({ timestamp, email, password, ip, userAgent, referer });
-                    
-                    const row = tbody.insertRow();
-                    row.innerHTML = `
-                        <td class="timestamp">${timestamp}</td>
-                        <td>${email}</td>
-                        <td><span class="password">${password}</span></td>
-                        <td>${ip}</td>
-                        <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">${userAgent}</td>
-                    `;
-                }
-            });
-        }
-
-        function exportCSV() {
-            if (allCredentials.length === 0) {
-                alert('No data to export');
-                return;
+    // ── Metrics loading ──
+    async function loadMetrics() {
+        document.getElementById('refresh-label').textContent = 'Refreshing...';
+        try {
+            const metricsRes = await fetch('logs/metrics.json');
+            if (metricsRes.ok) {
+                const m = await metricsRes.json();
+                document.getElementById('total-submissions').textContent = m.total_submissions || 0;
+                document.getElementById('unique-users').textContent      = m.unique_user_count || 0;
+                document.getElementById('unique-ips').textContent        = m.unique_ip_count || 0;
+                const rate = m.total_submissions > 0
+                    ? Math.round((m.unique_user_count / m.total_submissions) * 100)
+                    : 0;
+                document.getElementById('success-rate').textContent = rate + '%';
             }
 
-            let csv = 'Timestamp,Email,Password,IP Address,User Agent,Referer\n';
-            allCredentials.forEach(cred => {
-                csv += `"${cred.timestamp}","${cred.email}","${cred.password}","${cred.ip}","${cred.userAgent}","${cred.referer}"\n`;
-            });
+            const credsRes = await fetch('logs/credentials.txt');
+            if (credsRes.ok) {
+                const text = await credsRes.text();
+                parseCredentials(text);
+            }
+        } catch (err) {
+            console.error('Error loading metrics:', err);
+        }
+        document.getElementById('refresh-label').textContent = 'Auto-refresh every 30s';
+    }
 
-            const blob = new Blob([csv], { type: 'text/csv' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `phishing-results-${new Date().toISOString().split('T')[0]}.csv`;
-            a.click();
-            window.URL.revokeObjectURL(url);
+    function parseCredentials(text) {
+        const lines = text.trim().split('\n').filter(Boolean).reverse();
+        allCredentials = [];
+        const tbody = document.getElementById('creds-body');
+        tbody.innerHTML = '';
+
+        if (lines.length === 0) {
+            tbody.innerHTML = '<tr class="empty-row"><td colspan="5">No submissions yet</td></tr>';
+            return;
         }
 
-        // Auto-refresh every 30 seconds
-        setInterval(loadMetrics, 30000);
+        lines.forEach(line => {
+            const m = line.match(/\[(.*?)\] EMAIL: (.*?) \| PASS: (.*?) \| IP: (.*?) \| UA: (.*?) \| REFERER: (.*)/);
+            if (m) {
+                const [, timestamp, email, password, ip, userAgent, referer] = m;
+                allCredentials.push({ timestamp, email, password, ip, userAgent, referer });
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td class="timestamp">${timestamp}</td>
+                    <td>${email}</td>
+                    <td><span class="password-cell">${password}</span></td>
+                    <td>${ip}</td>
+                    <td class="ua-cell" title="${userAgent}">${userAgent}</td>`;
+            }
+        });
+    }
 
-        // Load on page load
-        loadMetrics();
-    </script>
+    function exportCSV() {
+        if (allCredentials.length === 0) { alert('No data to export'); return; }
+        let csv = 'Timestamp,Email,Password,IP Address,User Agent,Referer\n';
+        allCredentials.forEach(c => {
+            csv += `"${c.timestamp}","${c.email}","${c.password}","${c.ip}","${c.userAgent}","${c.referer}"\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement('a');
+        a.href = url;
+        a.download = `pretext-results-${new Date().toISOString().split('T')[0]}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // Auto-refresh every 30s
+    setInterval(loadMetrics, 30000);
+
+    initTheme();
+    loadMetrics();
+</script>
 </body>
 </html>
