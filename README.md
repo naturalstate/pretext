@@ -320,3 +320,5 @@ The developers assume no liability for misuse.
 **Version:** 1.0
 **Last Updated:** 2025
 **License:** Authorized Use Only
+
+![Screenshot](./select_a_sest.jpg)
