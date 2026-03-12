@@ -321,4 +321,4 @@ The developers assume no liability for misuse.
 **Last Updated:** 2025
 **License:** Authorized Use Only
 
-<img src="select_a_sest.jpg" width="800">
+<img src="select_a_set.jpg" width="800">
