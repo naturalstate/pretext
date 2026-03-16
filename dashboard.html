@@ -1672,10 +1672,7 @@
                 <iframe id="lpc-iframe" sandbox="allow-same-origin"></iframe>
             </div>
         </div>
-        <div class="lpc-footer">
-            <button class="btn btn-ghost" onclick="copyLoginHTML()">Copy HTML</button>
-            <button class="btn btn-secondary" onclick="downloadLoginHTML()">Download HTML</button>
-            <button class="btn btn-primary" id="lpc-use-btn" onclick="useLoginPage()">Use This Page</button>
+        <div class="lpc-footer" id="lpc-footer" style="display:none;">
         </div>
     </div>
 </div>
@@ -1765,13 +1762,17 @@ const builtinLoginPages = [
 
 // ── Login Page Design Generators ──────────────────────────────────────────────
 
-const defaultLoginCustomizations = () => ({
-    companyName:  { enabled: true,  value: 'Company Name' },
-    logoUrl:      { enabled: false, value: '' },
-    subtitle:     { enabled: true,  value: 'Sign in to your account' },
-    supportEmail: { enabled: false, value: 'support@company.com' },
-    footerText:   { enabled: true,  value: '\u00a9 2026 Company Inc. All rights reserved.' }
-});
+const defaultLoginCustomizations = () => {
+    const name = (typeof wiz !== 'undefined' && wiz.companyShort) ? wiz.companyShort : (typeof wiz !== 'undefined' && wiz.companyName) ? wiz.companyName : '';
+    const co = name || 'Company Name';
+    return {
+        companyName:  { enabled: true,  value: co },
+        logoUrl:      { enabled: false, value: '' },
+        subtitle:     { enabled: true,  value: 'Sign in to your account' },
+        supportEmail: { enabled: false, value: name ? 'support@' + name.toLowerCase().replace(/\s+/g, '') + '.com' : 'support@company.com' },
+        footerText:   { enabled: true,  value: '\u00a9 2026 ' + co + '. All rights reserved.' }
+    };
+};
 
 function generateLoginPageHTML(designId, customizations) {
     const c = customizations || defaultLoginCustomizations();
@@ -3038,8 +3039,6 @@ function openLoginCustomizer(designId, customizations) {
         document.getElementById('lpc-' + f).value = c[f].value;
         document.getElementById('lpc-' + f).disabled = !c[f].enabled;
     });
-    // Show/hide "Use This Page" button depending on context
-    document.getElementById('lpc-use-btn').style.display = wiz.name !== undefined ? '' : 'none';
     document.getElementById('login-customizer-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
     updateLoginPreview();
@@ -3106,7 +3105,6 @@ function useLoginPage() {
 function openLoginCustomizerForCampaign(campaignId) {
     const c = loadCampaigns().find(x => x.id === campaignId);
     if (!c || !c.loginPage || !c.loginPage.isDesign) return;
-    document.getElementById('lpc-use-btn').style.display = 'none';
     openLoginCustomizer(c.loginPage.id, c.loginCustomizations || defaultLoginCustomizations());
 }
 
@@ -3116,7 +3114,6 @@ function openLoginPagePreview(loginPageId) {
     // Reuse the customizer modal but hide the sidebar and "Use This Page" button
     lpcDesignId = null;
     document.getElementById('lpc-title').textContent = 'Preview — ' + (lp.title || lp.file);
-    document.getElementById('lpc-use-btn').style.display = (typeof wiz !== 'undefined' && wiz.name !== undefined) ? '' : 'none';
     document.querySelector('.lpc-sidebar').style.display = 'none';
     const iframe = document.getElementById('lpc-iframe');
     iframe.removeAttribute('srcdoc');
