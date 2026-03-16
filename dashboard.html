@@ -1527,7 +1527,7 @@
                     </div>
                     <div style="display:flex;gap:8px;flex-shrink:0;margin-top:2px;">
                         <button class="btn btn-secondary btn-sm" onclick="toPanel('login')">Back</button>
-                        <button class="btn btn-primary btn-sm" id="btn-email-next-top" onclick="toPanel('summary')" disabled>Next</button>
+                        <button class="btn btn-primary btn-sm" id="btn-email-next-top" onclick="toPanel('mfa')" disabled>Next</button>
                     </div>
                 </div>
                 <div style="margin-bottom:12px;">
@@ -1538,11 +1538,36 @@
                 <div id="wiz-email-list" style="max-height:500px;overflow-y:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:4px;"></div>
                 <div class="btn-row" style="margin-top:20px;">
                     <button class="btn btn-secondary" onclick="toPanel('login')">Back</button>
-                    <button class="btn btn-primary" id="btn-email-next" onclick="toPanel('summary')" disabled>Next: Summary</button>
+                    <button class="btn btn-primary" id="btn-email-next" onclick="toPanel('mfa')" disabled>Next: MFA Page</button>
                 </div>
             </div>
 
-            <!-- Step 4: Summary -->
+            <!-- Step 4: MFA Page -->
+            <div class="wizard-panel" id="panel-mfa">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                    <div>
+                        <div class="panel-heading">Choose an MFA Page <span style="font-size:13px;font-weight:400;color:var(--text3);">(optional)</span></div>
+                        <div class="panel-sub">Select a multi-factor authentication page to follow your login page. This captures TOTP codes, push approvals, etc.</div>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-shrink:0;margin-top:2px;">
+                        <button class="btn btn-secondary btn-sm" onclick="toPanel('email')">Back</button>
+                        <button class="btn btn-primary btn-sm" onclick="toPanel('summary')">Next</button>
+                    </div>
+                </div>
+                <div style="margin-bottom:12px;">
+                    <input type="text" id="wiz-mfa-search" placeholder="Search MFA pages..." oninput="renderWizMfaList()" style="width:100%;max-width:400px;padding:8px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);font-size:13px;outline:none;">
+                </div>
+                <div id="wiz-mfa-cats" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;"></div>
+                <div style="font-size:12px;color:var(--text3);margin-bottom:8px;" id="wiz-mfa-count"></div>
+                <div id="wiz-mfa-list" style="max-height:500px;overflow-y:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;"></div>
+                <div class="btn-row" style="margin-top:20px;">
+                    <button class="btn btn-secondary" onclick="toPanel('email')">Back</button>
+                    <button class="btn btn-ghost" onclick="wiz.mfaPage=null;toPanel('summary')">Skip &mdash; No MFA</button>
+                    <button class="btn btn-primary" onclick="toPanel('summary')">Next: Summary</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Summary -->
             <div class="wizard-panel" id="panel-summary">
                 <div class="panel-heading" id="summary-heading">Campaign Summary</div>
                 <div class="panel-sub">Review your selections, then save.</div>
@@ -1562,7 +1587,7 @@
                 </div>
 
                 <div class="btn-row">
-                    <button class="btn btn-secondary" id="btn-summary-back" onclick="toPanel('email')">Back</button>
+                    <button class="btn btn-secondary" id="btn-summary-back" onclick="toPanel('mfa')">Back</button>
                     <button class="btn btn-primary" id="btn-save-campaign" onclick="saveCampaign()">Save Campaign</button>
                 </div>
             </div>
@@ -2418,6 +2443,7 @@ function editCampaignObj(campaign) {
 
     wizLoginCatFilter = 'All';
     wizEmailCatFilter = 'All';
+    wizMfaCatFilter = 'All';
 
     // Update wizard labels for edit mode
     document.getElementById('summary-heading').textContent       = 'Edit Campaign';
@@ -2848,8 +2874,8 @@ function saveAsTemplate() {
 
 // ── Wizard ─────────────────────────────────────────────────────────────────────
 
-const WIZARD_STEPS = ['info', 'login', 'email', 'summary'];
-const STEP_LABELS  = { info: 'Client Info', login: 'Login Page', email: 'Email Template', summary: 'Summary' };
+const WIZARD_STEPS = ['info', 'login', 'email', 'mfa', 'summary'];
+const STEP_LABELS  = { info: 'Client Info', login: 'Login Page', email: 'Email Template', mfa: 'MFA Page', summary: 'Summary' };
 
 let activePanel = 'info';
 let wizLoginCatFilter = 'All';
@@ -2877,6 +2903,7 @@ function startWizard() {
     document.getElementById('btn-info-next').disabled = true;
     wizLoginCatFilter = 'All';
     wizEmailCatFilter = 'All';
+    wizMfaCatFilter = 'All';
     showView('wizard');
     toPanel('info');
 }
@@ -2888,7 +2915,8 @@ function canVisitStep(stepId) {
     if (idx === 0) return true;
     if (idx === 1) return wiz.name.length > 0;
     if (idx === 2) return wiz.name.length > 0 && wiz.loginPage;
-    if (idx === 3) return wiz.name.length > 0 && wiz.loginPage && wiz.emailTemplate;
+    if (idx === 3) return wiz.name.length > 0 && wiz.loginPage && wiz.emailTemplate; // mfa
+    if (idx === 4) return wiz.name.length > 0 && wiz.loginPage && wiz.emailTemplate; // summary (mfa is optional)
     return false;
 }
 
@@ -2932,6 +2960,7 @@ function toPanel(id) {
     renderWizardSidebar();
     if (id === 'login')   renderWizLoginPanel();
     if (id === 'email')   renderWizEmailPanel();
+    if (id === 'mfa')     renderWizMfaPanel();
     if (id === 'summary') renderSummary();
     // Push state for browser back
     try { history.pushState({ wizStep: id }, '', ''); } catch(e) {}
@@ -3112,6 +3141,66 @@ function selectWizEmail(id, type, category) {
     renderWizEmailList();
 }
 
+// ── Wizard: MFA Page Panel ────────────────────────────────────────────────────
+
+let wizMfaCatFilter = 'All';
+
+function renderWizMfaPanel() {
+    // Auto-pair if no MFA selected yet
+    if (!wiz.mfaPage && wiz.loginPage) {
+        wiz.mfaPage = getRecommendedMfa(wiz.loginPage.id);
+    }
+    // Render category pills
+    const cats = ['All', ...Object.keys(mfaPageCategories)];
+    document.getElementById('wiz-mfa-cats').innerHTML = cats.map(c => {
+        const active = wizMfaCatFilter === c;
+        const meta = mfaPageCategories[c];
+        const col = meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888');
+        return `<button onclick="wizMfaCatFilter='${c}';renderWizMfaList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c}</button>`;
+    }).join('');
+    renderWizMfaList();
+}
+
+function renderWizMfaList() {
+    const search = (document.getElementById('wiz-mfa-search')?.value || '').toLowerCase();
+    const all = builtinMfaPages.filter(p => {
+        if (search && !p.title.toLowerCase().includes(search) && !(p.desc||'').toLowerCase().includes(search)) return false;
+        if (wizMfaCatFilter === 'All') return true;
+        return p.category === wizMfaCatFilter;
+    });
+    // Check recommended
+    const recId = wiz.loginPage ? (mfaPairings[wiz.loginPage.id] || null) : null;
+    // Sort recommended first
+    all.sort((a, b) => {
+        const aRec = a.id === recId ? 0 : 1;
+        const bRec = b.id === recId ? 0 : 1;
+        return aRec - bRec;
+    });
+    document.getElementById('wiz-mfa-count').textContent = all.length + ' MFA page' + (all.length !== 1 ? 's' : '');
+    document.getElementById('wiz-mfa-list').innerHTML = all.map(p => {
+        const sel = wiz.mfaPage && wiz.mfaPage.id === p.id;
+        const isRec = p.id === recId;
+        const catMeta = mfaPageCategories[p.category];
+        const catColor = catMeta ? catMeta.color : '#888';
+        return `<div class="wiz-email-card ${sel ? 'selected' : ''}" onclick="selectWizMfa('${escHtml(p.id)}')" style="padding:12px 14px;">
+            <input type="radio" name="wiz-mfa" ${sel ? 'checked' : ''} readonly>
+            <div style="flex:1;">
+                <div class="wiz-email-card-title">${isRec ? '<span style="color:var(--tag-set-text);margin-right:4px;">&#9733;</span>' : ''}${escHtml(p.title)}</div>
+                <div class="wiz-email-card-desc">${escHtml(p.desc)}</div>
+                <div class="wiz-email-card-meta"><span style="color:${catColor};">${escHtml(p.category)}</span>${isRec ? ' &mdash; <strong style="color:var(--tag-set-text);">Recommended</strong>' : ''}</div>
+                <div class="wiz-email-card-actions">
+                    <button class="btn btn-ghost" onclick="event.stopPropagation();previewMfaPage('${escHtml(p.id)}')">Preview</button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function selectWizMfa(mfaId) {
+    wiz.mfaPage = builtinMfaPages.find(m => m.id === mfaId) || null;
+    renderWizMfaList();
+}
+
 // (Old set/custom panel functions removed — replaced by wizard login/email panels above)
 
 // ── Login Page Customizer ──────────────────────────────────────────────────────
@@ -3273,12 +3362,6 @@ function getRecommendedMfa(loginPageId) {
     return builtinMfaPages.find(m => m.id === 'mfa-generic-totp') || null;
 }
 
-function changeMfa(mfaId) {
-    if (!mfaId) { wiz.mfaPage = null; }
-    else { wiz.mfaPage = builtinMfaPages.find(m => m.id === mfaId) || null; }
-    renderSummary();
-}
-
 function renderSummary() {
     const lp  = wiz.loginPage;
     const tpl = wiz.emailTemplate;
@@ -3327,27 +3410,21 @@ function renderSummary() {
         ` <span style="font-weight:400;color:var(--text2);font-size:12px">&mdash; ${escHtml(tpl.ref || tpl.category)}</span>` +
         `<div style="margin-top:6px;">${emailActions}</div>`;
 
-    // MFA page — auto-pair or use selection
-    if (!wiz.mfaPage) wiz.mfaPage = getRecommendedMfa(lp.id);
+    // MFA page summary
     const mfa = wiz.mfaPage;
-    const mfaOptions = builtinMfaPages.map(m =>
-        `<option value="${escHtml(m.id)}" ${mfa && mfa.id === m.id ? 'selected' : ''}>${escHtml(m.title)}</option>`
-    ).join('');
-    const mfaNoneSelected = !mfa ? 'selected' : '';
-    let mfaActions = '';
-    if (mfa && mfa.file) {
-        mfaActions = `<div style="margin-top:6px;">` +
-            `<button class="btn-preview-email" onclick="previewMfaPage('${escHtml(mfa.id)}')">Preview</button>` +
-            `<button class="btn-preview-email" onclick="downloadMfaPage('${escHtml(mfa.id)}')">Download</button>` +
-            `<button class="btn-preview-email" onclick="copyMfaPage('${escHtml(mfa.id)}')">Copy</button>` +
-            `</div>`;
+    if (mfa) {
+        let mfaActions = '';
+        if (mfa.file) {
+            mfaActions = `<div style="margin-top:6px;">` +
+                `<button class="btn-preview-email" onclick="previewMfaPage('${escHtml(mfa.id)}')">Preview</button>` +
+                `<button class="btn-preview-email" onclick="downloadMfaPage('${escHtml(mfa.id)}')">Download</button>` +
+                `<button class="btn-preview-email" onclick="copyMfaPage('${escHtml(mfa.id)}')">Copy</button>` +
+                `</div>`;
+        }
+        document.getElementById('sum-mfa-page').innerHTML = `${escHtml(mfa.title)}${mfaActions}`;
+    } else {
+        document.getElementById('sum-mfa-page').innerHTML = `<span style="color:var(--text3);">Skipped</span>`;
     }
-    document.getElementById('sum-mfa-page').innerHTML =
-        `<select onchange="changeMfa(this.value)" style="padding:4px 8px;font-size:13px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);font-family:inherit;">` +
-        `<option value="" ${mfaNoneSelected}>None</option>` +
-        mfaOptions +
-        `</select>` +
-        mfaActions;
 }
 
 function saveCampaign() {
