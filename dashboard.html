@@ -124,25 +124,24 @@
         .nav-brand {
             background: none;
             border: none;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            color: var(--text);
             cursor: pointer;
             padding: 6px 0;
-            font-family: inherit;
             display: flex;
             align-items: center;
             gap: 9px;
             white-space: nowrap;
             flex-shrink: 0;
         }
-        .nav-brand:hover { color: var(--accent); }
-        .nav-brand-dot {
-            width: 8px; height: 8px; border-radius: 50%;
-            background: var(--accent);
-            flex-shrink: 0;
+        .nav-brand:hover { opacity: 0.85; }
+        .nav-brand-text {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
         }
+        html.light .nav-brand-text { color: #1b1b1b; }
 
         .nav-center {
             display: flex;
@@ -177,18 +176,7 @@
             flex-shrink: 0;
         }
 
-        .theme-toggle {
-            background: none;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            color: var(--text2);
-            font-family: inherit;
-            font-size: 12px;
-            padding: 5px 10px;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+        /* theme toggle is now inside settings dropdown — no separate button styles needed */
 
         /* Settings dropdown */
         .settings-wrap { position: relative; }
@@ -239,6 +227,63 @@
 
         /* ── Page container ── */
         .page { max-width: 1100px; margin: 0 auto; padding: 36px 40px; }
+
+        /* ── Library ── */
+        .lib-header { margin-bottom: 24px; }
+        .lib-header h2 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+        .lib-header p { font-size: 13px; color: var(--text2); }
+        .lib-tabs {
+            display: flex; gap: 0; border-bottom: 2px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .lib-tab {
+            background: none; border: none; font-family: inherit;
+            font-size: 14px; font-weight: 500; color: var(--text2);
+            padding: 10px 20px; cursor: pointer; border-bottom: 2px solid transparent;
+            margin-bottom: -2px; transition: color 0.15s, border-color 0.15s;
+        }
+        .lib-tab:hover { color: var(--text); }
+        .lib-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+        .lib-toolbar { margin-bottom: 12px; }
+        .lib-search {
+            width: 100%; max-width: 400px; padding: 8px 12px;
+            border: 1px solid var(--border); border-radius: 6px;
+            background: var(--bg-input); color: var(--text);
+            font-family: inherit; font-size: 13px; outline: none;
+            margin-bottom: 10px;
+        }
+        .lib-search:focus { border-color: var(--accent); }
+        .lib-cat-row { display: flex; flex-wrap: wrap; gap: 6px; }
+        .lib-count { font-size: 12px; color: var(--text3); margin-bottom: 12px; }
+        .lib-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        .lib-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 8px; padding: 16px; cursor: default;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .lib-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+        .lib-card-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+        .lib-card-desc { font-size: 12px; color: var(--text2); margin-bottom: 10px; line-height: 1.4; }
+        .lib-card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+        .lib-card-tag {
+            font-size: 10px; padding: 2px 8px; border-radius: 10px;
+            font-weight: 500; white-space: nowrap;
+        }
+        .lib-card-actions { display: flex; gap: 6px; }
+        .lib-card-actions button {
+            background: none; border: 1px solid var(--border); border-radius: 4px;
+            color: var(--text2); font-family: inherit; font-size: 11px;
+            padding: 4px 10px; cursor: pointer; transition: all 0.12s;
+        }
+        .lib-card-actions button:hover { border-color: var(--accent); color: var(--accent); }
+        .lib-card-actions .btn-primary-sm {
+            background: var(--accent); color: #fff; border-color: var(--accent);
+        }
+        .lib-card-actions .btn-primary-sm:hover { background: var(--accent-h); }
 
         /* ── Notice ── */
         .notice {
@@ -1099,23 +1144,24 @@
 <header>
     <!-- Brand — clicking goes home -->
     <button class="nav-brand" onclick="goHome()">
-        <span class="nav-brand-dot"></span>
-        Pretext
+        <span class="nav-brand-text">PRETEXT</span>
     </button>
 
     <!-- Center nav -->
     <nav class="nav-center">
-        <button class="nav-item" onclick="showCloner()">Clone Page</button>
         <button class="nav-item nav-item-primary" onclick="startWizard()">+ New Campaign</button>
+        <button class="nav-item" id="nav-library" onclick="showLibrary()">Library</button>
         <a class="nav-item" href="dashboard-backup.html">Metrics</a>
     </nav>
 
-    <!-- Right: theme + settings -->
+    <!-- Right: settings dropdown (theme toggle moved inside) -->
     <div class="nav-right">
-        <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">&#9788; Light Mode</button>
         <div class="settings-wrap">
             <button class="nav-item" onclick="toggleSettings(event)">Settings &#9660;</button>
             <div class="settings-dropdown" id="settings-dropdown">
+                <div class="settings-section-label">Appearance</div>
+                <button class="settings-action" id="theme-btn" onclick="toggleTheme()">&#9788; Switch to Light Mode</button>
+                <hr class="settings-divider">
                 <div class="settings-section-label">Data</div>
                 <button class="settings-action danger" onclick="clearCampaigns()">Clear all campaigns</button>
                 <button class="settings-action danger" onclick="clearTemplates()">Clear all templates</button>
@@ -1211,6 +1257,47 @@
             <button class="btn btn-danger" onclick="deleteCampaignDetail()">Delete Campaign</button>
         </div>
 
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     LIBRARY VIEW
+═══════════════════════════════════════════ -->
+<div id="view-library" class="view">
+    <div class="page">
+        <div class="lib-header">
+            <h2>Library</h2>
+            <p>Browse login pages and email templates. Preview and download without creating a campaign.</p>
+        </div>
+
+        <!-- Library tabs -->
+        <div class="lib-tabs">
+            <button class="lib-tab active" id="lib-tab-login" onclick="switchLibTab('login')">Login Pages</button>
+            <button class="lib-tab" id="lib-tab-email" onclick="switchLibTab('email')">Email Templates</button>
+        </div>
+
+        <!-- Login Pages Panel -->
+        <div id="lib-panel-login">
+            <div class="lib-toolbar">
+                <input type="text" id="lib-login-search" placeholder="Search login pages..." oninput="renderLibLoginPages()" class="lib-search">
+                <div id="lib-login-cats" class="lib-cat-row"></div>
+            </div>
+            <div class="lib-count" id="lib-login-count"></div>
+            <div class="lib-grid" id="lib-login-grid"></div>
+            <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);">
+                <button class="btn btn-ghost" onclick="showCloner()" style="font-size:13px;">&#128279; Clone a new page from URL</button>
+            </div>
+        </div>
+
+        <!-- Email Templates Panel -->
+        <div id="lib-panel-email" style="display:none;">
+            <div class="lib-toolbar">
+                <input type="text" id="lib-email-search" placeholder="Search email templates..." oninput="renderLibEmails()" class="lib-search">
+                <div id="lib-email-cats" class="lib-cat-row"></div>
+            </div>
+            <div class="lib-count" id="lib-email-count"></div>
+            <div class="lib-grid" id="lib-email-grid"></div>
+        </div>
     </div>
 </div>
 
@@ -1465,8 +1552,10 @@
             <div class="panel-sub">Select a login page and an email template or pretext scenario independently.</div>
             <div class="custom-cols">
                 <div>
-                    <div class="custom-col-heading">Login Page</div>
-                    <div class="custom-scroll" id="custom-login-list"></div>
+                    <div class="custom-col-heading">Login Page <span style="font-weight:400;font-size:11px;color:var(--text-dim);margin-left:6px;" id="login-page-count"></span></div>
+                    <input type="text" id="login-search" placeholder="Search pages..." oninput="renderCustomLoginList()" style="width:100%;padding:6px 10px;margin-bottom:8px;border:1px solid var(--border);border-radius:4px;background:var(--bg-card);color:var(--text);font-size:12px;outline:none;">
+                    <div id="login-cat-filter" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;"></div>
+                    <div class="custom-scroll" id="custom-login-list" style="max-height:420px;"></div>
                 </div>
                 <div>
                     <div class="custom-col-heading">Email Template / Pretext</div>
@@ -1563,24 +1652,6 @@
             </div>
             <div style="width:1px;height:20px;background:var(--border);margin:0 4px;"></div>
             <button class="ep-client-btn active" id="ep-markers-btn" onclick="toggleMarkers()" title="Show/hide phishing indicators">Markers</button>
-            <div style="width:1px;height:20px;background:var(--border);margin:0 4px;"></div>
-            <button class="ep-client-btn" onclick="downloadEmailHTML(epState.templateId, epState.campaignCtx)" title="Download email as HTML file">&#8615; Email HTML</button>
-        </div>
-
-        <!-- Subject length analysis -->
-        <div class="ep-subject-bar-wrap">
-            <div class="ep-subject-label">Subject Line</div>
-            <div class="ep-subject-text" id="ep-subject-text"></div>
-            <div class="ep-subject-bar-track">
-                <div class="ep-subject-bar-fill" id="ep-subject-bar"></div>
-            </div>
-            <div class="ep-subject-markers">
-                <div class="ep-subject-marker"><span id="ep-char-count">0</span><span>chars</span></div>
-                <div class="ep-subject-marker"><span>40</span><span style="color:#f59e0b">&#9650; Mobile</span></div>
-                <div class="ep-subject-marker"><span>60</span><span style="color:#f59e0b">&#9650; Gmail</span></div>
-                <div class="ep-subject-marker"><span>70</span><span style="color:#ef4444">&#9650; Outlook</span></div>
-                <div class="ep-subject-marker"><span id="ep-truncation-note"></span><span>&nbsp;</span></div>
-            </div>
         </div>
 
         <!-- Preview area -->
@@ -1657,13 +1728,83 @@
 
 // ── Static Data ────────────────────────────────────────────────────────────────
 
+const loginPageCategories = {
+    'Custom Designs':  { icon: '&#9638;', color: '#6366f1' },
+    'Social Media':    { icon: '&#128101;', color: '#e1306c' },
+    'Tech & Dev':      { icon: '&#128187;', color: '#24292f' },
+    'Email & Cloud':   { icon: '&#9993;', color: '#0078d4' },
+    'Gaming':          { icon: '&#127918;', color: '#5865f2' },
+    'Entertainment':   { icon: '&#127916;', color: '#e50914' },
+    'Finance & Shopping': { icon: '&#128176;', color: '#0070ba' },
+    'Other':           { icon: '&#127760;', color: '#666' }
+};
+
 const builtinLoginPages = [
-    { id: 'microsoft365', title: 'Microsoft 365', desc: 'Two-step sign-in capturing email, password, and optionally MFA.', file: 'index.html', mfaFile: 'mfa-page.html', logo: 'microsoft', isClone: false },
-    { id: 'lp-clean-minimal',       title: 'Clean Minimal',       desc: 'White background, centered card, thin borders, lots of whitespace.', logo: 'generic', isClone: false, isDesign: true },
-    { id: 'lp-corporate-gradient',  title: 'Corporate Gradient',  desc: 'Dark blue-to-teal gradient background, floating white card.', logo: 'generic', isClone: false, isDesign: true },
-    { id: 'lp-split-panel',         title: 'Split Panel',         desc: 'Left branded panel with right login form. Common SaaS layout.', logo: 'generic', isClone: false, isDesign: true },
-    { id: 'lp-dark-professional',   title: 'Dark Professional',   desc: 'Dark charcoal background, dark card with light text. Sleek and modern.', logo: 'generic', isClone: false, isDesign: true },
-    { id: 'lp-rounded-modern',      title: 'Rounded Modern',      desc: 'Soft rounded corners, pastel accents, pill-shaped inputs. Friendly.', logo: 'generic', isClone: false, isDesign: true }
+    // ── Our Custom M365 ──
+    { id: 'microsoft365', title: 'Microsoft 365', desc: 'Two-step sign-in capturing email, password, and optionally MFA.', file: 'index.html', mfaFile: 'mfa-page.html', logo: 'microsoft', isClone: false, category: 'Email & Cloud' },
+
+    // ── Custom Designs (generic, customizable) ──
+    { id: 'lp-clean-minimal',       title: 'Clean Minimal',       desc: 'White background, centered card, thin borders, lots of whitespace.', logo: 'generic', isClone: false, isDesign: true, category: 'Custom Designs' },
+    { id: 'lp-corporate-gradient',  title: 'Corporate Gradient',  desc: 'Dark blue-to-teal gradient background, floating white card.', logo: 'generic', isClone: false, isDesign: true, category: 'Custom Designs' },
+    { id: 'lp-split-panel',         title: 'Split Panel',         desc: 'Left branded panel with right login form. Common SaaS layout.', logo: 'generic', isClone: false, isDesign: true, category: 'Custom Designs' },
+    { id: 'lp-dark-professional',   title: 'Dark Professional',   desc: 'Dark charcoal background, dark card with light text. Sleek and modern.', logo: 'generic', isClone: false, isDesign: true, category: 'Custom Designs' },
+    { id: 'lp-rounded-modern',      title: 'Rounded Modern',      desc: 'Soft rounded corners, pastel accents, pill-shaped inputs. Friendly.', logo: 'generic', isClone: false, isDesign: true, category: 'Custom Designs' },
+
+    // ── Social Media ──
+    { id: 'zp-facebook',       title: 'Facebook',           desc: 'Classic Facebook login page.',                file: 'sites/facebook/login.html',       category: 'Social Media' },
+    { id: 'zp-fb-advanced',    title: 'Facebook Advanced',  desc: 'Multi-step Facebook verification flow.',     file: 'sites/fb_advanced/login.html',    category: 'Social Media' },
+    { id: 'zp-fb-messenger',   title: 'Facebook Messenger', desc: 'Messenger login prompt.',                    file: 'sites/fb_messenger/login.html',   category: 'Social Media' },
+    { id: 'zp-fb-security',    title: 'Facebook Security',  desc: 'Facebook security checkpoint page.',         file: 'sites/fb_security/login.html',    category: 'Social Media' },
+    { id: 'zp-instagram',      title: 'Instagram',          desc: 'Instagram login with phone screenshots.',    file: 'sites/instagram/login.html',      category: 'Social Media' },
+    { id: 'zp-ig-followers',   title: 'Instagram Followers', desc: 'Instagram followers bait page.',            file: 'sites/ig_followers/login.html',   category: 'Social Media' },
+    { id: 'zp-ig-verify',      title: 'Instagram Verify',   desc: 'Instagram account verification flow.',       file: 'sites/ig_verify/login.html',      category: 'Social Media' },
+    { id: 'zp-insta-followers', title: 'Insta Followers',   desc: 'Alternate Instagram followers page.',         file: 'sites/insta_followers/login.html', category: 'Social Media' },
+    { id: 'zp-twitter',        title: 'Twitter / X',        desc: 'Twitter login page.',                        file: 'sites/twitter/login.html',        category: 'Social Media' },
+    { id: 'zp-tiktok',         title: 'TikTok',             desc: 'TikTok login page.',                         file: 'sites/tiktok/login.html',         category: 'Social Media' },
+    { id: 'zp-snapchat',       title: 'Snapchat',           desc: 'Snapchat login page.',                       file: 'sites/snapchat/login.html',       category: 'Social Media' },
+    { id: 'zp-linkedin',       title: 'LinkedIn',           desc: 'LinkedIn sign-in page.',                     file: 'sites/linkedin/login.html',       category: 'Social Media' },
+    { id: 'zp-pinterest',      title: 'Pinterest',          desc: 'Pinterest login page.',                      file: 'sites/pinterest/login.html',      category: 'Social Media' },
+    { id: 'zp-reddit',         title: 'Reddit',             desc: 'Reddit login page.',                         file: 'sites/reddit/login.html',         category: 'Social Media' },
+    { id: 'zp-badoo',          title: 'Badoo',              desc: 'Badoo dating login page.',                   file: 'sites/badoo/login.html',          category: 'Social Media' },
+    { id: 'zp-vk',             title: 'VK',                 desc: 'VK (VKontakte) login page.',                 file: 'sites/vk/login.html',             category: 'Social Media' },
+    { id: 'zp-vk-poll',        title: 'VK Poll',            desc: 'VK poll bait with login.',                   file: 'sites/vk_poll/login.html',        category: 'Social Media' },
+    { id: 'zp-quora',          title: 'Quora',              desc: 'Quora login page.',                          file: 'sites/quora/login.html',          category: 'Social Media' },
+    { id: 'zp-twitch',         title: 'Twitch',             desc: 'Twitch login page.',                         file: 'sites/twitch/login.html',         category: 'Social Media' },
+
+    // ── Tech & Dev ──
+    { id: 'zp-google',         title: 'Google (Classic)',    desc: 'Classic Google sign-in page.',               file: 'sites/google/login.html',         category: 'Tech & Dev' },
+    { id: 'zp-google-new',     title: 'Google (New)',        desc: 'Newer Google sign-in design.',               file: 'sites/google_new/login.html',     category: 'Tech & Dev' },
+    { id: 'zp-google-poll',    title: 'Google Poll',         desc: 'Google poll bait with login.',               file: 'sites/google_poll/login.html',    category: 'Tech & Dev' },
+    { id: 'zp-github',         title: 'GitHub',              desc: 'GitHub login page.',                         file: 'sites/github/login.html',         category: 'Tech & Dev' },
+    { id: 'zp-gitlab',         title: 'GitLab',              desc: 'GitLab login page.',                         file: 'sites/gitlab/login.html',         category: 'Tech & Dev' },
+    { id: 'zp-stackoverflow',  title: 'Stack Overflow',      desc: 'Stack Overflow login page.',                 file: 'sites/stackoverflow/login.html',  category: 'Tech & Dev' },
+    { id: 'zp-wordpress',      title: 'WordPress',           desc: 'WordPress admin login.',                     file: 'sites/wordpress/login.html',      category: 'Tech & Dev' },
+    { id: 'zp-adobe',          title: 'Adobe',               desc: 'Adobe ID sign-in page.',                     file: 'sites/adobe/login.html',          category: 'Tech & Dev' },
+    { id: 'zp-deviantart',     title: 'DeviantArt',          desc: 'DeviantArt login page.',                     file: 'sites/deviantart/login.html',     category: 'Tech & Dev' },
+
+    // ── Email & Cloud ──
+    { id: 'zp-microsoft',      title: 'Microsoft (Zphisher)', desc: 'Microsoft account sign-in (Zphisher).',    file: 'sites/microsoft_zphisher/login.html', category: 'Email & Cloud' },
+    { id: 'zp-yahoo',          title: 'Yahoo',               desc: 'Yahoo login page.',                          file: 'sites/yahoo/login.html',          category: 'Email & Cloud' },
+    { id: 'zp-protonmail',     title: 'ProtonMail',          desc: 'ProtonMail login page.',                     file: 'sites/protonmail/login.html',     category: 'Email & Cloud' },
+    { id: 'zp-yandex',         title: 'Yandex',              desc: 'Yandex login page.',                         file: 'sites/yandex/login.html',         category: 'Email & Cloud' },
+    { id: 'zp-dropbox',        title: 'Dropbox',             desc: 'Dropbox login page.',                        file: 'sites/dropbox/login.html',        category: 'Email & Cloud' },
+    { id: 'zp-mediafire',      title: 'MediaFire',           desc: 'MediaFire login page.',                      file: 'sites/mediafire/login.html',      category: 'Email & Cloud' },
+
+    // ── Gaming ──
+    { id: 'zp-steam',          title: 'Steam',               desc: 'Steam login page.',                          file: 'sites/steam/login.html',          category: 'Gaming' },
+    { id: 'zp-playstation',    title: 'PlayStation',          desc: 'PlayStation Network sign-in.',               file: 'sites/playstation/login.html',    category: 'Gaming' },
+    { id: 'zp-xbox',           title: 'Xbox',                desc: 'Xbox / Microsoft gaming login.',              file: 'sites/xbox/login.html',           category: 'Gaming' },
+    { id: 'zp-roblox',         title: 'Roblox',              desc: 'Roblox login page.',                         file: 'sites/roblox/login.html',         category: 'Gaming' },
+    { id: 'zp-origin',         title: 'EA Origin',           desc: 'EA Origin login page.',                      file: 'sites/origin/login.html',         category: 'Gaming' },
+    { id: 'zp-discord',        title: 'Discord',             desc: 'Discord login page.',                        file: 'sites/discord/login.html',        category: 'Gaming' },
+
+    // ── Entertainment ──
+    { id: 'zp-netflix',        title: 'Netflix',             desc: 'Netflix login page.',                        file: 'sites/netflix/login.html',        category: 'Entertainment' },
+    { id: 'zp-spotify',        title: 'Spotify',             desc: 'Spotify login page.',                        file: 'sites/spotify/login.html',        category: 'Entertainment' },
+
+    // ── Finance & Shopping ──
+    { id: 'zp-paypal',         title: 'PayPal',              desc: 'PayPal login page.',                         file: 'sites/paypal/login.html',         category: 'Finance & Shopping' },
+    { id: 'zp-ebay',           title: 'eBay',                desc: 'eBay sign-in page.',                         file: 'sites/ebay/login.html',           category: 'Finance & Shopping' }
 ];
 
 // ── Login Page Design Generators ──────────────────────────────────────────────
@@ -1990,10 +2131,10 @@ function initTheme() {
 function applyTheme(theme) {
     if (theme === 'light') {
         document.documentElement.classList.add('light');
-        document.getElementById('theme-btn').textContent = '\u263D Dark Mode';
+        document.getElementById('theme-btn').innerHTML = '&#9789; Switch to Dark Mode';
     } else {
         document.documentElement.classList.remove('light');
-        document.getElementById('theme-btn').textContent = '\u2600 Light Mode';
+        document.getElementById('theme-btn').innerHTML = '&#9788; Switch to Light Mode';
     }
     localStorage.setItem(THEME_KEY, theme);
 }
@@ -2163,8 +2304,9 @@ function renderCampaignDetail(c) {
         `${escHtml(c.loginPage.title)}` +
         (c.loginPage.file ? ` &mdash; <span style="font-family:monospace;font-weight:400;font-size:12px">${escHtml(c.loginPage.file)}</span>` : '') +
         (c.loginOverridden ? '<span class="overridden-badge">Overridden</span>' : '') +
-        (c.loginPage.file ? ` <a href="${escHtml(c.loginPage.file)}" target="_blank">preview</a>` : '') +
-        (lpIsDesign ? ` <button class="btn-preview-email" onclick="openLoginCustomizerForCampaign('${c.id}')">Preview &amp; Download</button>` : '');
+        (lpIsDesign
+            ? ` <button class="btn-preview-email" onclick="openLoginCustomizerForCampaign('${c.id}')">Preview &amp; Download</button>`
+            : (c.loginPage.file ? ` <button class="btn-preview-email" onclick="openLoginPagePreview('${escHtml(c.loginPage.id)}')">Preview</button>` : ''));
 
     document.getElementById('detail-email').innerHTML =
         `${escHtml(c.emailTemplate.title)}` +
@@ -2335,6 +2477,193 @@ const settingDescriptions = {
 };
 
 function showCloner() { showView('cloner'); }
+
+// ── Library ────────────────────────────────────────────────────────────────────
+
+let libCatFilter = 'All';
+let libTab = 'login';
+
+function showLibrary(tab) {
+    showView('library');
+    if (tab) libTab = tab;
+    switchLibTab(libTab);
+}
+
+function switchLibTab(tab) {
+    libTab = tab;
+    document.getElementById('lib-tab-login').classList.toggle('active', tab === 'login');
+    document.getElementById('lib-tab-email').classList.toggle('active', tab === 'email');
+    document.getElementById('lib-panel-login').style.display = tab === 'login' ? '' : 'none';
+    document.getElementById('lib-panel-email').style.display = tab === 'email' ? '' : 'none';
+    if (tab === 'login') { renderLibLoginCats(); renderLibLoginPages(); }
+    if (tab === 'email') { renderLibEmailCats(); renderLibEmails(); }
+}
+
+function renderLibLoginCats() {
+    const cats = ['All', ...Object.keys(loginPageCategories)];
+    const cloned = loadTemplates();
+    if (cloned.length) cats.push('Cloned');
+    document.getElementById('lib-login-cats').innerHTML = cats.map(c => {
+        const active = libCatFilter === c;
+        const meta = loginPageCategories[c];
+        const col = meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888');
+        return `<button onclick="libCatFilter='${c}';renderLibLoginCats();renderLibLoginPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c}</button>`;
+    }).join('');
+}
+
+function renderLibLoginPages() {
+    const search = (document.getElementById('lib-login-search')?.value || '').toLowerCase();
+    const pages = allLoginPages().filter(lp => {
+        if (search && !lp.title.toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
+        if (libCatFilter === 'All') return true;
+        if (libCatFilter === 'Cloned') return lp.isClone;
+        return (lp.category || '') === libCatFilter;
+    });
+    document.getElementById('lib-login-count').textContent = pages.length + ' login page' + (pages.length !== 1 ? 's' : '');
+    document.getElementById('lib-login-grid').innerHTML = pages.map(lp => {
+        const catMeta = loginPageCategories[lp.category];
+        const catColor = catMeta ? catMeta.color : '#888';
+        const catIcon = catMeta ? catMeta.icon : '&#127760;';
+        const tagStyle = lp.isDesign ? 'background:#6366f1;color:#fff;'
+            : lp.isClone ? `background:var(--tag-cloned-bg);color:var(--tag-cloned-text);`
+            : `background:${catColor}22;color:${catColor};`;
+        const tagLabel = lp.isDesign ? 'Customizable Design' : lp.isClone ? 'Cloned' : (lp.category || 'Built-in');
+        let previewBtn = '';
+        if (lp.isDesign) {
+            previewBtn = `<button onclick="event.stopPropagation();openLoginCustomizer('${lp.id}')">Customize &amp; Preview</button>`;
+        } else if (lp.file) {
+            previewBtn = `<button onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview</button>`;
+        }
+        const downloadBtn = lp.file ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
+        const copyBtn = (lp.file || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
+        return `<div class="lib-card">
+            <div class="lib-card-title"><span style="color:${catColor}">${catIcon}</span> ${escHtml(lp.title)}</div>
+            <div class="lib-card-desc">${escHtml(lp.desc)}</div>
+            <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span></div>
+            <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}</div>
+        </div>`;
+    }).join('');
+}
+
+function downloadLibLoginPage(id) {
+    const lp = getLoginPage(id);
+    if (!lp || !lp.file) return;
+    const a = document.createElement('a');
+    a.href = lp.file;
+    a.download = (lp.title || id).replace(/[^a-zA-Z0-9]/g, '_') + '.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+function copyToClipboard(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Copied to clipboard')).catch(() => fallbackCopy(text, successMsg));
+    } else {
+        fallbackCopy(text, successMsg);
+    }
+}
+function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px;';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(successMsg || 'Copied to clipboard'); }
+    catch { showToast('Copy failed — try manually'); }
+    document.body.removeChild(ta);
+}
+
+function copyLibLoginPage(id) {
+    const lp = getLoginPage(id);
+    if (!lp) return;
+    if (lp.isDesign) {
+        const html = generateLoginPageHTML(id, defaultLoginCustomizations());
+        copyToClipboard(html, 'Login page HTML copied!');
+        return;
+    }
+    if (lp.file) {
+        fetch(lp.file).then(r => r.text()).then(html => {
+            copyToClipboard(html, 'Login page HTML copied!');
+        }).catch(() => showToast('Failed to copy — could not fetch file'));
+    }
+}
+
+function copyEmailHTML(tplId) {
+    const data = getEmailForTemplate(tplId);
+    if (!data) return;
+    const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escHtml(data.subject || '')}</title></head><body>${data.body || ''}</body></html>`;
+    copyToClipboard(html, 'Email HTML copied!');
+}
+
+function showToast(msg) {
+    let t = document.getElementById('lib-toast');
+    if (!t) {
+        t = document.createElement('div');
+        t.id = 'lib-toast';
+        t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 20px;border-radius:6px;font-size:13px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;';
+        document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2000);
+}
+
+function getAllEmailItems() {
+    // Combine written templates + pretext scenarios into one list
+    const items = emailTemplates.map(t => ({
+        ...t, type: 'template'
+    }));
+    Object.entries(pretextScenarios).forEach(([cat, scenarios]) => {
+        scenarios.forEach(s => {
+            items.push({ id: s.id, title: s.title, desc: s.desc, category: cat, type: 'pretext' });
+        });
+    });
+    return items;
+}
+
+let libEmailCatFilter = 'All';
+
+function renderLibEmailCats() {
+    const cats = ['All', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
+    document.getElementById('lib-email-cats').innerHTML = cats.map(c => {
+        const active = libEmailCatFilter === c;
+        return `<button onclick="libEmailCatFilter='${escHtml(c)}';renderLibEmailCats();renderLibEmails();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? 'var(--accent)' : 'var(--border)'};background:${active ? 'var(--accent)' : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${escHtml(c)}</button>`;
+    }).join('');
+}
+
+function renderLibEmails() {
+    const search = (document.getElementById('lib-email-search')?.value || '').toLowerCase();
+    const all = getAllEmailItems().filter(t => {
+        if (search && !t.title.toLowerCase().includes(search) && !(t.desc||'').toLowerCase().includes(search) && !(t.category||'').toLowerCase().includes(search)) return false;
+        if (libEmailCatFilter === 'All') return true;
+        return (t.category || '') === libEmailCatFilter;
+    });
+    document.getElementById('lib-email-count').textContent = all.length + ' email template' + (all.length !== 1 ? 's' : '');
+    document.getElementById('lib-email-grid').innerHTML = all.map(t => {
+        const typeTag = t.type === 'template'
+            ? `<span class="lib-card-tag" style="background:var(--success-dim);color:var(--success);">Ready to Send</span>`
+            : `<span class="lib-card-tag" style="background:var(--tag-custom-bg);color:var(--tag-custom-text);">Pretext Scenario</span>`;
+        return `<div class="lib-card">
+            <div class="lib-card-title">${escHtml(t.title)}</div>
+            <div class="lib-card-desc">${escHtml(t.desc)}</div>
+            <div class="lib-card-tags">
+                <span class="lib-card-tag" style="background:var(--accent-dim);color:var(--accent);">${escHtml(t.category)}</span>
+                ${typeTag}
+            </div>
+            <div class="lib-card-actions">
+                <button onclick="previewLibEmail('${t.id}')">Preview</button>
+                <button onclick="downloadEmailHTML('${t.id}')">Download</button>
+                <button onclick="copyEmailHTML('${t.id}')">Copy</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function previewLibEmail(templateId) {
+    openEmailPreview(templateId);
+}
 
 function onUrlInput() {
     clonerState.url = document.getElementById('clone-url').value.trim();
@@ -2643,6 +2972,7 @@ function overrideEmail(id) {
 
 // Custom panel
 function renderCustomPanel() {
+    renderLoginCatFilter();
     renderCustomLoginList();
     renderTemplateList();
     renderCustomCats();
@@ -2653,23 +2983,52 @@ function checkCustomComplete() {
     document.getElementById('btn-custom-next').disabled = !(wiz.loginPage && wiz.emailTemplate);
 }
 
+let loginCatFilter = 'All';
+
+function renderLoginCatFilter() {
+    const cats = ['All', ...Object.keys(loginPageCategories)];
+    const cloned = loadTemplates();
+    if (cloned.length) cats.push('Cloned');
+    document.getElementById('login-cat-filter').innerHTML = cats.map(c => {
+        const active = loginCatFilter === c;
+        const meta = loginPageCategories[c];
+        const col = meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888');
+        return `<button onclick="loginCatFilter='${c}';renderLoginCatFilter();renderCustomLoginList();" style="padding:2px 10px;border-radius:12px;font-size:11px;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text-dim)'};cursor:pointer;white-space:nowrap;">${c}</button>`;
+    }).join('');
+}
+
 function renderCustomLoginList() {
-    document.getElementById('custom-login-list').innerHTML = allLoginPages().map(lp => {
+    const search = (document.getElementById('login-search')?.value || '').toLowerCase();
+    const pages = allLoginPages().filter(lp => {
+        if (search && !lp.title.toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
+        if (loginCatFilter === 'All') return true;
+        if (loginCatFilter === 'Cloned') return lp.isClone;
+        return (lp.category || '') === loginCatFilter;
+    });
+    document.getElementById('login-page-count').textContent = '(' + pages.length + ')';
+    document.getElementById('custom-login-list').innerHTML = pages.map(lp => {
         const sel  = wiz.loginPage && wiz.loginPage.id === lp.id;
         const isDesign = lp.isDesign;
-        const logo = lp.isClone ? `<div class="clone-icon">&#128203;</div>` : isDesign ? `<div class="clone-icon" style="font-size:18px;">&#9638;</div>` : msLogo('sm');
+        const catMeta = loginPageCategories[lp.category];
+        const catColor = catMeta ? catMeta.color : '#888';
+        const logo = lp.isClone ? `<div class="clone-icon">&#128203;</div>` : isDesign ? `<div class="clone-icon" style="font-size:18px;">&#9638;</div>` : lp.logo === 'microsoft' ? msLogo('sm') : `<div class="clone-icon" style="font-size:14px;color:${catColor}">${catMeta ? catMeta.icon : '&#127760;'}</div>`;
         const badge = lp.isClone ? `<div class="login-row-badge"><span class="tag tag-cloned">Cloned</span></div>`
             : isDesign ? `<div class="login-row-badge"><span class="tag tag-builtin" style="background:#6366f1;color:#fff;">Design</span></div>`
+            : lp.id.startsWith('zp-') ? `<div class="login-row-badge"><span class="tag tag-builtin" style="background:${catColor};color:#fff;font-size:9px;">${escHtml(lp.category||'')}</span></div>`
             : `<div class="login-row-badge"><span class="tag tag-builtin">Built-in</span></div>`;
-        const customizeBtn = isDesign ? `<button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-top:4px;" onclick="event.stopPropagation();openLoginCustomizer('${lp.id}')">Customize &amp; Preview</button>` : '';
+        let previewBtn = '';
+        if (isDesign) {
+            previewBtn = `<button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-top:4px;" onclick="event.stopPropagation();openLoginCustomizer('${lp.id}')">Customize &amp; Preview</button>`;
+        } else if (lp.file) {
+            previewBtn = `<button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-top:4px;" onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview</button>`;
+        }
         return `<div class="login-row ${sel ? 'selected' : ''}" onclick="selectCustomLogin('${lp.id}')">
             ${logo}
             <div>
                 <div class="login-row-title">${escHtml(lp.title)}</div>
                 <div class="login-row-desc">${escHtml(lp.desc)}</div>
-                ${lp.file ? `<div class="login-row-file">${escHtml(lp.file)}</div>` : ''}
                 ${badge}
-                ${customizeBtn}
+                ${previewBtn}
             </div>
         </div>`;
     }).join('');
@@ -2833,6 +3192,28 @@ function openLoginCustomizerForCampaign(campaignId) {
     document.getElementById('lpc-use-btn').style.display = 'none';
     openLoginCustomizer(c.loginPage.id, c.loginCustomizations || defaultLoginCustomizations());
 }
+
+function openLoginPagePreview(loginPageId) {
+    const lp = getLoginPage(loginPageId);
+    if (!lp || !lp.file) return;
+    // Reuse the customizer modal but hide the sidebar and "Use This Page" button
+    lpcDesignId = null;
+    document.getElementById('lpc-title').textContent = 'Preview — ' + (lp.title || lp.file);
+    document.getElementById('lpc-use-btn').style.display = (typeof wiz !== 'undefined' && wiz.name !== undefined) ? '' : 'none';
+    document.querySelector('.lpc-sidebar').style.display = 'none';
+    const iframe = document.getElementById('lpc-iframe');
+    iframe.removeAttribute('srcdoc');
+    iframe.src = lp.file;
+    document.getElementById('login-customizer-modal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+// Override close to restore sidebar visibility
+const _origCloseLoginCustomizer = closeLoginCustomizer;
+closeLoginCustomizer = function() {
+    document.querySelector('.lpc-sidebar').style.display = '';
+    _origCloseLoginCustomizer();
+};
 
 // ── Download Email HTML ───────────────────────────────────────────────────────
 
@@ -3416,25 +3797,7 @@ function setPreviewThemeBtns(theme) {
 }
 
 function renderSubjectBar(subject) {
-    const len  = (subject || '').length;
-    const max  = 90;
-    const pct  = Math.min((len / max) * 100, 100);
-    // Color: green <40, yellow 40-60, orange 61-70, red >70
-    const color = len <= 40 ? '#22c55e' : len <= 60 ? '#f59e0b' : len <= 70 ? '#f97316' : '#ef4444';
-
-    document.getElementById('ep-subject-text').textContent = subject || '';
-    document.getElementById('ep-char-count').textContent   = len;
-    const bar = document.getElementById('ep-subject-bar');
-    bar.style.width = pct + '%';
-    bar.style.background = color;
-
-    let note = '';
-    if (len > 70) note = 'Truncated on all clients';
-    else if (len > 60) note = 'Truncated on mobile';
-    else if (len > 40) note = 'Truncated on mobile';
-    else note = 'Fits all clients';
-    document.getElementById('ep-truncation-note').textContent = note;
-    document.getElementById('ep-truncation-note').style.color = color;
+    // Subject bar UI removed for now — function kept as no-op for compatibility
 }
 
 function renderEmailPreview() {
@@ -3854,9 +4217,14 @@ function renderOutlookInbox(phishData, dark) {
     </div>`;
 }
 
-// Close on Escape key
+// Close modals on Escape key
 document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeEmailPreview();
+    if (e.key === 'Escape') {
+        closeEmailPreview();
+        if (document.getElementById('login-customizer-modal').style.display === 'flex') {
+            closeLoginCustomizer();
+        }
+    }
 });
 
 // ── Boot ───────────────────────────────────────────────────────────────────────
