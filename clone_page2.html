@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Cloner</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        #clonedImage {
+            max-width: 80%;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="input-group">
+        <input type="url" placeholder="Enter URL here..." id="imageURL">
+    </div>
+    <button onclick="cloneImages()" id="cloneButton">Clone it!</button>
+    <div id="clonedImage"></div>
+
+    <script>
+        async function cloneImages() {
+            try {
+                const url = await prompt('Enter the website URL:');
+                fetch(url)
+                    .then(response => response.text())
+                    .then(html => {
+                        const images = html.match(/<img.*?src="(.*?)".*?>/g);
+                        let imageHTML = '';
+                        
+                        if (images) {
+                            images.forEach(imgTag => {
+                                const src = imgTag.match(/"([^"]*)"/)[1];
+                                const imageUrl = src.replace(/url\((['"])|(['"]) ?/, '').replace(/(['"]) ?\)/, '');
+                                
+                                fetch(imageUrl)
+                                    .then(response => response.arrayBuffer())
+                                    .then(buffer => {
+                                        const base64Image = 'data:image/' + imageUrl.split('.').pop() + ';base64,' + btoa(String.fromCharCode.apply(...new Uint8Array(buffer)));
+                                        imageHTML += `<img src="${base64Image}" style="max-width: 100%; height:auto;">`;
+                                    });
+                            });
+                        }
+                        
+                        document.getElementById('clonedImage').innerHTML = imageHTML;
+                    });
+            } catch (error) {
+                throw new Error('Error cloning images: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>
