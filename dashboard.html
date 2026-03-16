@@ -732,6 +732,10 @@
         }
         .btn-preview-email:hover { border-color: var(--accent); color: var(--accent); }
 
+        .btn-star { background: none; border: none; cursor: pointer; font-size: 16px; padding: 2px 4px; opacity: 0.35; transition: opacity .15s, transform .15s; line-height: 1; }
+        .btn-star:hover { opacity: 0.7; transform: scale(1.15); }
+        .btn-star.active { opacity: 1; color: #f5a623; }
+
         /* ── Email Preview Modal ── */
         .ep-overlay {
             position: fixed; inset: 0; background: var(--bg-card);
@@ -1169,14 +1173,13 @@
     <!-- Right: settings dropdown (theme toggle moved inside) -->
     <div class="nav-right">
         <div class="settings-wrap">
-            <button class="nav-item" onclick="toggleSettings(event)">Settings &#9660;</button>
+            <button class="nav-item" onclick="toggleSettings(event)">Settings</button>
             <div class="settings-dropdown" id="settings-dropdown">
                 <div class="settings-section-label">Appearance</div>
                 <button class="settings-action" id="theme-btn" onclick="toggleTheme()">&#9788; Switch to Light Mode</button>
                 <hr class="settings-divider">
                 <div class="settings-section-label">Data</div>
                 <button class="settings-action danger" onclick="clearCampaigns()">Clear all campaigns</button>
-                <button class="settings-action danger" onclick="clearTemplates()">Clear all templates</button>
                 <hr class="settings-divider">
                 <div class="settings-note">Pretext v1.0 &mdash; Authorized Use Only</div>
             </div>
@@ -1577,6 +1580,7 @@
                     <div class="sum-row"><span class="sum-label">Name</span><span class="sum-value" id="sum-name"></span></div>
                     <div class="sum-row" id="sum-client-row"><span class="sum-label">Client</span><span class="sum-value" id="sum-client"></span></div>
                     <div class="sum-row" id="sum-target-row"><span class="sum-label">Target</span><span class="sum-value" id="sum-target"></span></div>
+                    <div class="sum-row"><span class="sum-label">Created</span><span class="sum-value" id="sum-date"></span></div>
                 </div>
 
                 <div class="summary-section">
@@ -2078,14 +2082,28 @@ const pretextScenarios = {
 
 // ── Storage ────────────────────────────────────────────────────────────────────
 
-const CAMPAIGNS_KEY = 'pretext_campaigns';
-const TEMPLATES_KEY = 'pretext_templates';
-const THEME_KEY     = 'pretext_theme';
+const CAMPAIGNS_KEY  = 'pretext_campaigns';
+const TEMPLATES_KEY  = 'pretext_templates';
+const THEME_KEY      = 'pretext_theme';
+const FAVORITES_KEY  = 'pretext_favorites';
 
 function loadCampaigns()  { try { return JSON.parse(localStorage.getItem(CAMPAIGNS_KEY) || '[]'); } catch { return []; } }
 function saveCampaigns(c) { localStorage.setItem(CAMPAIGNS_KEY, JSON.stringify(c)); }
 function loadTemplates()  { try { return JSON.parse(localStorage.getItem(TEMPLATES_KEY) || '[]'); } catch { return []; } }
 function saveTemplates(t) { localStorage.setItem(TEMPLATES_KEY, JSON.stringify(t)); }
+
+// ── Favorites ─────────────────────────────────────────────────────────────────
+function loadFavorites()  { try { return JSON.parse(localStorage.getItem(FAVORITES_KEY) || '{}'); } catch { return {}; } }
+function saveFavorites(f) { localStorage.setItem(FAVORITES_KEY, JSON.stringify(f)); }
+function isFav(type, id)  { const f = loadFavorites(); return !!(f[type] && f[type].includes(id)); }
+function toggleFav(type, id) {
+    const f = loadFavorites();
+    if (!f[type]) f[type] = [];
+    const idx = f[type].indexOf(id);
+    if (idx === -1) f[type].push(id);
+    else f[type].splice(idx, 1);
+    saveFavorites(f);
+}
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -2513,14 +2531,14 @@ function switchLibTab(tab) {
 }
 
 function renderLibLoginCats() {
-    const cats = ['All', ...Object.keys(loginPageCategories)];
+    const cats = ['All', 'Starred', ...Object.keys(loginPageCategories)];
     const cloned = loadTemplates();
     if (cloned.length) cats.push('Cloned');
     document.getElementById('lib-login-cats').innerHTML = cats.map(c => {
         const active = libCatFilter === c;
         const meta = loginPageCategories[c];
-        const col = meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888');
-        return `<button onclick="libCatFilter='${c}';renderLibLoginCats();renderLibLoginPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
+        return `<button onclick="libCatFilter='${c}';renderLibLoginCats();renderLibLoginPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : c}</button>`;
     }).join('');
 }
 
@@ -2529,6 +2547,7 @@ function renderLibLoginPages() {
     const pages = allLoginPages().filter(lp => {
         if (search && !lp.title.toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
         if (libCatFilter === 'All') return true;
+        if (libCatFilter === 'Starred') return isFav('login', lp.id);
         if (libCatFilter === 'Cloned') return lp.isClone;
         return (lp.category || '') === libCatFilter;
     });
@@ -2541,6 +2560,7 @@ function renderLibLoginPages() {
             : lp.isClone ? `background:var(--tag-cloned-bg);color:var(--tag-cloned-text);`
             : `background:${catColor}22;color:${catColor};`;
         const tagLabel = lp.isDesign ? 'Customizable Design' : lp.isClone ? 'Cloned' : (lp.category || 'Built-in');
+        const starred = isFav('login', lp.id);
         let previewBtn = '';
         if (lp.isDesign) {
             previewBtn = `<button onclick="event.stopPropagation();openLoginCustomizer('${lp.id}')">Customize &amp; Preview</button>`;
@@ -2550,7 +2570,10 @@ function renderLibLoginPages() {
         const downloadBtn = lp.file ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
         const copyBtn = (lp.file || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
         return `<div class="lib-card">
-            <div class="lib-card-title"><span style="color:${catColor}">${catIcon}</span> ${escHtml(lp.title)}</div>
+            <div class="lib-card-title" style="display:flex;align-items:center;gap:6px;">
+                <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('login','${escHtml(lp.id)}');renderLibLoginPages();" title="Star">&#9733;</button>
+                <span><span style="color:${catColor}">${catIcon}</span> ${escHtml(lp.title)}</span>
+            </div>
             <div class="lib-card-desc">${escHtml(lp.desc)}</div>
             <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span></div>
             <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}</div>
@@ -2639,10 +2662,11 @@ function getAllEmailItems() {
 let libEmailCatFilter = 'All';
 
 function renderLibEmailCats() {
-    const cats = ['All', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
+    const cats = ['All', 'Starred', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
     document.getElementById('lib-email-cats').innerHTML = cats.map(c => {
         const active = libEmailCatFilter === c;
-        return `<button onclick="libEmailCatFilter='${escHtml(c)}';renderLibEmailCats();renderLibEmails();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? 'var(--accent)' : 'var(--border)'};background:${active ? 'var(--accent)' : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${escHtml(c)}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : 'var(--accent)';
+        return `<button onclick="libEmailCatFilter='${escHtml(c)}';renderLibEmailCats();renderLibEmails();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : escHtml(c)}</button>`;
     }).join('');
 }
 
@@ -2651,15 +2675,20 @@ function renderLibEmails() {
     const all = getAllEmailItems().filter(t => {
         if (search && !t.title.toLowerCase().includes(search) && !(t.desc||'').toLowerCase().includes(search) && !(t.category||'').toLowerCase().includes(search)) return false;
         if (libEmailCatFilter === 'All') return true;
+        if (libEmailCatFilter === 'Starred') return isFav('email', t.id);
         return (t.category || '') === libEmailCatFilter;
     });
     document.getElementById('lib-email-count').textContent = all.length + ' email template' + (all.length !== 1 ? 's' : '');
     document.getElementById('lib-email-grid').innerHTML = all.map(t => {
+        const starred = isFav('email', t.id);
         const typeTag = t.type === 'template'
             ? `<span class="lib-card-tag" style="background:var(--success-dim);color:var(--success);">Ready to Send</span>`
             : `<span class="lib-card-tag" style="background:var(--tag-custom-bg);color:var(--tag-custom-text);">Pretext Scenario</span>`;
         return `<div class="lib-card">
-            <div class="lib-card-title">${escHtml(t.title)}</div>
+            <div class="lib-card-title" style="display:flex;align-items:center;gap:6px;">
+                <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('email','${escHtml(t.id)}');renderLibEmails();" title="Star">&#9733;</button>
+                <span>${escHtml(t.title)}</span>
+            </div>
             <div class="lib-card-desc">${escHtml(t.desc)}</div>
             <div class="lib-card-tags">
                 <span class="lib-card-tag" style="background:var(--accent-dim);color:var(--accent);">${escHtml(t.category)}</span>
@@ -2683,12 +2712,12 @@ function previewLibEmail(templateId) {
 let libMfaCatFilter = 'All';
 
 function renderLibMfaCats() {
-    const cats = ['All', ...Object.keys(mfaPageCategories)];
+    const cats = ['All', 'Starred', ...Object.keys(mfaPageCategories)];
     document.getElementById('lib-mfa-cats').innerHTML = cats.map(c => {
         const active = libMfaCatFilter === c;
         const meta = mfaPageCategories[c];
-        const col = meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888');
-        return `<button onclick="libMfaCatFilter='${c}';renderLibMfaCats();renderLibMfaPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
+        return `<button onclick="libMfaCatFilter='${c}';renderLibMfaCats();renderLibMfaPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : c}</button>`;
     }).join('');
 }
 
@@ -2697,14 +2726,19 @@ function renderLibMfaPages() {
     const all = builtinMfaPages.filter(p => {
         if (search && !p.title.toLowerCase().includes(search) && !(p.desc||'').toLowerCase().includes(search)) return false;
         if (libMfaCatFilter === 'All') return true;
+        if (libMfaCatFilter === 'Starred') return isFav('mfa', p.id);
         return p.category === libMfaCatFilter;
     });
     document.getElementById('lib-mfa-count').textContent = all.length + ' MFA page' + (all.length !== 1 ? 's' : '');
     document.getElementById('lib-mfa-grid').innerHTML = all.map(p => {
+        const starred = isFav('mfa', p.id);
         const catMeta = mfaPageCategories[p.category];
         const catColor = catMeta ? catMeta.color : '#888';
         return `<div class="lib-card">
-            <div class="lib-card-title">${escHtml(p.title)}</div>
+            <div class="lib-card-title" style="display:flex;align-items:center;gap:6px;">
+                <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('mfa','${escHtml(p.id)}');renderLibMfaPages();" title="Star">&#9733;</button>
+                <span>${escHtml(p.title)}</span>
+            </div>
             <div class="lib-card-desc">${escHtml(p.desc)}</div>
             <div class="lib-card-tags">
                 <span class="lib-card-tag" style="background:${catColor}22;color:${catColor};">${escHtml(p.category)}</span>
@@ -3008,14 +3042,14 @@ function renderWizLoginPanel() {
 }
 
 function renderWizLoginCats() {
-    const cats = ['All', ...Object.keys(loginPageCategories)];
+    const cats = ['All', 'Starred', ...Object.keys(loginPageCategories)];
     const cloned = loadTemplates();
     if (cloned.length) cats.push('Cloned');
     document.getElementById('wiz-login-cats').innerHTML = cats.map(c => {
         const active = wizLoginCatFilter === c;
         const meta = loginPageCategories[c];
-        const col = meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888');
-        return `<button onclick="wizLoginCatFilter='${c}';renderWizLoginCats();renderWizLoginList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
+        return `<button onclick="wizLoginCatFilter='${c}';renderWizLoginCats();renderWizLoginList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : c}</button>`;
     }).join('');
 }
 
@@ -3024,6 +3058,7 @@ function renderWizLoginList() {
     const pages = allLoginPages().filter(lp => {
         if (search && !lp.title.toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
         if (wizLoginCatFilter === 'All') return true;
+        if (wizLoginCatFilter === 'Starred') return isFav('login', lp.id);
         if (wizLoginCatFilter === 'Cloned') return lp.isClone;
         return (lp.category || '') === wizLoginCatFilter;
     });
@@ -3047,7 +3082,9 @@ function renderWizLoginList() {
         } else if (lp.file) {
             previewBtn = `<button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-left:6px;" onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview</button>`;
         }
+        const starred = isFav('login', lp.id);
         return `<div class="login-row ${sel ? 'selected' : ''}" onclick="selectWizLogin('${lp.id}')">
+            <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('login','${escHtml(lp.id)}');renderWizLoginList();" title="Star" style="margin-right:4px;">&#9733;</button>
             ${logo}
             <div style="flex:1;">
                 <div class="login-row-title">${escHtml(lp.title)} ${badge} ${previewBtn}</div>
@@ -3085,10 +3122,11 @@ function renderWizEmailPanel() {
 }
 
 function renderWizEmailCats() {
-    const cats = ['All', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
+    const cats = ['All', 'Starred', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
     document.getElementById('wiz-email-cats').innerHTML = cats.map(c => {
         const active = wizEmailCatFilter === c;
-        return `<button onclick="wizEmailCatFilter='${escHtml(c)}';renderWizEmailCats();renderWizEmailList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? 'var(--accent)' : 'var(--border)'};background:${active ? 'var(--accent)' : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${escHtml(c)}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : 'var(--accent)';
+        return `<button onclick="wizEmailCatFilter='${escHtml(c)}';renderWizEmailCats();renderWizEmailList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : escHtml(c)}</button>`;
     }).join('');
 }
 
@@ -3097,6 +3135,7 @@ function renderWizEmailList() {
     const all = getAllEmailItems().filter(t => {
         if (search && !t.title.toLowerCase().includes(search) && !(t.desc||'').toLowerCase().includes(search) && !(t.category||'').toLowerCase().includes(search)) return false;
         if (wizEmailCatFilter === 'All') return true;
+        if (wizEmailCatFilter === 'Starred') return isFav('email', t.id);
         return (t.category || '') === wizEmailCatFilter;
     });
     // Check which emails are recommended for current login page
@@ -3112,7 +3151,9 @@ function renderWizEmailList() {
         const sel = wiz.emailTemplate && wiz.emailTemplate.id === t.id;
         const isRec = recIds.includes(t.id);
         const typeLabel = t.type === 'template' ? 'Written Template' : 'Pretext Scenario';
+        const eStarred = isFav('email', t.id);
         return `<div class="wiz-email-card ${sel ? 'selected' : ''}" onclick="selectWizEmail('${escHtml(t.id)}','${escHtml(t.type)}','${escHtml(t.category || '')}')">
+            <button class="btn-star ${eStarred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('email','${escHtml(t.id)}');renderWizEmailList();" title="Star" style="margin-right:4px;">&#9733;</button>
             <input type="radio" name="wiz-email" ${sel ? 'checked' : ''} readonly>
             <div style="flex:1;">
                 <div class="wiz-email-card-title">${isRec ? '<span style="color:var(--tag-set-text);margin-right:4px;">&#9733;</span>' : ''}${escHtml(t.title)}</div>
@@ -3151,12 +3192,12 @@ function renderWizMfaPanel() {
         wiz.mfaPage = getRecommendedMfa(wiz.loginPage.id);
     }
     // Render category pills
-    const cats = ['All', ...Object.keys(mfaPageCategories)];
+    const cats = ['All', 'Starred', ...Object.keys(mfaPageCategories)];
     document.getElementById('wiz-mfa-cats').innerHTML = cats.map(c => {
         const active = wizMfaCatFilter === c;
         const meta = mfaPageCategories[c];
-        const col = meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888');
-        return `<button onclick="wizMfaCatFilter='${c}';renderWizMfaList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
+        return `<button onclick="wizMfaCatFilter='${c}';renderWizMfaPanel();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : c}</button>`;
     }).join('');
     renderWizMfaList();
 }
@@ -3166,6 +3207,7 @@ function renderWizMfaList() {
     const all = builtinMfaPages.filter(p => {
         if (search && !p.title.toLowerCase().includes(search) && !(p.desc||'').toLowerCase().includes(search)) return false;
         if (wizMfaCatFilter === 'All') return true;
+        if (wizMfaCatFilter === 'Starred') return isFav('mfa', p.id);
         return p.category === wizMfaCatFilter;
     });
     // Check recommended
@@ -3182,7 +3224,9 @@ function renderWizMfaList() {
         const isRec = p.id === recId;
         const catMeta = mfaPageCategories[p.category];
         const catColor = catMeta ? catMeta.color : '#888';
+        const mStarred = isFav('mfa', p.id);
         return `<div class="wiz-email-card ${sel ? 'selected' : ''}" onclick="selectWizMfa('${escHtml(p.id)}')" style="padding:12px 14px;">
+            <button class="btn-star ${mStarred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('mfa','${escHtml(p.id)}');renderWizMfaList();" title="Star" style="margin-right:4px;">&#9733;</button>
             <input type="radio" name="wiz-mfa" ${sel ? 'checked' : ''} readonly>
             <div style="flex:1;">
                 <div class="wiz-email-card-title">${isRec ? '<span style="color:var(--tag-set-text);margin-right:4px;">&#9733;</span>' : ''}${escHtml(p.title)}</div>
@@ -3383,6 +3427,8 @@ function renderSummary() {
     } else {
         targetRow.style.display = 'none';
     }
+
+    document.getElementById('sum-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
     // Login page row with Preview / Download / Copy
     let lpActions = '';
