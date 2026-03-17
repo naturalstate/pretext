@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, Menu } = require('electron');
 const path = require('path');
 const { startServer } = require('./server');
 
@@ -9,6 +9,8 @@ let server = null;
 const appRoot = path.join(__dirname, '..');
 
 async function createWindow() {
+    // Remove native menu bar entirely
+    Menu.setApplicationMenu(null);
     // Start Express server with data stored in Electron's userData directory
     const dataDir = path.join(app.getPath('userData'), 'data');
     server = await startServer(appRoot, dataDir);

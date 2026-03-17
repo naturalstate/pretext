@@ -32,15 +32,15 @@
     ],
     "win": {
       "target": ["nsis"],
-      "icon": "pretext_logo.png"
+      "icon": "pretext_electron_logo.png"
     },
     "mac": {
       "target": ["dmg"],
-      "icon": "pretext_logo.png"
+      "icon": "pretext_electron_logo.png"
     },
     "linux": {
       "target": ["AppImage"],
-      "icon": "pretext_logo.png"
+      "icon": "pretext_electron_logo.png"
     },
     "nsis": {
       "oneClick": true,
