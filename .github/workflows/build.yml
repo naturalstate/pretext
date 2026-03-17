@@ -1,0 +1,87 @@
+name: Build Electron Releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            build_cmd: npm run build:win
+          - os: macos-latest
+            build_cmd: npm run build:mac
+          - os: ubuntu-latest
+            build_cmd: npm run build:linux
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build
+        run: ${{ matrix.build_cmd }}
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+          if-no-files-found: ignore
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Pretext ${{ github.ref_name }}
+          body: |
+            ## Pretext ${{ github.ref_name }}
+
+            Social Engineering Simulation Toolkit — desktop app release.
+
+            ### Downloads
+
+            | Platform | File |
+            |----------|------|
+            | Windows  | `Pretext Setup *.exe` — run the installer |
+            | macOS    | `Pretext-*.dmg` — open and drag to Applications |
+            | Linux    | `Pretext-*.AppImage` — make executable and run (`chmod +x`) |
+
+            ### Other installation options
+
+            - **PHP**: clone the repo and run `php -S localhost:8080`
+            - **Docker**: `docker compose up`
+
+            See the [README](https://github.com/naturalstate/pretext#readme) for full setup instructions.
+          files: artifacts/*
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
