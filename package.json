@@ -36,7 +36,9 @@
     },
     "mac": {
       "target": ["dmg"],
-      "icon": "pretext_electron_logo.png"
+      "icon": "pretext_electron_logo.png",
+      "identity": null,
+      "gatekeeperAssess": false
     },
     "linux": {
       "target": ["AppImage"],
