@@ -1165,9 +1165,9 @@
 
     <!-- Center nav -->
     <nav class="nav-center">
-        <button class="nav-item nav-item-primary" onclick="startWizard()">+ New Campaign</button>
+        <button class="nav-item nav-item-primary" id="nav-new" onclick="startWizard()">+ New Campaign</button>
         <button class="nav-item" id="nav-library" onclick="showLibrary()">Library</button>
-        <a class="nav-item" href="dashboard-backup.html">Metrics</a>
+        <button class="nav-item" id="nav-metrics" onclick="showToast('Metrics coming soon')">Metrics</button>
     </nav>
 
     <!-- Right: settings dropdown (theme toggle moved inside) -->
@@ -2190,6 +2190,18 @@ function clearTemplates() {
 
 // ── View management ────────────────────────────────────────────────────────────
 
+function setNavActive(activeId) {
+    ['nav-new', 'nav-library', 'nav-metrics'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('nav-item-primary');
+    });
+    if (activeId) {
+        var el = document.getElementById(activeId);
+        if (el) el.classList.add('nav-item-primary');
+    }
+}
+
 function showView(id) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + id).classList.add('active');
@@ -2198,6 +2210,7 @@ function showView(id) {
 
 function goHome() {
     showView('home');
+    setNavActive('nav-new');
     renderCampaigns();
     renderTemplates();
     try { history.pushState({ view: 'home' }, '', ''); } catch(e) {}
@@ -2513,6 +2526,7 @@ let libTab = 'login';
 
 function showLibrary(tab) {
     showView('library');
+    setNavActive('nav-library');
     if (tab) libTab = tab;
     switchLibTab(libTab);
 }
