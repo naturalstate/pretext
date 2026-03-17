@@ -1,324 +1,133 @@
-# Pretext — Social Engineering Framework
+# Pretext — Social Engineering Simulation Toolkit
 
-**⚠️ FOR AUTHORIZED PENETRATION TESTING ONLY**
+**FOR AUTHORIZED PENETRATION TESTING ONLY**
 
-A phishing simulation toolkit for use in authorized penetration tests and security awareness training engagements. Includes fake login pages, credential capture, MFA simulation, and a campaign dashboard.
+A phishing simulation toolkit for generating login pages, MFA pages, and email templates for use in authorized penetration tests and security awareness training. Designed to work alongside tools like GoPhish, Evilginx, and similar platforms.
+
+---
+
+## Features
+
+### Campaign Builder (5-Step Wizard)
+- **Step 1: Client Info** — Campaign name, client company, target details
+- **Step 2: Login Page** — Choose from 50+ login page templates with search, category filters, and preview
+- **Step 3: Email Template** — Choose from 28 email templates (6 written + 22 pretext scenarios) with preview
+- **Step 4: MFA Page** — Optional MFA page selection with auto-pairing recommendations, or skip
+- **Step 5: Summary** — Review all selections with preview, download, and copy-to-clipboard for each component
+
+### Login Page Library (50+ Templates)
+- **Microsoft 365** — Full two-step sign-in with MFA support
+- **5 Custom Designs** — Clean Minimal, Corporate Blue, Dark Professional, Gradient Modern, Enterprise Suite — all customizable with company name, logo, support email, and footer
+- **44 Zphisher Templates** — Facebook, Google, Instagram, LinkedIn, Twitter, Discord, Steam, Netflix, PayPal, GitHub, and many more
+- **Cloned Pages** — Clone any login page from a URL via the built-in cloner
+
+Categories: Social Media, Tech & Dev, Email & Cloud, Gaming, Entertainment, Finance & Shopping, Custom Designs
+
+### MFA Page Library (7 Templates)
+- **Microsoft Authenticator** — Number matching with SMS/call/TOTP fallback
+- **Duo Security** — Push notification, call, or passcode entry
+- **Okta Verify** — Push, TOTP, SMS, and email verification
+- **Google 2-Step** — Phone prompt with SMS/TOTP fallback
+- **Salesforce MFA** — Salesforce Authenticator, TOTP, or SMS
+- **AWS MFA** — TOTP code entry for console access
+- **Generic TOTP** — Clean, brandable design with company name pre-filled
+
+Auto-pairing: Microsoft login pages recommend Microsoft Authenticator, Google pages recommend Google 2-Step, etc.
+
+### Email Template Library (28 Templates)
+- **6 Written Templates** — Password Expiration, Shared Document, IT Security Notice, HR Benefits, Account Security Alert, Calendar Invite — full HTML with styled body, CTA buttons
+- **22 Pretext Scenarios** — CEO Urgent Request, Package Delivery, Bonus Notification, Mandatory Training, Employee Survey, and more across 6 categories
+
+Categories: Authority-Based, Time-Sensitive/Urgency, Financial/Compensation, Professional Development, Company-Specific Events, Social/Community
+
+### Library Page
+- Browse all login pages, email templates, and MFA pages without creating a campaign
+- Search, category filters, and preview/download/copy for every item
+- **Favorites** — Star any item to bookmark it; starred items appear in both Library and campaign wizard
+
+### Campaign Management
+- Create, edit, clone, and delete campaigns
+- Full re-editing reopens wizard at step 1
+- Campaign detail view with preview/download/copy for all components
+- All data stored in browser localStorage
+
+### Email Preview
+- Gmail and Outlook chrome simulation
+- Light and dark mode preview
+- Desktop and mobile viewport
+
+### Additional Features
+- Dark/light theme toggle
+- Standardized credential capture via `capture.php`
+- Browser back button support in wizard
+- ESC key closes all modals and previews
+- Copy-to-clipboard with fallback for sandboxed contexts
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/naturalstate/pretext.git
+cd pretext
+php -S localhost:8080
+# Open: http://localhost:8080/dashboard.html
+```
 
 ---
 
 ## Requirements
 
 **Legal:**
-- Signed Statement of Work (SOW) or engagement letter
 - Written authorization from client
 - Defined scope and target list
 - Rules of engagement documented
-- Incident response plan in place
 
 **Technical:**
-- Web server with PHP 7.0+ support
-- HTTPS/SSL certificate
-- Domain name
+- Web server with PHP 7.0+ (for credential capture)
+- HTTPS/SSL certificate (for production deployment)
 
 ---
 
-## Quick Deployment
+## Project Structure
 
-### Option 1: Local Testing
-
-```bash
-cd /path/to/pretext
-php -S localhost:8080
-# Dashboard at: http://localhost:8080/dashboard.html
 ```
-
-### Option 2: Apache/Nginx
-
-**Apache:**
-
-```bash
-sudo cp -r pretext/ /var/www/html/login
-sudo chown -R www-data:www-data /var/www/html/login
-sudo chmod 700 /var/www/html/login/logs
-sudo chmod 600 /var/www/html/login/logs/*.txt
-```
-
-**Nginx:**
-
-```nginx
-server {
-    listen 443 ssl;
-    server_name login.yourcompany.com;
-
-    ssl_certificate /path/to/cert.pem;
-    ssl_certificate_key /path/to/key.pem;
-
-    root /var/www/pretext;
-    index index.html;
-
-    location / {
-        try_files $uri $uri/ =404;
-    }
-
-    location ~ \.php$ {
-        fastcgi_pass unix:/var/run/php/php-fpm.sock;
-        fastcgi_index index.php;
-        include fastcgi_params;
-    }
-
-    location /logs/ {
-        deny all;
-        return 404;
-    }
-}
-```
-
-### Option 3: Cloud (DigitalOcean, AWS, etc.)
-
-```bash
-ssh user@your-server
-sudo apt update
-sudo apt install apache2 php php-fpm certbot
-sudo certbot --apache -d login.yourcompany.com
+pretext/
+  dashboard.html        — Main application (single-page app)
+  capture.php           — Standardized credential capture endpoint
+  index.html            — Microsoft 365 login page
+  mfa-page.html         — Legacy Microsoft MFA page
+  mfa-pages/            — MFA page templates (7 pages)
+  sites/                — Zphisher login page templates (44 sites)
+  email-templates.md    — Email template reference
+  cloner.php            — Login page cloner backend
 ```
 
 ---
 
-## Configuration
+## How It Works
 
-### Customize Domain/Branding
+Pretext generates login pages, MFA pages, and email templates. It does **not** send emails or manage delivery. Use the generated assets with:
 
-Edit `index.html`:
+- **GoPhish** — Import login pages and email templates
+- **Evilginx** — Use login pages as phishlets
+- **King Phisher** — Import templates
+- **Custom setups** — Download HTML and deploy on your own infrastructure
 
-```html
-<title>Sign in to your Company account</title>
+### Credential Capture
 
-<!-- Redirect after capture -->
-window.location.href = 'https://login.microsoftonline.com/';
-```
-
-### Secure Logs Directory
-
-```bash
-mkdir logs
-chmod 700 logs
-
-# Or change path in capture.php:
-$LOG_FILE = '/var/secure/logs/credentials.txt';
-```
-
----
-
-## Monitoring & Metrics
-
-Navigate to `https://yourserver.com/dashboard.html`
-
-Dashboard shows:
-- Total submissions
-- Unique users
-- Unique IP addresses
-- Success rate
-- Real-time credential table
-
-**Protect the dashboard:**
-
-```apache
-<Files "dashboard.html">
-    AuthType Basic
-    AuthName "Restricted Access"
-    AuthUserFile /path/to/.htpasswd
-    Require valid-user
-</Files>
-```
-
-```bash
-htpasswd -c /var/www/.htpasswd admin
-```
-
-**View raw logs:**
-
-```bash
-tail -f logs/credentials.txt
-cat logs/metrics.json | python3 -m json.tool
-```
-
----
-
-## Campaign Tips
-
-**High-value targets:**
-- IT administrators (elevated privileges)
-- Finance/HR (sensitive data access)
-- Executives (wire transfer authority)
-- New employees (lower security awareness)
-
-**Timing:**
-- Monday morning
-- Friday afternoon
-- During known company events
-- Post-holiday backlog periods
-
-**Red flags to avoid:**
-- Spelling/grammar errors
-- Overly aggressive threats
-- Suspicious domains
-- Generic greetings ("Dear User")
-
----
-
-## Post-Campaign
-
-### Analyze Results
-
-```bash
-cat logs/metrics.json
-# Use dashboard Export button for CSV
-```
-
-Key metrics:
-- Click-through rate (clicked / sent)
-- Submission rate (submitted / clicked)
-- Time to first submission
-- Repeat offenders
-- Department breakdown
-
-### Security Awareness Training
-
-Send an educational follow-up to those who clicked. Schedule training sessions and demonstrate how the attack worked.
-
-### Cleanup
-
-```bash
-rm -rf logs/*.txt
-rm -rf logs/*.json
-sudo rm -rf /var/www/html/login
-```
-
----
-
-## Security Considerations
-
-### Protect Captured Data
-
-```bash
-gpg --encrypt --recipient client@company.com logs/credentials.txt
-scp -i key.pem logs/credentials.txt.gpg user@secure-server:/encrypted/
-shred -vfz -n 10 logs/credentials.txt
-```
-
-### Log Rotation
-
-```bash
-# crontab entry
-0 0 * * * cd /var/www/pretext && gzip logs/credentials.txt && mv logs/credentials.txt.gz logs/backup-$(date +\%Y\%m\%d).txt.gz
-```
-
-### Access Control
-
-```apache
-AuthType Basic
-AuthName "Authorized Personnel Only"
-AuthUserFile /var/www/.htpasswd
-Require valid-user
-
-<FilesMatch "index.html">
-    Satisfy Any
-    Allow from all
-</FilesMatch>
-```
-
----
-
-## Reporting
-
-**Executive Summary:**
-- X% of employees clicked the phishing link
-- X% submitted credentials
-- Average time to first submission: X minutes
-- Comparison to industry benchmarks
-
-**Technical Details:**
-- Email template used
-- Landing page screenshot
-- Sanitized credential examples
-- Submission timeline
-
-**Recommendations:**
-1. Implement email filtering and anti-phishing tools
-2. Require MFA for all accounts
-3. Regular security awareness training
-4. Quarterly phishing simulations
-5. Technical controls (SPF, DMARC, DKIM)
-
-**Sample metrics table:**
-
-| Metric | Count | Percentage |
-|--------|-------|------------|
-| Emails Sent | 500 | 100% |
-| Links Clicked | 147 | 29.4% |
-| Credentials Submitted | 89 | 17.8% |
-| Unique Users | 73 | 14.6% |
-| Repeat Submissions | 16 | 3.2% |
-
----
-
-## Troubleshooting
-
-**Credentials not capturing:**
-
-```bash
-tail -f /var/log/apache2/error.log
-ls -la logs/
-curl -X POST http://localhost/capture.php \
-  -H "Content-Type: application/json" \
-  -d '{"email":"test@test.com","password":"test123"}'
-```
-
-**HTTPS certificate issues:**
-
-```bash
-# Self-signed (testing only)
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-  -keyout /etc/ssl/private/selfsigned.key \
-  -out /etc/ssl/certs/selfsigned.crt
-
-# Production
-sudo certbot --apache -d login.yourcompany.com
-```
-
-**Emails going to spam:**
-- Set up SPF, DKIM, DMARC on sending domain
-- Send in small batches initially
-- Test with mail-tester.com
-- Warm up sending IP if using dedicated server
+All login pages submit to `capture.php`, which logs:
+- Timestamp, IP, user agent
+- All form fields (email, password, etc.)
+- Redirects user to legitimate site after capture
 
 ---
 
 ## Legal Disclaimer
 
-This tool is for authorized security testing only. Unauthorized use is illegal. Always:
-
-1. Obtain written authorization before deployment
-2. Define clear scope and rules of engagement
-3. Document all activities
-4. Handle captured data responsibly
-5. Provide remediation recommendations
-6. Delete all data after the engagement concludes
-
-The developers assume no liability for misuse.
+This tool is for authorized security testing only. Unauthorized use is illegal. Always obtain written authorization, define scope, document activities, handle captured data responsibly, and delete all data after the engagement.
 
 ---
 
-## References
-
-- OWASP Social Engineering resources
-- SANS SEC504
-- Engagement SOW/Rules of Engagement
-
----
-
-**Version:** 1.0
-**Last Updated:** 2025
+**Version:** 2.0
 **License:** Authorized Use Only
-
-<img src="select_a_set.jpg" width="800">
