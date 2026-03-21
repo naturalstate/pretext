@@ -443,6 +443,98 @@
         .db-domain-colored { color: var(--text3); }
         .db-domain-colored .db-actual-domain { font-size: 12px; }
         .db-homoglyph-note { font-size: 11px; color: var(--text3); font-family: inherit; margin-left: 8px; }
+
+        /* ── Domain Builder: cap + check controls ── */
+        .db-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+            margin-bottom: 16px;
+            padding: 14px 16px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-sub);
+            border-radius: 6px;
+        }
+        .db-control-group { display: flex; flex-direction: column; gap: 5px; }
+        .db-control-group label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .db-control-inline { display: flex; align-items: center; gap: 8px; }
+        .db-cap-input {
+            width: 64px;
+            padding: 5px 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--text);
+            font-family: inherit;
+            text-align: center;
+            outline: none;
+        }
+        .db-cap-input:focus { border-color: var(--accent); }
+        .db-cap-input:disabled { opacity: 0.4; }
+        .db-check-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text2);
+            cursor: pointer;
+            user-select: none;
+        }
+        .db-check-toggle input[type=checkbox] { width: 14px; height: 14px; accent-color: var(--accent); cursor: pointer; }
+        .db-avail-divider { width: 1px; height: 32px; background: var(--border); flex-shrink: 0; }
+        .db-show-all-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: var(--text3);
+        }
+
+        /* ── Availability badges ── */
+        .db-avail {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .db-avail-checking { background: rgba(77,156,245,0.1); color: var(--accent); }
+        .db-avail-available { background: var(--success-dim); color: var(--success); }
+        .db-avail-sale { background: rgba(210,153,34,0.12); color: var(--warn-text); }
+        .db-avail-taken { background: var(--danger-dim); color: var(--danger); }
+        .db-avail-unknown { background: var(--chip-bg); color: var(--text3); }
+        .db-row.db-taken { opacity: 0.4; }
+        .db-row.db-taken.db-show-taken { opacity: 1; }
+        .db-check-progress {
+            font-size: 12px;
+            color: var(--text3);
+            margin-bottom: 8px;
+        }
+        .db-check-progress-bar {
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .db-check-progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
         .db-homoglyph-note em { color: #e05252; font-style: normal; font-weight: 600; }
         .db-row-stacked { flex-direction: column; align-items: stretch; gap: 0; }
         .db-row-stacked .db-row-top { display: flex; align-items: center; gap: 10px; }
@@ -1477,7 +1569,7 @@
     <nav class="nav-center">
         <button class="nav-item nav-item-primary" id="nav-new" onclick="startWizard()">+ New Campaign</button>
         <button class="nav-item" id="nav-library" onclick="showLibrary()">Library</button>
-        <button class="nav-item" id="nav-metrics" onclick="showToast('Metrics coming soon')">Metrics</button>
+        <!-- Metrics nav item removed — coming soon -->
         <div class="tools-wrap">
             <button class="nav-item" id="nav-tools" onclick="toggleTools(event)">Tools &#9662;</button>
             <div class="tools-dropdown" id="tools-dropdown">
@@ -1977,6 +2069,34 @@
                 <label class="db-strat-chip active" onclick="toggleStrat(this)"><input type="checkbox" checked data-strat="path">Path Obfuscation</label>
             </div>
 
+            <!-- Result caps + availability checks -->
+            <div class="db-controls-row">
+                <div class="db-control-group">
+                    <label>Per-Category Max</label>
+                    <div class="db-control-inline">
+                        <input type="number" class="db-cap-input" id="db-cap-per" value="15" min="1" max="999" />
+                        <span style="font-size:12px;color:var(--text3)">results</span>
+                    </div>
+                </div>
+                <div class="db-control-group">
+                    <label>Total Cap <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+                    <div class="db-control-inline">
+                        <label class="db-check-toggle"><input type="checkbox" id="db-total-cap-on" onchange="document.getElementById('db-cap-total').disabled=!this.checked" /> Enable</label>
+                        <input type="number" class="db-cap-input" id="db-cap-total" value="50" min="1" max="9999" disabled />
+                        <span style="font-size:12px;color:var(--text3)">total</span>
+                    </div>
+                </div>
+                <div class="db-avail-divider"></div>
+                <div class="db-control-group">
+                    <label>Availability Checks</label>
+                    <div class="db-control-inline" style="gap:14px;">
+                        <label class="db-check-toggle" title="Query DNS to see if domain resolves"><input type="checkbox" id="db-check-dns" checked /> DNS Resolve</label>
+                        <label class="db-check-toggle" title="Query RDAP registries to confirm registration status"><input type="checkbox" id="db-check-rdap" checked /> RDAP Registered</label>
+                        <label class="db-check-toggle" title="Check nameservers and HTTP redirects for known broker/parking services"><input type="checkbox" id="db-check-sale" checked /> For Sale Detection</label>
+                    </div>
+                </div>
+            </div>
+
             <div class="db-actions">
                 <button class="btn btn-primary" id="db-generate-btn" onclick="generateDomains()" disabled>Generate Domains</button>
                 <button class="btn btn-ghost" onclick="clearDbResults()">Clear</button>
@@ -2027,6 +2147,14 @@
         <div id="db-results-area">
             <div class="db-empty" id="db-empty">
                 Enter a target company name and domain above, then click <strong>Generate Domains</strong> to see results.
+            </div>
+            <div id="db-check-progress-wrap" style="display:none;">
+                <div class="db-check-progress" id="db-check-progress-text">Checking availability&hellip;</div>
+                <div class="db-check-progress-bar"><div class="db-check-progress-fill" id="db-check-progress-fill" style="width:0%"></div></div>
+            </div>
+            <div id="db-show-all-wrap" class="db-show-all-row" style="display:none;">
+                <label class="db-check-toggle"><input type="checkbox" id="db-show-all" onchange="toggleShowTaken(this.checked)" /> Show taken domains</label>
+                <span id="db-taken-count" style="color:var(--danger);"></span>
             </div>
             <div id="db-results" class="db-results" style="display:none;"></div>
         </div>
@@ -3037,6 +3165,10 @@ function clearDbResults() {
     document.getElementById('db-results').style.display = 'none';
     document.getElementById('db-results').innerHTML = '';
     document.getElementById('db-empty').style.display = '';
+    document.getElementById('db-check-progress-wrap').style.display = 'none';
+    document.getElementById('db-show-all-wrap').style.display = 'none';
+    _dbLastGroups = [];
+    _dbLastTarget = '';
 }
 
 function copyDomain(text, btn) {
@@ -3351,6 +3483,10 @@ function levenshtein(a, b) {
 
 // ── Main generate & render ─────────────────────────────────────────────────────
 
+// Global store for last generated groups (needed for re-render on Show All toggle)
+var _dbLastGroups = [];
+var _dbLastTarget = '';
+
 function generateDomains() {
     var targetName = document.getElementById('db-target-name').value.trim();
     var targetDomain = document.getElementById('db-target-domain').value.trim();
@@ -3362,6 +3498,11 @@ function generateDomains() {
     // Clean inputs
     targetDomain = targetDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
 
+    // Caps
+    var perCap = parseInt(document.getElementById('db-cap-per').value, 10) || 15;
+    var totalCapOn = document.getElementById('db-total-cap-on').checked;
+    var totalCap = parseInt(document.getElementById('db-cap-total').value, 10) || 50;
+
     // Check which strategies are enabled
     var strats = {};
     document.querySelectorAll('#db-strategies input[type=checkbox]').forEach(function(cb) {
@@ -3370,44 +3511,209 @@ function generateDomains() {
 
     var groups = [];
 
+    function applyPerCap(arr) {
+        return arr.slice(0, perCap);
+    }
+
     if (strats.tld) {
-        var r = genTLDSwaps(targetDomain);
+        var r = applyPerCap(genTLDSwaps(targetDomain));
         if (r.length) groups.push({ title: 'TLD Variations', desc: 'Same name, different top-level domain', results: r, type: 'tld' });
     }
     if (strats.typo) {
         var r = genTyposquats(targetDomain);
         if (shortName) r = r.concat(genTyposquats(shortName + splitDomain(targetDomain).tld));
-        // dedupe
-        var seen = {}; r = r.filter(function(d) { if (seen[d]) return false; seen[d] = 1; return true; });
+        var seen = {}; r = r.filter(function(d) { var k = (typeof d === 'object') ? d.domain : d; if (seen[k]) return false; seen[k] = 1; return true; });
+        r = applyPerCap(r);
         if (r.length) groups.push({ title: 'Typosquatting', desc: 'Character omissions, swaps, adjacent keys, doubles', results: r, type: 'typo' });
     }
     if (strats.homoglyph) {
-        var r = genHomoglyphs(targetDomain);
+        var r = applyPerCap(genHomoglyphs(targetDomain));
         if (r.length) groups.push({ title: 'Homoglyph / Lookalike', desc: 'Visually similar characters (l\u21921, O\u21920, rn\u2192m)', results: r, type: 'homoglyph' });
     }
     if (strats.keyword) {
-        var r = genKeywordCombos(targetDomain, targetName);
+        var r = applyPerCap(genKeywordCombos(targetDomain, targetName));
         if (r.length) groups.push({ title: 'Keyword Combinations', desc: 'Target name + common auth/service keywords', results: r, type: 'keyword' });
     }
     if (strats.subdomain) {
-        var r = genSubdomainStack(targetDomain, baseDomain);
+        var r = applyPerCap(genSubdomainStack(targetDomain, baseDomain));
         if (r.length) groups.push({ title: 'Subdomain Stacking', desc: 'Target appears as subdomain of your phishing domain', results: r, type: 'subdomain', baseDomain: baseDomain });
     }
     if (strats.path) {
-        var r = genPathObfuscation(targetDomain, baseDomain);
+        var r = applyPerCap(genPathObfuscation(targetDomain, baseDomain));
         if (r.length) groups.push({ title: 'Path / Directory Obfuscation', desc: 'Long URLs that hide the real domain in the path', results: r, type: 'path', baseDomain: baseDomain });
     }
 
+    // Apply total cap across all groups
+    if (totalCapOn && totalCap > 0) {
+        var remaining = totalCap;
+        groups = groups.map(function(g) {
+            if (remaining <= 0) return null;
+            var sliced = g.results.slice(0, remaining);
+            remaining -= sliced.length;
+            return Object.assign({}, g, { results: sliced });
+        }).filter(Boolean);
+    }
+
+    _dbLastGroups = groups;
+    _dbLastTarget = targetDomain;
+
+    // Reset Show All checkbox
+    var showAllCb = document.getElementById('db-show-all');
+    if (showAllCb) showAllCb.checked = false;
+
     renderDbResults(groups, targetDomain);
+    runAvailabilityChecks(groups);
+}
+
+// ── Availability check runner ──────────────────────────────────────────────────
+
+function runAvailabilityChecks(groups) {
+    var doDns  = document.getElementById('db-check-dns').checked;
+    var doRdap = document.getElementById('db-check-rdap').checked;
+    var doSale = document.getElementById('db-check-sale').checked;
+
+    if (!doDns && !doRdap && !doSale) {
+        // No checks — hide progress, show Show All controls anyway without taken count
+        document.getElementById('db-check-progress-wrap').style.display = 'none';
+        document.getElementById('db-show-all-wrap').style.display = 'none';
+        return;
+    }
+
+    // Collect all domain strings and their row IDs
+    var items = [];
+    document.querySelectorAll('#db-results .db-row[data-domain]').forEach(function(row) {
+        items.push({ domain: row.dataset.domain, rowId: row.dataset.rowid });
+    });
+
+    if (!items.length) return;
+
+    var total = items.length;
+    var done  = 0;
+    var takenCount = 0;
+
+    var progressWrap = document.getElementById('db-check-progress-wrap');
+    var progressText = document.getElementById('db-check-progress-text');
+    var progressFill = document.getElementById('db-check-progress-fill');
+    var showAllWrap  = document.getElementById('db-show-all-wrap');
+    var takenCountEl = document.getElementById('db-taken-count');
+
+    progressWrap.style.display = '';
+    showAllWrap.style.display  = 'none';
+    progressText.textContent   = 'Checking availability — 0 / ' + total;
+    progressFill.style.width   = '0%';
+
+    // Batch concurrency: run N at a time
+    var concurrency = 5;
+    var idx = 0;
+
+    function next() {
+        if (idx >= items.length) return;
+        var item = items[idx++];
+        var domain = item.domain;
+        var rowId  = item.rowId;
+
+        var params = new URLSearchParams({
+            domain: domain,
+            dns:  doDns  ? '1' : '0',
+            rdap: doRdap ? '1' : '0',
+            sale: doSale ? '1' : '0'
+        });
+
+        fetch('check_domain.php?' + params.toString())
+            .then(function(r) { return r.json(); })
+            .then(function(data) { applyAvailStatus(rowId, data); })
+            .catch(function() { applyAvailStatus(rowId, { status: 'unknown' }); })
+            .finally(function() {
+                done++;
+                var pct = Math.round((done / total) * 100);
+                progressText.textContent = 'Checking availability — ' + done + ' / ' + total;
+                progressFill.style.width = pct + '%';
+
+                // Count taken
+                takenCount = document.querySelectorAll('#db-results .db-row.db-taken').length;
+
+                if (done >= total) {
+                    progressWrap.style.display = 'none';
+                    // Only show Show All toggle if there are taken domains
+                    takenCount = document.querySelectorAll('#db-results .db-row.db-taken').length;
+                    if (takenCount > 0) {
+                        takenCountEl.textContent = takenCount + ' taken domain' + (takenCount !== 1 ? 's' : '') + ' hidden';
+                        showAllWrap.style.display = '';
+                    }
+                    // Update group counts to reflect visible results
+                    updateGroupCounts();
+                }
+                // Keep queue fed
+                next();
+            });
+    }
+
+    // Seed initial batch
+    for (var i = 0; i < Math.min(concurrency, items.length); i++) {
+        next();
+    }
+}
+
+function applyAvailStatus(rowId, data) {
+    var row = document.querySelector('#db-results .db-row[data-rowid="' + rowId + '"]');
+    if (!row) return;
+
+    var badge = row.querySelector('.db-avail');
+    var status = data.status || 'unknown';
+    var label, cls;
+
+    switch (status) {
+        case 'available': label = 'Available'; cls = 'db-avail-available'; break;
+        case 'sale':      label = 'For Sale';  cls = 'db-avail-sale';      break;
+        case 'taken':     label = 'Taken';     cls = 'db-avail-taken';     break;
+        default:          label = 'Unknown';   cls = 'db-avail-unknown';   break;
+    }
+
+    if (badge) {
+        badge.textContent = label;
+        badge.className   = 'db-avail ' + cls;
+    }
+
+    if (status === 'taken') {
+        row.classList.add('db-taken');
+    } else {
+        row.classList.remove('db-taken');
+    }
+}
+
+function updateGroupCounts() {
+    document.querySelectorAll('#db-results .db-group').forEach(function(group) {
+        var visible = group.querySelectorAll('.db-row:not(.db-taken), .db-row.db-show-taken').length;
+        var badge = group.querySelector('.db-group-count');
+        if (badge) badge.textContent = visible;
+    });
+}
+
+function toggleShowTaken(show) {
+    document.querySelectorAll('#db-results .db-row.db-taken').forEach(function(row) {
+        row.classList.toggle('db-show-taken', show);
+    });
+    var takenCountEl = document.getElementById('db-taken-count');
+    var takenCount   = document.querySelectorAll('#db-results .db-row.db-taken').length;
+    if (show) {
+        takenCountEl.textContent = takenCount + ' taken domain' + (takenCount !== 1 ? 's' : '') + ' shown';
+    } else {
+        takenCountEl.textContent = takenCount + ' taken domain' + (takenCount !== 1 ? 's' : '') + ' hidden';
+    }
+    updateGroupCounts();
 }
 
 function renderDbResults(groups, targetDomain) {
     var container = document.getElementById('db-results');
-    var emptyEl = document.getElementById('db-empty');
+    var emptyEl   = document.getElementById('db-empty');
+    var progressW = document.getElementById('db-check-progress-wrap');
+    var showAllW  = document.getElementById('db-show-all-wrap');
 
     if (!groups.length) {
         container.style.display = 'none';
-        emptyEl.style.display = '';
+        progressW.style.display = 'none';
+        showAllW.style.display  = 'none';
+        emptyEl.style.display   = '';
         emptyEl.innerHTML = 'No results generated. Try enabling more strategies or adding a base phishing domain.';
         return;
     }
@@ -3418,8 +3724,14 @@ function renderDbResults(groups, targetDomain) {
     var totalCount = 0;
     groups.forEach(function(g) { totalCount += g.results.length; });
 
+    var checksOn = document.getElementById('db-check-dns').checked ||
+                   document.getElementById('db-check-rdap').checked ||
+                   document.getElementById('db-check-sale').checked;
+
     var html = '<div class="db-total-bar"><span class="db-total-count">' + totalCount + ' domains generated across ' + groups.length + ' strategies</span>'
         + '<button class="btn btn-ghost btn-sm" onclick="copyAllDomains()">Copy All</button></div>';
+
+    var rowCounter = 0;
 
     groups.forEach(function(group) {
         html += '<div class="db-group">';
@@ -3430,17 +3742,21 @@ function renderDbResults(groups, targetDomain) {
         html += '<div class="db-group-body">';
 
         group.results.forEach(function(item) {
-            // homoglyph results are {domain, sub}, others are plain strings
-            var domain = (typeof item === 'object') ? item.domain : item;
+            var domain  = (typeof item === 'object') ? item.domain : item;
             var subNote = (typeof item === 'object') ? item.sub : null;
-            var rating = rateEffectiveness(domain, targetDomain);
+            var rating  = rateEffectiveness(domain, targetDomain);
             var tagClass = rating === 'high' ? 'db-tag-high' : rating === 'med' ? 'db-tag-med' : 'db-tag-low';
             var tagLabel = rating === 'high' ? 'High' : rating === 'med' ? 'Medium' : 'Low';
+            var rowId   = 'dbr-' + (rowCounter++);
 
-            html += '<div class="db-row db-row-stacked">';
+            html += '<div class="db-row db-row-stacked" data-domain="' + escAttr(domain) + '" data-rowid="' + rowId + '">';
             html += '<div class="db-row-top">';
             html += '<span class="db-domain">' + escHtml(domain) + '</span>';
             if (subNote) html += '<span class="db-homoglyph-note">' + escHtml(subNote) + '</span>';
+            // Availability badge — "Checking..." if checks are on, blank if off
+            if (checksOn) {
+                html += '<span class="db-avail db-avail-checking">Checking&hellip;</span>';
+            }
             html += '<span class="db-tag ' + tagClass + '">' + tagLabel + '</span>';
             html += '<button class="db-copy-btn" onclick="copyDomain(\'' + escAttr(domain) + '\', this)">Copy</button>';
             html += '</div>';
@@ -4106,6 +4422,7 @@ function startWizard() {
     wizEmailCatFilter = 'All';
     wizMfaCatFilter = 'All';
     showView('wizard');
+    setNavActive('nav-new');
     toPanel('info');
 }
 
