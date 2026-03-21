@@ -221,6 +221,316 @@
         .settings-divider { border: none; border-top: 1px solid var(--border-sub); margin: 5px 0; }
         .settings-note { font-size: 11px; color: var(--text3); padding: 6px 14px; }
 
+        /* ── Tools dropdown (nav) ── */
+        .tools-wrap { position: relative; }
+        .tools-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            min-width: 180px;
+            padding: 6px 0;
+            display: none;
+            z-index: 300;
+        }
+        .tools-dropdown.open { display: block; }
+        .tools-dropdown-item {
+            width: 100%;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text2);
+            padding: 8px 14px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tools-dropdown-item:hover { background: var(--accent-dim); color: var(--text); }
+
+        /* ── API Keys in settings ── */
+        .api-key-row { display: flex; align-items: center; gap: 6px; padding: 4px 14px 6px; }
+        .api-key-row input {
+            flex: 1;
+            padding: 5px 8px;
+            font-size: 12px;
+            font-family: inherit;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text);
+            outline: none;
+            min-width: 0;
+        }
+        .api-key-row input:focus { border-color: var(--accent); }
+        .api-key-row button {
+            background: var(--accent-dim);
+            border: 1px solid var(--border);
+            color: var(--text2);
+            font-size: 11px;
+            padding: 5px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .api-key-row button:hover { background: var(--accent); color: #fff; }
+        .api-key-label { font-size: 11px; color: var(--text3); padding: 4px 14px 2px; }
+
+        /* ── Domain Builder ── */
+        .db-input-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .db-input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .db-input-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .db-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text2);
+            margin-bottom: 5px;
+        }
+        .db-field input[type="text"] {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+            font-family: inherit;
+        }
+        .db-field input[type="text"]:focus { border-color: var(--accent); }
+        .db-field .db-hint {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 4px;
+        }
+        .db-strategies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .db-strat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            background: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--chip-text);
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.12s, border-color 0.12s;
+        }
+        .db-strat-chip:hover { border-color: var(--accent); color: var(--text); }
+        .db-strat-chip.active {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .db-strat-chip input { display: none; }
+        .db-actions { display: flex; gap: 8px; align-items: center; }
+        .db-results { margin-top: 0; }
+        .db-group {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .db-group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            user-select: none;
+        }
+        .db-group-header:hover { background: var(--accent-dim); }
+        .db-group-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .db-group-count {
+            font-size: 11px;
+            color: var(--text3);
+            background: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        .db-group-body { padding: 0; }
+        .db-group.collapsed .db-group-body { display: none; }
+        .db-row {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-bottom: 1px solid var(--border-sub);
+            gap: 10px;
+            font-size: 13px;
+        }
+        .db-row:last-child { border-bottom: none; }
+        .db-row:hover { background: var(--accent-glow); }
+        .db-domain {
+            flex: 1;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            color: var(--text);
+            word-break: break-all;
+        }
+        .db-tag {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .db-tag-high { background: var(--success-dim); color: var(--success); }
+        .db-tag-med { background: rgba(210,153,34,0.1); color: var(--warn-text); }
+        .db-tag-low { background: var(--danger-dim); color: var(--danger); }
+        .db-copy-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text3);
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+            transition: all 0.12s;
+        }
+        .db-copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .db-actual-domain { color: #e0804a; font-weight: 600; }
+        .db-homoglyph-swap { color: #e05252; font-weight: 700; background: rgba(224,82,82,0.12); border-radius: 2px; padding: 0 1px; }
+        .db-typo-change { color: #d29922; font-weight: 700; background: rgba(210,153,34,0.12); border-radius: 2px; padding: 0 1px; }
+        .db-typo-insert { color: #3fb950; font-weight: 700; background: rgba(63,185,80,0.12); border-radius: 2px; padding: 0 1px; }
+        .db-typo-delete { color: #f47067; text-decoration: line-through; }
+        .db-domain-guide {
+            margin-top: 3px;
+            padding-left: 1px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            word-break: break-all;
+        }
+        .db-domain-colored { color: var(--text3); }
+        .db-domain-colored .db-actual-domain { font-size: 12px; }
+        .db-homoglyph-note { font-size: 11px; color: var(--text3); font-family: inherit; margin-left: 8px; }
+        .db-homoglyph-note em { color: #e05252; font-style: normal; font-weight: 600; }
+        .db-row-stacked { flex-direction: column; align-items: stretch; gap: 0; }
+        .db-row-stacked .db-row-top { display: flex; align-items: center; gap: 10px; }
+        .db-row-stacked .db-domain { flex: 1; }
+
+        /* ── Strategy Legend ── */
+        .db-legend {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+        .db-legend-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+        }
+        .db-legend-header:hover { opacity: 0.8; }
+        .db-legend-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--text3);
+        }
+        .db-legend-toggle {
+            font-size: 10px;
+            color: var(--text3);
+            transition: transform 0.2s;
+        }
+        .db-legend.collapsed .db-legend-toggle { transform: rotate(-90deg); }
+        .db-legend-body {
+            margin-top: 12px;
+        }
+        .db-legend.collapsed .db-legend-body { display: none; }
+        .db-legend-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 28px;
+        }
+        .db-legend-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .db-legend-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .db-legend-desc {
+            font-size: 11px;
+            color: var(--text3);
+            line-height: 1.4;
+        }
+        .db-legend-example {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--text3);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-sub);
+            border-radius: 4px;
+            padding: 4px 8px;
+            margin-top: 2px;
+            display: inline-block;
+        }
+        .db-legend-example .db-actual-domain,
+        .db-legend-example .db-homoglyph-swap,
+        .db-legend-example .db-typo-change,
+        .db-legend-example .db-typo-insert { font-size: 12px; }
+
+        .db-empty {
+            text-align: center;
+            color: var(--text3);
+            padding: 60px 20px;
+            font-size: 14px;
+        }
+        .db-total-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .db-total-count { font-size: 13px; color: var(--text2); }
+
         /* ── Views ── */
         .view { display: none; }
         .view.active { display: block; }
@@ -1168,6 +1478,12 @@
         <button class="nav-item nav-item-primary" id="nav-new" onclick="startWizard()">+ New Campaign</button>
         <button class="nav-item" id="nav-library" onclick="showLibrary()">Library</button>
         <button class="nav-item" id="nav-metrics" onclick="showToast('Metrics coming soon')">Metrics</button>
+        <div class="tools-wrap">
+            <button class="nav-item" id="nav-tools" onclick="toggleTools(event)">Tools &#9662;</button>
+            <div class="tools-dropdown" id="tools-dropdown">
+                <button class="tools-dropdown-item" onclick="showDomainBuilder()">&#127760; Domain Builder</button>
+            </div>
+        </div>
     </nav>
 
     <!-- Right: settings dropdown (theme toggle moved inside) -->
@@ -1180,6 +1496,18 @@
                 <hr class="settings-divider">
                 <div class="settings-section-label">Data</div>
                 <button class="settings-action danger" onclick="clearCampaigns()">Clear all campaigns</button>
+                <hr class="settings-divider">
+                <div class="settings-section-label">API Keys</div>
+                <div class="api-key-label">Namecheap</div>
+                <div class="api-key-row">
+                    <input type="password" id="api-key-namecheap" placeholder="Not configured" />
+                    <button onclick="saveApiKey('namecheap')">Save</button>
+                </div>
+                <div class="api-key-label">Domainr</div>
+                <div class="api-key-row">
+                    <input type="password" id="api-key-domainr" placeholder="Not configured" />
+                    <button onclick="saveApiKey('domainr')">Save</button>
+                </div>
                 <hr class="settings-divider">
                 <div class="settings-note">Pretext v1.0 &mdash; Authorized Use Only</div>
             </div>
@@ -1599,6 +1927,112 @@
         </div><!-- /wizard-main -->
     </div><!-- /wizard-layout -->
 </div><!-- /view-wizard -->
+
+<!-- ═══════════════════════════════════════════
+     DOMAIN BUILDER VIEW
+═══════════════════════════════════════════ -->
+<div id="view-domain-builder" class="view">
+    <div class="page">
+
+        <div class="home-header" style="margin-bottom: 24px;">
+            <div>
+                <h2>Domain Builder</h2>
+                <p>Generate lookalike domain ideas for authorized phishing engagements. Enter the target details and select strategies to explore.</p>
+            </div>
+        </div>
+
+        <div class="db-input-section">
+            <div class="db-input-grid">
+                <div class="db-field">
+                    <label for="db-target-name">Target Company Name</label>
+                    <input type="text" id="db-target-name" placeholder="e.g. Client Inc" oninput="onDbInput()" />
+                    <div class="db-hint">The company name used to generate keyword variations</div>
+                </div>
+                <div class="db-field">
+                    <label for="db-target-domain">Target Domain</label>
+                    <input type="text" id="db-target-domain" placeholder="e.g. clientinc.com" oninput="onDbInput()" />
+                    <div class="db-hint">The real domain you want to impersonate</div>
+                </div>
+            </div>
+            <div class="db-input-grid">
+                <div class="db-field">
+                    <label for="db-base-domain">Base Phishing Domain <span style="font-weight:400;color:var(--text3)">(optional)</span></label>
+                    <input type="text" id="db-base-domain" placeholder="e.g. secure-login.site" oninput="onDbInput()" />
+                    <div class="db-hint">A generic domain you own or plan to buy &mdash; used for subdomain stacking &amp; path tricks</div>
+                </div>
+                <div class="db-field">
+                    <label for="db-short-name">Short Name <span style="font-weight:400;color:var(--text3)">(optional)</span></label>
+                    <input type="text" id="db-short-name" placeholder="e.g. client" oninput="onDbInput()" />
+                    <div class="db-hint">Abbreviated name for additional variations</div>
+                </div>
+            </div>
+
+            <label style="display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px;">Strategies</label>
+            <div class="db-strategies" id="db-strategies">
+                <label class="db-strat-chip active" onclick="toggleStrat(this)"><input type="checkbox" checked data-strat="tld">TLD Swaps</label>
+                <label class="db-strat-chip active" onclick="toggleStrat(this)"><input type="checkbox" checked data-strat="typo">Typosquatting</label>
+                <label class="db-strat-chip active" onclick="toggleStrat(this)"><input type="checkbox" checked data-strat="homoglyph">Homoglyphs</label>
+                <label class="db-strat-chip active" onclick="toggleStrat(this)"><input type="checkbox" checked data-strat="keyword">Keyword Combos</label>
+                <label class="db-strat-chip active" onclick="toggleStrat(this)"><input type="checkbox" checked data-strat="subdomain">Subdomain Stacking</label>
+                <label class="db-strat-chip active" onclick="toggleStrat(this)"><input type="checkbox" checked data-strat="path">Path Obfuscation</label>
+            </div>
+
+            <div class="db-actions">
+                <button class="btn btn-primary" id="db-generate-btn" onclick="generateDomains()" disabled>Generate Domains</button>
+                <button class="btn btn-ghost" onclick="clearDbResults()">Clear</button>
+            </div>
+        </div>
+
+        <div class="db-legend" id="db-legend">
+            <div class="db-legend-header" onclick="toggleLegend()">
+                <span class="db-legend-title">Strategy Guide</span>
+                <span class="db-legend-toggle" id="db-legend-toggle">&#9660;</span>
+            </div>
+            <div class="db-legend-body" id="db-legend-body">
+            <div class="db-legend-grid">
+                <div class="db-legend-item">
+                    <span class="db-legend-label">TLD Variations</span>
+                    <span class="db-legend-desc">Same domain name, different top-level domain extension</span>
+                    <span class="db-legend-example">company<span class="db-typo-change">.net</span> &nbsp; company<span class="db-typo-change">.org</span> &nbsp; company<span class="db-typo-change">.co</span></span>
+                </div>
+                <div class="db-legend-item">
+                    <span class="db-legend-label">Typosquatting</span>
+                    <span class="db-legend-desc">Common typing mistakes &mdash; omitted, swapped, doubled, or wrong-key characters</span>
+                    <span class="db-legend-example">comp<span class="db-typo-change">n</span>ay.com &nbsp; compan<span class="db-typo-insert">n</span>y.com &nbsp; c<span class="db-typo-change">p</span>mpany.com</span>
+                </div>
+                <div class="db-legend-item">
+                    <span class="db-legend-label">Homoglyph / Lookalike</span>
+                    <span class="db-legend-desc">Characters replaced with visually identical or similar glyphs from other alphabets</span>
+                    <span class="db-legend-example">c<span class="db-homoglyph-swap">0</span>mpany.com &nbsp; co<span class="db-homoglyph-swap">rn</span>pany.com &nbsp; comp<span class="db-homoglyph-swap">а</span>ny.com</span>
+                </div>
+                <div class="db-legend-item">
+                    <span class="db-legend-label">Keyword Combinations</span>
+                    <span class="db-legend-desc">Target name combined with common auth/service words</span>
+                    <span class="db-legend-example">company<span class="db-typo-change">-login</span>.com &nbsp; <span class="db-typo-change">secure</span>company.com</span>
+                </div>
+                <div class="db-legend-item">
+                    <span class="db-legend-label">Subdomain Stacking</span>
+                    <span class="db-legend-desc">Target domain becomes a subdomain &mdash; the <span style="color:#e0804a">actual domain</span> is at the end</span>
+                    <span class="db-legend-example">login.company.com.<span class="db-actual-domain">evilsite.com</span></span>
+                </div>
+                <div class="db-legend-item">
+                    <span class="db-legend-label">Path / Directory Obfuscation</span>
+                    <span class="db-legend-desc">Target name hidden in URL path or long query strings &mdash; <span style="color:#e0804a">actual domain</span> is the host</span>
+                    <span class="db-legend-example">https://<span class="db-actual-domain">evilsite.com</span>/company.com/login</span>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <div id="db-results-area">
+            <div class="db-empty" id="db-empty">
+                Enter a target company name and domain above, then click <strong>Generate Domains</strong> to see results.
+            </div>
+            <div id="db-results" class="db-results" style="display:none;"></div>
+        </div>
+
+    </div>
+</div>
 
 <!-- ═══════════════════════════════════════════
      EMAIL PREVIEW MODAL
@@ -2172,6 +2606,7 @@ function toggleSettings(e) {
 
 document.addEventListener('click', function() {
     document.getElementById('settings-dropdown').classList.remove('open');
+    document.getElementById('tools-dropdown').classList.remove('open');
 });
 
 function clearCampaigns() {
@@ -2191,7 +2626,7 @@ function clearTemplates() {
 // ── View management ────────────────────────────────────────────────────────────
 
 function setNavActive(activeId) {
-    ['nav-new', 'nav-library', 'nav-metrics'].forEach(function(id) {
+    ['nav-new', 'nav-library', 'nav-metrics', 'nav-tools'].forEach(function(id) {
         var el = document.getElementById(id);
         if (!el) return;
         el.classList.remove('nav-item-primary');
@@ -2529,6 +2964,724 @@ function showLibrary(tab) {
     setNavActive('nav-library');
     if (tab) libTab = tab;
     switchLibTab(libTab);
+}
+
+// ── Tools dropdown ─────────────────────────────────────────────────────────────
+
+function toggleTools(e) {
+    e.stopPropagation();
+    document.getElementById('tools-dropdown').classList.toggle('open');
+    document.getElementById('settings-dropdown').classList.remove('open');
+}
+
+// ── API Keys ───────────────────────────────────────────────────────────────────
+
+function loadApiKeys() {
+    try { return JSON.parse(localStorage.getItem('pretext_api_keys') || '{}'); } catch(e) { return {}; }
+}
+
+function saveApiKey(provider) {
+    var input = document.getElementById('api-key-' + provider);
+    var val = input.value.trim();
+    if (!val) return;
+    var keys = loadApiKeys();
+    keys[provider] = val;
+    localStorage.setItem('pretext_api_keys', JSON.stringify(keys));
+    input.value = '';
+    input.placeholder = '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 saved';
+    showToast('API key saved for ' + provider);
+}
+
+(function initApiKeyPlaceholders() {
+    var keys = loadApiKeys();
+    ['namecheap', 'domainr'].forEach(function(p) {
+        var el = document.getElementById('api-key-' + p);
+        if (el && keys[p]) el.placeholder = '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 saved';
+    });
+})();
+
+// ── Domain Builder ─────────────────────────────────────────────────────────────
+
+function showDomainBuilder() {
+    document.getElementById('tools-dropdown').classList.remove('open');
+    showView('domain-builder');
+    setNavActive('nav-tools');
+    // Restore legend collapse state
+    var legend = document.getElementById('db-legend');
+    if (localStorage.getItem('pretext_legend_collapsed') === '1') {
+        legend.classList.add('collapsed');
+    } else {
+        legend.classList.remove('collapsed');
+    }
+}
+
+function toggleLegend() {
+    var legend = document.getElementById('db-legend');
+    legend.classList.toggle('collapsed');
+    localStorage.setItem('pretext_legend_collapsed', legend.classList.contains('collapsed') ? '1' : '0');
+}
+
+function toggleStrat(chip) {
+    var cb = chip.querySelector('input');
+    cb.checked = !cb.checked;
+    chip.classList.toggle('active', cb.checked);
+}
+
+function onDbInput() {
+    var name = document.getElementById('db-target-name').value.trim();
+    var domain = document.getElementById('db-target-domain').value.trim();
+    document.getElementById('db-generate-btn').disabled = !(name && domain);
+}
+
+function clearDbResults() {
+    document.getElementById('db-results').style.display = 'none';
+    document.getElementById('db-results').innerHTML = '';
+    document.getElementById('db-empty').style.display = '';
+}
+
+function copyDomain(text, btn) {
+    navigator.clipboard.writeText(text).then(function() {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.style.color = 'var(--success)';
+        btn.style.borderColor = 'var(--success)';
+        setTimeout(function() { btn.textContent = orig; btn.style.color = ''; btn.style.borderColor = ''; }, 1200);
+    });
+}
+
+// ── Domain generation strategies ───────────────────────────────────────────────
+
+var DB_TLDS = ['.net','.org','.co','.us','.io','.site','.online','.info','.biz','.xyz','.app','.dev','.tech','.pro','.club','.email','.solutions','.services','.company','.cloud'];
+
+var DB_ADJACENT_KEYS = {
+    'q':'wa','w':'qeas','e':'wrds','r':'etf','t':'ryg','y':'tuh','u':'yij','i':'uok','o':'ipl','p':'o',
+    'a':'qwsz','s':'aedxw','d':'sfcxer','f':'dgvrt','g':'fhbty','h':'gjnyu','j':'hkmui','k':'jlio','l':'kop',
+    'z':'asx','x':'zsdc','c':'xdfv','v':'cfgb','b':'vghn','n':'bhjm','m':'njk'
+};
+
+var DB_HOMOGLYPHS = {
+    'a': ['\u0430', '4', '@'],  // cyrillic a, 4, @
+    'e': ['\u0435', '3'],       // cyrillic e, 3
+    'o': ['\u043e', '0'],       // cyrillic o, 0
+    'i': ['1', 'l', '\u0456'],  // 1, l, cyrillic i
+    'l': ['1', 'I', '\u006c'],  // 1, I
+    'c': ['\u0441'],            // cyrillic c
+    's': ['5', '$'],
+    'g': ['q', '9'],
+    't': ['7'],
+    'b': ['d', '6'],
+    'd': ['b', 'cl'],
+    'n': ['\u0578'],            // armenian n
+    'r': ['\u0433'],            // cyrillic r lookalike
+    'm': ['rn', 'nn'],
+    'w': ['vv', 'uu'],
+    'u': ['\u03c5', 'v'],       // greek upsilon
+    'p': ['\u0440'],            // cyrillic p
+};
+
+var DB_KEYWORDS_PREFIX = ['my', 'get', 'go', 'the', 'try', 'use'];
+var DB_KEYWORDS_SUFFIX = ['login', 'signin', 'sso', 'portal', 'secure', 'auth', 'mail', 'app', 'cloud', 'online', 'web', 'access', 'account', 'id', 'verify', 'connect', 'hub', 'desk', 'help', 'support'];
+var DB_KEYWORDS_SEPARATORS = ['', '-'];
+
+function splitDomain(domain) {
+    domain = domain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    var lastDot = domain.lastIndexOf('.');
+    if (lastDot <= 0) return { name: domain, tld: '.com' };
+    return { name: domain.substring(0, lastDot), tld: domain.substring(lastDot) };
+}
+
+function genTLDSwaps(domain) {
+    var parts = splitDomain(domain);
+    var results = [];
+    DB_TLDS.forEach(function(tld) {
+        if (tld !== parts.tld) {
+            results.push(parts.name + tld);
+        }
+    });
+    return results;
+}
+
+function genTyposquats(domain) {
+    var parts = splitDomain(domain);
+    var name = parts.name;
+    var tld = parts.tld;
+    var results = [];
+    var seen = {};
+    function add(d) { if (!seen[d] && d !== name) { seen[d] = 1; results.push(d + tld); } }
+
+    // Character omission
+    for (var i = 0; i < name.length; i++) {
+        add(name.slice(0, i) + name.slice(i + 1));
+    }
+    // Adjacent character swap
+    for (var i = 0; i < name.length - 1; i++) {
+        if (name[i] !== name[i+1]) {
+            add(name.slice(0, i) + name[i+1] + name[i] + name.slice(i + 2));
+        }
+    }
+    // Double character
+    for (var i = 0; i < name.length; i++) {
+        if (name[i].match(/[a-z]/i)) {
+            add(name.slice(0, i) + name[i] + name[i] + name.slice(i + 1));
+        }
+    }
+    // Adjacent key replacement
+    for (var i = 0; i < name.length; i++) {
+        var ch = name[i].toLowerCase();
+        var adj = DB_ADJACENT_KEYS[ch];
+        if (adj) {
+            for (var j = 0; j < adj.length; j++) {
+                add(name.slice(0, i) + adj[j] + name.slice(i + 1));
+            }
+        }
+    }
+    // Missing dot (e.g., wwwclientinc.com)
+    add('www' + name);
+
+    // Hyphen insertion
+    for (var i = 1; i < name.length; i++) {
+        if (name[i] !== '-' && name[i-1] !== '-') {
+            add(name.slice(0, i) + '-' + name.slice(i));
+        }
+    }
+    // Dot insertion (creates fake subdomain look)
+    for (var i = 1; i < name.length; i++) {
+        if (name[i] !== '.' && name[i-1] !== '.') {
+            results.push(name.slice(0, i) + '.' + name.slice(i) + tld);
+        }
+    }
+
+    return results;
+}
+
+var DB_HOMOGLYPH_NAMES = {
+    '\u0430': 'Cyrillic a', '4': 'digit 4', '@': 'at sign',
+    '\u0435': 'Cyrillic e', '3': 'digit 3',
+    '\u043e': 'Cyrillic o', '0': 'digit 0',
+    '1': 'digit 1', '\u0456': 'Cyrillic i',
+    'I': 'uppercase I', '\u006c': 'lowercase L',
+    '\u0441': 'Cyrillic c',
+    '5': 'digit 5', '$': 'dollar sign',
+    'q': 'letter q', '9': 'digit 9',
+    '7': 'digit 7',
+    'd': 'letter d', '6': 'digit 6',
+    'b': 'letter b', 'cl': 'c + l',
+    '\u0578': 'Armenian n',
+    '\u0433': 'Cyrillic g',
+    'rn': 'r + n', 'nn': 'n + n',
+    'vv': 'v + v', 'uu': 'u + u',
+    '\u03c5': 'Greek upsilon', 'v': 'letter v',
+    '\u0440': 'Cyrillic p',
+    'l': 'letter l',
+};
+
+function genHomoglyphs(domain) {
+    var parts = splitDomain(domain);
+    var name = parts.name;
+    var tld = parts.tld;
+    var results = [];
+    var seen = {};
+
+    // Single character replacements
+    for (var i = 0; i < name.length; i++) {
+        var ch = name[i].toLowerCase();
+        var glyphs = DB_HOMOGLYPHS[ch];
+        if (glyphs) {
+            for (var g = 0; g < glyphs.length; g++) {
+                var variant = name.slice(0, i) + glyphs[g] + name.slice(i + 1);
+                if (!seen[variant]) {
+                    seen[variant] = 1;
+                    var glyphName = DB_HOMOGLYPH_NAMES[glyphs[g]] || glyphs[g];
+                    results.push({ domain: variant + tld, sub: ch + ' \u2192 ' + glyphs[g] + ' (' + glyphName + ')' });
+                }
+            }
+        }
+    }
+    // Multi-char: rn→m, m→rn
+    if (name.indexOf('rn') >= 0) {
+        var v = name.replace('rn', 'm');
+        if (!seen[v]) { seen[v] = 1; results.push({ domain: v + tld, sub: 'rn \u2192 m (visual merge)' }); }
+    }
+    if (name.indexOf('m') >= 0) {
+        var v = name.replace('m', 'rn');
+        if (!seen[v]) { seen[v] = 1; results.push({ domain: v + tld, sub: 'm \u2192 rn (visual split)' }); }
+    }
+    if (name.indexOf('w') >= 0) {
+        var v = name.replace('w', 'vv');
+        if (!seen[v]) { seen[v] = 1; results.push({ domain: v + tld, sub: 'w \u2192 vv (visual split)' }); }
+    }
+
+    return results;
+}
+
+function genKeywordCombos(domain, companyName) {
+    var parts = splitDomain(domain);
+    var name = parts.name;
+    var results = [];
+    var seen = {};
+    function add(d) { if (!seen[d]) { seen[d] = 1; results.push(d); } }
+
+    // Normalize company name to slug
+    var slug = companyName.toLowerCase().replace(/[^a-z0-9]+/g, '');
+    var names = [name];
+    if (slug && slug !== name) names.push(slug);
+
+    names.forEach(function(n) {
+        DB_KEYWORDS_SUFFIX.forEach(function(kw) {
+            DB_KEYWORDS_SEPARATORS.forEach(function(sep) {
+                add(n + sep + kw + '.com');
+                add(kw + sep + n + '.com');
+            });
+        });
+        DB_KEYWORDS_PREFIX.forEach(function(kw) {
+            DB_KEYWORDS_SEPARATORS.forEach(function(sep) {
+                add(kw + sep + n + '.com');
+            });
+        });
+    });
+
+    return results;
+}
+
+function genSubdomainStack(targetDomain, baseDomain) {
+    if (!baseDomain) return [];
+    var target = targetDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    var base = baseDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    var tParts = splitDomain(target);
+    var results = [];
+
+    // target.com.basedomain — the core trick
+    results.push(target + '.' + base);
+    results.push('www.' + target + '.' + base);
+    results.push('login.' + target + '.' + base);
+    results.push('auth.' + target + '.' + base);
+    results.push('sso.' + target + '.' + base);
+    results.push('mail.' + target + '.' + base);
+    results.push('secure.' + target + '.' + base);
+    results.push('portal.' + target + '.' + base);
+    results.push('account.' + target + '.' + base);
+
+    // Deep stacking: login.clientinc.com.secure-login.site
+    results.push('login.' + tParts.name + '.com.' + base);
+    results.push('auth.' + tParts.name + '.com.' + base);
+    results.push('sso.' + tParts.name + '.com.' + base);
+    results.push('signin.' + tParts.name + '.com.' + base);
+    results.push('id.' + tParts.name + '.com.' + base);
+    results.push('portal.' + tParts.name + '.com.' + base);
+
+    // With www
+    results.push('www.' + tParts.name + '.com.' + base);
+
+    // With o365/microsoft patterns
+    results.push('outlook.' + tParts.name + '.com.' + base);
+    results.push('sharepoint.' + tParts.name + '.com.' + base);
+    results.push('onedrive.' + tParts.name + '.com.' + base);
+
+    return results;
+}
+
+function genPathObfuscation(targetDomain, baseDomain) {
+    if (!baseDomain) return [];
+    var target = targetDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    var base = baseDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    var tParts = splitDomain(target);
+    var results = [];
+
+    // Long path to hide real domain
+    results.push('https://' + base + '/' + target + '/login');
+    results.push('https://' + base + '/' + target + '/auth/signin');
+    results.push('https://' + base + '/' + target + '/o365/login?session=auth');
+    results.push('https://' + base + '/' + tParts.name + '.com/auth/login');
+    results.push('https://' + base + '/' + tParts.name + '.com/signin?redirect=dashboard');
+    results.push('https://' + base + '/auth/' + target + '/verify');
+    results.push('https://' + base + '/sso/' + target + '/login?client_id=a1b2c3');
+    results.push('https://' + base + '/' + target + '/microsoftonline.com/oauth2/authorize');
+    results.push('https://' + base + '/' + target + '/accounts/login?next=/dashboard');
+
+    // Combo: subdomain + path
+    results.push('https://' + target + '.' + base + '/auth/login');
+    results.push('https://' + target + '.' + base + '/signin?redirect=' + encodeURIComponent('https://' + target));
+    results.push('https://login.' + tParts.name + '.com.' + base + '/auth/o365/signin');
+    results.push('https://sso.' + tParts.name + '.com.' + base + '/saml/login?tenant=' + tParts.name);
+
+    return results;
+}
+
+// ── Effectiveness rating ───────────────────────────────────────────────────────
+
+function rateEffectiveness(generated, targetDomain) {
+    var target = targetDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').toLowerCase();
+    var gen = generated.replace(/^https?:\/\//, '').replace(/\/.*$/, '').toLowerCase();
+
+    // High: contains the full target domain as a substring, or very close edit distance
+    if (gen.indexOf(target) >= 0) return 'high';
+
+    var tParts = splitDomain(target);
+    var tName = tParts.name;
+
+    // High: contains the full name portion
+    if (gen.indexOf(tName) >= 0) return 'high';
+
+    // Medium: edit distance from target name is small
+    var genName = splitDomain(gen).name;
+    var dist = levenshtein(genName, tName);
+    if (dist <= 2) return 'high';
+    if (dist <= 4) return 'med';
+
+    return 'low';
+}
+
+function levenshtein(a, b) {
+    var m = a.length, n = b.length;
+    var dp = [];
+    for (var i = 0; i <= m; i++) {
+        dp[i] = [i];
+        for (var j = 1; j <= n; j++) {
+            dp[i][j] = i === 0 ? j : 0;
+        }
+    }
+    for (var i = 1; i <= m; i++) {
+        for (var j = 1; j <= n; j++) {
+            if (a[i-1] === b[j-1]) dp[i][j] = dp[i-1][j-1];
+            else dp[i][j] = 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+        }
+    }
+    return dp[m][n];
+}
+
+// ── Main generate & render ─────────────────────────────────────────────────────
+
+function generateDomains() {
+    var targetName = document.getElementById('db-target-name').value.trim();
+    var targetDomain = document.getElementById('db-target-domain').value.trim();
+    var baseDomain = document.getElementById('db-base-domain').value.trim();
+    var shortName = document.getElementById('db-short-name').value.trim();
+
+    if (!targetName || !targetDomain) return;
+
+    // Clean inputs
+    targetDomain = targetDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+
+    // Check which strategies are enabled
+    var strats = {};
+    document.querySelectorAll('#db-strategies input[type=checkbox]').forEach(function(cb) {
+        strats[cb.dataset.strat] = cb.checked;
+    });
+
+    var groups = [];
+
+    if (strats.tld) {
+        var r = genTLDSwaps(targetDomain);
+        if (r.length) groups.push({ title: 'TLD Variations', desc: 'Same name, different top-level domain', results: r, type: 'tld' });
+    }
+    if (strats.typo) {
+        var r = genTyposquats(targetDomain);
+        if (shortName) r = r.concat(genTyposquats(shortName + splitDomain(targetDomain).tld));
+        // dedupe
+        var seen = {}; r = r.filter(function(d) { if (seen[d]) return false; seen[d] = 1; return true; });
+        if (r.length) groups.push({ title: 'Typosquatting', desc: 'Character omissions, swaps, adjacent keys, doubles', results: r, type: 'typo' });
+    }
+    if (strats.homoglyph) {
+        var r = genHomoglyphs(targetDomain);
+        if (r.length) groups.push({ title: 'Homoglyph / Lookalike', desc: 'Visually similar characters (l\u21921, O\u21920, rn\u2192m)', results: r, type: 'homoglyph' });
+    }
+    if (strats.keyword) {
+        var r = genKeywordCombos(targetDomain, targetName);
+        if (r.length) groups.push({ title: 'Keyword Combinations', desc: 'Target name + common auth/service keywords', results: r, type: 'keyword' });
+    }
+    if (strats.subdomain) {
+        var r = genSubdomainStack(targetDomain, baseDomain);
+        if (r.length) groups.push({ title: 'Subdomain Stacking', desc: 'Target appears as subdomain of your phishing domain', results: r, type: 'subdomain', baseDomain: baseDomain });
+    }
+    if (strats.path) {
+        var r = genPathObfuscation(targetDomain, baseDomain);
+        if (r.length) groups.push({ title: 'Path / Directory Obfuscation', desc: 'Long URLs that hide the real domain in the path', results: r, type: 'path', baseDomain: baseDomain });
+    }
+
+    renderDbResults(groups, targetDomain);
+}
+
+function renderDbResults(groups, targetDomain) {
+    var container = document.getElementById('db-results');
+    var emptyEl = document.getElementById('db-empty');
+
+    if (!groups.length) {
+        container.style.display = 'none';
+        emptyEl.style.display = '';
+        emptyEl.innerHTML = 'No results generated. Try enabling more strategies or adding a base phishing domain.';
+        return;
+    }
+
+    emptyEl.style.display = 'none';
+    container.style.display = '';
+
+    var totalCount = 0;
+    groups.forEach(function(g) { totalCount += g.results.length; });
+
+    var html = '<div class="db-total-bar"><span class="db-total-count">' + totalCount + ' domains generated across ' + groups.length + ' strategies</span>'
+        + '<button class="btn btn-ghost btn-sm" onclick="copyAllDomains()">Copy All</button></div>';
+
+    groups.forEach(function(group) {
+        html += '<div class="db-group">';
+        html += '<div class="db-group-header" onclick="this.parentElement.classList.toggle(\'collapsed\')">';
+        html += '<span class="db-group-title">' + escHtml(group.title) + ' <span style="font-weight:400;color:var(--text3);font-size:12px;">&mdash; ' + escHtml(group.desc) + '</span></span>';
+        html += '<span class="db-group-count">' + group.results.length + '</span>';
+        html += '</div>';
+        html += '<div class="db-group-body">';
+
+        group.results.forEach(function(item) {
+            // homoglyph results are {domain, sub}, others are plain strings
+            var domain = (typeof item === 'object') ? item.domain : item;
+            var subNote = (typeof item === 'object') ? item.sub : null;
+            var rating = rateEffectiveness(domain, targetDomain);
+            var tagClass = rating === 'high' ? 'db-tag-high' : rating === 'med' ? 'db-tag-med' : 'db-tag-low';
+            var tagLabel = rating === 'high' ? 'High' : rating === 'med' ? 'Medium' : 'Low';
+
+            html += '<div class="db-row db-row-stacked">';
+            html += '<div class="db-row-top">';
+            html += '<span class="db-domain">' + escHtml(domain) + '</span>';
+            if (subNote) html += '<span class="db-homoglyph-note">' + escHtml(subNote) + '</span>';
+            html += '<span class="db-tag ' + tagClass + '">' + tagLabel + '</span>';
+            html += '<button class="db-copy-btn" onclick="copyDomain(\'' + escAttr(domain) + '\', this)">Copy</button>';
+            html += '</div>';
+            html += '<div class="db-domain-guide"><span class="db-domain-colored">' + highlightActualDomain(domain, group) + '</span></div>';
+            html += '</div>';
+        });
+
+        html += '</div></div>';
+    });
+
+    container.innerHTML = html;
+}
+
+// Highlight the actual registered domain in the display string
+function highlightActualDomain(domain, group) {
+    if (group.type === 'subdomain') {
+        return highlightSubdomainActual(domain, group.baseDomain);
+    } else if (group.type === 'path') {
+        return highlightPathActual(domain, group.baseDomain);
+    } else if (group.type === 'homoglyph') {
+        return highlightHomoglyphSwaps(domain, group);
+    } else if (group.type === 'typo') {
+        return highlightTypoChanges(domain);
+    } else if (group.type === 'tld') {
+        return highlightTLDChange(domain);
+    } else if (group.type === 'keyword') {
+        return highlightKeywordChange(domain);
+    }
+    return escHtml(domain);
+}
+
+function highlightTLDChange(domain) {
+    var targetDomain = document.getElementById('db-target-domain').value.trim().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    var origParts = splitDomain(targetDomain);
+    var domParts = splitDomain(domain);
+    // Same name, different TLD — highlight the TLD
+    return escHtml(domParts.name) + '<span class="db-typo-change">' + escHtml(domParts.tld) + '</span>';
+}
+
+function highlightKeywordChange(domain) {
+    var targetDomain = document.getElementById('db-target-domain').value.trim().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    var origName = splitDomain(targetDomain).name;
+    // Also check the slug version of company name
+    var targetName = document.getElementById('db-target-name').value.trim();
+    var slug = targetName.toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+    var domParts = splitDomain(domain);
+    var name = domParts.name;
+    var tld = domParts.tld;
+
+    // Find the target name portion within the keyword combo and highlight the added keyword parts
+    var bestMatch = origName;
+    if (name.indexOf(slug) >= 0 && slug.length > origName.length) bestMatch = slug;
+    if (name.indexOf(bestMatch) < 0 && name.indexOf(slug) >= 0) bestMatch = slug;
+
+    var idx = name.indexOf(bestMatch);
+    if (idx >= 0) {
+        var before = name.substring(0, idx);
+        var match = name.substring(idx, idx + bestMatch.length);
+        var after = name.substring(idx + bestMatch.length);
+        var result = '';
+        if (before) result += '<span class="db-typo-change">' + escHtml(before) + '</span>';
+        result += escHtml(match);
+        if (after) result += '<span class="db-typo-change">' + escHtml(after) + '</span>';
+        result += escHtml(tld);
+        return result;
+    }
+    // Fallback: use edit-distance based diff
+    return highlightTypoChanges(domain);
+}
+
+function highlightSubdomainActual(domain, baseDomain) {
+    var base = baseDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    // The actual domain is the base domain at the end
+    var idx = domain.lastIndexOf(base);
+    if (idx > 0) {
+        var before = domain.substring(0, idx);
+        var actual = domain.substring(idx);
+        return escHtml(before) + '<span class="db-actual-domain">' + escHtml(actual) + '</span>';
+    }
+    return escHtml(domain);
+}
+
+function highlightPathActual(domain, baseDomain) {
+    var base = baseDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    // For URLs like https://secure-login.site/clientinc.com/auth — actual domain is in the host
+    // For combo URLs like https://clientinc.com.secure-login.site/auth — actual domain is the base
+    var cleaned = domain.replace(/^https?:\/\//, '');
+    var slashIdx = cleaned.indexOf('/');
+    var host = slashIdx >= 0 ? cleaned.substring(0, slashIdx) : cleaned;
+    var path = slashIdx >= 0 ? cleaned.substring(slashIdx) : '';
+    var protocol = domain.startsWith('https://') ? 'https://' : (domain.startsWith('http://') ? 'http://' : '');
+
+    // Find the actual registered domain within the host
+    // The actual domain is the base domain portion
+    var baseIdx = host.lastIndexOf(base);
+    if (baseIdx >= 0) {
+        var hostBefore = host.substring(0, baseIdx);
+        var hostActual = host.substring(baseIdx);
+        return escHtml(protocol) + escHtml(hostBefore) + '<span class="db-actual-domain">' + escHtml(hostActual) + '</span>' + escHtml(path);
+    }
+    // Fallback: highlight entire host
+    return escHtml(protocol) + '<span class="db-actual-domain">' + escHtml(host) + '</span>' + escHtml(path);
+}
+
+function highlightHomoglyphSwaps(domain, group) {
+    // Compare against the original target domain to find swapped chars
+    var targetDomain = document.getElementById('db-target-domain').value.trim().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    var tParts = splitDomain(targetDomain);
+    var origName = tParts.name;
+    var dParts = splitDomain(domain);
+    var varName = dParts.name;
+    var tld = dParts.tld;
+
+    // Diff character by character — handle length mismatches from multi-char swaps (m→rn, w→vv)
+    var result = '';
+    var oi = 0, vi = 0;
+    while (vi < varName.length) {
+        if (oi < origName.length && varName[vi] === origName[oi]) {
+            result += escHtml(varName[vi]);
+            vi++; oi++;
+        } else {
+            // Find how many chars differ — look ahead for resync
+            var swapLen = 1;
+            var origSkip = 1;
+            // Try different swap lengths to find where strings resync
+            var found = false;
+            for (var sl = 1; sl <= 3 && !found; sl++) {
+                for (var os = 0; os <= 2 && !found; os++) {
+                    if (oi + os < origName.length && vi + sl < varName.length &&
+                        varName[vi + sl] === origName[oi + os] &&
+                        (vi + sl + 1 >= varName.length || oi + os + 1 >= origName.length || varName[vi + sl + 1] === origName[oi + os + 1])) {
+                        swapLen = sl;
+                        origSkip = os || 1;
+                        found = true;
+                    }
+                }
+            }
+            if (!found && oi >= origName.length) {
+                // Remaining chars are all swapped
+                result += '<span class="db-homoglyph-swap">' + escHtml(varName.substring(vi)) + '</span>';
+                vi = varName.length;
+                break;
+            }
+            result += '<span class="db-homoglyph-swap">' + escHtml(varName.substring(vi, vi + swapLen)) + '</span>';
+            vi += swapLen;
+            oi += origSkip;
+        }
+    }
+    return result + escHtml(tld);
+}
+
+function highlightTypoChanges(domain) {
+    var targetDomain = document.getElementById('db-target-domain').value.trim().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+    var a = targetDomain;
+    var b = domain;
+
+    // Use edit distance with backtrack to find the optimal alignment
+    var m = a.length, n = b.length;
+    var dp = [];
+    for (var i = 0; i <= m; i++) {
+        dp[i] = [];
+        for (var j = 0; j <= n; j++) {
+            if (i === 0) dp[i][j] = j;
+            else if (j === 0) dp[i][j] = i;
+            else if (a[i-1] === b[j-1]) dp[i][j] = dp[i-1][j-1];
+            else dp[i][j] = 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+        }
+    }
+
+    // Backtrack to find edit operations
+    var ops = []; // each op produces output chars from b
+    var i = m, j = n;
+    while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && a[i-1] === b[j-1]) {
+            ops.unshift({ type: 'same', ch: b[j-1] });
+            i--; j--;
+        } else if (i > 0 && j > 0 && dp[i][j] === dp[i-1][j-1] + 1) {
+            // substitution: a[i-1] replaced by b[j-1]
+            ops.unshift({ type: 'sub', ch: b[j-1] });
+            i--; j--;
+        } else if (j > 0 && dp[i][j] === dp[i][j-1] + 1) {
+            // insertion: b[j-1] was added
+            ops.unshift({ type: 'ins', ch: b[j-1] });
+            j--;
+        } else {
+            // deletion from a: character in original was omitted
+            // We mark the position but don't emit a character (it's missing from b)
+            ops.unshift({ type: 'del', ch: a[i-1] });
+            i--;
+        }
+    }
+
+    // Render: output only chars from b, but highlight subs/inserts, and mark deletions
+    var result = '';
+    ops.forEach(function(op) {
+        if (op.type === 'same') {
+            result += escHtml(op.ch);
+        } else if (op.type === 'sub') {
+            result += '<span class="db-typo-change">' + escHtml(op.ch) + '</span>';
+        } else if (op.type === 'ins') {
+            result += '<span class="db-typo-insert">' + escHtml(op.ch) + '</span>';
+        } else if (op.type === 'del') {
+            result += '<span class="db-typo-delete">' + escHtml(op.ch) + '</span>';
+        }
+    });
+    return result;
+}
+
+// Build helper text explaining what the actual domain is
+function buildHelperText(domain, group) {
+    if (group.type === 'subdomain') {
+        var base = group.baseDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+        return 'Actual registered domain: <span class="db-actual-domain">' + escHtml(base) + '</span> &mdash; everything before it is a subdomain trick';
+    } else if (group.type === 'path') {
+        var base = group.baseDomain.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+        var cleaned = domain.replace(/^https?:\/\//, '');
+        var host = cleaned.split('/')[0];
+        // Check if host contains base domain
+        if (host.indexOf(base) >= 0) {
+            return 'Actual registered domain: <span class="db-actual-domain">' + escHtml(base) + '</span> &mdash; target name appears in subdomains or URL path';
+        }
+        return 'Actual registered domain: <span class="db-actual-domain">' + escHtml(base) + '</span> &mdash; target name is only in the URL path';
+    } else if (group.type === 'homoglyph') {
+        return 'Swapped characters <span class="db-homoglyph-swap">highlighted</span> &mdash; this is the full domain you would register';
+    }
+    return '';
+}
+
+function escAttr(s) {
+    return s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+function copyAllDomains() {
+    var domains = [];
+    document.querySelectorAll('#db-results .db-domain').forEach(function(el) {
+        domains.push(el.textContent);
+    });
+    navigator.clipboard.writeText(domains.join('\n')).then(function() {
+        showToast('All ' + domains.length + ' domains copied to clipboard');
+    });
 }
 
 function switchLibTab(tab) {
