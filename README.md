@@ -276,7 +276,7 @@ Campaigns are currently stored in browser localStorage.
 
 The email preview modal simulates how an email will appear in a recipient's inbox. Features include:
 
-<img src="email_preview_gmail_list.png" width="500">
+<img src="email_preview_gmail_list.png">
 
 - **Gmail and Outlook chrome** — Toggle between Gmail and Outlook inbox styling
 - **Light and dark mode** — Preview the email in both color schemes
