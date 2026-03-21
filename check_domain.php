@@ -19,7 +19,13 @@
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 
-// ── Helpers ────────────────────────────────────────────────────────────────────
+// ── Constants ─────────────────────────────────────────────────────────────────
+
+define('BOOTSTRAP_URL',   'https://data.iana.org/rdap/dns.json');
+define('BOOTSTRAP_CACHE', __DIR__ . '/iana_rdap_bootstrap.json');
+define('BOOTSTRAP_TTL',   86400); // 24 hours
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
 
 function json_out($arr) {
     echo json_encode($arr);
@@ -28,87 +34,180 @@ function json_out($arr) {
 
 function sanitize_domain($raw) {
     $d = strtolower(trim($raw));
-    // Strip scheme, www, path
     $d = preg_replace('#^https?://#', '', $d);
     $d = preg_replace('#^www\.#', '', $d);
     $d = preg_replace('#/.*$#', '', $d);
-    // Only allow valid hostname chars (including IDN with non-ASCII for homoglyphs)
-    // Basic safety: reject anything with spaces or obvious injections
     if (preg_match('/\s/', $d) || strlen($d) > 253 || strlen($d) < 3) return null;
     return $d;
 }
 
-// ── Known broker / parking nameserver fragments ───────────────────────────────
+// Extract the registrable domain (rightmost two labels)
+// e.g. login.clientinc.com.secure-login.site → secure-login.site
+function registrable_domain($host) {
+    $parts = explode('.', $host);
+    return count($parts) >= 2 ? implode('.', array_slice($parts, -2)) : $host;
+}
+
+// ── HTTP fetch helper ─────────────────────────────────────────────────────────
+
+function http_get($url, $timeout = 5) {
+    $bodyFile   = tempnam(sys_get_temp_dir(), 'dc_body_');
+    $headerFile = tempnam(sys_get_temp_dir(), 'dc_hdr_');
+
+    // Dump headers to $headerFile, body to $bodyFile
+    // Avoid %-format strings in -w (Windows cmd.exe expands % before curl sees it)
+    $cmd = 'curl -s -L -k'
+        . ' --max-time ' . (int)$timeout
+        . ' -H ' . escapeshellarg('Accept: application/rdap+json')
+        . ' -A ' . escapeshellarg('Mozilla/5.0 (compatible; DomainChecker/1.0)')
+        . ' -D ' . escapeshellarg($headerFile)
+        . ' -o ' . escapeshellarg($bodyFile)
+        . ' ' . escapeshellarg($url);
+
+    shell_exec($cmd);
+
+    $body    = file_exists($bodyFile)   ? file_get_contents($bodyFile)   : false;
+    $rawHdr  = file_exists($headerFile) ? file_get_contents($headerFile) : '';
+    $headers = array_values(array_filter(explode("\r\n", $rawHdr)));
+
+    @unlink($bodyFile);
+    @unlink($headerFile);
+
+    // Parse the LAST HTTP status line (handles 301/302 redirect chains)
+    $code = null;
+    foreach ($headers as $h) {
+        if (preg_match('#^HTTP/\S+\s+(\d+)#', trim($h), $m)) {
+            $code = (int)$m[1];
+        }
+    }
+
+    return ['body' => $body, 'code' => $code, 'headers' => $headers];
+}
+
+// ── IANA Bootstrap ────────────────────────────────────────────────────────────
+// Fetches https://data.iana.org/rdap/dns.json and caches it for 24h.
+// Format: { "services": [ [ ["tld",...], ["https://rdap.example.com/"] ], ... ] }
+
+function load_bootstrap() {
+    // Use cache if fresh
+    if (file_exists(BOOTSTRAP_CACHE) && (time() - filemtime(BOOTSTRAP_CACHE)) < BOOTSTRAP_TTL) {
+        $data = @json_decode(file_get_contents(BOOTSTRAP_CACHE), true);
+        if ($data && isset($data['services'])) return $data;
+    }
+
+    // Fetch fresh copy
+    $resp = http_get(BOOTSTRAP_URL, 8);
+    if ($resp['code'] === 200 && $resp['body']) {
+        $data = @json_decode($resp['body'], true);
+        if ($data && isset($data['services'])) {
+            // Build a flat tld → base_url index and cache it
+            $index = [];
+            foreach ($data['services'] as $service) {
+                list($tlds, $urls) = $service;
+                $baseUrl = rtrim($urls[0], '/') . '/';
+                foreach ($tlds as $tld) {
+                    $index[strtolower($tld)] = $baseUrl;
+                }
+            }
+            $cacheData = ['services' => $data['services'], 'index' => $index];
+            @file_put_contents(BOOTSTRAP_CACHE, json_encode($cacheData));
+            return $cacheData;
+        }
+    }
+
+    return null;
+}
+
+// Build the TLD → base URL index from bootstrap (or rebuild from services if needed)
+function get_bootstrap_index() {
+    static $index = null;
+    if ($index !== null) return $index;
+
+    $data = load_bootstrap();
+    if (!$data) { $index = []; return $index; }
+
+    // If we stored the pre-built index, use it
+    if (isset($data['index'])) {
+        $index = $data['index'];
+        return $index;
+    }
+
+    // Rebuild from services
+    $index = [];
+    foreach ($data['services'] as $service) {
+        list($tlds, $urls) = $service;
+        $baseUrl = rtrim($urls[0], '/') . '/';
+        foreach ($tlds as $tld) {
+            $index[strtolower($tld)] = $baseUrl;
+        }
+    }
+    return $index;
+}
+
+// ── Static fallback map (used if IANA bootstrap is unavailable) ───────────────
+
+$STATIC_RDAP = [
+    'com'       => 'https://rdap.verisign.com/com/v1/domain/',
+    'net'       => 'https://rdap.verisign.com/net/v1/domain/',
+    'org'       => 'https://rdap.pir.org/query/v1/domain/',
+    'io'        => 'https://rdap.nic.io/domain/',
+    'co'        => 'https://rdap.nic.co/domain/',
+    'us'        => 'https://rdap.arin.net/registry/domain/',
+    'info'      => 'https://rdap.donuts.co/domain/',
+    'biz'       => 'https://rdap.donuts.co/domain/',
+    'xyz'       => 'https://rdap.nic.xyz/domain/',
+    'app'       => 'https://rdap.nic.google/domain/',
+    'dev'       => 'https://rdap.nic.google/domain/',
+    'page'      => 'https://rdap.nic.google/domain/',
+    'online'    => 'https://rdap.donuts.co/domain/',
+    'site'      => 'https://rdap.donuts.co/domain/',
+    'tech'      => 'https://rdap.donuts.co/domain/',
+    'store'     => 'https://rdap.donuts.co/domain/',
+    'email'     => 'https://rdap.donuts.co/domain/',
+    'club'      => 'https://rdap.donuts.co/domain/',
+    'pro'       => 'https://rdap.donuts.co/domain/',
+    'solutions' => 'https://rdap.donuts.co/domain/',
+    'services'  => 'https://rdap.donuts.co/domain/',
+    'company'   => 'https://rdap.donuts.co/domain/',
+    'cloud'     => 'https://rdap.donuts.co/domain/',
+    'live'      => 'https://rdap.donuts.co/domain/',
+];
+
+function rdap_url_for($domain) {
+    global $STATIC_RDAP;
+    $tld   = strtolower(substr($domain, strrpos($domain, '.') + 1));
+    $index = get_bootstrap_index();
+
+    // RDAP URL format per RFC 9083: <base_url>domain/<domain>
+    // IANA bootstrap gives base URL only; we always append "domain/"
+    if (!empty($index) && isset($index[$tld])) {
+        return rtrim($index[$tld], '/') . '/domain/' . $domain;
+    }
+
+    // Static map already includes "domain/" in the path
+    if (isset($STATIC_RDAP[$tld])) {
+        return $STATIC_RDAP[$tld] . $domain;
+    }
+
+    return null;
+}
+
+// ── Parking / broker detection ────────────────────────────────────────────────
 
 $PARKING_NS = [
     'afternic', 'sedoparking', 'sedo.com', 'dan.com', 'undeveloped',
     'cashparking', 'parkingcrew', 'bodis.com', 'above.com', 'domainhostage',
     'domainmarket', 'hu-ns.com', 'godaddy', 'uniregistry', 'flippa',
     'brandbucket', 'squadhelp', 'epik.com', 'namecheap.com', 'parklogic',
-    'trellian', 'namedrive', 'parkpage', 'domainsponsor'
+    'trellian', 'namedrive', 'parkpage', 'domainsponsor',
 ];
 
-// ── RDAP TLD → registry endpoint map (most common TLDs) ──────────────────────
-
-function rdap_url_for($domain) {
-    // Use IANA bootstrap (JSON) or known fast endpoints
-    $tld = strtolower(substr($domain, strrpos($domain, '.') + 1));
-    $map = [
-        'com'     => 'https://rdap.verisign.com/com/v1/domain/',
-        'net'     => 'https://rdap.verisign.com/net/v1/domain/',
-        'org'     => 'https://rdap.pir.org/query/v1/domain/',
-        'io'      => 'https://rdap.nic.io/domain/',
-        'co'      => 'https://rdap.nic.co/domain/',
-        'us'      => 'https://rdap.arin.net/registry/domain/',
-        'info'    => 'https://rdap.donuts.co/domain/',
-        'biz'     => 'https://rdap.donuts.co/domain/',
-        'xyz'     => 'https://rdap.nic.xyz/domain/',
-        'app'     => 'https://rdap.nic.google/domain/',
-        'dev'     => 'https://rdap.nic.google/domain/',
-        'page'    => 'https://rdap.nic.google/domain/',
-        'online'  => 'https://rdap.donuts.co/domain/',
-        'site'    => 'https://rdap.donuts.co/domain/',
-        'tech'    => 'https://rdap.donuts.co/domain/',
-        'store'   => 'https://rdap.donuts.co/domain/',
-        'email'   => 'https://rdap.donuts.co/domain/',
-        'club'    => 'https://rdap.donuts.co/domain/',
-        'pro'     => 'https://rdap.donuts.co/domain/',
-        'solutions' => 'https://rdap.donuts.co/domain/',
-        'services'  => 'https://rdap.donuts.co/domain/',
-        'company'   => 'https://rdap.donuts.co/domain/',
-        'cloud'   => 'https://rdap.donuts.co/domain/',
-        'live'    => 'https://rdap.donuts.co/domain/',
-    ];
-    return isset($map[$tld]) ? $map[$tld] . $domain : null;
-}
-
-// ── HTTP fetch helper ─────────────────────────────────────────────────────────
-
-function http_get($url, $timeout = 5) {
-    $ctx = stream_context_create([
-        'http' => [
-            'timeout'         => $timeout,
-            'ignore_errors'   => true,
-            'follow_location' => true,
-            'max_redirects'   => 3,
-            'user_agent'      => 'Mozilla/5.0 (compatible; DomainChecker/1.0)',
-        ],
-        'ssl' => [
-            'verify_peer'      => false,
-            'verify_peer_name' => false,
-        ]
-    ]);
-    $result = @file_get_contents($url, false, $ctx);
-    $code = null;
-    if (isset($http_response_header)) {
-        foreach ($http_response_header as $h) {
-            if (preg_match('#HTTP/\S+\s+(\d+)#', $h, $m)) {
-                $code = (int)$m[1];
-            }
-        }
-    }
-    return ['body' => $result, 'code' => $code, 'headers' => $http_response_header ?? []];
-}
+$SALE_BODY_MARKERS = [
+    'buy this domain', 'domain for sale', 'make an offer',
+    'afternic', 'sedo', 'undeveloped', 'dan.com',
+    'this domain may be for sale', 'purchase this domain',
+    'inquire about this domain',
+];
 
 // ── Input ─────────────────────────────────────────────────────────────────────
 
@@ -118,9 +217,10 @@ $doRdap = ($_GET['rdap'] ?? '1') === '1';
 $doSale = ($_GET['sale'] ?? '1') === '1';
 
 $domain = sanitize_domain($raw);
-if (!$domain) {
-    json_out(['error' => 'Invalid domain']);
-}
+if (!$domain) json_out(['error' => 'Invalid domain']);
+
+// Strip path from domain for host-level checks
+$checkHost = preg_replace('#/.*$#', '', $domain);
 
 $result = [
     'domain' => $domain,
@@ -132,79 +232,62 @@ $result = [
 ];
 
 // ── 1. DNS Check ──────────────────────────────────────────────────────────────
-// For subdomain stacking / path obfuscation URLs, extract the registrable host
-$checkHost = $domain;
-// If domain looks like a URL with a path, extract host only
-$checkHost = preg_replace('#/.*$#', '', $checkHost);
-// If it's a deep subdomain (e.g. login.clientinc.com.secure-login.site), use full string for DNS
-// DNS resolving any part of it confirms activity
 
 if ($doDns) {
-    $resolves = checkdnsrr($checkHost, 'ANY');
-    if (!$resolves) $resolves = checkdnsrr($checkHost, 'A');
-    if (!$resolves) $resolves = checkdnsrr($checkHost, 'AAAA');
-    if (!$resolves) $resolves = checkdnsrr($checkHost, 'MX');
-    $result['dns'] = $resolves;
+    $resolves = checkdnsrr($checkHost, 'ANY')
+             || checkdnsrr($checkHost, 'A')
+             || checkdnsrr($checkHost, 'AAAA')
+             || checkdnsrr($checkHost, 'MX');
 
-    if ($resolves) {
-        $result['status'] = 'taken'; // tentative — RDAP / sale may refine
-    }
+    $result['dns'] = $resolves;
+    if ($resolves) $result['status'] = 'taken'; // tentative
 }
 
 // ── 2. RDAP Check ─────────────────────────────────────────────────────────────
-// For subdomain stacking, we need to extract the REGISTERED domain (rightmost 2 labels)
-// e.g. login.clientinc.com.secure-login.site → secure-login.site
-function registrable_domain($host) {
-    $parts = explode('.', $host);
-    if (count($parts) >= 2) {
-        return implode('.', array_slice($parts, -2));
-    }
-    return $host;
-}
 
 if ($doRdap) {
-    $rdapHost  = registrable_domain($checkHost);
-    $rdapUrl   = rdap_url_for($rdapHost);
-    $registered = false;
+    $rdapHost   = registrable_domain($checkHost);
+    $rdapUrl    = rdap_url_for($rdapHost);
+    $registered = null; // null = inconclusive
 
     if ($rdapUrl) {
-        $resp = http_get($rdapUrl, 5);
+        $resp = http_get($rdapUrl, 6);
         if ($resp['code'] === 200 && $resp['body']) {
             $json = @json_decode($resp['body'], true);
             $registered = ($json && isset($json['ldhName']));
         } elseif ($resp['code'] === 404) {
-            $registered = false;
-        } else {
-            // Non-200/404 (timeout, unsupported TLD, etc) → treat as unknown, don't override
-            $registered = null;
+            $registered = false; // definitely not registered
         }
-    } else {
-        $registered = null; // TLD not in map
+        // Any other code (timeout, 400, 500, etc.) → leave as null (inconclusive)
     }
+    // null rdapUrl → TLD not found even in bootstrap → leave null
 
     $result['rdap'] = $registered;
 
     if ($registered === true) {
         $result['status'] = 'taken';
-    } elseif ($registered === false && $result['dns'] === false) {
-        // Neither DNS nor RDAP shows activity → available
-        $result['status'] = 'available';
-    } elseif ($registered === false && $result['dns'] === null) {
-        // Only RDAP ran, not registered
-        $result['status'] = 'available';
+    } elseif ($registered === false) {
+        // RDAP confirmed not registered
+        if ($result['dns'] === false || $result['dns'] === null) {
+            // DNS also not resolving (or skipped) → available
+            $result['status'] = 'available';
+        }
+        // If DNS said taken but RDAP says not registered:
+        // DNS wins — it's resolving to something, so mark taken still
+        // (edge case: CDN / wildcard DNS)
     }
+    // If registered === null → leave status as-is (taken from DNS, or unknown)
 }
 
 // ── 3. For Sale / Parking Detection ───────────────────────────────────────────
-// Only useful if domain is registered (taken status) — a parked/for-sale domain IS registered
-// but owner is selling it. We check NS records for known broker nameservers.
+// Only run if domain appears registered
 
 if ($doSale && $result['status'] === 'taken') {
-    global $PARKING_NS;
+    global $PARKING_NS, $SALE_BODY_MARKERS;
     $isSale = false;
     $note   = '';
 
-    // Check nameservers
+    // Check NS records against known broker/parking nameservers
     $nsRecords = dns_get_record($checkHost, DNS_NS);
     if ($nsRecords) {
         foreach ($nsRecords as $ns) {
@@ -219,31 +302,32 @@ if ($doSale && $result['status'] === 'taken') {
         }
     }
 
-    // If NS check didn't find it, try a quick HTTP check for redirect to marketplace
+    // HTTP redirect + body check
     if (!$isSale) {
         $httpCheck = http_get('http://' . $checkHost, 4);
         $finalUrl  = '';
-        // Look for Location header in redirect chain
         foreach (($httpCheck['headers'] ?? []) as $h) {
             if (preg_match('/^Location:\s*(.+)/i', $h, $m)) {
                 $finalUrl = strtolower(trim($m[1]));
             }
         }
+        // Check redirect destination against parking markers
         foreach ($PARKING_NS as $marker) {
             if (strpos($finalUrl, $marker) !== false) {
                 $isSale = true;
-                $note   = 'Redirect: ' . $finalUrl;
+                $note   = 'Redirect → ' . $finalUrl;
                 break;
             }
         }
-        // Also check body for GoDaddy Buy Now / Afternic patterns
-        $body = strtolower($httpCheck['body'] ?? '');
-        $saleMarkers = ['buy this domain', 'domain for sale', 'make an offer', 'afternic', 'sedo', 'undeveloped', 'dan.com', 'this domain may be for sale'];
-        foreach ($saleMarkers as $m) {
-            if (strpos($body, $m) !== false) {
-                $isSale = true;
-                $note   = 'Page content: "' . $m . '"';
-                break;
+        // Check page body
+        if (!$isSale) {
+            $body = strtolower($httpCheck['body'] ?? '');
+            foreach ($SALE_BODY_MARKERS as $marker) {
+                if (strpos($body, $marker) !== false) {
+                    $isSale = true;
+                    $note   = 'Page: "' . $marker . '"';
+                    break;
+                }
             }
         }
     }
@@ -254,9 +338,5 @@ if ($doSale && $result['status'] === 'taken') {
         $result['note']   = $note;
     }
 }
-
-// ── Final fallback ────────────────────────────────────────────────────────────
-// If all checks were skipped, status stays 'unknown'
-// If DNS said taken but RDAP wasn't run, keep 'taken'
 
 json_out($result);

@@ -3141,6 +3141,24 @@ function showDomainBuilder() {
     } else {
         legend.classList.remove('collapsed');
     }
+    // Warm up IANA bootstrap cache in the background (silent)
+    warmBootstrapCache();
+}
+
+var _bootstrapWarmed = false;
+function warmBootstrapCache() {
+    if (_bootstrapWarmed) return;
+    _bootstrapWarmed = true;
+    fetch('bootstrap_cache.php')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.tlds) {
+                console.log('[Domain Builder] IANA bootstrap: ' + data.status + ', ' + data.tlds + ' TLDs loaded');
+            }
+        })
+        .catch(function() {
+            // Silently fail — static fallback map will be used
+        });
 }
 
 function toggleLegend() {
