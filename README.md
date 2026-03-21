@@ -274,10 +274,14 @@ Campaigns are currently stored in browser localStorage.
 
 ## Email Preview
 
-The email preview modal simulates how an email will appear in a recipient's inbox. Features include:
-
+The email preview modal simulates how an email will appear in a recipient's Outlook or Gmail inbox. Both Gmail and Outlook display their emails slightly differently. And it's helpful for a analyst to get a preview of how their phishing email actually looks in an inbox. Pretext even tries to generate accurate email messages based on the target. Whether the target is an Executive or works as a Graphic Artist. Pretext provides this extra realism to help the analyst craft the best possible phishing email.
+Simulated Gmail Inbox is shown below:
 <img src="email_preview_gmail_list.png">
 
+And a simulated Outlook opened email is shown below:
+<img src="email_preview_outlook_open.png">
+
+Features include:
 - **Gmail and Outlook chrome** — Toggle between Gmail and Outlook inbox styling
 - **Light and dark mode** — Preview the email in both color schemes
 - **Desktop and mobile viewport** — Check how the email renders on different screen sizes
