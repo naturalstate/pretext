@@ -1,10 +1,21 @@
 <p align="center">
-  <img src="pretext_logo.png" alt="Pretext" width="280">
+  <img src="pretext_header.svg" alt="Pretext — Social Engineering Simulation Toolkit" width="100%">
 </p>
 
-<h1 align="center">Pretext</h1>
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-7.0+-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/Electron-2C2E3B?style=for-the-badge&logo=electron&logoColor=9FEAF9" alt="Electron">
+  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+</p>
 
-<p align="center"><strong>Social Engineering Simulation Toolkit</strong></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/version-2.0-6366f1?style=flat-square" alt="Version 2.0">
+  <img src="https://img.shields.io/badge/license-Authorized%20Use%20Only-f0b43a?style=flat-square" alt="License: Authorized Use Only">
+  <img src="https://img.shields.io/badge/purpose-Red%20Team%20%7C%20Security%20Awareness-22d3ee?style=flat-square" alt="Purpose: Red Team / Security Awareness">
+</p>
 
 <p align="center">
   Build phishing-simulation assets — login pages, MFA pages, and email templates — in minutes,<br>

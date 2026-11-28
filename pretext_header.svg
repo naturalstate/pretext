@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Pretext — Social Engineering Simulation Toolkit">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e17"/>
+      <stop offset="0.55" stop-color="#0d1322"/>
+      <stop offset="1" stop-color="#111a30"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.4" stop-color="#6366f1"/>
+      <stop offset="0.7" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c7d2fe"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="softshadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <clipPath id="winbody"><rect x="636" y="124" width="504" height="268" rx="0"/></clipPath>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#263150" stroke-width="1" stroke-opacity="0.25"/>
+    </pattern>
+    <style>
+      .f { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .chip { font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="440" fill="url(#bg)"/>
+  <rect width="1200" height="440" fill="url(#grid)"/>
+  <circle cx="1080" cy="60" r="190" fill="url(#glow)"/>
+  <circle cx="150" cy="430" r="200" fill="url(#glow2)"/>
+  <rect width="1200" height="5" fill="url(#accent)"/>
+
+  <!-- ===== LEFT COLUMN ===== -->
+  <g class="f">
+    <text x="64" y="92" fill="#38e0f0" font-size="14" font-weight="700" letter-spacing="4">SOCIAL ENGINEERING SIMULATION TOOLKIT</text>
+
+    <text x="60" y="176" fill="url(#wordmark)" font-size="86" font-weight="800" letter-spacing="-2">Pretext</text>
+
+    <text x="64" y="218" fill="#aeb9cc" font-size="18">Build convincing login pages, MFA flows, and lure</text>
+    <text x="64" y="244" fill="#aeb9cc" font-size="18">emails in minutes — then export to your own infrastructure.</text>
+
+    <!-- stat chips row 1 -->
+    <g class="chip" font-size="13" fill="#dbe4f3">
+      <rect x="64"  y="272" width="128" height="30" rx="15" fill="#182238" stroke="#2c3a58"/>
+      <text x="128" y="292" text-anchor="middle">50+ Login Pages</text>
+
+      <rect x="202" y="272" width="104" height="30" rx="15" fill="#182238" stroke="#2c3a58"/>
+      <text x="254" y="292" text-anchor="middle">7 MFA Flows</text>
+
+      <rect x="316" y="272" width="150" height="30" rx="15" fill="#182238" stroke="#2c3a58"/>
+      <text x="391" y="292" text-anchor="middle">28 Email Templates</text>
+    </g>
+
+    <!-- stat chips row 2 -->
+    <g class="chip" font-size="13" fill="#dbe4f3">
+      <rect x="64"  y="312" width="214" height="30" rx="15" fill="#182238" stroke="#2c3a58"/>
+      <text x="171" y="332" text-anchor="middle">Inbox Preview · Gmail &amp; Outlook</text>
+
+      <rect x="288" y="312" width="104" height="30" rx="15" fill="#182238" stroke="#2c3a58"/>
+      <text x="340" y="332" text-anchor="middle">Page Cloner</text>
+    </g>
+
+    <!-- authorized pill -->
+    <rect x="64" y="362" width="268" height="34" rx="17" fill="#2a1e05" stroke="#7a5a12"/>
+    <text x="86" y="384" fill="#f0b43a" font-size="13" font-weight="700">⚠  Authorized engagements only</text>
+    <circle cx="316" cy="379" r="4" fill="#f0b43a"/>
+  </g>
+
+  <!-- ===== RIGHT: BROWSER WINDOW MOCK ===== -->
+  <g filter="url(#shadow)">
+    <rect x="636" y="92" width="504" height="300" rx="14" fill="#0e1526" stroke="#273450"/>
+    <!-- title bar -->
+    <path d="M636 106 a14 14 0 0 1 14 -14 h476 a14 14 0 0 1 14 14 v18 h-504 z" fill="#131c30"/>
+    <circle cx="658" cy="108" r="5" fill="#ff5f57"/>
+    <circle cx="676" cy="108" r="5" fill="#febc2e"/>
+    <circle cx="694" cy="108" r="5" fill="#28c840"/>
+    <rect x="742" y="99" width="300" height="19" rx="9.5" fill="#1b2740"/>
+    <text x="892" y="113" class="f" fill="#7f90ad" font-size="11" text-anchor="middle">pretext · campaign builder</text>
+    <circle cx="1116" cy="108" r="4" fill="#28c840"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- window body content -->
+  <g clip-path="url(#winbody)">
+    <rect x="636" y="124" width="504" height="268" fill="#0b1120"/>
+
+    <!-- sidebar -->
+    <rect x="636" y="124" width="118" height="268" fill="#0e1626"/>
+    <line x1="662" y1="162" x2="662" y2="314" stroke="#223049" stroke-width="2"/>
+    <g>
+      <circle cx="662" cy="162" r="7" fill="#2b3a57"/><rect x="680" y="158" width="52" height="7" rx="3.5" fill="#2b3a57"/>
+      <circle cx="662" cy="200" r="8" fill="#6366f1"/><rect x="680" y="196" width="60" height="7" rx="3.5" fill="#5566d6"/>
+      <circle cx="662" cy="238" r="7" fill="#2b3a57"/><rect x="680" y="234" width="46" height="7" rx="3.5" fill="#2b3a57"/>
+      <circle cx="662" cy="276" r="7" fill="#2b3a57"/><rect x="680" y="272" width="54" height="7" rx="3.5" fill="#2b3a57"/>
+      <circle cx="662" cy="314" r="7" fill="#2b3a57"/><rect x="680" y="310" width="40" height="7" rx="3.5" fill="#2b3a57"/>
+    </g>
+
+    <!-- main heading + search -->
+    <text x="784" y="152" class="f" fill="#d5deee" font-size="14" font-weight="700">Step 2 — Select a login page</text>
+    <rect x="784" y="164" width="338" height="22" rx="11" fill="#121a2c" stroke="#263352"/>
+    <circle cx="800" cy="175" r="4.5" fill="none" stroke="#5b6b86" stroke-width="1.5"/><line x1="803" y1="178" x2="807" y2="182" stroke="#5b6b86" stroke-width="1.5"/>
+    <text x="816" y="179" class="f" fill="#5b6b86" font-size="11">Search templates…</text>
+
+    <!-- template cards: row 1 -->
+    <g>
+      <!-- selected -->
+      <rect x="784" y="200" width="104" height="68" rx="9" fill="#17213a" stroke="#6366f1" stroke-width="2"/>
+      <rect x="786" y="202" width="100" height="10" rx="5" fill="#1877f2"/>
+      <circle cx="800" cy="232" r="9" fill="#1877f2"/><rect x="816" y="228" width="54" height="7" rx="3.5" fill="#33405c"/>
+      <rect x="796" y="248" width="70" height="6" rx="3" fill="#232f48"/>
+      <circle cx="878" cy="210" r="8" fill="#6366f1"/><path d="M874 210 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="902" y="200" width="104" height="68" rx="9" fill="#141d31" stroke="#243150"/>
+      <rect x="904" y="202" width="100" height="10" rx="5" fill="#ea4335"/>
+      <circle cx="918" cy="232" r="9" fill="#ea4335"/><rect x="934" y="228" width="54" height="7" rx="3.5" fill="#2b3a57"/>
+      <rect x="914" y="248" width="70" height="6" rx="3" fill="#1f2b42"/>
+
+      <rect x="1020" y="200" width="104" height="68" rx="9" fill="#141d31" stroke="#243150"/>
+      <rect x="1022" y="202" width="100" height="10" rx="5" fill="#e4405f"/>
+      <circle cx="1036" cy="232" r="9" fill="#e4405f"/><rect x="1052" y="228" width="54" height="7" rx="3.5" fill="#2b3a57"/>
+      <rect x="1032" y="248" width="70" height="6" rx="3" fill="#1f2b42"/>
+    </g>
+
+    <!-- template cards: row 2 -->
+    <g>
+      <rect x="784" y="278" width="104" height="68" rx="9" fill="#141d31" stroke="#243150"/>
+      <rect x="786" y="280" width="100" height="10" rx="5" fill="#00a4ef"/>
+      <circle cx="800" cy="310" r="9" fill="#00a4ef"/><rect x="816" y="306" width="54" height="7" rx="3.5" fill="#2b3a57"/>
+      <rect x="796" y="326" width="70" height="6" rx="3" fill="#1f2b42"/>
+
+      <rect x="902" y="278" width="104" height="68" rx="9" fill="#141d31" stroke="#243150"/>
+      <rect x="904" y="280" width="100" height="10" rx="5" fill="#1db954"/>
+      <circle cx="918" cy="310" r="9" fill="#1db954"/><rect x="934" y="306" width="54" height="7" rx="3.5" fill="#2b3a57"/>
+      <rect x="914" y="326" width="70" height="6" rx="3" fill="#1f2b42"/>
+
+      <rect x="1020" y="278" width="104" height="68" rx="9" fill="#141d31" stroke="#243150"/>
+      <rect x="1022" y="280" width="100" height="10" rx="5" fill="#0a66c2"/>
+      <circle cx="1036" cy="310" r="9" fill="#0a66c2"/><rect x="1052" y="306" width="54" height="7" rx="3.5" fill="#2b3a57"/>
+      <rect x="1032" y="326" width="70" height="6" rx="3" fill="#1f2b42"/>
+    </g>
+
+    <!-- scanning sweep -->
+    <rect x="768" y="124" width="372" height="40" fill="#6366f1" opacity="0.08">
+      <animate attributeName="y" values="150;360;150" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- ===== EMAIL PREVIEW CARD (overlap, depth) ===== -->
+  <g filter="url(#softshadow)" transform="translate(588 286) rotate(-4)">
+    <rect x="0" y="0" width="196" height="110" rx="10" fill="#141c2e" stroke="#2b3850"/>
+    <rect x="0" y="0" width="196" height="26" rx="10" fill="#1a2439"/>
+    <rect x="0" y="16" width="196" height="10" fill="#1a2439"/>
+    <circle cx="16" cy="13" r="6" fill="#ea4335"/>
+    <text x="30" y="17" class="f" fill="#9fb0c9" font-size="10" font-weight="700">Inbox — 1 new</text>
+    <!-- message row -->
+    <rect x="12" y="36" width="8" height="8" rx="2" fill="#f0b43a"/>
+    <rect x="28" y="36" width="92" height="7" rx="3.5" fill="#38445f"/>
+    <rect x="150" y="36" width="34" height="7" rx="3.5" fill="#28344c"/>
+    <rect x="28" y="50" width="150" height="6" rx="3" fill="#2a3650"/>
+    <rect x="28" y="62" width="120" height="6" rx="3" fill="#232f47"/>
+    <!-- CTA button -->
+    <rect x="28" y="80" width="90" height="20" rx="10" fill="url(#accent)"/>
+    <text x="73" y="94" class="f" fill="#0a0e17" font-size="10" font-weight="800" text-anchor="middle">Review now</text>
+  </g>
+</svg>
