@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  ClickFix lure — CLASSIC skeleton. FOR AUTHORIZED ENGAGEMENTS ONLY.
+  This is an awareness/simulation skeleton: it measures whether a target will follow
+  "paste and run" instructions. The command copied to the clipboard (SIM_COMMAND below)
+  is a BENIGN marker — if actually run it only prints a notice that this was a simulation.
+  It performs NO malicious action and ships NO payload. Swap SIM_COMMAND for your own
+  approved benign marker/beacon per engagement. The "copy" click is logged to login.php
+  so you can report who followed the steps.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verification Required</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:#f1f3f6; color:#1f2328;
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+    display:flex; align-items:center; justify-content:center; }
+  .box { width:560px; max-width:calc(100% - 32px); background:#fff; border:1px solid #d9dde3;
+    border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.08); overflow:hidden; }
+  .bar { background:#c9302c; color:#fff; padding:12px 20px; font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .body { padding:24px 26px; }
+  h1 { font-size:19px; margin:0 0 8px; }
+  p { font-size:14px; color:#57606a; line-height:1.55; margin:0 0 18px; }
+  .steps { border:1px solid #e3e6ea; border-radius:8px; padding:4px 0; margin:0 0 18px; }
+  .step { display:flex; gap:12px; align-items:flex-start; padding:12px 18px; border-bottom:1px solid #eef0f3; }
+  .step:last-child { border-bottom:none; }
+  .n { width:24px; height:24px; border-radius:50%; background:#1f2328; color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  kbd { background:#f3f4f6; border:1px solid #d0d7de; border-bottom-width:2px; border-radius:5px; padding:1px 7px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  .copy { display:flex; gap:10px; align-items:center; }
+  .copy-btn { background:#1f6feb; color:#fff; border:none; border-radius:6px; padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+  .copy-btn:hover { background:#1a5fd0; }
+  .copied { font-size:13px; color:#1a7f37; display:none; }
+  .foot { font-size:12px; color:#8b949e; margin-top:16px; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="bar">&#9888; Verification required to continue</div>
+    <div class="body">
+      <h1>This content could not be displayed</h1>
+      <p>Your browser needs to complete a quick verification before this document can load. Follow the steps below to continue.</p>
+      <div class="copy">
+        <button class="copy-btn" id="copyBtn" onclick="startVerify()">Copy verification code</button>
+        <span class="copied" id="copied">&#10003; Copied</span>
+      </div>
+      <div class="steps" id="steps" style="display:none;margin-top:18px;">
+        <div class="step"><div class="n">1</div><div>Press <kbd>&#8862; Win</kbd> + <kbd>R</kbd> to open the Run dialog.</div></div>
+        <div class="step"><div class="n">2</div><div>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste the verification code.</div></div>
+        <div class="step"><div class="n">3</div><div>Press <kbd>Enter</kbd>. This page will refresh automatically.</div></div>
+      </div>
+      <div class="foot">Reference: VRF-8F2A-10C9 &middot; If the document still does not load, contact your administrator.</div>
+    </div>
+  </div>
+<script>
+  // Benign simulation marker — prints a notice if run; no payload. Swap per engagement.
+  var SIM_COMMAND = 'cmd /c echo *** AUTHORIZED PHISHING SIMULATION *** You followed a ClickFix lure. No action was taken. & timeout /t 8';
+  function logEvent() {
+    try { var fd = new FormData(); fd.append('event','clickfix:classic-copy-clicked');
+      fetch('login.php', { method:'POST', body:fd }).catch(function(){}); } catch(e){}
+  }
+  function copyCmd() {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(SIM_COMMAND).catch(fallback); }
+      else { fallback(); }
+    } catch(e){ fallback(); }
+  }
+  function fallback() {
+    try { var ta=document.createElement('textarea'); ta.value=SIM_COMMAND; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch(e){}
+  }
+  function startVerify() {
+    logEvent(); copyCmd();
+    document.getElementById('steps').style.display = 'block';
+    document.getElementById('copied').style.display = 'inline';
+    document.getElementById('copyBtn').textContent = 'Verification code copied';
+  }
+</script>
+</body>
+</html>

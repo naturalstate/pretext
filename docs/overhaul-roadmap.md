@@ -26,7 +26,8 @@ Legend: ✅ done · 🔜 ready to start · 🧭 needs a decision from you first 
 
 ---
 
-## Phase 2 — Fixes & missing building blocks 🔜
+## Phase 2 — Fixes & missing building blocks ◧ (mostly done 2026-11-28)
+*Done: URL cloner backend implemented (SSRF-guarded fetch → tracker-strip → absolute/base64 assets → login-form rewire; `cloner.php`); cloned-template preview bug fixed (clones render/download/copy from inline HTML); two ClickFix skeletons (Cloudflare + Classic, benign engagement-logging markers only, no credential capture); email→landing-page click-through flow in the preview. **Deferred: new MFA capture pages** — not building brand-impersonating MFA/credential-capture pages; use an established simulation framework for live capture.*
 1. **Fix "🔗 Clone a new page from URL"** — the cloner is currently a stub (`cloner.php` echoes the request back; the Electron server doesn't route it). Implement real fetch → strip third-party trackers → inline assets → rewire the form to capture, with an **SSRF allowlist** and output encoding. (This is also TODO item #1 under "Broken features.")
 2. **ClickFix landing-page skeletons ×2** — proper reusable form skeletons matching the main theme: **(a) Classic** ("fix this error / run this to continue" Windows-style prompt) and **(b) Cloudflare** ("verify you are human" — refine the one already built into a clean skeleton). Both keep the **benign simulation marker** (no real payload).
 3. **New MFA templates** — expand beyond the current 7 (`aws-mfa`, `duo-push`, `generic-totp`, `google-2step`, `microsoft-authenticator`, `okta-verify`, `salesforce-mfa`). Candidates: **push-fatigue / "Approve sign-in?" number-match**, **SMS OTP**, **passkey / FIDO fallback prompt**, **Entra ID verification**, **Okta Verify push**, **backup-code entry**, **device-code entry page** (ties to Phase 4). Tagged "New".

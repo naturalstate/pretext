@@ -2373,7 +2373,8 @@ const builtinLoginPages = [
 
     // ── Other / Lures ──
     { id: 'zp-nordvpn',        title: 'NordVPN',             desc: 'Nord Account sign-in. Pairs with the VPN billing-failure email.', file: 'sites/nordvpn/login.html', category: 'Other' },
-    { id: 'zp-clickfix',       title: 'ClickFix (Verify)',   desc: 'Fake Cloudflare "verify you are human" ClickFix lure. Benign marker only.', file: 'sites/clickfix/login.html', category: 'Other' }
+    { id: 'zp-clickfix',         title: 'ClickFix (Cloudflare)', desc: 'Fake Cloudflare "verify you are human" ClickFix lure. Logs who follows the steps; benign marker only.', file: 'sites/clickfix/login.html', category: 'Other' },
+    { id: 'zp-clickfix-classic', title: 'ClickFix (Classic)',    desc: 'Classic "verification required" lure with paste-and-run steps. Logs follow-through; benign marker only.', file: 'sites/clickfix/classic.html', category: 'Other' }
 ];
 
 // ── MFA Pages ─────────────────────────────────────────────────────────────────
@@ -2691,7 +2692,7 @@ const pretextScenarios = {
 const LIB_NEW_IDS = new Set([
     'tpl-github-pat','tpl-github-signin','tpl-google-signin','tpl-google-oauth-grant','tpl-aws-signin',
     'tpl-nordvpn-billing','tpl-registrar-billing','tpl-m365-billing','tpl-ga-anomaly','tpl-clickfix',
-    'zp-aws','zp-nordvpn','zp-clickfix'
+    'zp-aws','zp-nordvpn','zp-clickfix','zp-clickfix-classic'
 ]);
 const LIB_REC_IDS = {
     email: new Set(['tpl-password-expiry','tpl-shared-doc','tpl-security-alert','tpl-github-pat','tpl-m365-billing','tpl-clickfix']),
@@ -2774,7 +2775,7 @@ function msLogo(size) {
 function allLoginPages() {
     const cloned = loadTemplates().map(t => ({
         id: t.id, title: t.name, desc: 'Cloned from ' + t.sourceUrl,
-        file: 'templates/' + t.id + '.' + t.outputFormat,
+        html: t.html, outputFormat: t.outputFormat || 'html',
         mfaFile: 'mfa-page.html', logo: 'cloned', isClone: true, sourceUrl: t.sourceUrl
     }));
     return [...builtinLoginPages, ...cloned];
@@ -3037,7 +3038,7 @@ function renderCampaignDetail(c) {
 function getCampaignCtx(campaignId) {
     const c = loadCampaigns().find(x => x.id === campaignId);
     if (!c) return {};
-    return { companyName: c.companyName || '', companyShort: c.companyShort || '', targetName: c.targetName || '', targetRole: c.targetRole || 'General' };
+    return { companyName: c.companyName || '', companyShort: c.companyShort || '', targetName: c.targetName || '', targetRole: c.targetRole || 'General', loginPage: c.loginPage || null, loginCustomizations: c.loginCustomizations || null };
 }
 
 
@@ -4160,11 +4161,11 @@ function renderLibLoginPages() {
         let previewBtn = '';
         if (lp.isDesign) {
             previewBtn = `<button onclick="event.stopPropagation();openLoginCustomizer('${lp.id}')">Customize &amp; Preview</button>`;
-        } else if (lp.file) {
+        } else if (lp.file || lp.html) {
             previewBtn = `<button onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview</button>`;
         }
-        const downloadBtn = lp.file ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
-        const copyBtn = (lp.file || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
+        const downloadBtn = (lp.file || lp.html) ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
+        const copyBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
         return `<div class="lib-card">
             <div class="lib-card-title" style="display:flex;align-items:center;gap:6px;">
                 <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('login','${escHtml(lp.id)}');renderLibLoginPages();" title="Star">&#9733;</button>
@@ -4179,7 +4180,17 @@ function renderLibLoginPages() {
 
 function downloadLibLoginPage(id) {
     const lp = getLoginPage(id);
-    if (!lp || !lp.file) return;
+    if (!lp) return;
+    if (lp.html) {
+        const blob = new Blob([lp.html], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (lp.title || id).replace(/[^a-zA-Z0-9]/g, '_') + '.' + (lp.outputFormat || 'html');
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+        return;
+    }
+    if (!lp.file) return;
     const a = document.createElement('a');
     a.href = lp.file;
     a.download = (lp.title || id).replace(/[^a-zA-Z0-9]/g, '_') + '.html';
@@ -4209,6 +4220,10 @@ function fallbackCopy(text, successMsg) {
 function copyLibLoginPage(id) {
     const lp = getLoginPage(id);
     if (!lp) return;
+    if (lp.html) {
+        copyToClipboard(lp.html, 'Login page HTML copied!');
+        return;
+    }
     if (lp.isDesign) {
         const html = generateLoginPageHTML(id, defaultLoginCustomizations());
         copyToClipboard(html, 'Login page HTML copied!');
@@ -4780,7 +4795,7 @@ function renderWizEmailList() {
                 <div class="wiz-email-card-desc">${escHtml(t.desc)}</div>
                 <div class="wiz-email-card-meta">${escHtml(t.category || '')} &mdash; ${typeLabel}${isRec ? ' &mdash; <strong style="color:var(--tag-set-text);">Recommended</strong>' : ''}</div>
                 <div class="wiz-email-card-actions">
-                    <button class="btn btn-ghost" onclick="event.stopPropagation();openEmailPreview('${escHtml(t.id)}',{companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole})">Preview</button>
+                    <button class="btn btn-ghost" onclick="event.stopPropagation();openEmailPreview('${escHtml(t.id)}',{companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole,loginPage:wiz.loginPage,loginCustomizations:wiz.loginCustomizations})">Preview</button>
                 </div>
             </div>
         </div>`;
@@ -4954,14 +4969,19 @@ function openLoginCustomizerForCampaign(campaignId) {
 
 function openLoginPagePreview(loginPageId) {
     const lp = getLoginPage(loginPageId);
-    if (!lp || !lp.file) return;
+    if (!lp || (!lp.file && !lp.html)) return;
     // Reuse the customizer modal but hide the sidebar and "Use This Page" button
     lpcDesignId = null;
-    document.getElementById('lpc-title').textContent = 'Preview — ' + (lp.title || lp.file);
+    document.getElementById('lpc-title').textContent = 'Preview — ' + (lp.title || lp.file || 'Cloned page');
     document.querySelector('.lpc-sidebar').style.display = 'none';
     const iframe = document.getElementById('lpc-iframe');
-    iframe.removeAttribute('srcdoc');
-    iframe.src = lp.file;
+    if (lp.html) {
+        iframe.removeAttribute('src');
+        iframe.srcdoc = lp.html;
+    } else {
+        iframe.removeAttribute('srcdoc');
+        iframe.src = lp.file;
+    }
     document.getElementById('login-customizer-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
@@ -5068,8 +5088,8 @@ function renderSummary() {
         (lpActions ? `<div style="margin-top:6px;">${lpActions}</div>` : '');
 
     // Email template row with Preview / Download / Copy
-    const emailActions = ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(tpl.id)}', {companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole})">Preview</button>` +
-        ` <button class="btn-preview-email" onclick="downloadEmailHTML('${escHtml(tpl.id)}', {companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole})">Download</button>` +
+    const emailActions = ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(tpl.id)}', {companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole,loginPage:wiz.loginPage,loginCustomizations:wiz.loginCustomizations})">Preview</button>` +
+        ` <button class="btn-preview-email" onclick="downloadEmailHTML('${escHtml(tpl.id)}', {companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole,loginPage:wiz.loginPage,loginCustomizations:wiz.loginCustomizations})">Download</button>` +
         ` <button class="btn-preview-email" onclick="copyEmailHTML('${escHtml(tpl.id)}')">Copy</button>`;
     document.getElementById('sum-email-tpl').innerHTML =
         `${escHtml(tpl.title)}` +
@@ -5753,7 +5773,7 @@ function buildInboxEmails(role, ctx) {
 }
 
 // Email preview state
-const epState = { client: 'gmail', theme: 'light', templateId: null, view: 'inbox', campaignCtx: null, builtInbox: null, showMarkers: true };
+const epState = { client: 'gmail', theme: 'light', templateId: null, view: 'inbox', campaignCtx: null, builtInbox: null, showMarkers: true, landingPage: null };
 
 // ── Email template inline editing ──────────────────────────────────────────────
 const EMAIL_EDITS_KEY = 'pretext_email_edits';
@@ -5819,6 +5839,16 @@ function openEmailPreview(tplId, campaignCtx, startView) {
     epState.client = 'gmail';
     epState.view = startView || 'reading';
     epState.campaignCtx = campaignCtx || {};
+
+    // Resolve the paired landing page for the email→landing click-through flow
+    const _lp = (campaignCtx && campaignCtx.loginPage) ? campaignCtx.loginPage : null;
+    if (_lp) {
+        const resolved = { title: _lp.title || 'Login page' };
+        if (_lp.file) resolved.file = _lp.file;
+        else if (_lp.html) resolved.html = _lp.html;
+        else if (_lp.isDesign) { try { resolved.html = generateLoginPageHTML(_lp.id, (campaignCtx.loginCustomizations || defaultLoginCustomizations())); } catch(e) {} }
+        epState.landingPage = (resolved.file || resolved.html) ? resolved : null;
+    } else { epState.landingPage = null; }
     const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
     epState.theme = savedTheme === 'dark' ? 'dark' : 'light';
 
@@ -5905,6 +5935,18 @@ function renderEmailPreview() {
         } else if (epState.client === 'outlook') {
             area.innerHTML = renderOutlookInbox(data, dark);
         }
+        return;
+    }
+
+    // ── LANDING PAGE VIEW (email→landing click-through) ──
+    if (epState.view === 'landing') {
+        const lp = epState.landingPage || {};
+        area.innerHTML = `<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#111;border-bottom:1px solid #333;">`
+            + `<button class="ep-view-btn active" onclick="setEmailView('reading')">&#8592; Back to email</button>`
+            + `<span style="font-size:13px;color:#aaa;">Landing page &mdash; ${escHtml(lp.title || '')}</span></div>`
+            + `<iframe id="ep-landing-frame" sandbox="allow-same-origin allow-scripts allow-forms" style="width:100%;height:540px;border:none;background:#fff;"></iframe>`;
+        const f = document.getElementById('ep-landing-frame');
+        if (lp.html) f.srcdoc = lp.html; else if (lp.file) f.src = lp.file;
         return;
     }
 
@@ -6026,6 +6068,18 @@ function renderEmailPreview() {
             ${dark ? '<strong>Dark mode:</strong> Outlook 365 dark mode inverts light backgrounds but attempts to preserve text readability. Brand colors may shift unpredictably.' : ''}
             Link color defaults to <span style="color:#0563C1">#0563C1</span>. Use <code>mso-</code> specific CSS for Outlook-only adjustments.
         </div>`;
+    }
+
+    // Email→landing click-through: make links in the email open the paired landing page
+    if (epState.view === 'reading' && epState.landingPage) {
+        const hint = document.createElement('div');
+        hint.style.cssText = 'padding:6px 12px;background:#1f6feb;color:#fff;font-size:12px;text-align:center;';
+        hint.textContent = '▶ Click any link in this email to preview the landing page: ' + (epState.landingPage.title || '');
+        area.insertBefore(hint, area.firstChild);
+        area.querySelectorAll('.ep-gmail-body a, .ep-outlook-body a').forEach(a => {
+            a.style.cursor = 'pointer';
+            a.addEventListener('click', function(e) { e.preventDefault(); setEmailView('landing'); });
+        });
     }
 }
 
