@@ -1,0 +1,16 @@
+# Pretext — block direct web access to captured data and logs.
+# IMPORTANT: the PHP built-in server (php -S) does NOT read .htaccess.
+# Use php -S on localhost only; deploy engagements behind Apache or Nginx.
+
+<FilesMatch "(^captured\.json$|^captured_mfa\.(log|csv)$|^usernames\.txt$|\.log$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block any logs/ directory that a deployment may create
+RedirectMatch 404 ^/.*/logs/

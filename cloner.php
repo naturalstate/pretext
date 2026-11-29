@@ -183,6 +183,17 @@ $imageHandling = $input['imageHandling'] ?? 'base64';
 $fontHandling  = $input['fontHandling']  ?? 'cdn';
 $outputFormat  = $input['outputFormat']  ?? 'php';
 
+// SECURITY: escape every user-controlled value before embedding it in the HTML
+// response below (prevents reflected XSS in the preview pane). When the real
+// fetching logic is implemented, it MUST also enforce an SSRF allowlist on the
+// target URL and never write attacker-controlled paths to disk.
+$url           = htmlspecialchars((string)$url, ENT_QUOTES, 'UTF-8');
+$fetchMethod   = htmlspecialchars((string)$fetchMethod, ENT_QUOTES, 'UTF-8');
+$cleanupLevel  = htmlspecialchars((string)$cleanupLevel, ENT_QUOTES, 'UTF-8');
+$imageHandling = htmlspecialchars((string)$imageHandling, ENT_QUOTES, 'UTF-8');
+$fontHandling  = htmlspecialchars((string)$fontHandling, ENT_QUOTES, 'UTF-8');
+$outputFormat  = htmlspecialchars((string)$outputFormat, ENT_QUOTES, 'UTF-8');
+
 // ── Stub response ─────────────────────────────────────────────────────────────
 // Replace this block with the actual implementation described above.
 

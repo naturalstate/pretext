@@ -38,6 +38,9 @@ function sanitize_domain($raw) {
     $d = preg_replace('#^www\.#', '', $d);
     $d = preg_replace('#/.*$#', '', $d);
     if (preg_match('/\s/', $d) || strlen($d) > 253 || strlen($d) < 3) return null;
+    // Strict hostname only: DNS labels + a real alphabetic TLD.
+    // Rejects IP literals, localhost, and other non-public single-label names.
+    if (!preg_match('/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/', $d)) return null;
     return $d;
 }
 
@@ -82,6 +85,27 @@ function http_get($url, $timeout = 5) {
     }
 
     return ['body' => $body, 'code' => $code, 'headers' => $headers];
+}
+
+// SSRF guard — resolve a host and refuse private/loopback/reserved targets.
+// Used before any fetch to a user-supplied host.
+function host_is_public($host) {
+    $ips = [];
+    $a = @dns_get_record($host, DNS_A);
+    if ($a) foreach ($a as $r) { if (!empty($r['ip']))   $ips[] = $r['ip']; }
+    $aaaa = @dns_get_record($host, DNS_AAAA);
+    if ($aaaa) foreach ($aaaa as $r) { if (!empty($r['ipv6'])) $ips[] = $r['ipv6']; }
+    if (!$ips) {
+        $resolved = @gethostbyname($host);
+        if ($resolved && $resolved !== $host) $ips[] = $resolved;
+    }
+    if (!$ips) return false; // unresolvable -> do not fetch
+    foreach ($ips as $ip) {
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return false; // private, loopback, link-local, or reserved
+        }
+    }
+    return true;
 }
 
 // ── IANA Bootstrap ────────────────────────────────────────────────────────────
@@ -302,8 +326,8 @@ if ($doSale && $result['status'] === 'taken') {
         }
     }
 
-    // HTTP redirect + body check
-    if (!$isSale) {
+    // HTTP redirect + body check (SSRF-guarded: only fetch resolvable PUBLIC hosts)
+    if (!$isSale && host_is_public($checkHost)) {
         $httpCheck = http_get('http://' . $checkHost, 4);
         $finalUrl  = '';
         foreach (($httpCheck['headers'] ?? []) as $h) {
