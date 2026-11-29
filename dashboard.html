@@ -1617,6 +1617,20 @@
             &#9888; For use on authorized penetration tests only. Ensure a signed SOW and written client authorization are in place before deploying any campaign.
         </div>
 
+        <div style="margin:10px 0 26px;">
+            <h1 style="font-size:30px;font-weight:700;margin:0 0 6px;letter-spacing:-.5px;">Pretext</h1>
+            <p style="font-size:14px;color:var(--text2);max-width:700px;line-height:1.55;margin:0;">Generate convincing landing pages, phishing emails, and campaign assets for authorized social-engineering engagements. Preview everything here, then export and deploy it in your own environment.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:26px;">
+            <div onclick="startWizard()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span style="font-weight:600;font-size:15px;">&#9654; New Campaign</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Build a full campaign</small></div>
+            <div onclick="showLibrary()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span style="font-weight:600;font-size:15px;">&#9638; Library</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Login pages, emails &amp; MFA</small></div>
+            <div onclick="showCloner()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span style="font-weight:600;font-size:15px;">&#128279; Clone a Page</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Clone a login page from a URL</small></div>
+            <div onclick="showDomainBuilder()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span style="font-weight:600;font-size:15px;">&#127760; Domain Builder</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Check look-alike domains</small></div>
+        </div>
+
+        <div id="home-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:34px;"></div>
+
         <div class="home-header">
             <div>
                 <h2>Campaigns</h2>
@@ -2305,7 +2319,7 @@ const loginPageCategories = {
 
 const builtinLoginPages = [
     // ── Our Custom M365 ──
-    { id: 'microsoft365', title: 'Microsoft 365', desc: 'Two-step sign-in capturing email, password, and optionally MFA.', file: 'index.html', mfaFile: 'mfa-page.html', logo: 'microsoft', isClone: false, category: 'Email & Cloud' },
+    { id: 'microsoft365', title: 'Microsoft 365', desc: 'Two-step sign-in capturing email, password, and optionally MFA.', file: 'm365-login.html', mfaFile: 'mfa-page.html', logo: 'microsoft', isClone: false, category: 'Email & Cloud' },
 
     // ── Custom Designs (generic, customizable) ──
     { id: 'lp-clean-minimal',       title: 'Clean Minimal',       desc: 'White background, centered card, thin borders, lots of whitespace.', logo: 'generic', isClone: false, isDesign: true, category: 'Custom Designs' },
@@ -2866,9 +2880,20 @@ function showView(id) {
 function goHome() {
     showView('home');
     setNavActive('nav-new');
+    renderHomeStats();
     renderCampaigns();
     renderTemplates();
     try { history.pushState({ view: 'home' }, '', ''); } catch(e) {}
+}
+
+function renderHomeStats() {
+    const el = document.getElementById('home-stats');
+    if (!el) return;
+    const stat = (n, l) => `<div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:14px 16px;"><div style="font-size:24px;font-weight:700;">${n}</div><div style="font-size:12px;color:var(--text2);margin-top:2px;">${l}</div></div>`;
+    el.innerHTML = stat(allLoginPages().length, 'Login pages')
+        + stat(getAllEmailItems().length, 'Email templates')
+        + stat(builtinMfaPages.length, 'MFA pages')
+        + stat(loadCampaigns().length, 'Campaigns');
 }
 
 // ── Home: campaigns ────────────────────────────────────────────────────────────
@@ -4458,8 +4483,13 @@ async function runClone() {
 function setCloneResult(data) {
     const iframe      = document.getElementById('clone-iframe');
     const placeholder = document.getElementById('preview-placeholder');
-    const blob        = new Blob([data.html], { type: 'text/html' });
-    iframe.src = URL.createObjectURL(blob);
+    // For PHP output, strip the leading <?php … ?> capture block so the browser
+    // preview renders the HTML (the saved/downloaded file keeps the PHP block).
+    const previewHtml = String(data.html || '').replace(/^<\?php[\s\S]*?\?>\s*/, '');
+    if (iframe._blobUrl) { try { URL.revokeObjectURL(iframe._blobUrl); } catch(e){} }
+    const blob        = new Blob([previewHtml], { type: 'text/html' });
+    iframe._blobUrl   = URL.createObjectURL(blob);
+    iframe.src = iframe._blobUrl;
     iframe.style.display = 'block';
     placeholder.style.display = 'none';
     document.getElementById('resource-report').style.display = 'block';
@@ -5076,7 +5106,7 @@ function renderSummary() {
         lpActions += ` <button class="btn-preview-email" onclick="openLoginCustomizer('${escHtml(lp.id)}')">Preview</button>`;
         lpActions += ` <button class="btn-preview-email" onclick="downloadLoginHTML()">Download</button>`;
         lpActions += ` <button class="btn-preview-email" onclick="copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>`;
-    } else if (lp.file) {
+    } else if (lp.file || lp.html) {
         lpActions += ` <button class="btn-preview-email" onclick="openLoginPagePreview('${escHtml(lp.id)}')">Preview</button>`;
         lpActions += ` <button class="btn-preview-email" onclick="downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>`;
         lpActions += ` <button class="btn-preview-email" onclick="copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>`;
@@ -5125,7 +5155,7 @@ function saveCampaign() {
         targetRole:      wiz.targetRole,
         approach:        'custom',
         selectedSet:     null,
-        loginPage:       { id: lp.id, title: lp.title, file: lp.file, isDesign: lp.isDesign || false },
+        loginPage:       { id: lp.id, title: lp.title, file: lp.file || null, isDesign: lp.isDesign || false, isClone: lp.isClone || false, html: lp.html || null, outputFormat: lp.outputFormat || null },
         loginCustomizations: wiz.loginCustomizations || null,
         emailTemplate:   { id: tpl.id, title: tpl.title, category: tpl.category, ref: tpl.ref },
         mfaPage:         wiz.mfaPage ? { id: wiz.mfaPage.id, title: wiz.mfaPage.title, file: wiz.mfaPage.file } : null,
@@ -6374,6 +6404,7 @@ document.addEventListener('keydown', function(e) {
 // ── Boot ───────────────────────────────────────────────────────────────────────
 
 initTheme();
+renderHomeStats();
 renderCampaigns();
 renderTemplates();
 

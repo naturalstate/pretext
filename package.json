@@ -20,6 +20,7 @@
       "electron/**/*",
       "dashboard.html",
       "index.html",
+      "m365-login.html",
       "mfa-page.html",
       "sites/**/*",
       "mfa-pages/**/*",

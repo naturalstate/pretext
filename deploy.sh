@@ -51,6 +51,7 @@ mkdir -p "$WEB_ROOT/logs"
 # Copy files
 echo -e "${YELLOW}📋 Copying files...${NC}"
 cp index.html "$WEB_ROOT/"
+cp m365-login.html "$WEB_ROOT/"
 cp capture.php "$WEB_ROOT/"
 cp dashboard.html "$WEB_ROOT/"
 cp .htaccess "$WEB_ROOT/"
