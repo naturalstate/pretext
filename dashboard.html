@@ -1016,6 +1016,7 @@
         .b64-copy:hover { border-color: var(--accent); color: var(--accent); }
         .b64-ta { width: 100%; box-sizing: border-box; font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.5; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; resize: vertical; white-space: pre; overflow-wrap: normal; }
         .b64-ta:focus { outline: none; border-color: var(--accent); }
+        .proj-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: var(--bg-card); }
         .resource-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-sub); font-size: 12px; }
         .resource-row:last-child { border-bottom: none; }
         .resource-row-label { color: var(--text2); }
@@ -1700,11 +1701,65 @@
             <div class="sum-row" id="detail-target-row"><span class="sum-label">Target</span><span class="sum-value" id="detail-target"></span></div>
         </div>
 
+        <!-- Project settings (shared across all items) -->
         <div class="summary-section">
-            <h3>Components</h3>
-            <div class="sum-row"><span class="sum-label">Login Page</span><span class="sum-value" id="detail-login"></span></div>
-            <div class="sum-row"><span class="sum-label">Email Template</span><span class="sum-value" id="detail-email"></span></div>
-            <div class="sum-row"><span class="sum-label">MFA Page</span><span class="sum-value" id="detail-mfa"></span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+                <h3 style="margin:0;">Project settings</h3>
+                <button class="btn-preview-email" id="proj-settings-toggle" onclick="toggleProjectSettings()">Edit</button>
+            </div>
+            <div id="proj-settings-view" style="margin-top:10px;"></div>
+            <div id="proj-settings-edit" style="display:none;margin-top:12px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div><label class="field-label" for="proj-company">Target company</label><input type="text" id="proj-company"></div>
+                    <div><label class="field-label" for="proj-short">Short name</label><input type="text" id="proj-short"></div>
+                    <div><label class="field-label" for="proj-website">Website</label><input type="text" id="proj-website" placeholder="www.client.com"></div>
+                    <div><label class="field-label" for="proj-domain">Phishing domain</label><input type="text" id="proj-domain" placeholder="client-secure.com"></div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">
+                    <button class="btn btn-secondary" onclick="document.getElementById('proj-logo-file').click()" style="font-size:13px;">Upload logo</button>
+                    <input type="file" id="proj-logo-file" accept="image/*" style="display:none;" onchange="projHandleLogo(this.files[0])">
+                    <span id="proj-logo-status" style="font-size:12px;color:var(--text3);">No logo set</span>
+                    <button class="btn btn-ghost" onclick="projClearLogo()" style="font-size:12px;">Clear logo</button>
+                </div>
+                <div style="margin-top:12px;">
+                    <label class="field-label" for="proj-signature">Email signature HTML <span style="font-weight:400;color:var(--text3)">(paste from the Signature Creator)</span></label>
+                    <textarea id="proj-signature" class="b64-ta" rows="3" placeholder="&lt;table&gt;…&lt;/table&gt;"></textarea>
+                </div>
+                <div style="margin-top:12px;display:flex;gap:8px;">
+                    <button class="btn btn-primary" onclick="saveProjectSettings()" style="font-size:13px;">Save settings</button>
+                    <button class="btn btn-ghost" onclick="toggleProjectSettings()" style="font-size:13px;">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emails (multiple) -->
+        <div class="summary-section">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <h3 style="margin:0;">Emails <span id="proj-email-count" style="font-weight:400;color:var(--text2);font-size:13px;"></span></h3>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <select id="proj-add-email-sel" style="font-size:12px;max-width:220px;"></select>
+                    <button class="btn-preview-email" onclick="projAddEmail()">+ Add email</button>
+                </div>
+            </div>
+            <div id="proj-emails-list" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Landing pages (multiple) -->
+        <div class="summary-section">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <h3 style="margin:0;">Landing pages <span id="proj-lp-count" style="font-weight:400;color:var(--text2);font-size:13px;"></span></h3>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <select id="proj-add-lp-sel" style="font-size:12px;max-width:220px;"></select>
+                    <button class="btn-preview-email" onclick="projAddLoginPage()">+ Add page</button>
+                </div>
+            </div>
+            <div id="proj-lp-list" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- MFA -->
+        <div class="summary-section">
+            <h3>MFA Page</h3>
+            <div class="sum-row"><span class="sum-value" id="detail-mfa"></span></div>
         </div>
 
 
@@ -2502,7 +2557,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.1.1';
+const APP_VERSION = '2.2.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -2983,8 +3038,42 @@ const TEMPLATES_KEY  = 'pretext_templates';
 const THEME_KEY      = 'pretext_theme';
 const FAVORITES_KEY  = 'pretext_favorites';
 
-function loadCampaigns()  { try { return JSON.parse(localStorage.getItem(CAMPAIGNS_KEY) || '[]'); } catch { return []; } }
+function loadCampaigns()  { try { const a = JSON.parse(localStorage.getItem(CAMPAIGNS_KEY) || '[]'); return Array.isArray(a) ? a.map(migrateCampaign) : []; } catch { return []; } }
 function saveCampaigns(c) { localStorage.setItem(CAMPAIGNS_KEY, JSON.stringify(c)); }
+
+function _uid(p) { return p + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3); }
+
+// Normalize a campaign to the multi-item "project" shape (backward compatible).
+// Old single-item campaigns gain emails[]/loginPages[]/project{}. Idempotent.
+function migrateCampaign(c) {
+    if (!c || typeof c !== 'object') return c;
+    if (!c.project || typeof c.project !== 'object') {
+        c.project = {
+            companyName:   c.companyName || '',
+            companyShort:  c.companyShort || '',
+            website:       c.website || '',
+            domain:        c.domain || '',
+            logo:          c.logo || '',
+            signatureHtml: c.signatureHtml || ''
+        };
+    }
+    if (!Array.isArray(c.emails)) {
+        c.emails = c.emailTemplate ? [Object.assign({ uid: _uid('e') }, c.emailTemplate)] : [];
+    }
+    if (!Array.isArray(c.loginPages)) {
+        c.loginPages = c.loginPage
+            ? [Object.assign({ uid: _uid('p'), loginCustomizations: c.loginCustomizations || null }, c.loginPage)]
+            : [];
+    }
+    c.emails.forEach(e => { if (!e.uid) e.uid = _uid('e'); });
+    c.loginPages.forEach(p => { if (!p.uid) p.uid = _uid('p'); });
+    // Mirror the first item to the legacy singular fields so older readers keep working.
+    c.emailTemplate = c.emails[0] || null;
+    c.loginPage = c.loginPages[0] || null;
+    c.companyName = c.project.companyName;
+    c.companyShort = c.project.companyShort;
+    return c;
+}
 function loadTemplates()  { try { return JSON.parse(localStorage.getItem(TEMPLATES_KEY) || '[]'); } catch { return []; } }
 function saveTemplates(t) { localStorage.setItem(TEMPLATES_KEY, JSON.stringify(t)); }
 
@@ -3149,11 +3238,16 @@ function campaignCardHtml(c) {
     const ov    = (c.loginOverridden || c.emailOverridden) ? `<span class="tag tag-override">Overridden</span>` : '';
     const id    = escHtml(c.id);
 
+    const nE = (c.emails || []).length, nP = (c.loginPages || []).length;
+    const emailSummary = nE === 0 ? '<span style="color:var(--text3)">None</span>'
+        : (nE === 1 ? escHtml(c.emails[0].title) : nE + ' emails');
+    const lpSummary = nP === 0 ? '<span style="color:var(--text3)">None</span>'
+        : (nP === 1 ? escHtml(c.loginPages[0].title) : nP + ' pages');
     return `
     <div class="campaign-card" onclick="viewCampaign('${id}')">
         <div class="campaign-card-name">${escHtml(c.name)}</div>
-        <div class="campaign-card-row"><span class="label">Login Page</span>${escHtml(c.loginPage.title)}</div>
-        <div class="campaign-card-row"><span class="label">Email Template</span>${escHtml(c.emailTemplate.title)}</div>
+        <div class="campaign-card-row"><span class="label">Landing Pages</span>${lpSummary}</div>
+        <div class="campaign-card-row"><span class="label">Emails</span>${emailSummary}</div>
         <div class="campaign-card-tags">${badge}${ov}</div>
         <div class="campaign-card-footer">
             <span>Created ${date}</span>
@@ -3247,29 +3341,11 @@ function renderCampaignDetail(c) {
         targetRow.style.display = 'none';
     }
 
-    const lpIsDesign = c.loginPage && c.loginPage.isDesign;
-    let detailLpActions = '';
-    if (lpIsDesign) {
-        detailLpActions += ` <button class="btn-preview-email" onclick="openLoginCustomizerForCampaign('${c.id}')">Preview</button>`;
-        detailLpActions += ` <button class="btn-preview-email" onclick="downloadLibLoginPage('${escHtml(c.loginPage.id)}')">Download</button>`;
-        detailLpActions += ` <button class="btn-preview-email" onclick="copyLibLoginPage('${escHtml(c.loginPage.id)}')">Copy</button>`;
-    } else if (c.loginPage.file) {
-        detailLpActions += ` <button class="btn-preview-email" onclick="openLoginPagePreview('${escHtml(c.loginPage.id)}')">Preview</button>`;
-        detailLpActions += ` <button class="btn-preview-email" onclick="downloadLibLoginPage('${escHtml(c.loginPage.id)}')">Download</button>`;
-        detailLpActions += ` <button class="btn-preview-email" onclick="copyLibLoginPage('${escHtml(c.loginPage.id)}')">Copy</button>`;
-    }
-    document.getElementById('detail-login').innerHTML =
-        `${escHtml(c.loginPage.title)}` +
-        (c.loginPage.file ? ` &mdash; <span style="font-family:monospace;font-weight:400;font-size:12px">${escHtml(c.loginPage.file)}</span>` : '') +
-        (detailLpActions ? `<div style="margin-top:6px;">${detailLpActions}</div>` : '');
-
-    const detailEmailActions = ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(c.emailTemplate.id)}', getCampaignCtx('${c.id}'))">Preview</button>` +
-        ` <button class="btn-preview-email" onclick="downloadEmailHTML('${escHtml(c.emailTemplate.id)}', getCampaignCtx('${c.id}'))">Download</button>` +
-        ` <button class="btn-preview-email" onclick="copyEmailHTML('${escHtml(c.emailTemplate.id)}')">Copy</button>`;
-    document.getElementById('detail-email').innerHTML =
-        `${escHtml(c.emailTemplate.title)}` +
-        ` <span style="font-weight:400;color:var(--text2);font-size:12px">&mdash; ${escHtml(c.emailTemplate.ref || c.emailTemplate.category)}</span>` +
-        `<div style="margin-top:6px;">${detailEmailActions}</div>`;
+    // Project settings + multi-item lists
+    renderProjectSettingsView(c);
+    populateProjAddSelects();
+    renderProjEmails(c);
+    renderProjLoginPages(c);
 
     // MFA page
     const mfaEl = document.getElementById('detail-mfa');
@@ -3291,7 +3367,235 @@ function renderCampaignDetail(c) {
 function getCampaignCtx(campaignId) {
     const c = loadCampaigns().find(x => x.id === campaignId);
     if (!c) return {};
-    return { companyName: c.companyName || '', companyShort: c.companyShort || '', targetName: c.targetName || '', targetRole: c.targetRole || 'General', loginPage: c.loginPage || null, loginCustomizations: c.loginCustomizations || null };
+    const p = c.project || {};
+    return { companyName: p.companyName || c.companyName || '', companyShort: p.companyShort || c.companyShort || '', website: p.website || '', domain: p.domain || '', signatureHtml: p.signatureHtml || '', targetName: c.targetName || '', targetRole: c.targetRole || 'General', loginPage: c.loginPage || null, loginCustomizations: c.loginCustomizations || null };
+}
+
+// ── Project workspace: settings + multi-item emails & landing pages ──────────────
+
+let _projLogoDraft = null; // base64 held while the settings editor is open
+
+function renderProjectSettingsView(c) {
+    const p = c.project || {};
+    const el = document.getElementById('proj-settings-view');
+    if (!el) return;
+    const row = (label, val) => `<div class="sum-row"><span class="sum-label">${label}</span><span class="sum-value">${val}</span></div>`;
+    const dash = '<span style="color:var(--text3)">—</span>';
+    el.innerHTML =
+        row('Company', p.companyName ? escHtml(p.companyName) + (p.companyShort ? ' (' + escHtml(p.companyShort) + ')' : '') : dash) +
+        row('Website', p.website ? escHtml(p.website) : dash) +
+        row('Phishing domain', p.domain ? escHtml(p.domain) : dash) +
+        row('Logo', p.logo ? `<img src="${p.logo}" alt="logo" style="max-height:28px;max-width:120px;vertical-align:middle;border-radius:3px;">` : dash) +
+        row('Signature', p.signatureHtml ? '<span style="color:var(--success)">Set</span>' : dash);
+    // Collapse editor if open
+    document.getElementById('proj-settings-edit').style.display = 'none';
+    document.getElementById('proj-settings-view').style.display = 'block';
+    document.getElementById('proj-settings-toggle').textContent = 'Edit';
+}
+
+function toggleProjectSettings() {
+    const editEl = document.getElementById('proj-settings-edit');
+    const viewEl = document.getElementById('proj-settings-view');
+    const btn = document.getElementById('proj-settings-toggle');
+    const opening = editEl.style.display === 'none';
+    if (opening) {
+        const c = loadCampaigns().find(x => x.id === currentDetailId);
+        const p = (c && c.project) || {};
+        document.getElementById('proj-company').value   = p.companyName || '';
+        document.getElementById('proj-short').value     = p.companyShort || '';
+        document.getElementById('proj-website').value   = p.website || '';
+        document.getElementById('proj-domain').value    = p.domain || '';
+        document.getElementById('proj-signature').value = p.signatureHtml || '';
+        _projLogoDraft = p.logo || '';
+        document.getElementById('proj-logo-status').textContent = p.logo ? 'Logo set (base64)' : 'No logo set';
+        editEl.style.display = 'block'; viewEl.style.display = 'none'; btn.textContent = 'Close';
+    } else {
+        editEl.style.display = 'none'; viewEl.style.display = 'block'; btn.textContent = 'Edit';
+    }
+}
+
+function projHandleLogo(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    if (file.size > 2 * 1024 * 1024) { document.getElementById('proj-logo-status').textContent = 'Logo exceeds 2 MB — use a smaller image.'; return; }
+    const reader = new FileReader();
+    reader.onload = () => { _projLogoDraft = String(reader.result); document.getElementById('proj-logo-status').textContent = 'Logo set (' + humanBytes(file.size) + ', base64)'; };
+    reader.readAsDataURL(file);
+}
+function projClearLogo() { _projLogoDraft = ''; document.getElementById('proj-logo-status').textContent = 'No logo set'; }
+
+function saveProjectSettings() {
+    const campaigns = loadCampaigns();
+    const c = campaigns.find(x => x.id === currentDetailId);
+    if (!c) return;
+    c.project = {
+        companyName:   document.getElementById('proj-company').value.trim(),
+        companyShort:  document.getElementById('proj-short').value.trim(),
+        website:       document.getElementById('proj-website').value.trim(),
+        domain:        document.getElementById('proj-domain').value.trim(),
+        logo:          _projLogoDraft || '',
+        signatureHtml: document.getElementById('proj-signature').value
+    };
+    c.companyName = c.project.companyName;
+    c.companyShort = c.project.companyShort;
+    saveCampaigns(campaigns);
+    renderCampaignDetail(c);
+    showToast('Project settings saved');
+}
+
+function populateProjAddSelects() {
+    const eSel = document.getElementById('proj-add-email-sel');
+    const pSel = document.getElementById('proj-add-lp-sel');
+    if (eSel && !eSel.dataset.filled) {
+        eSel.innerHTML = emailTemplates.map(t => `<option value="${escHtml(t.id)}">${escHtml(t.title)}</option>`).join('');
+        eSel.dataset.filled = '1';
+    }
+    if (pSel && !pSel.dataset.filled) {
+        pSel.innerHTML = allLoginPages().map(p => `<option value="${escHtml(p.id)}">${escHtml(p.title)}</option>`).join('');
+        pSel.dataset.filled = '1';
+    }
+}
+
+function projItemActions(buttons) {
+    return `<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">${buttons}</div>`;
+}
+
+function renderProjEmails(c) {
+    const list = document.getElementById('proj-emails-list');
+    const cnt = document.getElementById('proj-email-count');
+    const emails = c.emails || [];
+    cnt.textContent = emails.length ? '· ' + emails.length : '';
+    if (!emails.length) { list.innerHTML = `<div style="color:var(--text3);font-size:13px;">No emails yet — add one above.</div>`; return; }
+    list.innerHTML = emails.map((e, i) => {
+        const actions =
+            `<button class="btn-preview-email" onclick="openEmailPreview('${escHtml(e.id)}', getCampaignCtx('${c.id}'))">Preview</button>` +
+            `<button class="btn-preview-email" onclick="downloadEmailHTML('${escHtml(e.id)}', getCampaignCtx('${c.id}'))">Download</button>` +
+            `<button class="btn-preview-email" onclick="copyEmailHTML('${escHtml(e.id)}')">Copy</button>` +
+            `<button class="btn-preview-email" style="color:var(--danger);border-color:var(--danger)" onclick="projRemoveEmail('${escHtml(e.uid)}')">Remove</button>`;
+        return `<div class="proj-item"><div><span style="font-weight:600;">${i + 1}. ${escHtml(e.title)}</span>` +
+            ` <span style="font-weight:400;color:var(--text2);font-size:12px">— ${escHtml(e.ref || e.category || '')}</span></div>` +
+            projItemActions(actions) + `</div>`;
+    }).join('');
+}
+
+function renderProjLoginPages(c) {
+    const list = document.getElementById('proj-lp-list');
+    const cnt = document.getElementById('proj-lp-count');
+    const pages = c.loginPages || [];
+    cnt.textContent = pages.length ? '· ' + pages.length : '';
+    if (!pages.length) { list.innerHTML = `<div style="color:var(--text3);font-size:13px;">No landing pages yet — add one above.</div>`; return; }
+    list.innerHTML = pages.map((p, i) => {
+        const meta = p.file ? ` <span style="font-family:monospace;font-weight:400;font-size:12px;color:var(--text2)">${escHtml(p.file)}</span>`
+                   : p.isClone ? ` <span style="color:var(--text2);font-size:12px">(cloned)</span>`
+                   : p.isDesign ? ` <span style="color:var(--text2);font-size:12px">(custom design)</span>` : '';
+        const actions =
+            `<button class="btn-preview-email" onclick="projPreviewLp('${c.id}','${escHtml(p.uid)}')">Preview</button>` +
+            `<button class="btn-preview-email" onclick="projDownloadLp('${c.id}','${escHtml(p.uid)}')">Download</button>` +
+            `<button class="btn-preview-email" onclick="projCopyLp('${c.id}','${escHtml(p.uid)}', this)">Copy</button>` +
+            `<button class="btn-preview-email" style="color:var(--danger);border-color:var(--danger)" onclick="projRemoveLoginPage('${escHtml(p.uid)}')">Remove</button>`;
+        return `<div class="proj-item"><div><span style="font-weight:600;">${i + 1}. ${escHtml(p.title)}</span>${meta}</div>` +
+            projItemActions(actions) + `</div>`;
+    }).join('');
+}
+
+function projAddEmail() {
+    const id = document.getElementById('proj-add-email-sel').value;
+    const tpl = emailTemplates.find(t => t.id === id);
+    if (!tpl) return;
+    const campaigns = loadCampaigns();
+    const c = campaigns.find(x => x.id === currentDetailId);
+    if (!c) return;
+    c.emails = c.emails || [];
+    c.emails.push({ uid: _uid('e'), id: tpl.id, title: tpl.title, category: tpl.category, ref: tpl.ref });
+    c.emailTemplate = c.emails[0];
+    saveCampaigns(campaigns);
+    renderProjEmails(c);
+    document.querySelector('#view-detail .card-grid'); // no-op guard
+    renderCampaigns();
+}
+
+function projRemoveEmail(uid) {
+    const campaigns = loadCampaigns();
+    const c = campaigns.find(x => x.id === currentDetailId);
+    if (!c) return;
+    c.emails = (c.emails || []).filter(e => e.uid !== uid);
+    c.emailTemplate = c.emails[0] || null;
+    saveCampaigns(campaigns);
+    renderProjEmails(c);
+    renderCampaigns();
+}
+
+function projAddLoginPage() {
+    const id = document.getElementById('proj-add-lp-sel').value;
+    const lp = allLoginPages().find(p => p.id === id);
+    if (!lp) return;
+    const campaigns = loadCampaigns();
+    const c = campaigns.find(x => x.id === currentDetailId);
+    if (!c) return;
+    c.loginPages = c.loginPages || [];
+    c.loginPages.push({ uid: _uid('p'), id: lp.id, title: lp.title, file: lp.file || null, isDesign: lp.isDesign || false, isClone: lp.isClone || false, html: lp.html || null, outputFormat: lp.outputFormat || null, loginCustomizations: lp.isDesign ? defaultLoginCustomizations() : null });
+    c.loginPage = c.loginPages[0];
+    saveCampaigns(campaigns);
+    renderProjLoginPages(c);
+    renderCampaigns();
+}
+
+function projRemoveLoginPage(uid) {
+    const campaigns = loadCampaigns();
+    const c = campaigns.find(x => x.id === currentDetailId);
+    if (!c) return;
+    c.loginPages = (c.loginPages || []).filter(p => p.uid !== uid);
+    c.loginPage = c.loginPages[0] || null;
+    saveCampaigns(campaigns);
+    renderProjLoginPages(c);
+    renderCampaigns();
+}
+
+// Per-item login-page preview/download/copy that work off the stored item object.
+function _projLpItem(cid, uid) {
+    const c = loadCampaigns().find(x => x.id === cid);
+    return c ? (c.loginPages || []).find(p => p.uid === uid) : null;
+}
+function _projLpInlineHtml(item) {
+    if (!item) return '';
+    if (item.html) return item.html;
+    if (item.isDesign) return generateLoginPageHTML(item.id, item.loginCustomizations || defaultLoginCustomizations());
+    return '';
+}
+function projPreviewLp(cid, uid) {
+    const item = _projLpItem(cid, uid);
+    if (!item) return;
+    if (item.file && !item.html) { openLoginPagePreviewByFile(item.file, item.title); return; }
+    const html = _projLpInlineHtml(item);
+    if (!html) return;
+    lpcDesignId = null;
+    document.getElementById('lpc-title').textContent = 'Preview — ' + (item.title || 'Page');
+    document.querySelector('.lpc-sidebar').style.display = 'none';
+    const iframe = document.getElementById('lpc-iframe');
+    iframe.removeAttribute('src');
+    iframe.srcdoc = html;
+    document.getElementById('login-customizer-modal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+async function _projLpResolveHtml(item) {
+    let html = _projLpInlineHtml(item);
+    if (!html && item.file) { try { html = await fetch(item.file).then(r => r.text()); } catch (e) { html = ''; } }
+    return html;
+}
+async function projDownloadLp(cid, uid) {
+    const item = _projLpItem(cid, uid);
+    const html = await _projLpResolveHtml(item);
+    if (!html) return;
+    const name = (item.title || 'login-page').trim().replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') + '.html';
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 2000);
+}
+async function projCopyLp(cid, uid, btn) {
+    const item = _projLpItem(cid, uid);
+    const html = await _projLpResolveHtml(item);
+    if (html) copyText(html, btn);
 }
 
 
