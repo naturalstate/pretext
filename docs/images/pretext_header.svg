@@ -92,7 +92,7 @@
     <circle cx="694" cy="108" r="5" fill="#28c840"/>
     <rect x="742" y="99" width="300" height="19" rx="9.5" fill="#1b2740"/>
     <text x="892" y="113" class="f" fill="#7f90ad" font-size="11" text-anchor="middle">pretext · campaign builder</text>
-    <circle cx="1116" cy="108" r="4" fill="#28c840"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="1116" cy="108" r="4" fill="#28c840"/>
   </g>
 
   <!-- window body content -->
@@ -153,11 +153,6 @@
       <circle cx="1036" cy="310" r="9" fill="#0a66c2"/><rect x="1052" y="306" width="54" height="7" rx="3.5" fill="#2b3a57"/>
       <rect x="1032" y="326" width="70" height="6" rx="3" fill="#1f2b42"/>
     </g>
-
-    <!-- scanning sweep -->
-    <rect x="768" y="124" width="372" height="40" fill="#6366f1" opacity="0.08">
-      <animate attributeName="y" values="150;360;150" dur="4.5s" repeatCount="indefinite"/>
-    </rect>
   </g>
 
   <!-- ===== EMAIL PREVIEW CARD (overlap, depth) ===== -->
