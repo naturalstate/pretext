@@ -2445,6 +2445,13 @@
                 </div>
                 <div style="margin-top:12px;"><label class="field-label" for="sig-tagline">Tagline / disclaimer (optional)</label><input type="text" id="sig-tagline" value="This message may contain confidential information." oninput="sigRender()"></div>
 
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;">
+                    <div><label class="field-label" for="sig-linkedin">LinkedIn URL (optional)</label><input type="text" id="sig-linkedin" value="" placeholder="linkedin.com/in/…" oninput="sigRender()"></div>
+                    <div><label class="field-label" for="sig-cta-label">CTA button text (optional)</label><input type="text" id="sig-cta-label" value="" placeholder="Book a meeting" oninput="sigRender()"></div>
+                    <div><label class="field-label" for="sig-cta-url">CTA link (optional)</label><input type="text" id="sig-cta-url" value="" placeholder="https://…" oninput="sigRender()"></div>
+                </div>
+                <div class="field-hint">The <strong>Headshot</strong> layout uses the logo image as a round photo. LinkedIn + one CTA are used by <strong>Modern</strong> (CTA also by Card). Leave blank to omit.</div>
+
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
                     <div>
                         <label class="field-label">Brand color</label>
@@ -2456,6 +2463,10 @@
                             <option value="classic">Classic — logo left, bar</option>
                             <option value="stacked">Stacked — logo on top</option>
                             <option value="minimal">Minimal — text only, accent line</option>
+                            <option value="headshot">Headshot — round photo left</option>
+                            <option value="card">Card — brand header strip</option>
+                            <option value="compact">Compact — tight single block</option>
+                            <option value="modern">Modern — CTA button + social</option>
                         </select>
                     </div>
                 </div>
@@ -2491,7 +2502,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.1.1';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -6934,6 +6945,64 @@ function sigBuildHTML() {
     if (email)   contactRows.push(`<a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a>`);
     if (website) contactRows.push(`<a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a>`);
     const contactLine = contactRows.join(' &nbsp;&bull;&nbsp; ');
+
+    // Optional LinkedIn + single CTA (used by headshot / card / modern layouts).
+    const linkedin = g('sig-linkedin');
+    const liHref = linkedin ? (/^https?:\/\//i.test(linkedin) ? linkedin : 'https://' + linkedin) : '';
+    const liIcon = liHref ? `<a href="${esc(liHref)}" style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:${color};color:#fff;font-weight:bold;font-size:12px;text-decoration:none;border-radius:3px;">in</a>` : '';
+    const ctaLabel = esc(g('sig-cta-label'));
+    const ctaUrlRaw = g('sig-cta-url');
+    const ctaHref = ctaUrlRaw ? (/^https?:\/\//i.test(ctaUrlRaw) ? ctaUrlRaw : 'https://' + ctaUrlRaw) : '';
+    const ctaBtn = (ctaLabel && ctaHref) ? `<a href="${esc(ctaHref)}" style="display:inline-block;background:${color};color:#fff;text-decoration:none;font-weight:bold;font-size:12px;padding:8px 16px;border-radius:4px;">${ctaLabel} &rarr;</a>` : '';
+    const avatarImg = sigState.logo ? `<img src="${sigState.logo}" alt="${name}" width="72" height="72" style="display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;">` : '';
+
+    if (style === 'headshot') {
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr>
+${avatarImg?`<td style="vertical-align:middle;padding-right:16px;">${avatarImg}</td>`:''}
+<td style="vertical-align:middle;">
+<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
+<div style="color:${color};font-weight:bold;">${title}${title&&company?' <span style="color:#666;font-weight:normal;">· '+company+'</span>':(company?'<span style="color:#666;font-weight:normal;">'+company+'</span>':'')}</div>
+${phone?`<div style="color:#555;margin-top:4px;">${phone}</div>`:''}
+${email?`<div><a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a></div>`:''}
+${website?`<div><a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a></div>`:''}
+${liIcon?`<div style="margin-top:6px;">${liIcon}</div>`:''}
+${tagline?`<div style="margin-top:8px;color:#999;font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    if (style === 'card') {
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;border:1px solid #e3e3e3;border-radius:8px;overflow:hidden;"><tr><td style="background:${color};height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+<tr><td style="padding:16px 18px;">
+${logoImg?`<div style="margin-bottom:8px;">${logoImg}</div>`:''}
+<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
+<div style="color:${color};font-weight:bold;">${title}</div>
+<div style="color:#666;margin-bottom:6px;">${company}</div>
+${phone?`<div style="color:#555;">${phone}</div>`:''}
+${email?`<div><a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a></div>`:''}
+${website?`<div><a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a></div>`:''}
+${ctaBtn?`<div style="margin-top:12px;">${ctaBtn}</div>`:''}
+${tagline?`<div style="margin-top:10px;color:#999;font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    if (style === 'compact') {
+        const parts = [title, company].filter(Boolean).join(', ');
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr><td>
+<span style="font-weight:bold;color:#222;">${name}</span>${parts?` <span style="color:#666;">| ${parts}</span>`:''}
+${contactLine?`<div style="margin-top:3px;color:#555;">${contactLine}</div>`:''}
+${tagline?`<div style="margin-top:4px;color:#aaa;font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    if (style === 'modern') {
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr>
+${logoImg?`<td style="vertical-align:top;padding-right:16px;border-right:2px solid ${color};">${logoImg}</td>`:''}
+<td style="vertical-align:top;padding-left:${logoImg?'16px':'0'};">
+<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
+<div style="color:#666;">${title}${title&&company?', ':''}${company}</div>
+<div style="margin-top:6px;">${phone?`<span style="color:#555;">${phone}</span>${email?'&nbsp;&nbsp;':''}`:''}${email?`<a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a>`:''}</div>
+${website?`<div><a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a></div>`:''}
+${(liIcon||ctaBtn)?`<div style="margin-top:10px;">${liIcon}${liIcon&&ctaBtn?'&nbsp;&nbsp;':''}${ctaBtn}</div>`:''}
+${tagline?`<div style="margin-top:8px;color:#999;font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
 
     if (style === 'minimal') {
         return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr><td style="border-left:3px solid ${color};padding:2px 0 2px 12px;">
