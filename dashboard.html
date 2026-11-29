@@ -2165,6 +2165,34 @@
 <!-- ═══════════════════════════════════════════
      EMAIL PREVIEW MODAL
 ═══════════════════════════════════════════ -->
+<div id="email-editor-modal" class="ep-overlay" style="display:none;" onclick="if(event.target===this)closeEmailEditor()">
+    <div class="ep-modal" style="max-width:880px;width:94%;display:flex;flex-direction:column;max-height:90vh;">
+        <div class="ep-modal-header">
+            <span class="ep-modal-title">Edit Email &mdash; <span id="ee-title"></span></span>
+            <button class="ep-modal-close" onclick="closeEmailEditor()">&#10005;</button>
+        </div>
+        <div style="display:flex;gap:16px;padding:16px 18px;overflow:auto;flex:1;">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;">
+                <label style="font-size:12px;color:var(--text2);">From name<input id="ee-fromName" oninput="renderEmailEditorPreview()" style="width:100%;margin-top:3px;padding:7px 9px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;"></label>
+                <label style="font-size:12px;color:var(--text2);">From email<input id="ee-fromEmail" oninput="renderEmailEditorPreview()" style="width:100%;margin-top:3px;padding:7px 9px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;"></label>
+                <label style="font-size:12px;color:var(--text2);">Subject<input id="ee-subject" oninput="renderEmailEditorPreview()" style="width:100%;margin-top:3px;padding:7px 9px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;"></label>
+                <label style="font-size:12px;color:var(--text2);">Preview text<input id="ee-preview" style="width:100%;margin-top:3px;padding:7px 9px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;"></label>
+                <label style="font-size:12px;color:var(--text2);">Body (HTML)<textarea id="ee-body" oninput="renderEmailEditorPreview()" rows="12" style="width:100%;margin-top:3px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:monospace;font-size:12px;resize:vertical;"></textarea></label>
+                <div style="font-size:11px;color:var(--text2);">Tip: use tokens like <code>[FirstName]</code>, <code>[Company Name]</code>, <code>[Date]</code>. Saved to this browser only; "Reset" restores the built-in version.</div>
+            </div>
+            <div style="flex:1;min-width:0;">
+                <div style="font-size:12px;color:var(--text2);margin-bottom:6px;">Live preview</div>
+                <div id="ee-live" style="border:1px solid var(--border);border-radius:8px;padding:14px;max-height:480px;overflow:auto;background:var(--panel,transparent);"></div>
+            </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--border);">
+            <button id="ee-reset" onclick="resetEmailEditor()" style="display:none;padding:8px 16px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:inherit;">Reset to original</button>
+            <button onclick="closeEmailEditor()" style="padding:8px 16px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-family:inherit;">Cancel</button>
+            <button onclick="saveEmailEditor()" style="padding:8px 18px;border-radius:6px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-weight:600;font-family:inherit;">Save</button>
+        </div>
+    </div>
+</div>
+
 <div id="email-preview-modal" class="ep-overlay" style="display:none;" onclick="if(event.target===this)closeEmailPreview()">
     <div class="ep-modal">
 
@@ -2177,8 +2205,8 @@
         <!-- Client + view + theme toolbar -->
         <div class="ep-toolbar">
             <div class="ep-view-tabs">
-                <button class="ep-view-btn active" onclick="setEmailView('inbox')">Inbox</button>
-                <button class="ep-view-btn" onclick="setEmailView('reading')">Opened Email</button>
+                <button class="ep-view-btn active" onclick="setEmailView('reading')">Email Content</button>
+                <button class="ep-view-btn" onclick="setEmailView('inbox')">Inbox View</button>
             </div>
             <div style="width:1px;height:20px;background:var(--border);margin:0 4px;"></div>
             <div class="ep-client-tabs">
@@ -2325,6 +2353,7 @@ const builtinLoginPages = [
     { id: 'zp-yandex',         title: 'Yandex',              desc: 'Yandex login page.',                         file: 'sites/yandex/login.html',         category: 'Email & Cloud' },
     { id: 'zp-dropbox',        title: 'Dropbox',             desc: 'Dropbox login page.',                        file: 'sites/dropbox/login.html',        category: 'Email & Cloud' },
     { id: 'zp-mediafire',      title: 'MediaFire',           desc: 'MediaFire login page.',                      file: 'sites/mediafire/login.html',      category: 'Email & Cloud' },
+    { id: 'zp-aws',            title: 'AWS Console',         desc: 'Amazon Web Services console sign-in (root user).', file: 'sites/aws/login.html',       category: 'Email & Cloud' },
 
     // ── Gaming ──
     { id: 'zp-steam',          title: 'Steam',               desc: 'Steam login page.',                          file: 'sites/steam/login.html',          category: 'Gaming' },
@@ -2340,7 +2369,11 @@ const builtinLoginPages = [
 
     // ── Finance & Shopping ──
     { id: 'zp-paypal',         title: 'PayPal',              desc: 'PayPal login page.',                         file: 'sites/paypal/login.html',         category: 'Finance & Shopping' },
-    { id: 'zp-ebay',           title: 'eBay',                desc: 'eBay sign-in page.',                         file: 'sites/ebay/login.html',           category: 'Finance & Shopping' }
+    { id: 'zp-ebay',           title: 'eBay',                desc: 'eBay sign-in page.',                         file: 'sites/ebay/login.html',           category: 'Finance & Shopping' },
+
+    // ── Other / Lures ──
+    { id: 'zp-nordvpn',        title: 'NordVPN',             desc: 'Nord Account sign-in. Pairs with the VPN billing-failure email.', file: 'sites/nordvpn/login.html', category: 'Other' },
+    { id: 'zp-clickfix',       title: 'ClickFix (Verify)',   desc: 'Fake Cloudflare "verify you are human" ClickFix lure. Benign marker only.', file: 'sites/clickfix/login.html', category: 'Other' }
 ];
 
 // ── MFA Pages ─────────────────────────────────────────────────────────────────
@@ -2653,6 +2686,54 @@ const pretextScenarios = {
 };
 
 // ── Storage ────────────────────────────────────────────────────────────────────
+
+// ── Library tagging: New / Recommended / ATT&CK technique / order ──────────────
+const LIB_NEW_IDS = new Set([
+    'tpl-github-pat','tpl-github-signin','tpl-google-signin','tpl-google-oauth-grant','tpl-aws-signin',
+    'tpl-nordvpn-billing','tpl-registrar-billing','tpl-m365-billing','tpl-ga-anomaly','tpl-clickfix',
+    'zp-aws','zp-nordvpn','zp-clickfix'
+]);
+const LIB_REC_IDS = {
+    email: new Set(['tpl-password-expiry','tpl-shared-doc','tpl-security-alert','tpl-github-pat','tpl-m365-billing','tpl-clickfix']),
+    login: new Set(['microsoft365','zp-microsoft','zp-google','zp-github','zp-aws']),
+    mfa:   new Set(['mfa-ms-auth','mfa-okta-verify','mfa-duo-push'])
+};
+// Primary MITRE ATT&CK technique per email template (credential-harvest links = T1566.002).
+const LIB_ATTACK = {
+    'tpl-password-expiry':'T1566.002','tpl-shared-doc':'T1566.002','tpl-it-security':'T1566.002',
+    'tpl-hr-benefits':'T1566.002','tpl-security-alert':'T1566.002','tpl-calendar-invite':'T1566.002',
+    'tpl-github-pat':'T1566.002','tpl-github-signin':'T1566.002','tpl-google-signin':'T1566.002',
+    'tpl-google-oauth-grant':'T1566.002','tpl-aws-signin':'T1566.002','tpl-nordvpn-billing':'T1566.002',
+    'tpl-registrar-billing':'T1566.002','tpl-m365-billing':'T1566.002','tpl-ga-anomaly':'T1566.002',
+    'tpl-clickfix':'T1204.004'
+};
+(function applyLibraryTags(){
+    emailTemplates.forEach((t,i) => { t._ord = 1000 + i; if (LIB_NEW_IDS.has(t.id)) t.isNew = true; if (LIB_REC_IDS.email.has(t.id)) t.rec = true; if (LIB_ATTACK[t.id]) t.attack = LIB_ATTACK[t.id]; });
+    builtinLoginPages.forEach((p,i) => { p._ord = i; if (LIB_NEW_IDS.has(p.id)) p.isNew = true; if (LIB_REC_IDS.login.has(p.id)) p.rec = true; });
+    builtinMfaPages.forEach((m,i) => { m._ord = i; if (LIB_NEW_IDS.has(m.id)) m.isNew = true; if (LIB_REC_IDS.mfa.has(m.id)) m.rec = true; });
+})();
+
+// ── Library sort ───────────────────────────────────────────────────────────────
+let libSort = 'new';
+const LIB_SORT_LABELS = { new:'Newest', old:'Oldest', az:'A → Z', za:'Z → A', rec:'Recommended', starred:'Starred first' };
+function sortLibHtml(onchange) {
+    const opts = Object.entries(LIB_SORT_LABELS).map(([v,l]) =>
+        `<option value="${v}"${libSort===v?' selected':''}>${l}</option>`).join('');
+    return `<select onchange="libSort=this.value;${onchange}" title="Sort" style="padding:3px 8px;border-radius:14px;font-size:11px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:inherit;">${opts}</select>`;
+}
+function sortLibItems(arr, favType) {
+    const a = arr.slice();
+    const byOrdDesc = (x,y) => (y._ord||0) - (x._ord||0);
+    const byOrdAsc  = (x,y) => (x._ord||0) - (y._ord||0);
+    const byTitle   = (x,y) => (x.title||'').localeCompare(y.title||'');
+    if (libSort === 'old') a.sort(byOrdAsc);
+    else if (libSort === 'az') a.sort(byTitle);
+    else if (libSort === 'za') a.sort((x,y)=>byTitle(y,x));
+    else if (libSort === 'rec') a.sort((x,y)=> (y.rec?1:0)-(x.rec?1:0) || byOrdDesc(x,y));
+    else if (libSort === 'starred') a.sort((x,y)=> (isFav(favType,y.id)?1:0)-(isFav(favType,x.id)?1:0) || byOrdDesc(x,y));
+    else a.sort(byOrdDesc); // 'new'
+    return a;
+}
 
 const CAMPAIGNS_KEY  = 'pretext_campaigns';
 const TEMPLATES_KEY  = 'pretext_templates';
@@ -4042,26 +4123,30 @@ function switchLibTab(tab) {
 }
 
 function renderLibLoginCats() {
-    const cats = ['All', 'Starred', ...Object.keys(loginPageCategories)];
+    const cats = ['All', 'Starred', 'New', 'Recommended', ...Object.keys(loginPageCategories)];
     const cloned = loadTemplates();
     if (cloned.length) cats.push('Cloned');
-    document.getElementById('lib-login-cats').innerHTML = cats.map(c => {
+    const chips = cats.map(c => {
         const active = libCatFilter === c;
         const meta = loginPageCategories[c];
-        const col = c === 'Starred' ? '#f5a623' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
-        return `<button onclick="libCatFilter='${c}';renderLibLoginCats();renderLibLoginPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : c}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : c;
+        return `<button onclick="libCatFilter='${c}';renderLibLoginCats();renderLibLoginPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
+    document.getElementById('lib-login-cats').innerHTML = chips + sortLibHtml('renderLibLoginPages()');
 }
 
 function renderLibLoginPages() {
     const search = (document.getElementById('lib-login-search')?.value || '').toLowerCase();
-    const pages = allLoginPages().filter(lp => {
+    const pages = sortLibItems(allLoginPages().filter(lp => {
         if (search && !lp.title.toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
         if (libCatFilter === 'All') return true;
         if (libCatFilter === 'Starred') return isFav('login', lp.id);
+        if (libCatFilter === 'New') return !!lp.isNew;
+        if (libCatFilter === 'Recommended') return !!lp.rec;
         if (libCatFilter === 'Cloned') return lp.isClone;
         return (lp.category || '') === libCatFilter;
-    });
+    }), 'login');
     document.getElementById('lib-login-count').textContent = pages.length + ' login page' + (pages.length !== 1 ? 's' : '');
     document.getElementById('lib-login-grid').innerHTML = pages.map(lp => {
         const catMeta = loginPageCategories[lp.category];
@@ -4086,7 +4171,7 @@ function renderLibLoginPages() {
                 <span><span style="color:${catColor}">${catIcon}</span> ${escHtml(lp.title)}</span>
             </div>
             <div class="lib-card-desc">${escHtml(lp.desc)}</div>
-            <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span></div>
+            <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;">&#127941; Rec</span>':''}</div>
             <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}</div>
         </div>`;
     }).join('');
@@ -4162,9 +4247,10 @@ function getAllEmailItems() {
     const items = emailTemplates.map(t => ({
         ...t, type: 'template'
     }));
+    let pi = 0;
     Object.entries(pretextScenarios).forEach(([cat, scenarios]) => {
         scenarios.forEach(s => {
-            items.push({ id: s.id, title: s.title, desc: s.desc, category: cat, type: 'pretext' });
+            items.push({ id: s.id, title: s.title, desc: s.desc, category: cat, type: 'pretext', _ord: pi++ });
         });
     });
     return items;
@@ -4173,22 +4259,26 @@ function getAllEmailItems() {
 let libEmailCatFilter = 'All';
 
 function renderLibEmailCats() {
-    const cats = ['All', 'Starred', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
-    document.getElementById('lib-email-cats').innerHTML = cats.map(c => {
+    const cats = ['All', 'Starred', 'New', 'Recommended', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
+    const chips = cats.map(c => {
         const active = libEmailCatFilter === c;
-        const col = c === 'Starred' ? '#f5a623' : 'var(--accent)';
-        return `<button onclick="libEmailCatFilter='${escHtml(c)}';renderLibEmailCats();renderLibEmails();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : escHtml(c)}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : 'var(--accent)';
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : escHtml(c);
+        return `<button onclick="libEmailCatFilter='${escHtml(c)}';renderLibEmailCats();renderLibEmails();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
+    document.getElementById('lib-email-cats').innerHTML = chips + sortLibHtml('renderLibEmails()');
 }
 
 function renderLibEmails() {
     const search = (document.getElementById('lib-email-search')?.value || '').toLowerCase();
-    const all = getAllEmailItems().filter(t => {
+    const all = sortLibItems(getAllEmailItems().filter(t => {
         if (search && !t.title.toLowerCase().includes(search) && !(t.desc||'').toLowerCase().includes(search) && !(t.category||'').toLowerCase().includes(search)) return false;
         if (libEmailCatFilter === 'All') return true;
         if (libEmailCatFilter === 'Starred') return isFav('email', t.id);
+        if (libEmailCatFilter === 'New') return !!t.isNew;
+        if (libEmailCatFilter === 'Recommended') return !!t.rec;
         return (t.category || '') === libEmailCatFilter;
-    });
+    }), 'email');
     document.getElementById('lib-email-count').textContent = all.length + ' email template' + (all.length !== 1 ? 's' : '');
     document.getElementById('lib-email-grid').innerHTML = all.map(t => {
         const starred = isFav('email', t.id);
@@ -4204,9 +4294,15 @@ function renderLibEmails() {
             <div class="lib-card-tags">
                 <span class="lib-card-tag" style="background:var(--accent-dim);color:var(--accent);">${escHtml(t.category)}</span>
                 ${typeTag}
+                ${t.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}
+                ${t.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;">&#127941; Rec</span>':''}
+                ${t.attack?`<span class="lib-card-tag" style="background:#64748b22;color:#64748b;" title="MITRE ATT&amp;CK technique">${escHtml(t.attack)}</span>`:''}
+                ${isEmailEdited(t.id)?'<span class="lib-card-tag" style="background:#0ea5e922;color:#0ea5e9;">Edited</span>':''}
             </div>
             <div class="lib-card-actions">
                 <button onclick="previewLibEmail('${t.id}')">Preview</button>
+                <button onclick="openEmailPreview('${t.id}', null, 'inbox')" title="Preview inside a fake Gmail/Outlook inbox">In Inbox</button>
+                <button onclick="openEmailEditor('${t.id}')">Edit</button>
                 <button onclick="downloadEmailHTML('${t.id}')">Download</button>
                 <button onclick="copyEmailHTML('${t.id}')">Copy</button>
             </div>
@@ -4223,23 +4319,27 @@ function previewLibEmail(templateId) {
 let libMfaCatFilter = 'All';
 
 function renderLibMfaCats() {
-    const cats = ['All', 'Starred', ...Object.keys(mfaPageCategories)];
-    document.getElementById('lib-mfa-cats').innerHTML = cats.map(c => {
+    const cats = ['All', 'Starred', 'New', 'Recommended', ...Object.keys(mfaPageCategories)];
+    const chips = cats.map(c => {
         const active = libMfaCatFilter === c;
         const meta = mfaPageCategories[c];
-        const col = c === 'Starred' ? '#f5a623' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
-        return `<button onclick="libMfaCatFilter='${c}';renderLibMfaCats();renderLibMfaPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : c}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : c;
+        return `<button onclick="libMfaCatFilter='${c}';renderLibMfaCats();renderLibMfaPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
+    document.getElementById('lib-mfa-cats').innerHTML = chips + sortLibHtml('renderLibMfaPages()');
 }
 
 function renderLibMfaPages() {
     const search = (document.getElementById('lib-mfa-search')?.value || '').toLowerCase();
-    const all = builtinMfaPages.filter(p => {
+    const all = sortLibItems(builtinMfaPages.filter(p => {
         if (search && !p.title.toLowerCase().includes(search) && !(p.desc||'').toLowerCase().includes(search)) return false;
         if (libMfaCatFilter === 'All') return true;
         if (libMfaCatFilter === 'Starred') return isFav('mfa', p.id);
+        if (libMfaCatFilter === 'New') return !!p.isNew;
+        if (libMfaCatFilter === 'Recommended') return !!p.rec;
         return p.category === libMfaCatFilter;
-    });
+    }), 'mfa');
     document.getElementById('lib-mfa-count').textContent = all.length + ' MFA page' + (all.length !== 1 ? 's' : '');
     document.getElementById('lib-mfa-grid').innerHTML = all.map(p => {
         const starred = isFav('mfa', p.id);
@@ -4253,6 +4353,8 @@ function renderLibMfaPages() {
             <div class="lib-card-desc">${escHtml(p.desc)}</div>
             <div class="lib-card-tags">
                 <span class="lib-card-tag" style="background:${catColor}22;color:${catColor};">${escHtml(p.category)}</span>
+                ${p.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}
+                ${p.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;">&#127941; Rec</span>':''}
             </div>
             <div class="lib-card-actions">
                 <button onclick="previewMfaPage('${escHtml(p.id)}')">Preview</button>
@@ -4554,14 +4656,15 @@ function renderWizLoginPanel() {
 }
 
 function renderWizLoginCats() {
-    const cats = ['All', 'Starred', ...Object.keys(loginPageCategories)];
+    const cats = ['All', 'Starred', 'New', 'Recommended', ...Object.keys(loginPageCategories)];
     const cloned = loadTemplates();
     if (cloned.length) cats.push('Cloned');
     document.getElementById('wiz-login-cats').innerHTML = cats.map(c => {
         const active = wizLoginCatFilter === c;
         const meta = loginPageCategories[c];
-        const col = c === 'Starred' ? '#f5a623' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
-        return `<button onclick="wizLoginCatFilter='${c}';renderWizLoginCats();renderWizLoginList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : c}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : c;
+        return `<button onclick="wizLoginCatFilter='${c}';renderWizLoginCats();renderWizLoginList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
 }
 
@@ -4571,6 +4674,8 @@ function renderWizLoginList() {
         if (search && !lp.title.toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
         if (wizLoginCatFilter === 'All') return true;
         if (wizLoginCatFilter === 'Starred') return isFav('login', lp.id);
+        if (wizLoginCatFilter === 'New') return !!lp.isNew;
+        if (wizLoginCatFilter === 'Recommended') return !!lp.rec;
         if (wizLoginCatFilter === 'Cloned') return lp.isClone;
         return (lp.category || '') === wizLoginCatFilter;
     });
@@ -4634,11 +4739,12 @@ function renderWizEmailPanel() {
 }
 
 function renderWizEmailCats() {
-    const cats = ['All', 'Starred', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
+    const cats = ['All', 'Starred', 'New', 'Recommended', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
     document.getElementById('wiz-email-cats').innerHTML = cats.map(c => {
         const active = wizEmailCatFilter === c;
-        const col = c === 'Starred' ? '#f5a623' : 'var(--accent)';
-        return `<button onclick="wizEmailCatFilter='${escHtml(c)}';renderWizEmailCats();renderWizEmailList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${c === 'Starred' ? '&#9733; Starred' : escHtml(c)}</button>`;
+        const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : 'var(--accent)';
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : escHtml(c);
+        return `<button onclick="wizEmailCatFilter='${escHtml(c)}';renderWizEmailCats();renderWizEmailList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
 }
 
@@ -4648,6 +4754,8 @@ function renderWizEmailList() {
         if (search && !t.title.toLowerCase().includes(search) && !(t.desc||'').toLowerCase().includes(search) && !(t.category||'').toLowerCase().includes(search)) return false;
         if (wizEmailCatFilter === 'All') return true;
         if (wizEmailCatFilter === 'Starred') return isFav('email', t.id);
+        if (wizEmailCatFilter === 'New') return !!t.isNew;
+        if (wizEmailCatFilter === 'Recommended') return !!t.rec;
         return (t.category || '') === wizEmailCatFilter;
     });
     // Check which emails are recommended for current login page
@@ -5369,6 +5477,11 @@ const emailContent = {
 
 // Fallback for pretext scenarios
 function getEmailForTemplate(tplId) {
+    const base = getBaseEmailForTemplate(tplId);
+    const edits = loadEmailEdits()[tplId];
+    return edits ? Object.assign({}, base, edits) : base;
+}
+function getBaseEmailForTemplate(tplId) {
     if (emailContent[tplId]) return emailContent[tplId];
     // Generic fallback for pretext scenarios
     const tpl = getEmailTpl(tplId);
@@ -5642,10 +5755,69 @@ function buildInboxEmails(role, ctx) {
 // Email preview state
 const epState = { client: 'gmail', theme: 'light', templateId: null, view: 'inbox', campaignCtx: null, builtInbox: null, showMarkers: true };
 
-function openEmailPreview(tplId, campaignCtx) {
+// ── Email template inline editing ──────────────────────────────────────────────
+const EMAIL_EDITS_KEY = 'pretext_email_edits';
+function loadEmailEdits() { try { return JSON.parse(localStorage.getItem(EMAIL_EDITS_KEY) || '{}'); } catch { return {}; } }
+function saveEmailEdits(e) { try { localStorage.setItem(EMAIL_EDITS_KEY, JSON.stringify(e)); } catch(err) { showToast('Could not save — browser storage full'); } }
+function isEmailEdited(id) { return !!loadEmailEdits()[id]; }
+
+let editorState = { id: null };
+function openEmailEditor(tplId) {
+    editorState.id = tplId;
+    const cur = getEmailForTemplate(tplId);
+    const tpl = getEmailTpl(tplId);
+    document.getElementById('ee-title').textContent = tpl ? tpl.title : tplId;
+    document.getElementById('ee-fromName').value  = cur.fromName || '';
+    document.getElementById('ee-fromEmail').value = cur.fromEmail || '';
+    document.getElementById('ee-subject').value   = cur.subject || '';
+    document.getElementById('ee-preview').value   = cur.previewText || '';
+    document.getElementById('ee-body').value      = cur.body || '';
+    document.getElementById('ee-reset').style.display = isEmailEdited(tplId) ? 'inline-block' : 'none';
+    document.getElementById('email-editor-modal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    renderEmailEditorPreview();
+}
+function renderEmailEditorPreview() {
+    const prev = document.getElementById('ee-live');
+    if (!prev) return;
+    const v = id => document.getElementById(id).value;
+    prev.innerHTML = `<div style="font-weight:600;color:var(--text);margin-bottom:4px;">${escHtml(v('ee-subject'))}</div>`
+        + `<div style="font-size:12px;color:var(--text2);margin-bottom:10px;">${escHtml(v('ee-fromName'))} &lt;${escHtml(v('ee-fromEmail'))}&gt;</div>`
+        + `<div style="background:#fff;color:#202124;padding:16px;border-radius:6px;">${v('ee-body')}</div>`;
+}
+function saveEmailEditor() {
+    if (!editorState.id) return;
+    const edits = loadEmailEdits();
+    edits[editorState.id] = {
+        fromName:    document.getElementById('ee-fromName').value,
+        fromEmail:   document.getElementById('ee-fromEmail').value,
+        subject:     document.getElementById('ee-subject').value,
+        previewText: document.getElementById('ee-preview').value,
+        body:        document.getElementById('ee-body').value
+    };
+    saveEmailEdits(edits);
+    closeEmailEditor();
+    renderLibEmails();
+    showToast('Email template saved');
+}
+function resetEmailEditor() {
+    if (!editorState.id) return;
+    const edits = loadEmailEdits();
+    delete edits[editorState.id];
+    saveEmailEdits(edits);
+    closeEmailEditor();
+    renderLibEmails();
+    showToast('Reverted to original');
+}
+function closeEmailEditor() {
+    document.getElementById('email-editor-modal').style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+function openEmailPreview(tplId, campaignCtx, startView) {
     epState.templateId = tplId;
     epState.client = 'gmail';
-    epState.view = 'inbox';
+    epState.view = startView || 'reading';
     epState.campaignCtx = campaignCtx || {};
     const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
     epState.theme = savedTheme === 'dark' ? 'dark' : 'light';
@@ -5665,7 +5837,10 @@ function openEmailPreview(tplId, campaignCtx) {
 
     // Set active tabs
     document.querySelectorAll('.ep-client-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
-    document.querySelectorAll('.ep-view-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+    document.querySelectorAll('.ep-view-btn').forEach(b => {
+        const isInbox = b.textContent.toLowerCase().includes('inbox');
+        b.classList.toggle('active', epState.view === 'inbox' ? isInbox : !isInbox);
+    });
 
     document.getElementById('email-preview-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
