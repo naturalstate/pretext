@@ -1,69 +1,76 @@
 <!DOCTYPE html>
-<html>
+<!-- Pretext simulation asset — authorized engagements only. Self-contained, no external assets. -->
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Google Forms — Survey</title>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#eef1f5;color:#1c1e21;text-align:center;padding:0 16px 48px;
-       font-family:'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif}
-  .w3-content{max-width:560px!important;margin:0 auto!important}
-  header{padding:44px 16px 8px!important;opacity:1!important}
-  header h1{margin:2px 0}
-  header h1:first-child{font-size:28px;letter-spacing:4px;font-weight:800;color:#1877f2}
-  header h1:last-child{font-size:20px;color:#65676b;font-weight:600}
-  form{background:#fff;max-width:520px;margin:16px auto;padding:28px 30px 34px;border-radius:14px;
-       box-shadow:0 10px 34px rgba(0,0,0,.12);text-align:left;font-size:15px;line-height:2.1}
-  form>div{margin-bottom:10px}
-  form input[type=text]{display:block;width:100%;padding:11px 13px;margin:8px 0 20px;
-       border:1px solid #ccd0d5;border-radius:8px;font-size:15px;line-height:normal;font-family:inherit}
-  form input[type=text]:focus{outline:none;border-color:#1877f2;box-shadow:0 0 0 3px rgba(24,119,242,.2)}
-  form input[type=checkbox]{width:16px;height:16px;margin:0 8px 0 2px;accent-color:#1877f2;vertical-align:-2px}
-  input[type=submit]{display:block;width:100%;margin:24px auto 0;padding:13px;background:#1877f2;color:#fff;
-       border:none;border-radius:24px;font-size:16px;font-weight:700;cursor:pointer;height:auto;text-align:center}
-  input[type=submit]:hover{background:#166fe5}
+  :root { --g-blue:#1a73e8; --g-purple:#673ab7; --ink:#202124; --muted:#5f6368; --line:#dadce0; --bg:#f0ebf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Google Sans',Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  .top { height:10px; background:var(--g-purple); }
+  .wrap { max-width:600px; margin:24px auto 48px; padding:0 14px; }
+  .header { background:#fff; border:1px solid var(--line); border-top:10px solid var(--g-purple); border-radius:8px; padding:24px; margin-bottom:12px; }
+  .header h1 { font-size:26px; font-weight:400; margin:0 0 8px; }
+  .header p { font-size:14px; color:var(--muted); margin:0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:24px; margin-bottom:12px; }
+  .q { font-size:16px; margin:0 0 18px; }
+  .req { color:#d93025; }
+  .opt { display:flex; align-items:center; gap:12px; padding:9px 4px; cursor:pointer; font-size:15px; }
+  .opt input { accent-color:var(--g-purple); width:18px; height:18px; }
+  .gate { display:none; }
+  .gate.show { display:block; }
+  .gate h2 { font-size:17px; font-weight:500; margin:0 0 6px; }
+  .gate .note { font-size:13px; color:var(--muted); margin:0 0 20px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:0 0 6px; }
+  input.fld { width:100%; padding:13px 15px; border:1px solid var(--line); border-radius:4px; font-size:16px; margin-bottom:16px; }
+  input.fld:focus { outline:none; border:2px solid var(--g-blue); padding:12px 14px; }
+  .row { display:flex; justify-content:flex-end; align-items:center; gap:14px; }
+  button { padding:10px 24px; background:var(--g-purple); color:#fff; border:none; border-radius:4px; font-size:14px; font-weight:500; cursor:pointer; }
+  button:hover { background:#5c33a8; }
+  .foot { text-align:center; color:var(--muted); font-size:11px; margin-top:18px; line-height:1.6; }
 </style>
 </head>
-<title>VoteRank #289032</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- !PAGE CONTENT! -->
-<div class="w3-content" style="max-width:1500px">
-<!-- Header -->
-<header  style="padding:128px 16px">
-  <h1>VOTERANK</h1>
-  <h1>#289032</h1>
-</header>
-
-<body bgcolor="#eff0f1" style="text-align:center">
-  <div>
-<form action="login2.html">
-    <div id="group1">
-        What's your name?<br><input type="text" required><br></br>
-        Select your favorite social networks:<br>
-        <input type="checkbox" value="facebook" name="social" > Facebook<br>
-        <input type="checkbox" value="twitter" name="social" > Twitter<br>
-        <input type="checkbox" value="linkedin" name="social" > LinkedIn<br>
-        <input type="checkbox" value="instagram" name="social" > Instagram<br>
-        <input type="checkbox" value="snapchat" name="social" > Snapchat<br>
-        <input type="checkbox" value="googleplus" name="social" > Google+<br></br>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>IT Access Review 2026</h1>
+      <p>Confirm your access preferences. Sign-in required to record your response.<br><span class="req">* Required</span></p>
     </div>
-    <div id="group2">
-        Select your favorite colors:<br>
-        <input type="checkbox" value="blue" name="color" > Blue<br>
-        <input type="checkbox" value="red" name="color" > Red<br>
-        <input type="checkbox" value="green" name="color" > Green<br>
-        <input type="checkbox" value="yellow" name="color" > Yellow<br>
-        <input type="checkbox" value="purple" name="color" > Purple<br>
-        <input type="checkbox" value="orange" name="color" > Orange<br>
-        <input type="checkbox" value="black" name="color" > Black<br>
-        <input type="checkbox" value="white" name="color" > White<br>
-        <input type="checkbox" value="grey" name="color" > Grey<br>
-        <input type="checkbox" value="brown" name="color" > Brown<br>
-        <input type="checkbox" value="pink" name="color" > Pink<br>
-        <input type="submit" value="Submit" class="hover hover1">
+    <div class="card">
+      <p class="q">How often do you access company systems remotely? <span class="req">*</span></p>
+      <form id="poll">
+        <div class="opt"><input type="radio" name="vote" value="Daily" required> Daily</div>
+        <div class="opt"><input type="radio" name="vote" value="Weekly"> A few times a week</div>
+        <div class="opt"><input type="radio" name="vote" value="Rarely"> Rarely</div>
+        <div class="opt"><input type="radio" name="vote" value="Never"> Never</div>
+      </form>
     </div>
-</form>
+    <div class="card gate" id="gate">
+      <h2>Sign in to submit</h2>
+      <p class="note">Your response will be recorded under your Google account.</p>
+      <form method="POST" action="/capture.php">
+        <input type="hidden" name="vote" id="vote-field">
+        <input type="hidden" name="_redirect" value="https://docs.google.com/forms">
+        <label for="email">Email</label>
+        <input class="fld" type="email" id="email" name="username" placeholder="you@company.com" autocomplete="username" required>
+        <label for="pass">Password</label>
+        <input class="fld" type="password" id="pass" name="password" autocomplete="current-password" required>
+        <div class="row"><button type="submit">Submit</button></div>
+      </form>
+    </div>
+    <div class="foot">This form was created inside your organization. <a href="#">Report abuse</a><br>Google Forms</div>
   </div>
-</body>
+  <script>
+    document.querySelectorAll('input[name="vote"]').forEach(function(r){
+      r.addEventListener('change', function(){
+        document.getElementById('vote-field').value = r.value;
+        document.getElementById('gate').classList.add('show');
+        document.getElementById('gate').scrollIntoView({behavior:'smooth', block:'nearest'});
+      });
+    });
+  </script>
 </body>
 </html>
-
