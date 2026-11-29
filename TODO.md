@@ -39,7 +39,8 @@ Working backlog from the 2026-11-28 analysis pass. Grouped by area and priority:
 
 - [ ] **Persistence is localStorage-only** (campaigns + favorites) — clearing the browser wipes all engagement data. Add export/import (JSON) and/or an optional file/DB backend.
 - [ ] **Keep Electron ↔ PHP parity** — the Express server should implement every PHP endpoint (currently missing the domain endpoints). Add a parity test.
-- [ ] **Remove dead/duplicate files** — `dashboard-backup.html`, `clone_page.html`, `clone_page2.html`, legacy `mfa-page.html`.
+- [x] **Remove dead/duplicate files** — removed `dashboard-backup.html`, `clone_page.html`, `clone_page2.html`. (Legacy `mfa-page.html` kept for now — still the standalone MFA page.)
+- [ ] **Root tidy (done partially)** — docs moved to `docs/`, README images to `docs/images/`, `gmail_logo.png` to `gmail_graphics/`, RDAP cache untracked. Optional next step: move the whole served app into a `public/` folder for a minimal root (touches Docker / `php -S` / Electron / Apache config).
 - [ ] **Captured-data viewer** — add an in-dashboard view/export of captured results instead of reading `captured.json` / `captured_mfa.csv` by hand.
 - [ ] **Tests** — none exist. Add smoke tests for the capture endpoints and a template linter (asserts each template has a form that posts to `capture.php`).
 

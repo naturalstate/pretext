@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="pretext_header.svg" alt="Pretext — Social Engineering Simulation Toolkit" width="100%">
+  <img src="docs/images/pretext_header.svg" alt="Pretext — Social Engineering Simulation Toolkit" width="100%">
 </p>
 
 <p align="center">
@@ -78,7 +78,7 @@ The core workflow is a guided 5-step wizard that assembles a complete simulation
 **Step 5 — Summary.** Review every selection, then **Preview**, **Download**, or **Copy** each asset. Navigate freely between steps via the Back button, left sidebar, breadcrumb bar, or the browser back button.
 
 <p align="center">
-  <img src="select_a_set.jpg" alt="Selecting an asset set in the Campaign Builder" width="700">
+  <img src="docs/images/select_a_set.jpg" alt="Selecting an asset set in the Campaign Builder" width="700">
 </p>
 
 ### Inbox Preview
@@ -86,12 +86,12 @@ The core workflow is a guided 5-step wizard that assembles a complete simulation
 Before you commit to an email, preview how it actually lands in the target's inbox. The preview renders your template in authentic Gmail or Outlook chrome, and Pretext tailors the generated message to the target's role — an executive and a graphic designer get different framing — for extra realism.
 
 <p align="center">
-  <img src="email_preview_gmail_list.png" alt="Simulated Gmail inbox list" width="700">
+  <img src="docs/images/email_preview_gmail_list.png" alt="Simulated Gmail inbox list" width="700">
   <br><em>Simulated Gmail inbox</em>
 </p>
 
 <p align="center">
-  <img src="email_preview_outlook_open.png" alt="Simulated Outlook opened email" width="700">
+  <img src="docs/images/email_preview_outlook_open.png" alt="Simulated Outlook opened email" width="700">
   <br><em>Simulated Outlook opened email</em>
 </p>
 
@@ -144,7 +144,7 @@ Campaigns are stored in browser `localStorage`.
 - **Written templates (6):** Password Expiration, Shared Document, IT Security Notice, HR Benefits Enrollment, Account Security Alert, Calendar Invite — full styled HTML with from/subject/preview text and company/target placeholders.
 - **Pretext scenarios (22):** across Authority-Based, Time-Sensitive/Urgency, Financial/Compensation, Professional Development, Company-Specific Events, and Social/Community categories.
 
-See [`pretext-reference.md`](pretext-reference.md) for the full pretext catalog and targeting notes, and [`email-templates.md`](email-templates.md) for the email reference.
+See [`pretext-reference.md`](docs/pretext-reference.md) for the full pretext catalog and targeting notes, and [`email-templates.md`](docs/email-templates.md) for the email reference.
 
 ---
 
@@ -250,8 +250,8 @@ pretext/
     cloner.php              Login page cloner backend
     index.html              Microsoft 365 login page
     mfa-page.html           Microsoft MFA page (legacy standalone)
-    email-templates.md      Email template reference
-    pretext-reference.md    Pretext scenario catalog
+    docs/email-templates.md  Email template reference
+    docs/pretext-reference.md  Pretext scenario catalog
     electron/               Electron desktop app (main, server, preload)
     mfa-pages/              7 MFA page templates
     sites/                  44 login page templates

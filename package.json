@@ -21,8 +21,6 @@
       "dashboard.html",
       "index.html",
       "mfa-page.html",
-      "clone_page.html",
-      "clone_page2.html",
       "sites/**/*",
       "mfa-pages/**/*",
       "gmail_graphics/**/*",

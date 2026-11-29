@@ -7,3 +7,6 @@ captured_mfa.csv
 # Captured engagement data (if PRETEXT_DATA_DIR points inside the repo)
 pretext-data/
 usernames.txt
+
+# RDAP cache (regenerated at runtime by bootstrap_cache.php)
+iana_rdap_bootstrap.json
