@@ -997,6 +997,18 @@
         .resource-report-toggle { font-size: 11px; color: var(--text2); }
         .resource-report-body { display: none; padding: 12px 16px; }
         .resource-report-body.open { display: block; }
+        /* Cloned-page source viewer (bottom half of the split) */
+        .clone-source { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; flex-shrink: 0; }
+        .clone-source-header { padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; background: var(--bg-surface); border-bottom: 1px solid var(--border); }
+        .clone-source-title { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .clone-source-meta { font-size: 11px; color: var(--text3); font-weight: 400; }
+        .clone-source-actions { display: flex; gap: 6px; }
+        .clone-source-actions button { padding: 4px 10px; font-size: 11px; cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text2); border-radius: 4px; font-family: inherit; }
+        .clone-source-actions button:hover { border-color: var(--accent); color: var(--accent); }
+        .clone-source-body { margin: 0; padding: 12px 14px; max-height: 420px; overflow: auto; background: var(--bg); }
+        .clone-source-body code { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.55; white-space: pre; color: var(--text); display: block; tab-size: 2; }
+        .clone-source.collapsed .clone-source-body { display: none; }
+        #btn-source-toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
         .resource-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-sub); font-size: 12px; }
         .resource-row:last-child { border-bottom: none; }
         .resource-row-label { color: var(--text2); }
@@ -1835,6 +1847,7 @@
                     <button class="device-btn" id="btn-mobile" onclick="setDevice('mobile')">Mobile</button>
                 </div>
                 <div class="preview-toolbar-right">
+                    <button class="device-btn" id="btn-source-toggle" onclick="toggleCloneSource()" style="display:none;">Source</button>
                     <div class="preview-status">
                         <span class="status-dot" id="status-dot"></span>
                         <span id="status-text">Enter a URL and click Clone</span>
@@ -1854,6 +1867,16 @@
                         <p>Preview will appear here after cloning</p>
                     </div>
                     <iframe id="clone-iframe" style="display:none;"></iframe>
+                </div>
+                <div class="clone-source" id="clone-source" style="display:none;">
+                    <div class="clone-source-header">
+                        <span class="clone-source-title">Page source <span class="clone-source-meta" id="clone-source-meta"></span></span>
+                        <div class="clone-source-actions">
+                            <button id="btn-copy-source" onclick="copyCloneSource()">Copy source</button>
+                            <button id="btn-hide-source" onclick="toggleCloneSource()">Hide</button>
+                        </div>
+                    </div>
+                    <pre class="clone-source-body"><code id="clone-source-code"></code></pre>
                 </div>
                 <div class="resource-report" id="resource-report" style="display:none;">
                     <div class="resource-report-header" id="report-header" onclick="toggleReport()">
@@ -3186,8 +3209,10 @@ function cancelWizard() {
 const clonerState = {
     url: '', fetchMethod: 'simple', cleanupLevel: 'standard',
     imageHandling: 'base64', fontHandling: 'cdn', outputFormat: 'php',
-    templateName: '', result: null, device: 'desktop', reportOpen: false
+    templateName: '', result: null, device: 'desktop', reportOpen: false,
+    sourceOpen: true, savedId: null
 };
+let cloneRefreshTimer = null;
 
 const settingDescriptions = {
     fetchMethod:   { simple: 'cURL fetch. Works for most server-rendered login pages.', rendered: 'Headless browser fetch. Required for JavaScript-rendered pages (Okta, Google, etc.).' },
@@ -4444,6 +4469,14 @@ function updateCloner(key, value) {
         const el = document.getElementById(descMap[key]);
         if (el && settingDescriptions[key]) el.textContent = settingDescriptions[key][value] || '';
     }
+    // When a transform option changes after a clone already exists, re-run the
+    // clone so the preview + source reflect the new setting (debounced).
+    const transformKeys = ['fetchMethod', 'cleanupLevel', 'imageHandling', 'fontHandling', 'outputFormat'];
+    if (transformKeys.includes(key) && clonerState.result && clonerState.url) {
+        if (cloneRefreshTimer) clearTimeout(cloneRefreshTimer);
+        setCloneStatus('loading', 'Applying "' + value + '"…');
+        cloneRefreshTimer = setTimeout(() => { runClone(); }, 450);
+    }
     checkClonerActions();
 }
 
@@ -4457,6 +4490,9 @@ function checkClonerActions() {
 async function runClone() {
     const url = clonerState.url;
     if (!url) return;
+    // A brand-new URL means a new template; option re-clones keep the same one.
+    if (clonerState.clonedUrl && clonerState.clonedUrl !== url) clonerState.savedId = null;
+    clonerState.clonedUrl = url;
     setCloneStatus('loading', 'Cloning...');
     document.getElementById('btn-run-clone').disabled = true;
     try {
@@ -4494,6 +4530,55 @@ function setCloneResult(data) {
     placeholder.style.display = 'none';
     document.getElementById('resource-report').style.display = 'block';
     renderResourceReport(data.resources, data.warnings);
+    renderCloneSource(String(data.html || ''));
+}
+
+function renderCloneSource(html) {
+    const panel = document.getElementById('clone-source');
+    const code  = document.getElementById('clone-source-code');
+    const toggle = document.getElementById('btn-source-toggle');
+    const meta  = document.getElementById('clone-source-meta');
+    if (!panel || !code) return;
+    code.textContent = html;
+    const kb = (new Blob([html]).size / 1024);
+    const lines = html ? html.split('\n').length : 0;
+    meta.textContent = `· ${clonerState.outputFormat.toUpperCase()} · ${lines.toLocaleString()} lines · ${kb.toFixed(1)} KB`;
+    toggle.style.display = 'inline-block';
+    applyCloneSourceVisibility();
+}
+
+function applyCloneSourceVisibility() {
+    const panel  = document.getElementById('clone-source');
+    const toggle = document.getElementById('btn-source-toggle');
+    const hideBtn = document.getElementById('btn-hide-source');
+    if (!panel) return;
+    panel.style.display = clonerState.result ? 'flex' : 'none';
+    panel.classList.toggle('collapsed', !clonerState.sourceOpen);
+    if (toggle) toggle.classList.toggle('active', clonerState.sourceOpen);
+    if (hideBtn) hideBtn.textContent = clonerState.sourceOpen ? 'Hide' : 'Show';
+}
+
+function toggleCloneSource() {
+    clonerState.sourceOpen = !clonerState.sourceOpen;
+    applyCloneSourceVisibility();
+}
+
+function copyCloneSource() {
+    if (!clonerState.result) return;
+    const text = String(clonerState.result.html || '');
+    const btn = document.getElementById('btn-copy-source');
+    const done = () => { if (btn) { const o = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = o; }, 1500); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else { fallbackCopy(text, done); }
+}
+
+function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); if (cb) cb();
 }
 
 function setCloneStatus(state, text) {
@@ -4540,28 +4625,45 @@ function renderResourceReport(resources, warnings) {
 }
 
 function downloadClone() {
-    if (!clonerState.result) return;
+    if (!clonerState.result) { setCloneStatus('error', 'Nothing to download — clone a page first.'); return; }
     const ext  = clonerState.outputFormat;
-    const name = (clonerState.templateName || 'cloned-page') + '.' + ext;
-    const blob = new Blob([clonerState.result.html], { type: 'text/' + (ext === 'php' ? 'plain' : 'html') });
+    const safe = (clonerState.templateName || 'cloned-page').trim().replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'cloned-page';
+    const name = safe + '.' + ext;
+    const blob = new Blob([clonerState.result.html], { type: ext === 'php' ? 'application/octet-stream' : 'text/html' });
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement('a');
-    a.href = url; a.download = name; a.click();
-    URL.revokeObjectURL(url);
+    a.href = url; a.download = name; a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    // Keep the object URL alive long enough for the browser to start the
+    // download, then clean up. Revoking immediately can cancel the download.
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 2000);
+    setCloneStatus('done', 'Downloaded ' + name);
 }
 
 function saveAsTemplate() {
     if (!clonerState.result || !clonerState.templateName.trim()) return;
     const templates = loadTemplates();
+    const name = clonerState.templateName.trim();
+    if (clonerState.savedId) {
+        // Update the template we already saved from this clone instead of
+        // creating a duplicate each time the user tweaks an option and re-saves.
+        const existing = templates.find(t => t.id === clonerState.savedId);
+        if (existing) {
+            Object.assign(existing, { name, sourceUrl: clonerState.url, updatedAt: new Date().toISOString(), outputFormat: clonerState.outputFormat, html: clonerState.result.html, resources: clonerState.result.resources });
+            saveTemplates(templates);
+            setCloneStatus('done', 'Updated template "' + name + '" — still editing, nothing lost');
+            return;
+        }
+    }
     const id = 'clone-' + Date.now();
-    templates.unshift({ id, name: clonerState.templateName.trim(), sourceUrl: clonerState.url, createdAt: new Date().toISOString(), outputFormat: clonerState.outputFormat, html: clonerState.result.html, resources: clonerState.result.resources });
+    templates.unshift({ id, name, sourceUrl: clonerState.url, createdAt: new Date().toISOString(), outputFormat: clonerState.outputFormat, html: clonerState.result.html, resources: clonerState.result.resources });
     saveTemplates(templates);
-    clonerState.result = null;
-    clonerState.templateName = '';
-    document.getElementById('clone-template-name').value = '';
+    clonerState.savedId = id;
     checkClonerActions();
-    setCloneStatus('done', 'Saved as template "' + templates[0].name + '"');
-    goHome();
+    // Stay on the clone page so the user can keep tweaking, download, or copy.
+    setCloneStatus('done', 'Saved to Library as "' + name + '" — you can keep editing here');
 }
 
 // ── Wizard ─────────────────────────────────────────────────────────────────────
