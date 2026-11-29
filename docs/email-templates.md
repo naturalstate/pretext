@@ -197,6 +197,167 @@ Microsoft Outlook Calendar
 
 ---
 
+## Template 7: GitHub — Personal Access Token Added (Developer Fear)
+
+**Subject:** [GitHub] A fine-grained personal access token has been added to your account
+
+**Body:**
+```
+@[Username], a personal access token was created on your account.
+
+Hey [FirstName]!
+
+A fine-grained personal access token (Headhunter) was recently added to your account.
+
+View your token: https://github.com/settings/tokens
+
+Your security audit log · Contact support
+GitHub, Inc.
+```
+
+**Why it works:**
+- Developers know a rogue PAT means full repo/account access — instant alarm
+- Mirrors a real GitHub notification the target may have seen before
+- "View your token" is the natural, reflexive click
+- Lands a technical audience that is usually harder to phish
+
+**Pairs with:** GitHub login page (`sites/github`)
+
+---
+
+## Template 8: GitHub — New Device Sign-in
+
+**Subject:** [GitHub] A new device signed in to your account
+
+**Why it works:**
+- Classic "was this you?" fear trigger, aimed at a developer audience
+- Device/location/time table reads as a genuine security notice
+- Reinforces the GitHub credential-harvest theme
+
+**Pairs with:** GitHub login page (`sites/github`)
+
+---
+
+## Template 9: Google — New Sign-in on Mac OS (Security Alert)
+
+**Subject:** Security alert
+
+**Why it works:**
+- Near-identical to Google's real "new sign-in" alert (see reference screenshots)
+- Minimal, calm layout lowers suspicion
+- "Check activity" is the only obvious action
+
+**Pairs with:** Google login page (`sites/google`)
+
+---
+
+## Template 10: Google — Third-Party App Granted Access (Consent Phishing)
+
+**Subject:** Security alert
+
+**Body highlight:** "Gallery Cloud Sync was granted access to your linked Google Account. If you did not grant access, you should check this activity and secure your account."
+
+**Why it works:**
+- Models the fast-growing **OAuth/consent-phishing** theme (see `phishing-intel-2026.md` §1)
+- Unfamiliar app name ("Gallery Cloud Sync") drives the "I didn't do this" reflex
+- Teaches targets to recognize app-grant alerts, a blind spot for most users
+
+**Pairs with:** Google login page (`sites/google`)
+
+---
+
+## Template 11: AWS — Console Sign-in From a New Location
+
+**Subject:** Your AWS account: sign-in from a new location
+
+**Why it works:**
+- Targets cloud/DevOps staff; root-user sign-in is a high-stakes alarm
+- Account ID / IP / location table matches AWS's notification style
+- Pairs with a faithful AWS console sign-in page
+
+**Pairs with:** AWS sign-in page (`sites/aws`)
+
+---
+
+## Template 12: VPN / Subscription — Payment Failed (Modeled on NordVPN)
+
+**Subject:** Action required: Your payment info needs updating
+
+**Body highlight:** "20 days left: Please update your payment details." Masked card on file; "Update Payment Details" button.
+
+**Why it works:**
+- Based on a real, received Nord renewal email — high fidelity
+- "Card on file failed" is believable and personally relevant
+- Dark branded layout matches the genuine template
+
+**Pairs with:** NordVPN account login (`sites/nordvpn`) — captures the account login, not card data (see note below)
+
+---
+
+## Template 13: Domain Registrar / Hosting — Payment Failed, Suspension Pending
+
+**Subject:** Payment failed — [domain] and your hosting plan will be suspended
+
+**Why it works:**
+- High **business** urgency: website + email going dark is a real operational threat
+- Concrete suspension date and "your domain may be released" raise the stakes
+- Brand-tokenized (`[registrar]`, `[domain]`) so it can match the target's real provider
+
+**Pairs with:** a registrar/account login page (reuse or clone the target's provider)
+
+---
+
+## Template 14: Microsoft 365 — Subscription Billing Failure
+
+**Subject:** Your Microsoft 365 subscription is about to be suspended
+
+**Why it works:**
+- Broad reach: nearly every business runs M365
+- Losing Outlook/Teams/OneDrive is an immediate, tangible loss
+- "Card ending in [####] declined" feels specific and legitimate
+
+**Pairs with:** Microsoft login page (`sites/microsoft_zphisher` or a cloned M365 page)
+
+---
+
+## Template 15: Google Analytics — Traffic Anomaly Alert
+
+**Subject:** Anomaly detected: a significant change in your website traffic
+
+**Body highlight:** Metric cards showing Active Users ▼ 78% and Conversions ▼ 71% week-over-week; "View report snapshot" button.
+
+**Why it works:**
+- Targets marketing / web owners, who check analytics reflexively
+- A sudden drop (or spike) is alarming and demands "why?" — curiosity + fear
+- Mirrors Google Analytics' real report email styling
+
+**Pairs with:** Google login page (`sites/google`)
+
+---
+
+## Template 16: ClickFix — Shared Document → "Verify You Are Human"
+
+**Subject:** [Colleague Name] shared "Contract_Final_v3.pdf" with you
+
+**Why it works:**
+- Combines a trusted shared-doc lure with the 2026 **ClickFix** technique (`phishing-intel-2026.md` §3)
+- The email only needs a click; the social engineering happens on the landing page
+- Measures a dangerous behavior: whether a user will follow "paste and run" instructions
+
+**Pairs with:** ClickFix lure page (`sites/clickfix`). **Safety:** the page copies a *benign* marker command — if a target actually runs it, it only prints a notice that this was a simulation. No payload ships in this repo; swap in your own approved benign marker/beacon per engagement.
+
+---
+
+> **Billing / payment templates — capture note:** The billing-failure pretexts (12–14)
+> deliberately land on the brand's **account login** page (you must sign in before you can
+> "update billing"). This library does **not** capture full card numbers — harvesting real
+> PANs creates PCI/liability exposure and is unnecessary for a simulation, where the measured
+> event is that the target clicked through and authenticated. If a client's scope specifically
+> requires a payment-form interaction, build that page separately and confirm it in the rules
+> of engagement.
+
+---
+
 ## Email Sending Best Practices
 
 ### Timing

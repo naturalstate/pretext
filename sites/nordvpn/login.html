@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in to Nord Account</title>
+<style>
+  :root { --blue:#4687ff; --blue-h:#3a74e0; --bg:#13141b; --card:#1c1d28; --border:#2d2f3d; --text:#eef0f6; --muted:#9497a3; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .brand { margin:46px 0 8px; display:flex; align-items:center; gap:9px; font-size:20px; font-weight:700; }
+  .brand .tri { width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; border-bottom:16px solid var(--blue); }
+  .card {
+    width:400px; max-width:calc(100% - 32px); margin:20px auto 0;
+    background:var(--card); border:1px solid var(--border); border-radius:12px; padding:30px 30px 34px;
+  }
+  h1 { font-size:22px; font-weight:700; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 22px; }
+  label { font-size:13px; color:var(--muted); display:block; margin:14px 0 6px; }
+  input {
+    width:100%; padding:12px 14px; font-size:15px; color:var(--text);
+    background:#121320; border:1px solid var(--border); border-radius:8px;
+  }
+  input:focus { outline:none; border-color:var(--blue); }
+  .btn {
+    width:100%; margin-top:24px; padding:13px; font-size:15px; font-weight:700; color:#fff; cursor:pointer;
+    background:var(--blue); border:none; border-radius:24px;
+  }
+  .btn:hover { background:var(--blue-h); }
+  .alt { text-align:center; margin-top:20px; font-size:14px; }
+  .alt a { color:var(--blue); text-decoration:none; }
+  .foot { color:var(--muted); font-size:12px; margin:30px 0; }
+</style>
+</head>
+<body>
+  <div class="brand"><span class="tri"></span> NordVPN</div>
+  <div class="card">
+    <h1>Log in</h1>
+    <p class="sub">Enter your Nord Account credentials to manage your subscription and payment details.</p>
+    <form action="login.php" method="post">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="username" autofocus required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Log in</button>
+    </form>
+    <div class="alt"><a href="#">Forgot your password?</a></div>
+  </div>
+  <div class="foot">&copy; 2026 Nord Security. All rights reserved.</div>
+</body>
+</html>

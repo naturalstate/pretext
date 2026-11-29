@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  ClickFix / FakeCaptcha simulation lure — FOR AUTHORIZED ENGAGEMENTS ONLY.
+  The command copied to the clipboard (data-sim-command below) is a BENIGN marker:
+  if a target actually pastes and runs it, it only prints a notice that this was a
+  phishing simulation. It performs NO malicious action. Swap it for your own approved
+  benign marker/beacon per engagement — never ship a real payload in this repo.
+  The "Verify" click is logged to capture.php so you can measure who followed the steps.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just a moment...</title>
+<style>
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; background:#f4f4f4; color:#313131;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .wrap { width:520px; max-width:calc(100% - 32px); text-align:center; }
+  h1 { font-size:26px; font-weight:500; margin:0 0 28px; }
+  .widget {
+    display:flex; align-items:center; gap:14px; width:300px; margin:0 auto;
+    background:#fafafa; border:1px solid #e0e0e0; border-radius:6px; padding:14px 16px; text-align:left;
+  }
+  .cb { width:24px; height:24px; border:2px solid #b7b7b7; border-radius:4px; flex-shrink:0; cursor:pointer; position:relative; }
+  .cb.checked { border-color:#2d7d46; background:#2d7d46; }
+  .cb.checked::after { content:""; position:absolute; left:7px; top:2px; width:6px; height:12px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .spinner { width:22px; height:22px; border:3px solid #cfcfcf; border-top-color:#2d7d46; border-radius:50%; display:none; animation:spin .8s linear infinite; flex-shrink:0; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .widget-label { font-size:15px; }
+  .brandrow { display:flex; align-items:center; justify-content:space-between; margin-top:10px; font-size:11px; color:#999; }
+  .cf { display:flex; align-items:center; gap:5px; }
+  .cf .mark { color:#f6821f; font-weight:700; }
+  .sub { color:#707070; font-size:14px; margin:26px 0 0; }
+  .steps {
+    display:none; margin:26px auto 0; width:420px; max-width:100%; text-align:left;
+    background:#fff; border:1px solid #e0e0e0; border-radius:8px; padding:20px 22px;
+  }
+  .steps h2 { font-size:15px; margin:0 0 14px; color:#313131; }
+  .step { display:flex; gap:12px; margin:0 0 12px; align-items:flex-start; }
+  .num { width:22px; height:22px; border-radius:50%; background:#313131; color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  kbd { background:#f1f1f1; border:1px solid #cfcfcf; border-bottom-width:2px; border-radius:4px; padding:1px 7px; font-family:monospace; font-size:13px; }
+  .copied { font-size:12px; color:#2d7d46; margin-top:6px; display:none; }
+  .ray { color:#b0b0b0; font-size:11px; margin-top:24px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Verifying you are human. This may take a few seconds.</h1>
+    <div class="widget" id="widget">
+      <div class="cb" id="cb"></div>
+      <div class="spinner" id="spinner"></div>
+      <div class="widget-label" id="wlabel">Verify you are human</div>
+    </div>
+    <div style="width:300px;margin:8px auto 0;">
+      <div class="brandrow">
+        <div class="cf"><span class="mark">&#9729;</span> Cloudflare</div>
+        <div><a href="#" style="color:#999;text-decoration:none;">Privacy</a> &middot; <a href="#" style="color:#999;text-decoration:none;">Terms</a></div>
+      </div>
+    </div>
+    <p class="sub" id="sub">needs to review the security of your connection before proceeding.</p>
+
+    <div class="steps" id="steps">
+      <h2>Verification failed. Complete these steps to continue:</h2>
+      <div class="step"><div class="num">1</div><div>Press <kbd>&#8862;</kbd> <kbd>Win</kbd> + <kbd>R</kbd> to open the Run dialog.</div></div>
+      <div class="step"><div class="num">2</div><div>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste the verification token.</div></div>
+      <div class="step"><div class="num">3</div><div>Press <kbd>Enter</kbd> to finish verification.</div></div>
+      <div class="copied" id="copied">&#10003; Verification token copied to clipboard.</div>
+    </div>
+    <div class="ray">Ray ID: 8f2a1c9e4b7d&bull;&bull;&bull;&bull; &nbsp; Performance &amp; security by Cloudflare</div>
+  </div>
+
+<script>
+  // Benign simulation marker. If pasted+run it only prints a notice. Swap per engagement.
+  var SIM_COMMAND = 'cmd /c echo *** AUTHORIZED PHISHING SIMULATION *** You reached the final step of a ClickFix test. No action was taken. & timeout /t 8';
+
+  function logEvent() {
+    try {
+      var fd = new FormData();
+      fd.append('event', 'clickfix:verify-clicked');
+      fetch('login.php', { method:'POST', body:fd }).catch(function(){});
+    } catch(e){}
+  }
+  function copyCmd() {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SIM_COMMAND).catch(fallbackCopy);
+      } else { fallbackCopy(); }
+    } catch(e){ fallbackCopy(); }
+  }
+  function fallbackCopy() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = SIM_COMMAND; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch(e){}
+  }
+  document.getElementById('cb').addEventListener('click', function() {
+    var cb = document.getElementById('cb');
+    var spinner = document.getElementById('spinner');
+    var wlabel = document.getElementById('wlabel');
+    cb.style.display = 'none';
+    spinner.style.display = 'block';
+    wlabel.textContent = 'Verifying...';
+    logEvent();
+    copyCmd();
+    setTimeout(function() {
+      spinner.style.display = 'none';
+      cb.style.display = 'block';
+      cb.classList.add('checked');
+      wlabel.textContent = 'Verification required';
+      document.getElementById('steps').style.display = 'block';
+      document.getElementById('copied').style.display = 'block';
+      document.getElementById('sub').textContent = 'Additional verification is required to confirm you are human.';
+    }, 1600);
+  });
+</script>
+</body>
+</html>

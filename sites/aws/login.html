@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Web Services Sign-In</title>
+<style>
+  :root { --orange:#ff9900; --orange-h:#ec7211; --ink:#16191f; --border:#d5dbdb; --link:#0073bb; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; background:#fff; color:var(--ink);
+    font-family:"Amazon Ember","Helvetica Neue",Arial,sans-serif;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .topbar { width:100%; background:#232f3e; height:56px; display:flex; align-items:center; justify-content:center; }
+  .logo { color:#fff; font-size:22px; font-weight:700; letter-spacing:.5px; }
+  .logo span { color:var(--orange); }
+  .card {
+    width:420px; max-width:calc(100% - 32px); margin:32px auto 0;
+    border:1px solid var(--border); border-radius:8px; padding:24px 28px 28px; background:#fff;
+    box-shadow:0 1px 3px rgba(0,0,0,.08);
+  }
+  h1 { font-size:20px; font-weight:700; margin:0 0 20px; }
+  label { font-size:13px; font-weight:700; display:block; margin:14px 0 6px; }
+  input { width:100%; padding:9px 12px; font-size:14px; border:1px solid #aab7b8; border-radius:6px; }
+  input:focus { outline:none; border-color:var(--orange); box-shadow:0 0 0 2px rgba(255,153,0,.3); }
+  .hint { font-size:12px; color:#687078; margin:6px 0 0; }
+  .btn {
+    width:100%; margin-top:22px; padding:10px; font-size:15px; font-weight:700; color:#16191f; cursor:pointer;
+    background:var(--orange); border:1px solid #e88b01; border-radius:8px;
+  }
+  .btn:hover { background:var(--orange-h); }
+  .row { display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:13px; }
+  .row a { color:var(--link); text-decoration:none; }
+  .divider { display:flex; align-items:center; gap:10px; margin:22px 0 4px; color:#687078; font-size:12px; }
+  .divider::before, .divider::after { content:""; flex:1; height:1px; background:var(--border); }
+  .footer { margin:28px 0; font-size:12px; color:#687078; }
+  .footer a { color:var(--link); text-decoration:none; margin:0 6px; }
+</style>
+</head>
+<body>
+  <div class="topbar"><div class="logo">aws<span>_</span></div></div>
+  <div class="card">
+    <h1>Sign in</h1>
+    <form action="login.php" method="post">
+      <div style="display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:16px;padding:4px 12px;background:#f2f3f3;">Root user</div>
+      <label for="email">Root user email address</label>
+      <input type="text" id="email" name="email" autocomplete="username" autofocus required>
+      <p class="hint">Account owner that performs tasks requiring unrestricted access.</p>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+      <div class="row"><a href="#">Forgot password?</a></div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    <div class="divider">or</div>
+    <div class="row" style="justify-content:center;"><a href="#">Sign in as IAM user</a></div>
+  </div>
+  <div class="footer">
+    <a href="#">Terms of Use</a> | <a href="#">Privacy</a> | &copy; 2026, Amazon Web Services, Inc.
+  </div>
+</body>
+</html>

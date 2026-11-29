@@ -2621,7 +2621,17 @@ const emailTemplates = [
     { id: 'tpl-it-security',     title: 'IT Security Notice',     category: 'Authority-Based', desc: 'Mandatory security training with compliance deadline.',               ref: 'Template 3 — email-templates.md' },
     { id: 'tpl-hr-benefits',     title: 'HR Benefits Enrollment', category: 'Financial',       desc: 'Annual benefits open enrollment with new options.',                  ref: 'Template 4 — email-templates.md' },
     { id: 'tpl-security-alert',  title: 'Account Security Alert', category: 'Urgency / Fear',  desc: 'Unusual sign-in from a foreign location.',                          ref: 'Template 5 — email-templates.md' },
-    { id: 'tpl-calendar-invite', title: 'Calendar Invite',        category: 'Company Events',  desc: 'Executive meeting request. Leverages authority and FOMO.',           ref: 'Template 6 — email-templates.md' }
+    { id: 'tpl-calendar-invite', title: 'Calendar Invite',        category: 'Company Events',  desc: 'Executive meeting request. Leverages authority and FOMO.',           ref: 'Template 6 — email-templates.md' },
+    { id: 'tpl-github-pat',         title: 'GitHub — Token Added',          category: 'Account Security',   desc: 'A fine-grained PAT was added to your account. Developer audience; high alarm.', ref: 'Template 7 — email-templates.md' },
+    { id: 'tpl-github-signin',      title: 'GitHub — New Device Sign-in',   category: 'Account Security',   desc: 'New device signed in to GitHub. Fear-based, developer audience.',               ref: 'Template 8 — email-templates.md' },
+    { id: 'tpl-google-signin',      title: 'Google — New Sign-in',          category: 'Account Security',   desc: 'New sign-in on a Mac OS device. Classic consumer security alert.',              ref: 'Template 9 — email-templates.md' },
+    { id: 'tpl-google-oauth-grant', title: 'Google — App Granted Access',   category: 'Account Security',   desc: 'Third-party app (Gallery Cloud Sync) granted account access. Consent-phishing angle.', ref: 'Template 10 — email-templates.md' },
+    { id: 'tpl-aws-signin',         title: 'AWS — Console Sign-in',         category: 'Account Security',   desc: 'Console sign-in from a new location. Targets cloud / ops staff.',               ref: 'Template 11 — email-templates.md' },
+    { id: 'tpl-nordvpn-billing',    title: 'VPN — Payment Failed',          category: 'Billing / Payment',  desc: 'Subscription expiring; card declined. Update-payment urgency.',                 ref: 'Template 12 — email-templates.md' },
+    { id: 'tpl-registrar-billing',  title: 'Registrar — Domain Suspension', category: 'Billing / Payment',  desc: 'Domain + hosting suspension after a failed renewal. High business urgency.',    ref: 'Template 13 — email-templates.md' },
+    { id: 'tpl-m365-billing',       title: 'Microsoft 365 — Billing Failure', category: 'Billing / Payment', desc: 'Subscription suspension after a declined card. Broad business reach.',          ref: 'Template 14 — email-templates.md' },
+    { id: 'tpl-ga-anomaly',         title: 'Analytics — Traffic Anomaly',   category: 'Analytics / Alerts', desc: 'Sudden traffic drop / spike alert. Targets marketing and web owners.',          ref: 'Template 15 — email-templates.md' },
+    { id: 'tpl-clickfix',           title: 'ClickFix — Verify to View',     category: 'Document / Lure',    desc: 'Shared-doc lure leading to a ClickFix "verify you are human" page.',            ref: 'Template 16 — email-templates.md' }
 ];
 
 const sets = [
@@ -5147,6 +5157,213 @@ const emailContent = {
 </ol>
 <p style="color:#888;font-size:12px;">Please confirm your attendance by [Date].</p>
 <p><strong>Microsoft Outlook Calendar</strong></p>`
+    },
+
+    // ── 2026 brand-alert / billing / developer / ClickFix templates ─────────────
+    'tpl-github-pat': {
+        fromName: 'GitHub',
+        fromEmail: 'noreply@github.com',
+        subject: '[GitHub] A fine-grained personal access token has been added to your account',
+        previewText: 'A fine-grained personal access token (Headhunter) was recently added to your account.',
+        avatarColor: '#1f2328',
+        body: `<p style="text-align:center;margin:4px 0 18px;font-size:22px;">&#9775;</p>
+<p style="text-align:center;font-size:20px;font-weight:600;margin:0 0 20px;line-height:1.3;">@[Username], a personal access token was created on your account.</p>
+<table style="width:100%;border:1px solid #d0d7de;border-radius:6px;border-collapse:separate;">
+  <tr><td style="padding:20px 24px;">
+    <p style="margin:0 0 12px;">Hey [FirstName]!</p>
+    <p style="margin:0 0 20px;">A fine-grained personal access token (<strong>Headhunter</strong>) was recently added to your account.</p>
+    <p style="text-align:center;margin:0;">
+      <a href="#" style="background:#1f883d;color:#fff;padding:10px 24px;text-decoration:none;border-radius:6px;font-weight:600;display:inline-block;">View your token</a>
+    </p>
+  </td></tr>
+</table>
+<p style="text-align:center;font-size:13px;color:#59636e;margin:18px 0 0;"><a href="#" style="color:#0969da;text-decoration:none;">Your security audit log</a> &nbsp;&middot;&nbsp; <a href="#" style="color:#0969da;text-decoration:none;">Contact support</a></p>
+<p style="text-align:center;font-size:11px;color:#8c959f;margin:24px 0 0;">GitHub, Inc. &middot; 88 Colin P Kelly Jr Street &middot; San Francisco, CA 94107</p>`
+    },
+    'tpl-github-signin': {
+        fromName: 'GitHub',
+        fromEmail: 'noreply@github.com',
+        subject: '[GitHub] A new device signed in to your account',
+        previewText: 'A new device or location signed in to your GitHub account. Review it now.',
+        avatarColor: '#1f2328',
+        body: `<p style="text-align:center;margin:4px 0 18px;font-size:22px;">&#9775;</p>
+<p style="margin:0 0 12px;">Hey [FirstName],</p>
+<p style="margin:0 0 16px;">Your GitHub account was recently signed in to from a new device. If this was you, you can safely ignore this email. If this wasn't you, review your security settings right away.</p>
+<table style="width:100%;border-collapse:collapse;margin:0 0 20px;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;overflow:hidden;">
+  <tr><td style="padding:9px 14px;color:#59636e;width:110px;">Device</td><td style="padding:9px 14px;">Chrome on Windows</td></tr>
+  <tr style="border-top:1px solid #d8dee4;"><td style="padding:9px 14px;color:#59636e;">Location</td><td style="padding:9px 14px;">[City, Country]</td></tr>
+  <tr style="border-top:1px solid #d8dee4;"><td style="padding:9px 14px;color:#59636e;">Time</td><td style="padding:9px 14px;">[Recent Timestamp]</td></tr>
+</table>
+<p style="text-align:center;margin:0;">
+  <a href="#" style="background:#1f883d;color:#fff;padding:10px 24px;text-decoration:none;border-radius:6px;font-weight:600;display:inline-block;">Review security log</a>
+</p>
+<p style="font-size:11px;color:#8c959f;margin:24px 0 0;">GitHub, Inc. &middot; 88 Colin P Kelly Jr Street &middot; San Francisco, CA 94107</p>`
+    },
+    'tpl-google-signin': {
+        fromName: 'Google',
+        fromEmail: 'no-reply@accounts.google.com',
+        subject: 'Security alert',
+        previewText: 'A new sign-in to your Google Account on a Mac OS device.',
+        avatarColor: '#ea4335',
+        body: `<table style="width:100%;border:1px solid #dadce0;border-radius:8px;border-collapse:separate;">
+  <tr><td style="padding:28px 28px 22px;text-align:center;">
+    <p style="font-size:22px;margin:0 0 8px;font-family:Arial,sans-serif;font-weight:500;"><span style="color:#4285f4;">G</span><span style="color:#ea4335;">o</span><span style="color:#fbbc05;">o</span><span style="color:#4285f4;">g</span><span style="color:#34a853;">l</span><span style="color:#ea4335;">e</span></p>
+    <p style="font-size:20px;font-weight:400;color:#202124;margin:16px 0 4px;">A new sign-in on Mac OS</p>
+    <p style="color:#5f6368;margin:0 0 18px;">[email]@gmail.com</p>
+    <hr style="border:none;border-top:1px solid #dadce0;margin:0 0 18px;">
+    <p style="color:#202124;text-align:left;margin:0 0 20px;line-height:1.5;">We noticed a new sign-in to your Google Account on a Mac OS device. If this was you, you don't need to do anything. If not, we'll help you secure your account.</p>
+    <p style="margin:0 0 8px;"><a href="#" style="background:#1a73e8;color:#fff;padding:10px 24px;text-decoration:none;border-radius:4px;font-weight:500;display:inline-block;">Check activity</a></p>
+    <p style="font-size:13px;color:#5f6368;margin:16px 0 0;">You can also see security activity at<br><a href="#" style="color:#1a73e8;text-decoration:none;">https://myaccount.google.com/notifications</a></p>
+  </td></tr>
+</table>
+<p style="font-size:11px;color:#5f6368;text-align:center;margin:18px 0 0;line-height:1.5;">You received this email to let you know about important changes to your Google Account and services.<br>&copy; 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA</p>`
+    },
+    'tpl-google-oauth-grant': {
+        fromName: 'Google',
+        fromEmail: 'no-reply@accounts.google.com',
+        subject: 'Security alert',
+        previewText: 'Gallery Cloud Sync was granted access to your linked Google Account.',
+        avatarColor: '#ea4335',
+        body: `<table style="width:100%;border:1px solid #dadce0;border-radius:8px;border-collapse:separate;">
+  <tr><td style="padding:28px 28px 22px;text-align:center;">
+    <p style="font-size:22px;margin:0 0 8px;font-family:Arial,sans-serif;font-weight:500;"><span style="color:#4285f4;">G</span><span style="color:#ea4335;">o</span><span style="color:#fbbc05;">o</span><span style="color:#4285f4;">g</span><span style="color:#34a853;">l</span><span style="color:#ea4335;">e</span></p>
+    <p style="font-size:20px;font-weight:400;color:#202124;margin:16px 0 4px;line-height:1.35;">Gallery Cloud Sync was granted access to your linked Google Account</p>
+    <p style="color:#5f6368;margin:0 0 18px;">[email]@gmail.com</p>
+    <hr style="border:none;border-top:1px solid #dadce0;margin:0 0 18px;">
+    <p style="color:#202124;text-align:left;margin:0 0 20px;line-height:1.5;">If you did not grant access, you should check this activity and secure your account.</p>
+    <p style="margin:0 0 8px;"><a href="#" style="background:#1a73e8;color:#fff;padding:10px 24px;text-decoration:none;border-radius:4px;font-weight:500;display:inline-block;">Check activity</a></p>
+    <p style="font-size:13px;color:#5f6368;margin:16px 0 0;">You can also see security activity at<br><a href="#" style="color:#1a73e8;text-decoration:none;">https://myaccount.google.com/notifications</a></p>
+  </td></tr>
+</table>
+<p style="font-size:11px;color:#5f6368;text-align:center;margin:18px 0 0;line-height:1.5;">You received this email to let you know about important changes to your Google Account and services.<br>&copy; 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA</p>`
+    },
+    'tpl-aws-signin': {
+        fromName: 'Amazon Web Services',
+        fromEmail: 'no-reply@signin.aws.amazon.com',
+        subject: 'Your AWS account: sign-in from a new location',
+        previewText: 'We detected a console sign-in to your AWS account from a new location.',
+        avatarColor: '#232f3e',
+        body: `<p style="background:#232f3e;color:#fff;text-align:center;padding:14px;margin:0 0 20px;border-radius:4px;font-size:16px;font-weight:600;">aws</p>
+<p style="margin:0 0 12px;">Hello [FirstName],</p>
+<p style="margin:0 0 16px;">We detected a new sign-in to the AWS Management Console for your account. If this was you, no action is needed. If you do not recognize this activity, your credentials may be compromised.</p>
+<table style="width:100%;border-collapse:collapse;margin:0 0 20px;background:#f8f9fa;border:1px solid #e3e6e8;border-radius:4px;overflow:hidden;">
+  <tr><td style="padding:9px 14px;color:#687078;width:130px;">Account ID</td><td style="padding:9px 14px;">[AWS Account ID]</td></tr>
+  <tr style="border-top:1px solid #e3e6e8;"><td style="padding:9px 14px;color:#687078;">User</td><td style="padding:9px 14px;">root</td></tr>
+  <tr style="border-top:1px solid #e3e6e8;"><td style="padding:9px 14px;color:#687078;">IP address</td><td style="padding:9px 14px;">[Random IP]</td></tr>
+  <tr style="border-top:1px solid #e3e6e8;"><td style="padding:9px 14px;color:#687078;">Location</td><td style="padding:9px 14px;">[City, Country]</td></tr>
+  <tr style="border-top:1px solid #e3e6e8;"><td style="padding:9px 14px;color:#687078;">Time (UTC)</td><td style="padding:9px 14px;">[Recent Timestamp]</td></tr>
+</table>
+<p style="text-align:center;margin:0 0 4px;">
+  <a href="#" style="background:#ff9900;color:#111;padding:10px 24px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">Review sign-in activity</a>
+</p>
+<p style="color:#687078;font-size:12px;margin:20px 0 0;">This message was sent to notify you of activity on your AWS account. Amazon Web Services, Inc. 410 Terry Avenue North, Seattle, WA 98109-5210.</p>`
+    },
+    'tpl-nordvpn-billing': {
+        fromName: 'NordVPN',
+        fromEmail: 'no-reply@mail.nordvpn.com',
+        subject: 'Action required: Your payment info needs updating',
+        previewText: '20 days left: please update your payment details to keep your subscription active.',
+        avatarColor: '#4687ff',
+        body: `<table style="width:100%;background:#1a1b24;border-radius:8px;border-collapse:separate;">
+  <tr><td style="padding:30px 28px;">
+    <p style="text-align:center;margin:0 0 24px;color:#fff;font-size:17px;font-weight:700;">&#9650; NordVPN</p>
+    <p style="color:#fff;font-size:22px;font-weight:700;margin:0 0 16px;line-height:1.3;">20 days left: Please update your payment details</p>
+    <p style="color:#c9ccd6;margin:0 0 10px;">Your subscription is due to renew in 20 days.</p>
+    <p style="color:#c9ccd6;margin:0 0 20px;">Check and update your payment details now to continue using your Nord products and services.</p>
+    <table style="width:100%;border:1px solid #3a3b47;border-radius:10px;border-collapse:separate;margin:0 0 20px;">
+      <tr><td style="padding:16px 18px;color:#fff;">Credit card number</td><td style="padding:16px 18px;color:#fff;text-align:right;">VISA &nbsp;&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; [####]</td></tr>
+      <tr><td style="padding:0 18px 16px;color:#fff;">Expiration date</td><td style="padding:0 18px 16px;color:#fff;text-align:right;">[MM]/2026</td></tr>
+    </table>
+    <p style="margin:0 0 20px;"><a href="#" style="background:#4687ff;color:#fff;padding:12px 28px;text-decoration:none;border-radius:24px;font-weight:600;display:inline-block;">Update Payment Details</a></p>
+    <p style="color:#9497a3;font-size:13px;margin:0;line-height:1.5;">If your card has expired, we may still charge it. You can check your renewal and charge date or turn off auto-renewal by following the <a href="#" style="color:#4687ff;">instructions</a> in your <a href="#" style="color:#4687ff;">Nord Account</a>.</p>
+  </td></tr>
+</table>`
+    },
+    'tpl-registrar-billing': {
+        fromName: 'Domain & Hosting Services',
+        fromEmail: 'billing@[registrar].com',
+        subject: 'Payment failed — [domain] and your hosting plan will be suspended',
+        previewText: 'We could not process your renewal. Update your payment method to avoid suspension.',
+        avatarColor: '#1b7a3d',
+        body: `<p style="margin:0 0 12px;">Hello [FirstName],</p>
+<p style="margin:0 0 16px;">We attempted to charge the payment method on file to renew your services, but the transaction was <strong>declined</strong>. To avoid interruption, please update your billing details before the suspension date below.</p>
+<table style="width:100%;border-collapse:collapse;margin:0 0 20px;background:#f8f9fa;border:1px solid #e3e6e8;border-radius:4px;overflow:hidden;">
+  <tr><td style="padding:10px 14px;color:#687078;width:150px;">Domain</td><td style="padding:10px 14px;font-weight:600;">[domain]</td></tr>
+  <tr style="border-top:1px solid #e3e6e8;"><td style="padding:10px 14px;color:#687078;">Hosting plan</td><td style="padding:10px 14px;">Business Hosting (annual)</td></tr>
+  <tr style="border-top:1px solid #e3e6e8;"><td style="padding:10px 14px;color:#687078;">Amount due</td><td style="padding:10px 14px;">USD 119.88</td></tr>
+  <tr style="border-top:1px solid #e3e6e8;"><td style="padding:10px 14px;color:#687078;">Suspension date</td><td style="padding:10px 14px;color:#c0392b;font-weight:600;">[Date]</td></tr>
+</table>
+<p style="text-align:center;margin:0 0 16px;">
+  <a href="#" style="background:#1b7a3d;color:#fff;padding:12px 28px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">Update Payment Method</a>
+</p>
+<p style="background:#fdecea;border:1px solid #f5c6cb;border-radius:4px;padding:12px 14px;color:#842029;font-size:13px;margin:0 0 16px;">After the suspension date, your website and email will stop working and your domain may be released to the public registry.</p>
+<p style="color:#888;font-size:12px;margin:0;">This is an automated billing notice. Need help? Contact support through your account dashboard.</p>`
+    },
+    'tpl-m365-billing': {
+        fromName: 'Microsoft 365',
+        fromEmail: 'no-reply@microsoft.com',
+        subject: 'Your Microsoft 365 subscription is about to be suspended',
+        previewText: "We couldn't process your payment. Update your payment method to keep your subscription.",
+        avatarColor: '#0078d4',
+        body: `<p style="margin:0 0 12px;">Hi [FirstName],</p>
+<p style="margin:0 0 16px;">We were unable to process the payment for your Microsoft 365 subscription. The card on file ending in <strong>[####]</strong> was declined. Update your payment information to avoid losing access to your apps and data.</p>
+<table style="width:100%;border-collapse:collapse;margin:0 0 20px;background:#f8f9fa;border:1px solid #e8eaed;border-radius:4px;overflow:hidden;">
+  <tr><td style="padding:10px 14px;color:#888;width:150px;">Subscription</td><td style="padding:10px 14px;font-weight:600;">Microsoft 365 Business Standard</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:10px 14px;color:#888;">Status</td><td style="padding:10px 14px;color:#c00;font-weight:600;">Payment failed</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:10px 14px;color:#888;">Suspension date</td><td style="padding:10px 14px;">[Date]</td></tr>
+</table>
+<p style="text-align:center;margin:0 0 16px;">
+  <a href="#" style="background:#0078d4;color:#fff;padding:12px 28px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Update payment method</a>
+</p>
+<p style="margin:0 0 8px;">After suspension you will lose access to Outlook, Word, Excel, PowerPoint, Teams, and files stored in OneDrive.</p>
+<p style="color:#888;font-size:12px;border-top:1px solid #e8eaed;margin-top:16px;padding-top:12px;">Microsoft Corporation, One Microsoft Way, Redmond, WA 98052. This is a mandatory service communication.</p>`
+    },
+    'tpl-ga-anomaly': {
+        fromName: 'Google Analytics',
+        fromEmail: 'analytics-noreply@google.com',
+        subject: 'Anomaly detected: a significant change in your website traffic',
+        previewText: 'Active users dropped 78% week-over-week for your property. Review the report.',
+        avatarColor: '#e8710a',
+        body: `<p style="margin:0 0 4px;font-size:18px;"><span style="color:#5f6368;font-weight:500;">Google</span> <span style="color:#e8710a;font-weight:600;">Analytics</span></p>
+<p style="margin:16px 0 8px;font-size:20px;font-weight:700;color:#202124;">Unusual change in traffic detected</p>
+<p style="margin:0 0 18px;color:#5f6368;line-height:1.5;">Our automated analysis detected a significant anomaly in the last 7 days for your property. We recommend reviewing your report to confirm whether this was expected.</p>
+<table style="width:100%;border-collapse:separate;margin:0 0 20px;">
+  <tr>
+    <td style="padding:14px;border:1px solid #dadce0;border-radius:8px;width:50%;text-align:center;">
+      <div style="color:#5f6368;font-size:13px;">Active Users (7d)</div>
+      <div style="font-size:26px;font-weight:700;color:#202124;margin:4px 0;">139</div>
+      <div style="color:#c0392b;font-weight:600;">&#9660; 78.4%</div>
+    </td>
+    <td style="width:12px;"></td>
+    <td style="padding:14px;border:1px solid #dadce0;border-radius:8px;width:50%;text-align:center;">
+      <div style="color:#5f6368;font-size:13px;">Conversions (7d)</div>
+      <div style="font-size:26px;font-weight:700;color:#202124;margin:4px 0;">6</div>
+      <div style="color:#c0392b;font-weight:600;">&#9660; 71.2%</div>
+    </td>
+  </tr>
+</table>
+<p style="text-align:center;margin:0 0 8px;">
+  <a href="#" style="border:1px solid #1a73e8;color:#1a73e8;padding:10px 28px;text-decoration:none;border-radius:24px;font-weight:600;display:inline-block;">View report snapshot</a>
+</p>
+<p style="font-size:11px;color:#5f6368;text-align:center;margin:18px 0 0;">You are receiving this because anomaly detection is enabled for your Analytics property.<br>&copy; 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA</p>`
+    },
+    'tpl-clickfix': {
+        fromName: 'Microsoft SharePoint',
+        fromEmail: 'no-reply@sharepointonline.com',
+        subject: '[Colleague Name] shared "Contract_Final_v3.pdf" with you',
+        previewText: 'A protected document was shared with you. Human verification is required to open it.',
+        avatarColor: '#038387',
+        body: `<p style="margin:0 0 12px;">Hi [FirstName],</p>
+<p style="margin:0 0 16px;"><strong>[Colleague Name]</strong> shared a protected document with you on SharePoint.</p>
+<table style="width:100%;border-collapse:collapse;margin:0 0 20px;background:#f8f9fa;border:1px solid #e8eaed;border-radius:4px;overflow:hidden;">
+  <tr><td style="padding:12px 16px;font-weight:600;">&#128196; Contract_Final_v3.pdf</td></tr>
+  <tr style="border-top:1px solid #e8eaed;"><td style="padding:10px 16px;color:#888;font-size:13px;">Shared by [Colleague Name] &middot; [Today's Date]</td></tr>
+</table>
+<p style="text-align:center;margin:0 0 16px;">
+  <a href="#" style="background:#038387;color:#fff;padding:12px 28px;text-decoration:none;border-radius:2px;font-weight:600;display:inline-block;">Open document</a>
+</p>
+<p style="color:#888;font-size:13px;margin:0 0 8px;">For your security, this document is protected. You may be asked to complete a quick human-verification step before it opens.</p>
+<p style="color:#888;font-size:12px;border-top:1px solid #e8eaed;margin-top:16px;padding-top:12px;">This link will expire in 7 days. Microsoft SharePoint Online.</p>`
     }
 };
 
