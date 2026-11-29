@@ -1687,6 +1687,7 @@
                 <h1 class="detail-title" id="detail-title"></h1>
             </div>
             <div class="detail-actions">
+                <button class="btn btn-primary" onclick="exportProjectZip()">&#8681; Export all (.zip)</button>
                 <button class="btn btn-secondary" onclick="editCampaignDetail()">Edit</button>
                 <button class="btn btn-secondary" onclick="cloneCampaignDetail()">Clone</button>
                 <button class="btn btn-danger" onclick="deleteCampaignDetail()">Delete</button>
@@ -2557,7 +2558,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.2.1';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5647,17 +5648,23 @@ closeLoginCustomizer = function() {
 
 // ── Download Email HTML ───────────────────────────────────────────────────────
 
-function downloadEmailHTML(templateId, campaignCtx) {
+function buildEmailHtml(templateId, campaignCtx) {
     const data = getEmailForTemplate(templateId);
     if (campaignCtx) {
         if (campaignCtx.companyName) data.body = data.body.replace(/\{\{company\}\}/gi, escHtml(campaignCtx.companyName));
         if (campaignCtx.targetName) data.body = data.body.replace(/\{\{target\}\}/gi, escHtml(campaignCtx.targetName));
     }
-    const html = `<!DOCTYPE html>
+    // If the project has a signature, append it after the body.
+    const sig = (campaignCtx && campaignCtx.signatureHtml) ? `\n<div style="margin-top:20px;">${campaignCtx.signatureHtml}</div>` : '';
+    return `<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><title>${escHtml(data.subject)}</title></head>
 <body style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;max-width:600px;margin:0 auto;padding:20px;">
-${data.body}
+${data.body}${sig}
 </body></html>`;
+}
+
+function downloadEmailHTML(templateId, campaignCtx) {
+    const html = buildEmailHtml(templateId, campaignCtx);
     const blob = new Blob([html], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -5667,6 +5674,89 @@ ${data.body}
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+}
+
+// ── Dependency-free ZIP writer (store method) + project export ────────────────────
+
+function _crc32(bytes) {
+    if (!_crc32.t) { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; } _crc32.t = t; }
+    const t = _crc32.t; let crc = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) crc = t[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function _u16(n) { return [n & 0xFF, (n >>> 8) & 0xFF]; }
+function _u32(n) { return [n & 0xFF, (n >>> 8) & 0xFF, (n >>> 16) & 0xFF, (n >>> 24) & 0xFF]; }
+
+// files: [{name, bytes: Uint8Array}] -> Blob (ZIP, no compression)
+function zipStore(files) {
+    const chunks = [], central = [];
+    let offset = 0;
+    files.forEach(f => {
+        const nameBytes = new TextEncoder().encode(f.name);
+        const data = f.bytes, crc = _crc32(data), size = data.length;
+        const lfh = new Uint8Array([].concat(_u32(0x04034b50), _u16(20), _u16(0), _u16(0), _u16(0), _u16(0), _u32(crc), _u32(size), _u32(size), _u16(nameBytes.length), _u16(0)));
+        chunks.push(lfh, nameBytes, data);
+        const localOffset = offset;
+        offset += lfh.length + nameBytes.length + data.length;
+        central.push({ cdr: new Uint8Array([].concat(_u32(0x02014b50), _u16(20), _u16(20), _u16(0), _u16(0), _u16(0), _u16(0), _u32(crc), _u32(size), _u32(size), _u16(nameBytes.length), _u16(0), _u16(0), _u16(0), _u16(0), _u32(0), _u32(localOffset))), nameBytes });
+    });
+    const cdStart = offset; let cdSize = 0;
+    central.forEach(c => { chunks.push(c.cdr, c.nameBytes); cdSize += c.cdr.length + c.nameBytes.length; });
+    chunks.push(new Uint8Array([].concat(_u32(0x06054b50), _u16(0), _u16(0), _u16(files.length), _u16(files.length), _u32(cdSize), _u32(cdStart), _u16(0))));
+    return new Blob(chunks, { type: 'application/zip' });
+}
+
+function _slug(s) { return (s || 'item').trim().toLowerCase().replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'item'; }
+
+async function exportProjectZip(cid) {
+    const c = loadCampaigns().find(x => x.id === (cid || currentDetailId));
+    if (!c) return;
+    const enc = new TextEncoder();
+    const root = _slug(c.name) || 'project';
+    const files = [];
+    const add = (name, str) => files.push({ name: root + '/' + name, bytes: enc.encode(str) });
+    const p = c.project || {};
+    const ctx = getCampaignCtx(c.id);
+
+    let manifest = `Pretext project export\n=======================\nProject: ${c.name}\nExported: ${new Date().toISOString()}\n\n`;
+    manifest += `Target company: ${p.companyName || '-'}${p.companyShort ? ' (' + p.companyShort + ')' : ''}\n`;
+    manifest += `Website: ${p.website || '-'}\nPhishing domain: ${p.domain || '-'}\n`;
+    manifest += `Target: ${c.targetName || '-'}${c.targetRole && c.targetRole !== 'General' ? ' (' + c.targetRole + ')' : ''}\n\n`;
+    manifest += `Emails (${(c.emails || []).length}):\n`;
+    (c.emails || []).forEach((e, i) => manifest += `  ${i + 1}. ${e.title}\n`);
+    manifest += `\nLanding pages (${(c.loginPages || []).length}):\n`;
+    (c.loginPages || []).forEach((pg, i) => manifest += `  ${i + 1}. ${pg.title}${pg.file ? ' (' + pg.file + ')' : pg.isClone ? ' (cloned)' : pg.isDesign ? ' (custom design)' : ''}\n`);
+    manifest += `\nFor authorized penetration testing only.\n`;
+    add('README.txt', manifest);
+
+    (c.emails || []).forEach((e, i) => add(`emails/${String(i + 1).padStart(2, '0')}-${_slug(e.title)}.html`, buildEmailHtml(e.id, ctx)));
+
+    for (let i = 0; i < (c.loginPages || []).length; i++) {
+        const pg = c.loginPages[i];
+        const html = await _projLpResolveHtml(pg);
+        if (!html) continue;
+        const ext = pg.outputFormat === 'php' ? 'php' : 'html';
+        add(`landing-pages/${String(i + 1).padStart(2, '0')}-${_slug(pg.title)}.${ext}`, html);
+    }
+
+    if (p.signatureHtml) add('signature.html', `<!DOCTYPE html><meta charset="utf-8">\n${p.signatureHtml}\n`);
+
+    if (p.logo && /^data:/.test(p.logo)) {
+        const m = p.logo.match(/^data:([^;]+);base64,(.*)$/);
+        if (m) {
+            const ext = (m[1].split('/')[1] || 'png').replace('+xml', '');
+            const bin = atob(m[2]); const by = new Uint8Array(bin.length);
+            for (let j = 0; j < bin.length; j++) by[j] = bin.charCodeAt(j);
+            files.push({ name: root + '/logo.' + ext, bytes: by });
+        }
+    }
+
+    const blob = zipStore(files);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = root + '.zip'; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 2000);
+    showToast('Exported ' + files.length + ' files to ' + root + '.zip');
 }
 
 // Summary
