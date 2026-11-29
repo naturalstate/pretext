@@ -2333,6 +2333,7 @@ const loginPageCategories = {
     'Custom Designs':  { icon: '&#9638;', color: '#6366f1' },
     'Social Media':    { icon: '&#128101;', color: '#e1306c' },
     'Tech & Dev':      { icon: '&#128187;', color: '#24292f' },
+    'Password Managers': { icon: '&#128273;', color: '#175ddc' },
     'Email & Cloud':   { icon: '&#9993;', color: '#0078d4' },
     'Gaming':          { icon: '&#127918;', color: '#5865f2' },
     'Entertainment':   { icon: '&#127916;', color: '#e50914' },
@@ -2379,9 +2380,17 @@ const builtinLoginPages = [
     { id: 'zp-github',         title: 'GitHub',              desc: 'GitHub login page.',                         file: 'sites/github/login.html',         category: 'Tech & Dev' },
     { id: 'zp-gitlab',         title: 'GitLab',              desc: 'GitLab login page.',                         file: 'sites/gitlab/login.html',         category: 'Tech & Dev' },
     { id: 'zp-stackoverflow',  title: 'Stack Overflow',      desc: 'Stack Overflow login page.',                 file: 'sites/stackoverflow/login.html',  category: 'Tech & Dev' },
-    { id: 'zp-wordpress',      title: 'WordPress',           desc: 'WordPress admin login.',                     file: 'sites/wordpress/login.html',      category: 'Tech & Dev' },
+    { id: 'zp-wordpress',      title: 'WordPress (wp-admin)', desc: 'Self-hosted WordPress admin login (wp-login.php), not wordpress.com.', file: 'sites/wordpress/login.html', category: 'Tech & Dev' },
     { id: 'zp-adobe',          title: 'Adobe',               desc: 'Adobe ID sign-in page.',                     file: 'sites/adobe/login.html',          category: 'Tech & Dev' },
     { id: 'zp-deviantart',     title: 'DeviantArt',          desc: 'DeviantArt login page.',                     file: 'sites/deviantart/login.html',     category: 'Tech & Dev' },
+
+    // ── Password Managers ──
+    { id: 'zp-bitwarden',      title: 'Bitwarden',           desc: 'Bitwarden web vault login (email + master password).',          file: 'sites/bitwarden/login.html',  category: 'Password Managers' },
+    { id: 'zp-lastpass',       title: 'LastPass',            desc: 'LastPass vault login (email + master password).',               file: 'sites/lastpass/login.html',   category: 'Password Managers' },
+    { id: 'zp-1password',      title: '1Password',           desc: '1Password sign-in (email + Secret Key + master password).',     file: 'sites/1password/login.html',  category: 'Password Managers' },
+    { id: 'zp-dashlane',       title: 'Dashlane',            desc: 'Dashlane login (email + master password).',                     file: 'sites/dashlane/login.html',   category: 'Password Managers' },
+    { id: 'zp-keeper',         title: 'Keeper',              desc: 'Keeper encrypted vault login (email + master password).',       file: 'sites/keeper/login.html',     category: 'Password Managers' },
+    { id: 'zp-nordpass',       title: 'NordPass',            desc: 'NordPass login (email + master password).',                     file: 'sites/nordpass/login.html',   category: 'Password Managers' },
 
     // ── Email & Cloud ──
     { id: 'zp-microsoft',      title: 'Microsoft (Zphisher)', desc: 'Microsoft account sign-in (Zphisher).',    file: 'sites/microsoft_zphisher/login.html', category: 'Email & Cloud' },
@@ -2702,7 +2711,11 @@ const emailTemplates = [
     { id: 'tpl-registrar-billing',  title: 'Registrar — Domain Suspension', category: 'Billing / Payment',  desc: 'Domain + hosting suspension after a failed renewal. High business urgency.',    ref: 'Template 13 — email-templates.md' },
     { id: 'tpl-m365-billing',       title: 'Microsoft 365 — Billing Failure', category: 'Billing / Payment', desc: 'Subscription suspension after a declined card. Broad business reach.',          ref: 'Template 14 — email-templates.md' },
     { id: 'tpl-ga-anomaly',         title: 'Analytics — Traffic Anomaly',   category: 'Analytics / Alerts', desc: 'Sudden traffic drop / spike alert. Targets marketing and web owners.',          ref: 'Template 15 — email-templates.md' },
-    { id: 'tpl-clickfix',           title: 'ClickFix — Verify to View',     category: 'Document / Lure',    desc: 'Shared-doc lure leading to a ClickFix "verify you are human" page.',            ref: 'Template 16 — email-templates.md' }
+    { id: 'tpl-clickfix',           title: 'ClickFix — Verify to View',     category: 'Document / Lure',    desc: 'Shared-doc lure leading to a ClickFix "verify you are human" page.',            ref: 'Template 16 — email-templates.md' },
+    { id: 'tpl-lastpass-master',    title: 'LastPass — Reset Master Password', category: 'Account Security', desc: 'Security notice urging a master-password reset. Plays on real breach fatigue.',  ref: 'Template 17 — email-templates.md' },
+    { id: 'tpl-1password-signin',   title: '1Password — New Sign-in',       category: 'Account Security',   desc: 'New sign-in to your 1Password account from a new device/location.',             ref: 'Template 18 — email-templates.md' },
+    { id: 'tpl-bitwarden-device',   title: 'Bitwarden — New Device',        category: 'Account Security',   desc: 'A new device logged in to your vault. Verify or secure the account.',            ref: 'Template 19 — email-templates.md' },
+    { id: 'tpl-wp-admin-login',     title: 'WordPress — Admin Sign-in',     category: 'Account Security',   desc: 'New administrator login to your WordPress site. Targets site owners/admins.',    ref: 'Template 20 — email-templates.md' }
 ];
 
 const sets = [
@@ -2711,7 +2724,12 @@ const sets = [
     { id: 'set-it-security',     name: 'M365 IT Security Notice',    desc: 'Authority plus consequence framing. Effective in compliance-heavy organizations.',  loginPageId: 'microsoft365', emailTemplateId: 'tpl-it-security' },
     { id: 'set-hr-benefits',     name: 'M365 HR Benefits',           desc: 'Personal financial interest. Best during actual open enrollment season.',           loginPageId: 'microsoft365', emailTemplateId: 'tpl-hr-benefits' },
     { id: 'set-security-alert',  name: 'M365 Security Alert',        desc: 'Fear-based with foreign location detail. Works well on less-trained users.',        loginPageId: 'microsoft365', emailTemplateId: 'tpl-security-alert' },
-    { id: 'set-calendar-invite', name: 'M365 Calendar Invite',       desc: 'Executive authority and FOMO. Best with OSINT on exec names.',                     loginPageId: 'microsoft365', emailTemplateId: 'tpl-calendar-invite' }
+    { id: 'set-calendar-invite', name: 'M365 Calendar Invite',       desc: 'Executive authority and FOMO. Best with OSINT on exec names.',                     loginPageId: 'microsoft365', emailTemplateId: 'tpl-calendar-invite' },
+    // Batch B — password-manager campaigns
+    { id: 'set-lastpass',        name: 'LastPass Master Reset',      desc: 'Breach-fatigue angle. Pairs the master-password reset email with the LastPass vault.', loginPageId: 'zp-lastpass',   emailTemplateId: 'tpl-lastpass-master' },
+    { id: 'set-1password',       name: '1Password New Sign-in',      desc: 'New-device alert. High-value: captures email, Secret Key, and master password.',  loginPageId: 'zp-1password',  emailTemplateId: 'tpl-1password-signin' },
+    { id: 'set-bitwarden',       name: 'Bitwarden New Device',       desc: 'New-device vault alert paired with the Bitwarden web-vault login.',                loginPageId: 'zp-bitwarden',  emailTemplateId: 'tpl-bitwarden-device' },
+    { id: 'set-wp-admin',        name: 'WordPress Admin Sign-in',    desc: 'Suspicious-admin-login alert paired with the self-hosted wp-login.php page.',       loginPageId: 'zp-wordpress',  emailTemplateId: 'tpl-wp-admin-login' }
 ];
 
 const pretextScenarios = {
@@ -2729,7 +2747,10 @@ const pretextScenarios = {
 const LIB_NEW_IDS = new Set([
     'tpl-github-pat','tpl-github-signin','tpl-google-signin','tpl-google-oauth-grant','tpl-aws-signin',
     'tpl-nordvpn-billing','tpl-registrar-billing','tpl-m365-billing','tpl-ga-anomaly','tpl-clickfix',
-    'zp-aws','zp-nordvpn','zp-clickfix','zp-clickfix-classic'
+    'zp-aws','zp-nordvpn','zp-clickfix','zp-clickfix-classic',
+    // Batch B — password managers + self-hosted WordPress
+    'zp-wordpress','zp-bitwarden','zp-lastpass','zp-1password','zp-dashlane','zp-keeper','zp-nordpass',
+    'tpl-lastpass-master','tpl-1password-signin','tpl-bitwarden-device','tpl-wp-admin-login'
 ]);
 const LIB_REC_IDS = {
     email: new Set(['tpl-password-expiry','tpl-shared-doc','tpl-security-alert','tpl-github-pat','tpl-m365-billing','tpl-clickfix']),
@@ -2743,7 +2764,8 @@ const LIB_ATTACK = {
     'tpl-github-pat':'T1566.002','tpl-github-signin':'T1566.002','tpl-google-signin':'T1566.002',
     'tpl-google-oauth-grant':'T1566.002','tpl-aws-signin':'T1566.002','tpl-nordvpn-billing':'T1566.002',
     'tpl-registrar-billing':'T1566.002','tpl-m365-billing':'T1566.002','tpl-ga-anomaly':'T1566.002',
-    'tpl-clickfix':'T1204.004'
+    'tpl-clickfix':'T1204.004',
+    'tpl-lastpass-master':'T1566.002','tpl-1password-signin':'T1566.002','tpl-bitwarden-device':'T1566.002','tpl-wp-admin-login':'T1566.002'
 };
 (function applyLibraryTags(){
     emailTemplates.forEach((t,i) => { t._ord = 1000 + i; if (LIB_NEW_IDS.has(t.id)) t.isNew = true; if (LIB_REC_IDS.email.has(t.id)) t.rec = true; if (LIB_ATTACK[t.id]) t.attack = LIB_ATTACK[t.id]; });
@@ -5624,6 +5646,78 @@ const emailContent = {
 </p>
 <p style="color:#888;font-size:13px;margin:0 0 8px;">For your security, this document is protected. You may be asked to complete a quick human-verification step before it opens.</p>
 <p style="color:#888;font-size:12px;border-top:1px solid #e8eaed;margin-top:16px;padding-top:12px;">This link will expire in 7 days. Microsoft SharePoint Online.</p>`
+    },
+    'tpl-lastpass-master': {
+        fromName: 'LastPass',
+        fromEmail: 'no-reply@lastpass.com',
+        subject: 'Action required: reset your Master Password',
+        previewText: 'As part of our ongoing security improvements, we are asking you to reset your Master Password.',
+        avatarColor: '#d32d27',
+        body: `<p>Hello [FirstName],</p>
+<p>As part of our ongoing commitment to protecting your account, we are asking all users to reset their <strong>Master Password</strong>. Our security team recommends completing this step within <strong>72 hours</strong>.</p>
+<p>Until your Master Password is reset, some vault features may be temporarily limited.</p>
+<p style="text-align:center;margin:26px 0;">
+  <a href="#" style="background:#d32d27;color:#fff;padding:12px 30px;text-decoration:none;border-radius:6px;font-weight:600;display:inline-block;">Reset Master Password</a>
+</p>
+<p style="font-size:13px;color:#666;">If you did not expect this message, log in to your vault directly and review your recent account activity.</p>
+<p style="color:#888;font-size:12px;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">This is an automated security message from LastPass. Please do not reply.</p>`
+    },
+    'tpl-1password-signin': {
+        fromName: '1Password',
+        fromEmail: 'no-reply@1password.com',
+        subject: 'New sign-in to your 1Password account',
+        previewText: 'We noticed a new sign-in to your 1Password account. Review it to make sure it was you.',
+        avatarColor: '#0572ec',
+        body: `<p>Hi [FirstName],</p>
+<p>Your 1Password account was just used to sign in from a new device. If this was you, no action is needed.</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f4f6f8;border-radius:6px;overflow:hidden;">
+  <tr><td style="padding:10px 14px;color:#888;width:110px;">Device</td><td style="padding:10px 14px;font-weight:600;">Chrome on Windows</td></tr>
+  <tr style="border-top:1px solid #e1e5e9;"><td style="padding:10px 14px;color:#888;">Location</td><td style="padding:10px 14px;">Ashburn, VA, US</td></tr>
+  <tr style="border-top:1px solid #e1e5e9;"><td style="padding:10px 14px;color:#888;">Time</td><td style="padding:10px 14px;">[Today's Date]</td></tr>
+</table>
+<p style="text-align:center;margin:24px 0;">
+  <a href="#" style="background:#0572ec;color:#fff;padding:12px 30px;text-decoration:none;border-radius:7px;font-weight:600;display:inline-block;">Review this sign-in</a>
+</p>
+<p style="font-size:13px;color:#666;"><strong>Didn't sign in?</strong> Secure your account now and review the devices that have access.</p>
+<p style="color:#888;font-size:12px;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">1Password · This message was sent to [Email].</p>`
+    },
+    'tpl-bitwarden-device': {
+        fromName: 'Bitwarden',
+        fromEmail: 'no-reply@bitwarden.com',
+        subject: 'New device logged in to your vault',
+        previewText: 'A new device just logged in to your Bitwarden account. Verify it was you.',
+        avatarColor: '#175ddc',
+        body: `<p>Hello [FirstName],</p>
+<p>A new device just logged in to your Bitwarden account:</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f0f0f0;border-radius:6px;overflow:hidden;">
+  <tr><td style="padding:10px 14px;color:#888;width:110px;">Device Type</td><td style="padding:10px 14px;font-weight:600;">Web vault — Edge (Windows)</td></tr>
+  <tr style="border-top:1px solid #ddd;"><td style="padding:10px 14px;color:#888;">IP Address</td><td style="padding:10px 14px;">185.220.14.92</td></tr>
+  <tr style="border-top:1px solid #ddd;"><td style="padding:10px 14px;color:#888;">Date</td><td style="padding:10px 14px;">[Today's Date]</td></tr>
+</table>
+<p>If this was you, you can safely ignore this email. If you don't recognize this activity, verify your account and change your master password immediately.</p>
+<p style="text-align:center;margin:24px 0;">
+  <a href="#" style="background:#175ddc;color:#fff;padding:12px 30px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">Verify my account</a>
+</p>
+<p style="color:#888;font-size:12px;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">Bitwarden · Automated security notification.</p>`
+    },
+    'tpl-wp-admin-login': {
+        fromName: 'WordPress',
+        fromEmail: 'wordpress@[company-domain]',
+        subject: '[Site] — New administrator login detected',
+        previewText: 'A user with administrator privileges just signed in to your WordPress site.',
+        avatarColor: '#2271b1',
+        body: `<p>Howdy [FirstName],</p>
+<p>A user with <strong>administrator</strong> privileges just signed in to your WordPress site <strong>[Site]</strong>. If this was you, you can ignore this message.</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f6f7f7;border:1px solid #dcdcde;border-radius:4px;overflow:hidden;">
+  <tr><td style="padding:10px 14px;color:#888;width:110px;">Username</td><td style="padding:10px 14px;font-weight:600;">admin</td></tr>
+  <tr style="border-top:1px solid #dcdcde;"><td style="padding:10px 14px;color:#888;">IP Address</td><td style="padding:10px 14px;">45.133.1.17</td></tr>
+  <tr style="border-top:1px solid #dcdcde;"><td style="padding:10px 14px;color:#888;">Date</td><td style="padding:10px 14px;">[Today's Date]</td></tr>
+</table>
+<p>If you don't recognize this activity, we strongly recommend reviewing your site's users and resetting your password from the dashboard.</p>
+<p style="text-align:center;margin:24px 0;">
+  <a href="#" style="background:#2271b1;color:#fff;padding:11px 28px;text-decoration:none;border-radius:3px;font-weight:600;display:inline-block;">Review site activity</a>
+</p>
+<p style="color:#888;font-size:12px;border-top:1px solid #dcdcde;margin-top:24px;padding-top:12px;">This email was generated automatically by your WordPress site.</p>`
     }
 };
 

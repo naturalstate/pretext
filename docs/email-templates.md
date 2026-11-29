@@ -348,6 +348,58 @@ GitHub, Inc.
 
 ---
 
+## Template 17: LastPass — Reset Your Master Password
+
+**Subject:** Action required: reset your Master Password
+
+**Why it works:**
+- Password managers are the single highest-value credential target — one master password unlocks everything
+- Leans on genuine "security improvement" fatigue; LastPass users have been conditioned by real breach notices to expect reset prompts
+- Authority + mild urgency (72 hours) without the over-the-top panic that trips spam filters
+
+**Pairs with:** LastPass vault login (`sites/lastpass`). Captures email + master password. **ATT&CK:** T1566.002.
+
+---
+
+## Template 18: 1Password — New Sign-in to Your Account
+
+**Subject:** New sign-in to your 1Password account
+
+**Why it works:**
+- "Was this you?" security alerts have very high open and click rates
+- 1Password's sign-in requires the **Secret Key** in addition to the master password — the paired landing page captures all three, which is what makes 1Password otherwise hard to phish
+- Device/location detail makes it feel authentic
+
+**Pairs with:** 1Password sign-in (`sites/1password`). Captures email + Secret Key + master password. **ATT&CK:** T1566.002.
+
+---
+
+## Template 19: Bitwarden — New Device Logged In
+
+**Subject:** New device logged in to your vault
+
+**Why it works:**
+- Mirrors Bitwarden's real new-device notification almost verbatim
+- Fear of unauthorized vault access drives an immediate "verify" click
+- Works well against security-conscious users who self-host or use open-source tooling
+
+**Pairs with:** Bitwarden web-vault login (`sites/bitwarden`). Captures email + master password. **ATT&CK:** T1566.002.
+
+---
+
+## Template 20: WordPress — New Administrator Sign-in
+
+**Subject:** [Site] — New administrator login detected
+
+**Why it works:**
+- Targets site owners/admins, a narrow but high-value audience (site defacement, web-shell, supply-chain pivots)
+- WordPress's own "Howdy" tone and admin-notification format are instantly familiar to anyone who runs a site
+- The paired page is the self-hosted `wp-login.php`, not wordpress.com — matches real self-hosted installs
+
+**Pairs with:** WordPress admin login (`sites/wordpress`, wp-login.php). Captures `log` + `pwd`. **ATT&CK:** T1566.002.
+
+---
+
 > **Billing / payment templates — capture note:** The billing-failure pretexts (12–14)
 > deliberately land on the brand's **account login** page (you must sign in before you can
 > "update billing"). This library does **not** capture full card numbers — harvesting real
