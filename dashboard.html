@@ -1009,6 +1009,13 @@
         .clone-source-body code { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.55; white-space: pre; color: var(--text); display: block; tab-size: 2; }
         .clone-source.collapsed .clone-source-body { display: none; }
         #btn-source-toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        /* Tool output blocks (base64 / signature) */
+        .b64-out-block { margin-bottom: 14px; }
+        .b64-out-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 5px; }
+        .b64-copy { padding: 4px 11px; font-size: 11px; cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text2); border-radius: 4px; font-family: inherit; }
+        .b64-copy:hover { border-color: var(--accent); color: var(--accent); }
+        .b64-ta { width: 100%; box-sizing: border-box; font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.5; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; resize: vertical; white-space: pre; overflow-wrap: normal; }
+        .b64-ta:focus { outline: none; border-color: var(--accent); }
         .resource-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-sub); font-size: 12px; }
         .resource-row:last-child { border-bottom: none; }
         .resource-row-label { color: var(--text2); }
@@ -1585,13 +1592,17 @@
         <div class="tools-wrap">
             <button class="nav-item" id="nav-tools" onclick="toggleTools(event)">Tools &#9662;</button>
             <div class="tools-dropdown" id="tools-dropdown">
+                <button class="tools-dropdown-item" onclick="showClonerFromTools()">&#10697; Clone a Page</button>
                 <button class="tools-dropdown-item" onclick="showDomainBuilder()">&#127760; Domain Builder</button>
+                <button class="tools-dropdown-item" onclick="showBase64Tool()">&#128247; Base64 Image Converter</button>
+                <button class="tools-dropdown-item" onclick="showSignatureTool()">&#9993; Email Signature Creator</button>
             </div>
         </div>
     </nav>
 
     <!-- Right: settings dropdown (theme toggle moved inside) -->
     <div class="nav-right">
+        <span id="nav-version" title="App version" style="font-size:11px;color:var(--text3);margin-right:12px;font-variant-numeric:tabular-nums;letter-spacing:.3px;"></span>
         <div class="settings-wrap">
             <button class="nav-item" onclick="toggleSettings(event)">Settings</button>
             <div class="settings-dropdown" id="settings-dropdown">
@@ -1613,7 +1624,7 @@
                     <button onclick="saveApiKey('domainr')">Save</button>
                 </div>
                 <hr class="settings-divider">
-                <div class="settings-note">Pretext v1.0 &mdash; Authorized Use Only</div>
+                <div class="settings-note" id="settings-version-note">Pretext &mdash; Authorized Use Only</div>
             </div>
         </div>
     </div>
@@ -2325,7 +2336,168 @@
     </div>
 </div>
 
+<!-- ═══════════════════════════════════════════
+     BASE64 IMAGE CONVERTER (Tools)
+═══════════════════════════════════════════ -->
+<div id="view-base64" class="view">
+    <div class="page">
+        <div class="home-header" style="margin-bottom:22px;">
+            <div>
+                <h2>Base64 Image Converter</h2>
+                <p>Turn a local image or an image URL into a self-contained base64 data URI, ready-to-paste HTML, or a pure-CSS background. Keeps assets inline so cloned pages and emails have no external image calls.</p>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.2fr);gap:22px;align-items:start;">
+            <!-- Input -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
+                <div style="display:flex;gap:8px;margin-bottom:16px;">
+                    <button class="device-btn active" id="b64-mode-file" onclick="b64SetMode('file')">Upload file</button>
+                    <button class="device-btn" id="b64-mode-url" onclick="b64SetMode('url')">From URL</button>
+                </div>
+
+                <div id="b64-file-pane">
+                    <div id="b64-drop" onclick="document.getElementById('b64-file').click()"
+                         style="border:2px dashed var(--border);border-radius:10px;padding:34px 16px;text-align:center;cursor:pointer;color:var(--text2);">
+                        <div style="font-size:30px;margin-bottom:8px;">&#128247;</div>
+                        <div style="font-size:14px;">Click to choose an image, or drop one here</div>
+                        <div style="font-size:12px;color:var(--text3);margin-top:4px;">PNG, JPG, GIF, WebP, SVG · up to 5 MB</div>
+                    </div>
+                    <input type="file" id="b64-file" accept="image/*" style="display:none;" onchange="b64HandleFile(this.files[0])">
+                </div>
+
+                <div id="b64-url-pane" style="display:none;">
+                    <label class="field-label" for="b64-url">Image URL</label>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="b64-url" placeholder="https://example.com/logo.png" style="flex:1;" />
+                        <button class="btn btn-primary" id="b64-fetch-btn" onclick="b64FetchUrl()">Fetch</button>
+                    </div>
+                    <div class="field-hint">Fetched server-side (SSRF-guarded). If a host blocks it, download the image and upload it instead.</div>
+                </div>
+
+                <div id="b64-status" style="font-size:12px;color:var(--text2);margin-top:14px;min-height:16px;"></div>
+
+                <div id="b64-preview-wrap" style="display:none;margin-top:16px;border-top:1px solid var(--border);padding-top:16px;">
+                    <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">Preview</div>
+                    <div style="background:repeating-conic-gradient(#8882 0% 25%, transparent 0% 50%) 50%/16px 16px;border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;">
+                        <img id="b64-preview" alt="preview" style="max-width:100%;max-height:200px;">
+                    </div>
+                    <div id="b64-meta" style="font-size:12px;color:var(--text3);margin-top:8px;"></div>
+                </div>
+            </div>
+
+            <!-- Output -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
+                <div id="b64-empty" style="color:var(--text3);font-size:13px;text-align:center;padding:40px 0;">Output appears here once you load an image.</div>
+                <div id="b64-output" style="display:none;">
+                    <div style="display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap;">
+                        <label style="font-size:12px;color:var(--text2);">alt text
+                            <input type="text" id="b64-alt" value="" placeholder="Company logo" oninput="b64RenderOutputs()" style="display:block;margin-top:4px;width:150px;">
+                        </label>
+                        <label style="font-size:12px;color:var(--text2);">width (px, optional)
+                            <input type="number" id="b64-width" min="1" placeholder="auto" oninput="b64RenderOutputs()" style="display:block;margin-top:4px;width:90px;">
+                        </label>
+                        <label style="font-size:12px;color:var(--text2);">CSS class name
+                            <input type="text" id="b64-css-class" value="brand-image" oninput="b64RenderOutputs()" style="display:block;margin-top:4px;width:130px;">
+                        </label>
+                    </div>
+
+                    <div class="b64-out-block">
+                        <div class="b64-out-head"><span>HTML &lt;img&gt; embed</span><button class="b64-copy" onclick="copyText(document.getElementById('b64-html').value, this)">Copy</button></div>
+                        <textarea id="b64-html" class="b64-ta" readonly rows="3"></textarea>
+                    </div>
+                    <div class="b64-out-block">
+                        <div class="b64-out-head"><span>Pure CSS background</span><button class="b64-copy" onclick="copyText(document.getElementById('b64-css').value, this)">Copy</button></div>
+                        <textarea id="b64-css" class="b64-ta" readonly rows="4"></textarea>
+                    </div>
+                    <div class="b64-out-block">
+                        <div class="b64-out-head"><span>Raw data URI</span><button class="b64-copy" onclick="copyText(document.getElementById('b64-datauri').value, this)">Copy</button></div>
+                        <textarea id="b64-datauri" class="b64-ta" readonly rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     EMAIL SIGNATURE CREATOR (Tools)
+═══════════════════════════════════════════ -->
+<div id="view-signature" class="view">
+    <div class="page">
+        <div class="home-header" style="margin-bottom:22px;">
+            <div>
+                <h2>Email Signature Creator</h2>
+                <p>Build a corporate HTML email signature to make pretext emails land as a real person. Embed the logo as base64 so it renders without external calls, then copy the full HTML.</p>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,1.1fr);gap:22px;align-items:start;">
+            <!-- Form -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div><label class="field-label" for="sig-name">Full name</label><input type="text" id="sig-name" value="Jordan Avery" oninput="sigRender()"></div>
+                    <div><label class="field-label" for="sig-title">Job title</label><input type="text" id="sig-title" value="IT Service Desk" oninput="sigRender()"></div>
+                    <div><label class="field-label" for="sig-company">Company</label><input type="text" id="sig-company" value="Contoso Ltd." oninput="sigRender()"></div>
+                    <div><label class="field-label" for="sig-email">Email</label><input type="text" id="sig-email" value="jordan.avery@contoso.com" oninput="sigRender()"></div>
+                    <div><label class="field-label" for="sig-phone">Phone</label><input type="text" id="sig-phone" value="+1 (555) 014-2200" oninput="sigRender()"></div>
+                    <div><label class="field-label" for="sig-website">Website</label><input type="text" id="sig-website" value="www.contoso.com" oninput="sigRender()"></div>
+                </div>
+                <div style="margin-top:12px;"><label class="field-label" for="sig-tagline">Tagline / disclaimer (optional)</label><input type="text" id="sig-tagline" value="This message may contain confidential information." oninput="sigRender()"></div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+                    <div>
+                        <label class="field-label">Brand color</label>
+                        <input type="color" id="sig-color" value="#0067b8" oninput="sigRender()" style="width:100%;height:38px;padding:3px;cursor:pointer;">
+                    </div>
+                    <div>
+                        <label class="field-label" for="sig-style">Layout</label>
+                        <select id="sig-style" onchange="sigRender()" style="width:100%;">
+                            <option value="classic">Classic — logo left, bar</option>
+                            <option value="stacked">Stacked — logo on top</option>
+                            <option value="minimal">Minimal — text only, accent line</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+                    <label class="field-label">Logo</label>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <button class="btn btn-secondary" onclick="document.getElementById('sig-logo-file').click()" style="font-size:13px;">Upload logo</button>
+                        <input type="file" id="sig-logo-file" accept="image/*" style="display:none;" onchange="sigHandleLogo(this.files[0])">
+                        <input type="text" id="sig-logo-url" placeholder="…or paste a logo URL + Enter" onkeydown="if(event.key==='Enter'){sigFetchLogo();}" style="flex:1;min-width:160px;">
+                        <button class="btn btn-ghost" onclick="sigClearLogo()" style="font-size:12px;">Clear</button>
+                    </div>
+                    <div class="field-hint" id="sig-logo-status">No logo set. Logos are embedded as base64 so they render without external calls.</div>
+                </div>
+            </div>
+
+            <!-- Preview + output -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
+                <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">Live preview</div>
+                <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px;overflow:auto;">
+                    <div id="sig-preview"></div>
+                </div>
+                <div class="b64-out-block" style="margin-top:16px;">
+                    <div class="b64-out-head"><span>Signature HTML</span><button class="b64-copy" onclick="copyText(document.getElementById('sig-html').value, this)">Copy HTML</button></div>
+                    <textarea id="sig-html" class="b64-ta" readonly rows="6"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
+
+// ── App version ────────────────────────────────────────────────────────────────
+// Bump on every commit so the running build can be verified against the repo.
+const APP_VERSION = '2.1.0';
+function renderAppVersion() {
+    const nav = document.getElementById('nav-version');
+    if (nav) nav.textContent = 'v' + APP_VERSION;
+    const note = document.getElementById('settings-version-note');
+    if (note) note.innerHTML = 'Pretext v' + APP_VERSION + ' &mdash; Authorized Use Only';
+}
 
 // ── Static Data ────────────────────────────────────────────────────────────────
 
@@ -2976,7 +3148,7 @@ function campaignCardHtml(c) {
             <span>Created ${date}</span>
             <div class="campaign-card-actions" onclick="event.stopPropagation()">
                 <button class="btn-icon icon-edit"  title="Edit"   onclick="editCampaignById('${id}')">&#9998;</button>
-                <button class="btn-icon icon-clone" title="Clone"  onclick="cloneCampaignById('${id}')">&#10010;</button>
+                <button class="btn-icon icon-clone" title="Duplicate"  onclick="cloneCampaignById('${id}')">&#10697;</button>
                 <button class="btn-icon"            title="Delete" onclick="deleteCampaignById('${id}')">&#10005;</button>
             </div>
         </div>
@@ -6597,9 +6769,216 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
+// ── Tools: shared helpers ───────────────────────────────────────────────────────
+
+function showClonerFromTools() {
+    document.getElementById('tools-dropdown').classList.remove('open');
+    showCloner();
+    setNavActive('nav-tools');
+}
+function showBase64Tool() {
+    document.getElementById('tools-dropdown').classList.remove('open');
+    showView('base64');
+    setNavActive('nav-tools');
+    b64InitDrop();
+}
+function showSignatureTool() {
+    document.getElementById('tools-dropdown').classList.remove('open');
+    showView('signature');
+    setNavActive('nav-tools');
+    sigRender();
+}
+
+// Generic clipboard copy with visual feedback (reuses fallbackCopy from the cloner).
+function copyText(text, btn) {
+    const done = () => { if (btn) { const o = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = o; }, 1400); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else { fallbackCopy(text, done); }
+}
+
+function humanBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+// ── Tools: Base64 Image Converter ────────────────────────────────────────────────
+
+const b64State = { dataUri: '', mime: '', bytes: 0, origBytes: 0 };
+let _b64DropInit = false;
+
+function b64SetMode(mode) {
+    document.getElementById('b64-mode-file').classList.toggle('active', mode === 'file');
+    document.getElementById('b64-mode-url').classList.toggle('active', mode === 'url');
+    document.getElementById('b64-file-pane').style.display = mode === 'file' ? 'block' : 'none';
+    document.getElementById('b64-url-pane').style.display  = mode === 'url'  ? 'block' : 'none';
+}
+
+function b64InitDrop() {
+    if (_b64DropInit) return; _b64DropInit = true;
+    const drop = document.getElementById('b64-drop');
+    if (!drop) return;
+    ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.style.borderColor = 'var(--accent)'; }));
+    ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.style.borderColor = 'var(--border)'; }));
+    drop.addEventListener('drop', e => { const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) b64HandleFile(f); });
+}
+
+function b64Status(msg, isErr) {
+    const el = document.getElementById('b64-status');
+    if (el) { el.textContent = msg || ''; el.style.color = isErr ? 'var(--danger)' : 'var(--text2)'; }
+}
+
+function b64HandleFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { b64Status('That file is not an image.', true); return; }
+    if (file.size > 5 * 1024 * 1024) { b64Status('Image exceeds the 5 MB limit.', true); return; }
+    b64Status('Encoding ' + file.name + '…');
+    const reader = new FileReader();
+    reader.onload = () => { b64SetImage(String(reader.result), file.type, file.size); b64Status('Encoded ' + file.name); };
+    reader.onerror = () => b64Status('Could not read that file.', true);
+    reader.readAsDataURL(file);
+}
+
+async function b64FetchUrl() {
+    const url = document.getElementById('b64-url').value.trim();
+    if (!url) return;
+    const btn = document.getElementById('b64-fetch-btn');
+    btn.disabled = true; b64Status('Fetching image…');
+    try {
+        const resp = await fetch('img_fetch.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+        const data = await resp.json();
+        if (data.success) { b64SetImage(data.dataUri, data.mime, data.bytes); b64Status('Fetched and encoded (' + humanBytes(data.bytes) + ')'); }
+        else { b64Status(data.error || 'Fetch failed.', true); }
+    } catch (e) { b64Status('Could not reach img_fetch.php — is the PHP server running?', true); }
+    btn.disabled = false;
+}
+
+function b64SetImage(dataUri, mime, origBytes) {
+    b64State.dataUri = dataUri;
+    b64State.mime = mime || (dataUri.slice(5).split(';')[0]) || 'image/*';
+    b64State.origBytes = origBytes || 0;
+    // base64 payload size (decoded ~= encoded * 3/4; the string itself is what gets embedded)
+    b64State.bytes = (dataUri.split(',')[1] || '').length;
+    const img = document.getElementById('b64-preview');
+    img.src = dataUri;
+    document.getElementById('b64-preview-wrap').style.display = 'block';
+    document.getElementById('b64-meta').textContent = b64State.mime + ' · original ' + humanBytes(b64State.origBytes) + ' · data-URI string ' + humanBytes(b64State.dataUri.length);
+    document.getElementById('b64-empty').style.display = 'none';
+    document.getElementById('b64-output').style.display = 'block';
+    b64RenderOutputs();
+}
+
+function b64RenderOutputs() {
+    if (!b64State.dataUri) return;
+    const alt = (document.getElementById('b64-alt').value || '').replace(/"/g, '&quot;');
+    const w = parseInt(document.getElementById('b64-width').value, 10);
+    const cls = (document.getElementById('b64-css-class').value || 'brand-image').trim().replace(/[^\w-]/g, '') || 'brand-image';
+    const widthAttr = w > 0 ? ` width="${w}"` : '';
+    document.getElementById('b64-html').value = `<img src="${b64State.dataUri}" alt="${alt}"${widthAttr}>`;
+    const widthCss = w > 0 ? `\n  width: ${w}px;` : '';
+    document.getElementById('b64-css').value = `.${cls} {\n  background-image: url("${b64State.dataUri}");\n  background-size: contain;\n  background-repeat: no-repeat;${widthCss}\n}`;
+    document.getElementById('b64-datauri').value = b64State.dataUri;
+}
+
+// ── Tools: Email Signature Creator ───────────────────────────────────────────────
+
+const sigState = { logo: '' };
+
+function sigLogoStatus(msg, isErr) {
+    const el = document.getElementById('sig-logo-status');
+    if (el) { el.textContent = msg; el.style.color = isErr ? 'var(--danger)' : 'var(--text3)'; }
+}
+
+function sigHandleLogo(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { sigLogoStatus('That file is not an image.', true); return; }
+    if (file.size > 2 * 1024 * 1024) { sigLogoStatus('Logo exceeds the 2 MB limit — use a smaller image.', true); return; }
+    const reader = new FileReader();
+    reader.onload = () => { sigState.logo = String(reader.result); sigLogoStatus('Logo embedded (' + humanBytes(file.size) + ', base64).'); sigRender(); };
+    reader.onerror = () => sigLogoStatus('Could not read that file.', true);
+    reader.readAsDataURL(file);
+}
+
+async function sigFetchLogo() {
+    const url = document.getElementById('sig-logo-url').value.trim();
+    if (!url) return;
+    sigLogoStatus('Fetching logo…');
+    try {
+        const resp = await fetch('img_fetch.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+        const data = await resp.json();
+        if (data.success) { sigState.logo = data.dataUri; sigLogoStatus('Logo embedded (' + humanBytes(data.bytes) + ', base64).'); sigRender(); }
+        else { sigLogoStatus(data.error || 'Fetch failed.', true); }
+    } catch (e) { sigLogoStatus('Could not reach img_fetch.php — is the PHP server running?', true); }
+}
+
+function sigClearLogo() {
+    sigState.logo = '';
+    document.getElementById('sig-logo-url').value = '';
+    sigLogoStatus('No logo set. Logos are embedded as base64 so they render without external calls.');
+    sigRender();
+}
+
+function sigBuildHTML() {
+    const g = id => (document.getElementById(id).value || '').trim();
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const name = esc(g('sig-name')), title = esc(g('sig-title')), company = esc(g('sig-company'));
+    const email = esc(g('sig-email')), phone = esc(g('sig-phone')), website = esc(g('sig-website'));
+    const tagline = esc(g('sig-tagline')), color = g('sig-color') || '#0067b8';
+    const style = g('sig-style');
+    const webHref = website ? (/^https?:\/\//i.test(website) ? website : 'https://' + website) : '';
+    const logoImg = sigState.logo ? `<img src="${sigState.logo}" alt="${company || name} logo" style="display:block;border:0;max-height:56px;max-width:180px;">` : '';
+    const ff = "font-family:Arial,Helvetica,sans-serif;";
+    const contactRows = [];
+    if (phone)   contactRows.push(`<span style="color:#555;">${phone}</span>`);
+    if (email)   contactRows.push(`<a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a>`);
+    if (website) contactRows.push(`<a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a>`);
+    const contactLine = contactRows.join(' &nbsp;&bull;&nbsp; ');
+
+    if (style === 'minimal') {
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr><td style="border-left:3px solid ${color};padding:2px 0 2px 12px;">
+<div style="font-weight:bold;font-size:15px;color:#222;">${name}</div>
+<div style="color:#666;">${title}${title&&company?', ':''}${company}</div>
+${contactLine?`<div style="margin-top:4px;">${contactLine}</div>`:''}
+${tagline?`<div style="margin-top:6px;color:#999;font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    if (style === 'stacked') {
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr><td>
+${logoImg?`<div style="margin-bottom:8px;">${logoImg}</div>`:''}
+<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
+<div style="color:${color};font-weight:bold;">${title}</div>
+<div style="color:#666;">${company}</div>
+${contactLine?`<div style="margin-top:6px;">${contactLine}</div>`:''}
+${tagline?`<div style="margin-top:8px;color:#999;font-size:11px;border-top:1px solid #eee;padding-top:6px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    // classic — logo left, vertical bar, details right
+    return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr>
+${logoImg?`<td style="vertical-align:top;padding-right:16px;">${logoImg}</td><td style="width:1px;background:${color};"></td>`:''}
+<td style="vertical-align:top;padding-left:${logoImg?'16px':'0'};">
+<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
+<div style="color:${color};font-weight:bold;">${title}</div>
+<div style="color:#666;margin-bottom:6px;">${company}</div>
+${phone?`<div style="color:#555;">${phone}</div>`:''}
+${email?`<div><a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a></div>`:''}
+${website?`<div><a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a></div>`:''}
+${tagline?`<div style="margin-top:8px;color:#999;font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+}
+
+function sigRender() {
+    const html = sigBuildHTML();
+    const prev = document.getElementById('sig-preview');
+    if (prev) prev.innerHTML = html;
+    const ta = document.getElementById('sig-html');
+    if (ta) ta.value = html;
+}
+
 // ── Boot ───────────────────────────────────────────────────────────────────────
 
 initTheme();
+renderAppVersion();
 renderHomeStats();
 renderCampaigns();
 renderTemplates();
