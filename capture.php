@@ -17,7 +17,8 @@ $data = [
 ];
 
 // Atomic read-modify-write under an exclusive lock (prevents concurrent-write loss).
-$logFile = __DIR__ . '/captured.json';
+require_once __DIR__ . '/capture_path.php';
+$logFile = pretext_data_dir() . '/captured.json';
 $fp = fopen($logFile, 'c+');
 if ($fp !== false) {
     flock($fp, LOCK_EX);

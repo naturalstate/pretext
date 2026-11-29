@@ -3,6 +3,7 @@
 // Hardened: POST-only, body size cap, CSV-injection neutralized, locked appends.
 
 header('Content-Type: application/json');
+require_once __DIR__ . '/capture_path.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     http_response_code(405);
@@ -26,7 +27,7 @@ if (is_array($data)) {
     ];
 
     // JSON log line
-    $logFile = __DIR__ . '/captured_mfa.log';
+    $logFile = pretext_data_dir() . '/captured_mfa.log';
     file_put_contents($logFile, json_encode($logEntry) . "\n", FILE_APPEND | LOCK_EX);
 
     // CSV — neutralize spreadsheet formula injection and escape quotes (RFC 4180).
@@ -38,7 +39,7 @@ if (is_array($data)) {
         return '"' . str_replace('"', '""', $v) . '"';
     };
 
-    $csvFile = __DIR__ . '/captured_mfa.csv';
+    $csvFile = pretext_data_dir() . '/captured_mfa.csv';
     if (!file_exists($csvFile)) {
         file_put_contents($csvFile, "Timestamp,Email,MFA Method,MFA Code,IP Address\n", LOCK_EX);
     }

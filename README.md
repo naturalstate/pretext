@@ -159,7 +159,7 @@ All login and MFA pages submit to a shared `capture.php` endpoint that logs a ti
 - **King Phisher** — import templates and login pages into King Phisher.
 - **Manual** — deploy any downloaded page on your own server with the bundled `capture.php` or your own mechanism.
 
-> Captured data (`captured.json`, `captured_mfa.log`, `captured_mfa.csv`) is git-ignored and never leaves your machine.
+> **Captured data is written outside the web root** — by default a `pretext-data/` folder one level above the app; override with the `PRETEXT_DATA_DIR` environment variable. It is never served over HTTP and never git-tracked. The bundled `.htaccess` additionally denies direct access to any capture artifacts, and the Docker image enables `.htaccess` and stores data in `/var/pretext-data`.
 
 ---
 

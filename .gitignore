@@ -3,3 +3,7 @@ dist/
 captured.json
 captured_mfa.log
 captured_mfa.csv
+
+# Captured engagement data (if PRETEXT_DATA_DIR points inside the repo)
+pretext-data/
+usernames.txt
