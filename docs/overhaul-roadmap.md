@@ -55,21 +55,60 @@ Legend: ✅ done · 🔜 ready to start · 🧭 needs a decision from you first 
 ---
 
 ## Phase 5 — Tools menu additions 🧭
-*Candidates to propose (pick which to build):*
-- **Sender/domain spoof helper** (look-alike domain generator + homoglyph suggestions).
-- **Link/QR generator** (tracking link + **quishing** QR image for a campaign — a top-2026 vector we don't cover).
-- **Pretext picker** (filter `pretext-reference.md` + ATT&CK technique by target role).
-- **Captured-data viewer** (in-dashboard view/export of results instead of reading files — TODO item).
-- **Email spoof/deliverability checklist** (SPF/DKIM/DMARC notes, spam-score reminder).
-- **Clear-engagement-data** button (post-engagement cleanup — README already mandates deletion).
+*Effort: S = hours, M = half-day-ish, L = multi-session. ✅clean = no capture-page concern.*
+
+**5.1 Captured-data viewer** ✅clean · **M** · *recommended first*
+- In-dashboard panel to view and export captured results instead of hand-reading `captured.json` / `usernames.txt` / `captured_mfa.*` / `captured_clone.txt`.
+- Build: a read-only PHP endpoint that reads the out-of-webroot data dir and returns JSON; a dashboard "Results" view with a sortable table (time, source page, fields, IP, UA), per-campaign filter, and CSV/JSON export.
+- **Depends on 6.2 (sign-on)** — it exposes captured credentials, so it must be access-gated before any deployed/live use. Fine unauthenticated on localhost only.
+
+**5.2 Clear-engagement-data button** ✅clean · **S–M** · *recommended first*
+- Post-engagement cleanup (README already mandates deletion). A guarded action that wipes the capture files in the data dir; optional "also clear local campaigns/templates."
+- Build: a PHP delete endpoint scoped to known capture filenames + a Tools button with a type-to-confirm dialog. Destructive → strong confirm, report what was deleted.
+
+**5.3 Pretext picker / ATT&CK mapper** ✅clean · **M**
+- Filter `pretext-reference.md` pretexts + templates by target role and MITRE ATT&CK technique (uses the Phase-1 ATT&CK tags); suggest a pretext + email + landing combo.
+- Build: client-side view over existing data; no backend.
+
+**5.4 Deliverability / spoofing checklist** ✅clean · **S**
+- Reference panel: SPF/DKIM/DMARC notes, spam-score reminder (mail-tester), send-timing and pre-send checklist. Surfaces the best-practices already in `email-templates.md`.
+- Build: static content view.
+
+**5.5 Look-alike domain helper** ✅clean (name generation only) · **M**
+- Given a target domain, generate look-alike candidates (homoglyphs, typosquats, combosquats like `brand-security.com`, TLD swaps); optionally check availability via the existing RDAP/`check_domain.php`.
+- Build: client-side generator + reuse domain-check endpoint. Standard recon (dnstwist/urlcrazy-style); generates names only, registration left to the user.
+
+**5.6 Tracking-link + QR generator** ◧ note · **M**
+- Campaign tracking-link builder (adds `?c=&u=` params) — ✅clean. Plus an optional **QR image** generator for quishing campaigns (a top-2026 vector we don't cover) — a QR just encodes the engagement URL the user supplies; it's delivery tooling, not credential capture, so acceptable, but it's the most "offensive-delivery"-flavored item here — your call.
+- Build: trivial link builder; QR needs a small vendored lib (e.g. qrcode.js).
+
+*Suggested order: 5.1 + 5.2 (highest operational value), then 5.3 / 5.4, then 5.5 / 5.6.*
 
 ---
 
 ## Phase 6 — Front page, sign-on & data 💬 (discuss first, per your note)
-*No build yet — options to talk through:*
-- **New front page**: landing/overview vs. jump-straight-to-dashboard; what it should communicate (it's an authorized-sim tool), and whether it gates behind auth.
-- **Sign-on options**: (a) none/local-only (current), (b) single shared password / HTTP basic auth on the server, (c) per-user accounts, (d) SSO. Trade-offs around a tool that is itself sensitive.
-- **Data persistence**: today everything is localStorage (clearing the browser wipes campaigns/favorites/edits). Options: JSON export/import, a file/SQLite backend, or the Electron app owning a local DB. This also unlocks **real** per-template performance tracking (feeds the "Recommended" set).
+*Mostly architecture — no capture-page concern. The sign-on piece is the single biggest security gap in the project today.*
+
+**6.1 New front page / home** · **M**
+- Replace "jump straight into the dashboard" with a real home. Options: (a) keep dashboard-first; (b) an **overview home** — what the tool is (authorized-sim framing), quick-action cards (New Campaign / Library / Tools), recent campaigns, simple stats; (c) a **gated** landing behind auth (ties to 6.2).
+- Sub-tasks: pick layout → build home view → wire nav/routing → quick-action cards → (optional) recent-activity + stat tiles.
+- **Decisions:** what it communicates, whether it gates behind auth, which widgets.
+
+**6.2 Sign-on / access control** · **S (basic auth / IP allowlist) → L (per-user)** · *highest-impact gap*
+- Today the dashboard + capture endpoints have **no auth** (TODO-flagged): anyone who finds the engagement host can open the dashboard and read captured data. Key distinction: **landing/capture endpoints must stay reachable by targets**, but the **admin dashboard + results viewer (5.1) + tools must be locked down**.
+- Options & trade-offs: (a) none / local-only (current) — unsafe once deployed; (b) **single shared password / HTTP Basic Auth** (server `.htaccess` or a PHP gate) — simplest real protection, one team cred; (c) **per-user accounts** (PHP sessions + user store) — adds per-operator attribution/audit; (d) **IP allowlist** — simple and strong for a known team, can combine with (b).
+- Recommendation: (b) or (d) as the minimum before any deployed engagement; (c) if you want operator attribution.
+- Sub-tasks: choose model → gate dashboard/results/tools (leave capture open) → document in README.
+
+**6.3 Data persistence** · **S (export/import) → L (DB backend)**
+- Today campaigns, favorites, template edits, and cloned templates live in **localStorage** — per-browser, wiped on clear, not shared across the team.
+- Options: (a) **JSON export/import** (quick backup/restore/share) — do first; (b) **file-backed store** (PHP reads/writes a JSON file server-side, shared + survives browser clear); (c) **SQLite/DB**; (d) **Electron app owns a local DB** for the desktop build. Captured data stays separate, in the out-of-webroot data dir.
+- Sub-tasks: export/import first → optional server store → migrate existing localStorage on first load.
+
+**6.4 Data-driven "Recommended" / performance tracking** · **M** · *depends on 6.2 + 6.3*
+- Record per-campaign/template click + submit counts so the Phase-1 "Recommended" chip becomes data-driven instead of curated. Needs a place to store counts (6.3) and ideally auth (6.2).
+
+*Dependencies: 5.1 pairs with 6.2 (don't expose the results viewer without a gate); 6.4 needs 6.2 + 6.3. Natural sequence within Phase 6: 6.2 → 6.3 → 6.1 → 6.4.*
 
 ---
 
