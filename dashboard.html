@@ -107,6 +107,8 @@
             -moz-osx-font-smoothing: grayscale;
         }
         h1, h2, h3, .detail-title { letter-spacing: -0.02em; }
+        .ic { vertical-align: -0.18em; flex-shrink: 0; display: inline-block; }
+        [data-icon] { display: inline-flex; align-items: center; }
 
         /* ── Dark mode scrollbars ── */
         :root:not(.light) ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -1603,10 +1605,10 @@
         <div class="tools-wrap">
             <button class="nav-item" id="nav-tools" onclick="toggleTools(event)">Tools &#9662;</button>
             <div class="tools-dropdown" id="tools-dropdown">
-                <button class="tools-dropdown-item" onclick="showClonerFromTools()">&#10697; Clone a Page</button>
-                <button class="tools-dropdown-item" onclick="showDomainBuilder()">&#127760; Domain Builder</button>
-                <button class="tools-dropdown-item" onclick="showBase64Tool()">&#128247; Base64 Image Converter</button>
-                <button class="tools-dropdown-item" onclick="showSignatureTool()">&#9993; Email Signature Creator</button>
+                <button class="tools-dropdown-item" onclick="showClonerFromTools()"><span data-icon="copy"></span> Clone a Page</button>
+                <button class="tools-dropdown-item" onclick="showDomainBuilder()"><span data-icon="globe"></span> Domain Builder</button>
+                <button class="tools-dropdown-item" onclick="showBase64Tool()"><span data-icon="image"></span> Base64 Image Converter</button>
+                <button class="tools-dropdown-item" onclick="showSignatureTool()"><span data-icon="mail"></span> Email Signature Creator</button>
             </div>
         </div>
     </nav>
@@ -1658,10 +1660,10 @@
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:26px;">
-            <div onclick="startWizard()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span style="font-weight:600;font-size:15px;">&#9654; New Campaign</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Build a full campaign</small></div>
-            <div onclick="showLibrary()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span style="font-weight:600;font-size:15px;">&#9638; Library</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Login pages, emails &amp; MFA</small></div>
-            <div onclick="showCloner()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span style="font-weight:600;font-size:15px;">&#128279; Clone a Page</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Clone a login page from a URL</small></div>
-            <div onclick="showDomainBuilder()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span style="font-weight:600;font-size:15px;">&#127760; Domain Builder</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Check look-alike domains</small></div>
+            <div onclick="startWizard()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span data-icon="plus-square" data-icon-size="20" style="color:var(--accent);margin-bottom:8px;"></span><span style="font-weight:600;font-size:15px;">New Campaign</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Build a full campaign</small></div>
+            <div onclick="showLibrary()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span data-icon="grid" data-icon-size="20" style="color:var(--accent);margin-bottom:8px;"></span><span style="font-weight:600;font-size:15px;">Library</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Login pages, emails &amp; MFA</small></div>
+            <div onclick="showCloner()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span data-icon="link" data-icon-size="20" style="color:var(--accent);margin-bottom:8px;"></span><span style="font-weight:600;font-size:15px;">Clone a Page</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Clone a login page from a URL</small></div>
+            <div onclick="showDomainBuilder()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span data-icon="globe" data-icon-size="20" style="color:var(--accent);margin-bottom:8px;"></span><span style="font-weight:600;font-size:15px;">Domain Builder</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Check look-alike domains</small></div>
         </div>
 
         <div id="home-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:34px;"></div>
@@ -1804,7 +1806,7 @@
             <div class="lib-count" id="lib-login-count"></div>
             <div class="lib-grid" id="lib-login-grid"></div>
             <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);">
-                <button class="btn btn-ghost" onclick="showCloner()" style="font-size:13px;">&#128279; Clone a new page from URL</button>
+                <button class="btn btn-ghost" onclick="showCloner()" style="font-size:13px;display:inline-flex;align-items:center;gap:7px;"><span data-icon="link"></span> Clone a new page from URL</button>
             </div>
         </div>
 
@@ -2426,7 +2428,7 @@
                 <div id="b64-file-pane">
                     <div id="b64-drop" onclick="document.getElementById('b64-file').click()"
                          style="border:2px dashed var(--border);border-radius:10px;padding:34px 16px;text-align:center;cursor:pointer;color:var(--text2);">
-                        <div style="font-size:30px;margin-bottom:8px;">&#128247;</div>
+                        <div style="margin-bottom:10px;color:var(--accent);"><span data-icon="image" data-icon-size="30"></span></div>
                         <div style="font-size:14px;">Click to choose an image, or drop one here</div>
                         <div style="font-size:12px;color:var(--text3);margin-top:4px;">PNG, JPG, GIF, WebP, SVG · up to 5 MB</div>
                     </div>
@@ -2569,7 +2571,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.3.1';
+const APP_VERSION = '2.3.2';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -2579,16 +2581,51 @@ function renderAppVersion() {
 
 // ── Static Data ────────────────────────────────────────────────────────────────
 
+// ── Monochrome line-icon set (inherit currentColor; theme-safe) ──
+const ICON_PATHS = {
+    'plus-square': '<rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+    'grid':        '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+    'link':        '<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/>',
+    'globe':       '<circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/>',
+    'image':       '<rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+    'mail':        '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/>',
+    'copy':        '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    'layout':      '<rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>',
+    'users':       '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'code':        '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    'key':         '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2"/><path d="m16.5 6.5 2.5 2.5"/>',
+    'cloud':       '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+    'gamepad':     '<rect x="2" y="6" width="20" height="12" rx="2.5"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="13" r="0.7" fill="currentColor" stroke="none"/><circle cx="18" cy="11" r="0.7" fill="currentColor" stroke="none"/>',
+    'film':        '<rect x="2" y="2" width="20" height="20" rx="2.5"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/>',
+    'bag':         '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    'box':         '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22" x2="12" y2="12"/>',
+    'award':       '<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/>',
+    'briefcase':   '<rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    'user':        '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    'clipboard':   '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/>'
+};
+function icon(name, size) {
+    const p = ICON_PATHS[name] || ICON_PATHS['box'];
+    const s = size || 16;
+    return `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+}
+// Fill any static [data-icon] slots in the markup on boot.
+function renderStaticIcons() {
+    document.querySelectorAll('[data-icon]').forEach(el => {
+        el.innerHTML = icon(el.getAttribute('data-icon'), parseInt(el.getAttribute('data-icon-size')) || 16);
+    });
+}
+
 const loginPageCategories = {
-    'Custom Designs':  { icon: '&#9638;', color: '#c9763f' },
-    'Social Media':    { icon: '&#128101;', color: '#d16587' },
-    'Tech & Dev':      { icon: '&#128187;', color: '#9c8f7a' },
-    'Password Managers': { icon: '&#128273;', color: '#d9a441' },
-    'Email & Cloud':   { icon: '&#9993;', color: '#5b8f8a' },
-    'Gaming':          { icon: '&#127918;', color: '#a07bc4' },
-    'Entertainment':   { icon: '&#127916;', color: '#d94f3d' },
-    'Finance & Shopping': { icon: '&#128176;', color: '#7a9e4f' },
-    'Other':           { icon: '&#127760;', color: '#8a7f74' }
+    'Custom Designs':  { icon: icon('layout'), color: '#c9763f' },
+    'Social Media':    { icon: icon('users'),  color: '#d16587' },
+    'Tech & Dev':      { icon: icon('code'),   color: '#9c8f7a' },
+    'Password Managers': { icon: icon('key'),  color: '#d9a441' },
+    'Email & Cloud':   { icon: icon('cloud'),  color: '#5b8f8a' },
+    'Gaming':          { icon: icon('gamepad'),color: '#a07bc4' },
+    'Entertainment':   { icon: icon('film'),   color: '#d94f3d' },
+    'Finance & Shopping': { icon: icon('bag'), color: '#7a9e4f' },
+    'Other':           { icon: icon('box'),    color: '#8a7f74' }
 };
 
 const builtinLoginPages = [
@@ -2676,9 +2713,9 @@ const builtinLoginPages = [
 // ── MFA Pages ─────────────────────────────────────────────────────────────────
 
 const mfaPageCategories = {
-    'Enterprise':  { icon: '&#128188;', color: '#0078d4' },
-    'Consumer':    { icon: '&#127760;', color: '#34a853' },
-    'Custom':      { icon: '&#9638;', color: '#6366f1' }
+    'Enterprise':  { icon: icon('briefcase'), color: '#5b8f8a' },
+    'Consumer':    { icon: icon('user'),      color: '#7a9e4f' },
+    'Custom':      { icon: icon('layout'),    color: '#c9763f' }
 };
 
 const builtinMfaPages = [
@@ -4702,7 +4739,7 @@ function renderLibLoginCats() {
         const active = libCatFilter === c;
         const meta = loginPageCategories[c];
         const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
-        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : c;
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '<svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Recommended' : c;
         return `<button onclick="libCatFilter='${c}';renderLibLoginCats();renderLibLoginPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
     document.getElementById('lib-login-cats').innerHTML = chips + sortLibHtml('renderLibLoginPages()');
@@ -4723,7 +4760,7 @@ function renderLibLoginPages() {
     document.getElementById('lib-login-grid').innerHTML = pages.map(lp => {
         const catMeta = loginPageCategories[lp.category];
         const catColor = catMeta ? catMeta.color : '#888';
-        const catIcon = catMeta ? catMeta.icon : '&#127760;';
+        const catIcon = catMeta ? catMeta.icon : icon('box');
         const tagStyle = lp.isDesign ? 'background:#6366f1;color:#fff;'
             : lp.isClone ? `background:var(--tag-cloned-bg);color:var(--tag-cloned-text);`
             : `background:${catColor}22;color:${catColor};`;
@@ -4743,7 +4780,7 @@ function renderLibLoginPages() {
                 <span><span style="color:${catColor}">${catIcon}</span> ${escHtml(lp.title)}</span>
             </div>
             <div class="lib-card-desc">${escHtml(lp.desc)}</div>
-            <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;">&#127941; Rec</span>':''}</div>
+            <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}</div>
             <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}</div>
         </div>`;
     }).join('');
@@ -4849,7 +4886,7 @@ function renderLibEmailCats() {
     const chips = cats.map(c => {
         const active = libEmailCatFilter === c;
         const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : 'var(--accent)';
-        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : escHtml(c);
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '<svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Recommended' : escHtml(c);
         return `<button onclick="libEmailCatFilter='${escHtml(c)}';renderLibEmailCats();renderLibEmails();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
     document.getElementById('lib-email-cats').innerHTML = chips + sortLibHtml('renderLibEmails()');
@@ -4881,7 +4918,7 @@ function renderLibEmails() {
                 <span class="lib-card-tag" style="background:var(--accent-dim);color:var(--accent);">${escHtml(t.category)}</span>
                 ${typeTag}
                 ${t.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}
-                ${t.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;">&#127941; Rec</span>':''}
+                ${t.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}
                 ${t.attack?`<span class="lib-card-tag" style="background:#64748b22;color:#64748b;" title="MITRE ATT&amp;CK technique">${escHtml(t.attack)}</span>`:''}
                 ${isEmailEdited(t.id)?'<span class="lib-card-tag" style="background:#0ea5e922;color:#0ea5e9;">Edited</span>':''}
             </div>
@@ -4910,7 +4947,7 @@ function renderLibMfaCats() {
         const active = libMfaCatFilter === c;
         const meta = mfaPageCategories[c];
         const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
-        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : c;
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '<svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Recommended' : c;
         return `<button onclick="libMfaCatFilter='${c}';renderLibMfaCats();renderLibMfaPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
     document.getElementById('lib-mfa-cats').innerHTML = chips + sortLibHtml('renderLibMfaPages()');
@@ -4940,7 +4977,7 @@ function renderLibMfaPages() {
             <div class="lib-card-tags">
                 <span class="lib-card-tag" style="background:${catColor}22;color:${catColor};">${escHtml(p.category)}</span>
                 ${p.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}
-                ${p.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;">&#127941; Rec</span>':''}
+                ${p.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}
             </div>
             <div class="lib-card-actions">
                 <button onclick="previewMfaPage('${escHtml(p.id)}')">Preview</button>
@@ -5331,7 +5368,7 @@ function renderWizLoginCats() {
         const active = wizLoginCatFilter === c;
         const meta = loginPageCategories[c];
         const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : (meta ? meta.color : (c === 'All' ? 'var(--accent)' : '#888'));
-        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : c;
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '<svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Recommended' : c;
         return `<button onclick="wizLoginCatFilter='${c}';renderWizLoginCats();renderWizLoginList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
 }
@@ -5353,7 +5390,7 @@ function renderWizLoginList() {
         const isDesign = lp.isDesign;
         const catMeta = loginPageCategories[lp.category];
         const catColor = catMeta ? catMeta.color : '#888';
-        const logo = lp.isClone ? `<div class="clone-icon">&#128203;</div>` : isDesign ? `<div class="clone-icon" style="font-size:18px;">&#9638;</div>` : lp.logo === 'microsoft' ? msLogo('sm') : `<div class="clone-icon" style="font-size:14px;color:${catColor}">${catMeta ? catMeta.icon : '&#127760;'}</div>`;
+        const logo = lp.isClone ? `<div class="clone-icon">${icon('clipboard',17)}</div>` : isDesign ? `<div class="clone-icon">${icon('layout',17)}</div>` : lp.logo === 'microsoft' ? msLogo('sm') : `<div class="clone-icon" style="color:${catColor}">${catMeta ? catMeta.icon : icon('box')}</div>`;
         const badge = lp.isClone ? `<span class="tag tag-cloned">Cloned</span>`
             : isDesign ? `<span class="tag tag-builtin" style="background:#6366f1;color:#fff;">Design</span>`
             : lp.id.startsWith('zp-') ? `<span class="tag tag-builtin" style="background:${catColor};color:#fff;font-size:9px;">${escHtml(lp.category||'')}</span>`
@@ -5411,7 +5448,7 @@ function renderWizEmailCats() {
     document.getElementById('wiz-email-cats').innerHTML = cats.map(c => {
         const active = wizEmailCatFilter === c;
         const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : 'var(--accent)';
-        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '&#127941; Recommended' : escHtml(c);
+        const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '<svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Recommended' : escHtml(c);
         return `<button onclick="wizEmailCatFilter='${escHtml(c)}';renderWizEmailCats();renderWizEmailList();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
 }
@@ -7452,6 +7489,7 @@ function sigRender() {
 // ── Boot ───────────────────────────────────────────────────────────────────────
 
 initTheme();
+renderStaticIcons();
 renderAppVersion();
 renderHomeStats();
 renderCampaigns();
