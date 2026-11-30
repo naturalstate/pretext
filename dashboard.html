@@ -2571,7 +2571,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.3.2';
+const APP_VERSION = '2.4.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3610,6 +3610,98 @@ function _projLpInlineHtml(item) {
     if (item.isDesign) return generateLoginPageHTML(item.id, item.loginCustomizations || defaultLoginCustomizations());
     return '';
 }
+
+// ── Self-contained export: inline relative CSS/images into a single HTML file ──
+// Scraped library pages reference sibling files (none.css, images). On its own a
+// downloaded/zipped page loses them. This folds relative stylesheets and images
+// into the HTML and drops relative tracking scripts. Absolute (CDN) URLs are left
+// alone so they still load online.
+function _resolveAssetPath(baseDir, ref) {
+    if (!ref) return null;
+    ref = String(ref).trim().replace(/^['"]|['"]$/g, '');
+    if (!ref || ref.startsWith('#') || /^(https?:)?\/\//i.test(ref) || /^(data|mailto|tel|javascript|blob):/i.test(ref)) return null;
+    let path = (baseDir || '') + ref.replace(/^\.\//, '');
+    const parts = [];
+    path.split('/').forEach(seg => {
+        if (seg === '..') parts.pop();
+        else if (seg !== '.' && seg !== '') parts.push(seg);
+    });
+    return parts.join('/');
+}
+async function _fetchDataUri(url) {
+    try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        if (blob.size > 3 * 1024 * 1024) return null; // skip assets > 3MB
+        return await new Promise(resolve => {
+            const fr = new FileReader();
+            fr.onload = () => resolve(fr.result);
+            fr.onerror = () => resolve(null);
+            fr.readAsDataURL(blob);
+        });
+    } catch (e) { return null; }
+}
+async function _inlineCssUrls(css, cssDir) {
+    const refs = new Set();
+    const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/gi;
+    let m;
+    while ((m = re.exec(css)) !== null) { if (_resolveAssetPath(cssDir, m[2])) refs.add(m[2]); }
+    for (const ref of refs) {
+        const data = await _fetchDataUri(_resolveAssetPath(cssDir, ref));
+        if (data) css = css.split(ref).join(data);
+    }
+    return css;
+}
+async function inlineHtmlAssets(html, baseDir) {
+    if (!html || !baseDir) return html;
+    if (!baseDir.endsWith('/')) baseDir += '/';
+    let doc;
+    try { doc = new DOMParser().parseFromString(html, 'text/html'); } catch (e) { return html; }
+
+    // 1) Drop relative tracking scripts and script/asset preloads (scrape junk) FIRST,
+    //    so later DOM edits can't interfere with the removal.
+    [...doc.querySelectorAll('script[src]')].forEach(s => { if (_resolveAssetPath(baseDir, s.getAttribute('src'))) s.remove(); });
+    [...doc.querySelectorAll('link[rel="preload"], link[rel="prefetch"], link[rel="modulepreload"], link[rel="dns-prefetch"], link[rel="preconnect"]')].forEach(l => { if (_resolveAssetPath(baseDir, l.getAttribute('href'))) l.remove(); });
+
+    // 2) Inline relative stylesheets (folding their own relative url() assets in too).
+    for (const link of [...doc.querySelectorAll('link[rel~="stylesheet"]')]) {
+        const abs = _resolveAssetPath(baseDir, link.getAttribute('href'));
+        if (!abs) continue; // CDN stylesheet — leave it
+        try {
+            const res = await fetch(abs);
+            if (!res.ok) { link.remove(); continue; }
+            let css = await res.text();
+            css = await _inlineCssUrls(css, abs.replace(/[^/]+$/, ''));
+            const style = doc.createElement('style');
+            style.textContent = css;
+            if (link.media) style.media = link.media;
+            link.replaceWith(style);
+        } catch (e) { link.remove(); }
+    }
+    // 3) Inline relative images.
+    for (const img of [...doc.querySelectorAll('img[src]')]) {
+        const abs = _resolveAssetPath(baseDir, img.getAttribute('src'));
+        if (!abs) continue;
+        const data = await _fetchDataUri(abs);
+        if (data) { img.setAttribute('src', data); img.removeAttribute('srcset'); img.removeAttribute('loading'); }
+    }
+    // 4) Inline relative url() inside inline <style> blocks.
+    for (const st of [...doc.querySelectorAll('style')]) {
+        if (/url\(/i.test(st.textContent)) st.textContent = await _inlineCssUrls(st.textContent, baseDir);
+    }
+
+    let out = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+    // 5) Safety net: strip any *relative* <script src>/<link href> that survived
+    //    serialization. The lookahead keeps scheme (http:), protocol-relative (//),
+    //    root-relative (/path), and data: URLs intact.
+    const relSrc = `(['"])(?!https?:|//|/|data:|mailto:|tel:|#)[^'"]*\\1`;
+    out = out
+        .replace(new RegExp(`<script\\b[^>]*\\bsrc\\s*=\\s*${relSrc}[^>]*>\\s*<\/script>`, 'gi'), '')
+        .replace(new RegExp(`<link\\b[^>]*\\bhref\\s*=\\s*${relSrc}[^>]*>`, 'gi'), '');
+    return out;
+}
+function _baseDirOf(file) { return file ? file.replace(/[^/]+$/, '') : ''; }
 function projPreviewLp(cid, uid) {
     const item = _projLpItem(cid, uid);
     if (!item) return;
@@ -3627,7 +3719,10 @@ function projPreviewLp(cid, uid) {
 }
 async function _projLpResolveHtml(item) {
     let html = _projLpInlineHtml(item);
-    if (!html && item.file) { try { html = await fetch(item.file).then(r => r.text()); } catch (e) { html = ''; } }
+    if (!html && item.file) {
+        try { html = await fetch(item.file).then(r => r.text()); } catch (e) { html = ''; }
+        if (html) html = await inlineHtmlAssets(html, _baseDirOf(item.file));
+    }
     return html;
 }
 async function projDownloadLp(cid, uid) {
@@ -4799,12 +4894,15 @@ function downloadLibLoginPage(id) {
         return;
     }
     if (!lp.file) return;
-    const a = document.createElement('a');
-    a.href = lp.file;
-    a.download = (lp.title || id).replace(/[^a-zA-Z0-9]/g, '_') + '.html';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    fetch(lp.file).then(r => r.text()).then(async raw => {
+        const html = await inlineHtmlAssets(raw, _baseDirOf(lp.file));
+        const blob = new Blob([html], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (lp.title || id).replace(/[^a-zA-Z0-9]/g, '_') + '.html';
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 2000);
+    }).catch(() => showToast('Failed to download — could not fetch file'));
 }
 
 function copyToClipboard(text, successMsg) {
@@ -4838,7 +4936,8 @@ function copyLibLoginPage(id) {
         return;
     }
     if (lp.file) {
-        fetch(lp.file).then(r => r.text()).then(html => {
+        fetch(lp.file).then(r => r.text()).then(async raw => {
+            const html = await inlineHtmlAssets(raw, _baseDirOf(lp.file));
             copyToClipboard(html, 'Login page HTML copied!');
         }).catch(() => showToast('Failed to copy — could not fetch file'));
     }
