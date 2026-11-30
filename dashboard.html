@@ -143,13 +143,12 @@
         .nav-brand:hover { opacity: 0.85; }
         .nav-brand-text {
             font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
-            font-size: 19px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--text);
         }
-        .nav-brand-text::first-letter { color: var(--accent); }
         html.light .nav-brand-text { color: var(--text); }
 
         .nav-center {
@@ -175,9 +174,9 @@
             gap: 6px;
         }
         .nav-item:hover { background: var(--accent-dim); color: var(--text); }
-        .nav-item-primary { background: var(--accent); color: #1a0d06 !important; border-radius: 999px; font-weight: 600; padding: 7px 16px; }
-        .nav-item-primary:hover { background: var(--accent-h) !important; color: #1a0d06 !important; }
-        .nav-item { border-radius: 999px; }
+        .nav-item-primary { background: var(--accent); color: #140a04 !important; border-radius: 8px; font-weight: 600; padding: 7px 15px; }
+        .nav-item-primary:hover { background: var(--accent-h) !important; color: #140a04 !important; }
+        .nav-item { border-radius: 8px; }
 
         .nav-right {
             display: flex;
@@ -711,21 +710,21 @@
 
         /* ── Buttons ── */
         .btn {
-            padding: 9px 22px;
+            padding: 9px 18px;
             font-size: 13px;
             cursor: pointer;
-            border: none;
-            border-radius: 999px;
+            border: 1px solid transparent;
+            border-radius: 8px;
             font-family: inherit;
             font-weight: 600;
+            letter-spacing: 0.01em;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: background 0.12s, opacity 0.12s, transform 0.12s;
+            gap: 7px;
+            transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
         }
-        .btn-primary  { background: var(--accent); color: #1a0d06; }
-        .btn-primary:hover  { background: var(--accent-h); }
-        .btn-ghost, .btn-icon { border-radius: 999px; }
+        .btn-primary  { background: var(--accent); color: #140a04; border-color: var(--accent); }
+        .btn-primary:hover  { background: var(--accent-h); border-color: var(--accent-h); }
         .btn-primary:disabled { opacity: 0.38; cursor: not-allowed; }
         .btn-sm { padding: 5px 14px; font-size: 12px; }
         .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
@@ -1652,9 +1651,10 @@
             &#9888; For use on authorized penetration tests only. Ensure a signed SOW and written client authorization are in place before deploying any campaign.
         </div>
 
-        <div style="margin:10px 0 26px;">
-            <h1 style="font-size:30px;font-weight:700;margin:0 0 6px;letter-spacing:-.5px;">Pretext</h1>
-            <p style="font-size:14px;color:var(--text2);max-width:700px;line-height:1.55;margin:0;">Generate convincing landing pages, phishing emails, and campaign assets for authorized social-engineering engagements. Preview everything here, then export and deploy it in your own environment.</p>
+        <div style="margin:18px 0 34px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;">Social-Engineering Toolkit</div>
+            <h1 style="font-size:52px;font-weight:700;line-height:1.02;letter-spacing:-0.03em;margin:0 0 16px;">Pretexts, built<br>with intention.</h1>
+            <p style="font-size:16px;color:var(--text2);max-width:640px;line-height:1.6;margin:0;">Generate convincing landing pages, phishing emails, and campaign assets for authorized engagements. Preview everything here, then export and deploy it in your own environment.</p>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:26px;">
@@ -2569,7 +2569,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.3.1';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
