@@ -4,101 +4,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pretext</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
     <style>
         /* ── CSS Variables — Dark (default) ── */
         :root {
-            --bg:              #141618;
-            --bg-surface:      #1c1f23;
-            --bg-card:         #222629;
-            --bg-elevated:     #282c32;
-            --bg-input:        #1c1f23;
-            --border:          #333840;
-            --border-sub:      #2a2e34;
-            --text:            #e6e8ed;
-            --text2:           #8b939e;
-            --text3:           #5a6270;
-            --accent:          #4d9cf5;
-            --accent-h:        #3a8ae0;
-            --accent-dim:      rgba(77,156,245,0.13);
-            --accent-glow:     rgba(77,156,245,0.08);
-            --success:         #3fb950;
-            --success-dim:     rgba(63,185,80,0.1);
-            --danger:          #f47067;
-            --danger-dim:      rgba(244,112,103,0.1);
-            --danger-border:   rgba(244,112,103,0.3);
-            --warn-text:       #d29922;
-            --warn-bg:         rgba(210,153,34,0.08);
-            --warn-border:     rgba(210,153,34,0.3);
-            --header-bg:       #0f1115;
-            --header-border:   #222629;
-            --chip-bg:         #252a31;
-            --chip-border:     #3d4451;
-            --chip-text:       #8b939e;
-            --tag-set-bg:      rgba(63,185,80,0.12);
-            --tag-set-text:    #3fb950;
-            --tag-custom-bg:   rgba(163,113,247,0.12);
-            --tag-custom-text: #a371f7;
-            --tag-cloned-bg:   rgba(224,128,74,0.12);
-            --tag-cloned-text: #e0804a;
-            --tag-builtin-bg:  rgba(77,156,245,0.12);
-            --tag-builtin-text:#4d9cf5;
-            --tag-override-bg: rgba(163,113,247,0.12);
-            --tag-override-text:#a371f7;
-            --shadow:          0 2px 16px rgba(0,0,0,0.4);
-            --shadow-sm:       0 1px 6px rgba(0,0,0,0.3);
+            --bg:              #0c0b0a;
+            --bg-surface:      #141210;
+            --bg-card:         #1a1613;
+            --bg-elevated:     #221d19;
+            --panel:           #1a1613;
+            --bg-input:        #141210;
+            --border:          #2c2621;
+            --border-sub:      #211c18;
+            --text:            #f3ede7;
+            --text2:           #9c928a;
+            --text3:           #675e57;
+            --accent:          #ff5a28;
+            --accent-h:        #f04a1a;
+            --accent-dim:      rgba(255,90,40,0.14);
+            --accent-glow:     rgba(255,90,40,0.08);
+            --success:         #4bb86a;
+            --success-dim:     rgba(75,184,106,0.1);
+            --danger:          #f06a52;
+            --danger-dim:      rgba(240,106,82,0.1);
+            --danger-border:   rgba(240,106,82,0.3);
+            --warn-text:       #e0b457;
+            --warn-bg:         rgba(224,180,87,0.08);
+            --warn-border:     rgba(224,180,87,0.3);
+            --header-bg:       #0a0908;
+            --header-border:   #1c1815;
+            --chip-bg:         #221d19;
+            --chip-border:     #352d26;
+            --chip-text:       #9c928a;
+            --tag-set-bg:      rgba(75,184,106,0.13);
+            --tag-set-text:    #5ec47c;
+            --tag-custom-bg:   rgba(224,180,87,0.14);
+            --tag-custom-text: #e0b457;
+            --tag-cloned-bg:   rgba(255,90,40,0.15);
+            --tag-cloned-text: #ff7a4d;
+            --tag-builtin-bg:  rgba(156,146,138,0.14);
+            --tag-builtin-text:#b8a99d;
+            --tag-override-bg: rgba(224,180,87,0.14);
+            --tag-override-text:#e0b457;
+            --shadow:          0 2px 22px rgba(0,0,0,0.55);
+            --shadow-sm:       0 1px 6px rgba(0,0,0,0.4);
         }
 
         /* ── Light mode overrides ── */
         html.light {
-            --bg:              #f0f2f5;
-            --bg-surface:      #fff;
-            --bg-card:         #fff;
-            --bg-elevated:     #f8f9fb;
-            --bg-input:        #fff;
-            --border:          #dde1e7;
-            --border-sub:      #eaedf0;
-            --text:            #1b1b1b;
-            --text2:           #555;
-            --text3:           #999;
-            --accent:          #0067b8;
-            --accent-h:        #005a9e;
-            --accent-dim:      rgba(0,103,184,0.08);
-            --accent-glow:     rgba(0,103,184,0.04);
-            --success:         #2a7a2a;
-            --success-dim:     rgba(42,122,42,0.08);
-            --danger:          #c82020;
-            --danger-dim:      rgba(200,32,32,0.06);
-            --danger-border:   rgba(200,32,32,0.25);
-            --warn-text:       #6b4f00;
-            --warn-bg:         #fff8e1;
-            --warn-border:     #e8b800;
-            --header-bg:       #fff;
-            --header-border:   #dde1e7;
-            --chip-bg:         #fff;
-            --chip-border:     #dde1e7;
-            --chip-text:       #444;
-            --tag-set-bg:      #eaf5ea;
-            --tag-set-text:    #2a7a2a;
-            --tag-custom-bg:   #f0eaf8;
-            --tag-custom-text: #6b35b8;
-            --tag-cloned-bg:   #fef0e6;
-            --tag-cloned-text: #c05f00;
-            --tag-builtin-bg:  #e8f0fb;
-            --tag-builtin-text:#0067b8;
-            --tag-override-bg: #f0eaf8;
-            --tag-override-text:#6b35b8;
-            --shadow:          0 2px 8px rgba(0,0,0,0.08);
-            --shadow-sm:       0 1px 3px rgba(0,0,0,0.06);
+            --bg:              #f5f1ec;
+            --bg-surface:      #fffdfb;
+            --bg-card:         #fffdfb;
+            --bg-elevated:     #faf6f1;
+            --panel:           #fffdfb;
+            --bg-input:        #fffdfb;
+            --border:          #e6ddd3;
+            --border-sub:      #efe8df;
+            --text:            #1c1613;
+            --text2:           #6a615a;
+            --text3:           #a39a90;
+            --accent:          #e8491b;
+            --accent-h:        #cf3d12;
+            --accent-dim:      rgba(232,73,27,0.09);
+            --accent-glow:     rgba(232,73,27,0.05);
+            --success:         #2f8a4d;
+            --success-dim:     rgba(47,138,77,0.08);
+            --danger:          #c43a22;
+            --danger-dim:      rgba(196,58,34,0.06);
+            --danger-border:   rgba(196,58,34,0.25);
+            --warn-text:       #8a5a00;
+            --warn-bg:         #fdf3e0;
+            --warn-border:     #e0a43a;
+            --header-bg:       #fffdfb;
+            --header-border:   #e6ddd3;
+            --chip-bg:         #fffdfb;
+            --chip-border:     #e6ddd3;
+            --chip-text:       #4a423b;
+            --tag-set-bg:      #e7f4ea;
+            --tag-set-text:    #2f8a4d;
+            --tag-custom-bg:   #fbf0d9;
+            --tag-custom-text: #9a6b14;
+            --tag-cloned-bg:   #fdece4;
+            --tag-cloned-text: #c74212;
+            --tag-builtin-bg:  #efe9e2;
+            --tag-builtin-text:#6a615a;
+            --tag-override-bg: #fbf0d9;
+            --tag-override-text:#9a6b14;
+            --shadow:          0 2px 14px rgba(60,40,24,0.1);
+            --shadow-sm:       0 1px 4px rgba(60,40,24,0.07);
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
+        h1, h2, h3, .detail-title { letter-spacing: -0.02em; }
 
         /* ── Dark mode scrollbars ── */
         :root:not(.light) ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -134,14 +142,15 @@
         }
         .nav-brand:hover { opacity: 0.85; }
         .nav-brand-text {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
             font-size: 19px;
-            font-weight: 700;
-            letter-spacing: 3px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            color: #fff;
+            color: var(--text);
         }
-        html.light .nav-brand-text { color: #1b1b1b; }
+        .nav-brand-text::first-letter { color: var(--accent); }
+        html.light .nav-brand-text { color: var(--text); }
 
         .nav-center {
             display: flex;
@@ -166,8 +175,9 @@
             gap: 6px;
         }
         .nav-item:hover { background: var(--accent-dim); color: var(--text); }
-        .nav-item-primary { background: var(--accent); color: #fff !important; }
-        .nav-item-primary:hover { background: var(--accent-h) !important; }
+        .nav-item-primary { background: var(--accent); color: #1a0d06 !important; border-radius: 999px; font-weight: 600; padding: 7px 16px; }
+        .nav-item-primary:hover { background: var(--accent-h) !important; color: #1a0d06 !important; }
+        .nav-item { border-radius: 999px; }
 
         .nav-right {
             display: flex;
@@ -279,7 +289,7 @@
             font-family: inherit;
             white-space: nowrap;
         }
-        .api-key-row button:hover { background: var(--accent); color: #fff; }
+        .api-key-row button:hover { background: var(--accent); color: #1a0d06; }
         .api-key-label { font-size: 11px; color: var(--text3); padding: 4px 14px 2px; }
 
         /* ── Domain Builder ── */
@@ -683,9 +693,9 @@
         }
         .lib-card-actions button:hover { border-color: var(--accent); color: var(--accent); }
         .lib-card-actions .btn-primary-sm {
-            background: var(--accent); color: #fff; border-color: var(--accent);
+            background: var(--accent); color: #1a0d06; border-color: var(--accent); font-weight: 600;
         }
-        .lib-card-actions .btn-primary-sm:hover { background: var(--accent-h); }
+        .lib-card-actions .btn-primary-sm:hover { background: var(--accent-h); color: #1a0d06; }
 
         /* ── Notice ── */
         .notice {
@@ -701,20 +711,21 @@
 
         /* ── Buttons ── */
         .btn {
-            padding: 8px 20px;
+            padding: 9px 22px;
             font-size: 13px;
             cursor: pointer;
             border: none;
-            border-radius: 4px;
+            border-radius: 999px;
             font-family: inherit;
-            font-weight: 500;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: background 0.12s, opacity 0.12s;
+            transition: background 0.12s, opacity 0.12s, transform 0.12s;
         }
-        .btn-primary  { background: var(--accent); color: #fff; }
+        .btn-primary  { background: var(--accent); color: #1a0d06; }
         .btn-primary:hover  { background: var(--accent-h); }
+        .btn-ghost, .btn-icon { border-radius: 999px; }
         .btn-primary:disabled { opacity: 0.38; cursor: not-allowed; }
         .btn-sm { padding: 5px 14px; font-size: 12px; }
         .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
@@ -2558,7 +2569,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.2.1';
+const APP_VERSION = '2.3.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -2569,15 +2580,15 @@ function renderAppVersion() {
 // ── Static Data ────────────────────────────────────────────────────────────────
 
 const loginPageCategories = {
-    'Custom Designs':  { icon: '&#9638;', color: '#6366f1' },
-    'Social Media':    { icon: '&#128101;', color: '#e1306c' },
-    'Tech & Dev':      { icon: '&#128187;', color: '#24292f' },
-    'Password Managers': { icon: '&#128273;', color: '#175ddc' },
-    'Email & Cloud':   { icon: '&#9993;', color: '#0078d4' },
-    'Gaming':          { icon: '&#127918;', color: '#5865f2' },
-    'Entertainment':   { icon: '&#127916;', color: '#e50914' },
-    'Finance & Shopping': { icon: '&#128176;', color: '#0070ba' },
-    'Other':           { icon: '&#127760;', color: '#666' }
+    'Custom Designs':  { icon: '&#9638;', color: '#c9763f' },
+    'Social Media':    { icon: '&#128101;', color: '#d16587' },
+    'Tech & Dev':      { icon: '&#128187;', color: '#9c8f7a' },
+    'Password Managers': { icon: '&#128273;', color: '#d9a441' },
+    'Email & Cloud':   { icon: '&#9993;', color: '#5b8f8a' },
+    'Gaming':          { icon: '&#127918;', color: '#a07bc4' },
+    'Entertainment':   { icon: '&#127916;', color: '#d94f3d' },
+    'Finance & Shopping': { icon: '&#128176;', color: '#7a9e4f' },
+    'Other':           { icon: '&#127760;', color: '#8a7f74' }
 };
 
 const builtinLoginPages = [
