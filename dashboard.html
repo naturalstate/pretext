@@ -187,50 +187,37 @@
             flex-shrink: 0;
         }
 
-        /* theme toggle is now inside settings dropdown — no separate button styles needed */
+        /* theme toggle now lives on the dedicated Settings page */
 
-        /* Settings dropdown */
-        .settings-wrap { position: relative; }
-        .settings-dropdown {
-            position: absolute;
-            top: calc(100% + 8px);
-            right: 0;
-            background: var(--bg-card);
+        /* ── Settings page ── */
+        .settings-card {
+            background: var(--panel, #161b22);
             border: 1px solid var(--border);
-            border-radius: 6px;
-            box-shadow: var(--shadow);
-            min-width: 210px;
-            padding: 6px 0;
-            display: none;
-            z-index: 300;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
         }
-        .settings-dropdown.open { display: block; }
-        .settings-section-label {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-            color: var(--text3);
-            font-weight: 700;
-            padding: 6px 14px 3px;
-        }
+        .settings-card-head { margin-bottom: 14px; }
+        .settings-card-head h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .settings-card-head p { font-size: 13px; color: var(--text2); line-height: 1.5; }
         .settings-action {
-            width: 100%;
-            background: none;
-            border: none;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 7px;
             font-family: inherit;
             font-size: 13px;
-            color: var(--text2);
+            color: var(--text);
             padding: 8px 14px;
             text-align: left;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
         }
-        .settings-action:hover { background: var(--accent-dim); color: var(--text); }
-        .settings-action.danger:hover { background: var(--danger-dim); color: var(--danger); }
-        .settings-divider { border: none; border-top: 1px solid var(--border-sub); margin: 5px 0; }
-        .settings-note { font-size: 11px; color: var(--text3); padding: 6px 14px; }
+        .settings-action:hover { border-color: var(--accent); background: var(--accent-dim); }
+        .settings-action.danger { color: var(--danger); }
+        .settings-action.danger:hover { background: var(--danger-dim); border-color: var(--danger); }
+        .settings-note { font-size: 11px; color: var(--text3); }
 
         /* ── Tools dropdown (nav) ── */
         .tools-wrap { position: relative; }
@@ -265,7 +252,7 @@
         .tools-dropdown-item:hover { background: var(--accent-dim); color: var(--text); }
 
         /* ── API Keys in settings ── */
-        .api-key-row { display: flex; align-items: center; gap: 6px; padding: 4px 14px 6px; }
+        .api-key-row { display: flex; align-items: center; gap: 6px; padding: 4px 0 10px; max-width: 420px; }
         .api-key-row input {
             flex: 1;
             padding: 5px 8px;
@@ -291,7 +278,7 @@
             white-space: nowrap;
         }
         .api-key-row button:hover { background: var(--accent); color: #1a0d06; }
-        .api-key-label { font-size: 11px; color: var(--text3); padding: 4px 14px 2px; }
+        .api-key-label { font-size: 11px; color: var(--text3); padding: 4px 0 2px; }
 
         /* ── Domain Builder ── */
         .db-input-section {
@@ -1613,33 +1600,10 @@
         </div>
     </nav>
 
-    <!-- Right: settings dropdown (theme toggle moved inside) -->
+    <!-- Right: version + Settings page link -->
     <div class="nav-right">
         <span id="nav-version" title="App version" style="font-size:11px;color:var(--text3);margin-right:12px;font-variant-numeric:tabular-nums;letter-spacing:.3px;"></span>
-        <div class="settings-wrap">
-            <button class="nav-item" onclick="toggleSettings(event)">Settings</button>
-            <div class="settings-dropdown" id="settings-dropdown">
-                <div class="settings-section-label">Appearance</div>
-                <button class="settings-action" id="theme-btn" onclick="toggleTheme()">&#9788; Switch to Light Mode</button>
-                <hr class="settings-divider">
-                <div class="settings-section-label">Data</div>
-                <button class="settings-action danger" onclick="clearCampaigns()">Clear all campaigns</button>
-                <hr class="settings-divider">
-                <div class="settings-section-label">API Keys</div>
-                <div class="api-key-label">Namecheap</div>
-                <div class="api-key-row">
-                    <input type="password" id="api-key-namecheap" placeholder="Not configured" />
-                    <button onclick="saveApiKey('namecheap')">Save</button>
-                </div>
-                <div class="api-key-label">Domainr</div>
-                <div class="api-key-row">
-                    <input type="password" id="api-key-domainr" placeholder="Not configured" />
-                    <button onclick="saveApiKey('domainr')">Save</button>
-                </div>
-                <hr class="settings-divider">
-                <div class="settings-note" id="settings-version-note">Pretext &mdash; Authorized Use Only</div>
-            </div>
-        </div>
+        <button class="nav-item" id="nav-settings" onclick="showSettings()">Settings</button>
     </div>
 </header>
 
@@ -2567,11 +2531,66 @@
     </div>
 </div>
 
+<!-- ═══════════════════════════════════════════
+     SETTINGS VIEW
+═══════════════════════════════════════════ -->
+<div id="view-settings" class="view">
+    <div class="page" style="max-width:720px;">
+        <div class="home-header" style="margin-bottom:22px;">
+            <div>
+                <h2>Settings</h2>
+                <p>Preferences for this browser. Theme, local data, and API keys are stored only on this device.</p>
+            </div>
+        </div>
+
+        <!-- Appearance -->
+        <div class="settings-card">
+            <div class="settings-card-head">
+                <h3>Appearance</h3>
+                <p>Switch between the dark and light interface themes.</p>
+            </div>
+            <button class="settings-action" id="theme-btn" onclick="toggleTheme()">&#9788; Switch to Light Mode</button>
+        </div>
+
+        <!-- API Keys -->
+        <div class="settings-card">
+            <div class="settings-card-head">
+                <h3>API Keys</h3>
+                <p>Optional keys used by the Domain Builder for availability and registration lookups.</p>
+            </div>
+            <div class="api-key-label">Namecheap</div>
+            <div class="api-key-row">
+                <input type="password" id="api-key-namecheap" placeholder="Not configured" />
+                <button onclick="saveApiKey('namecheap')">Save</button>
+            </div>
+            <div class="api-key-label">Domainr</div>
+            <div class="api-key-row">
+                <input type="password" id="api-key-domainr" placeholder="Not configured" />
+                <button onclick="saveApiKey('domainr')">Save</button>
+            </div>
+        </div>
+
+        <!-- Data -->
+        <div class="settings-card">
+            <div class="settings-card-head">
+                <h3>Data</h3>
+                <p>Remove locally stored campaigns or saved login-page templates. This cannot be undone.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="settings-action danger" onclick="clearCampaigns()">Clear all campaigns</button>
+                <button class="settings-action danger" onclick="clearTemplates()">Clear login page templates</button>
+            </div>
+        </div>
+
+        <div class="settings-note" id="settings-version-note" style="margin-top:18px;">Pretext &mdash; Authorized Use Only</div>
+    </div>
+</div>
+
 <script>
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.5.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3197,36 +3216,35 @@ function toggleTheme() {
     applyTheme(isLight ? 'dark' : 'light');
 }
 
-// ── Settings dropdown ──────────────────────────────────────────────────────────
+// ── Settings page ────────────────────────────────────────────────────────────
 
-function toggleSettings(e) {
-    e.stopPropagation();
-    document.getElementById('settings-dropdown').classList.toggle('open');
+function showSettings() {
+    showView('settings');
+    setNavActive('nav-settings');
 }
 
 document.addEventListener('click', function() {
-    document.getElementById('settings-dropdown').classList.remove('open');
-    document.getElementById('tools-dropdown').classList.remove('open');
+    var td = document.getElementById('tools-dropdown');
+    if (td) td.classList.remove('open');
 });
 
 function clearCampaigns() {
     if (!confirm('Delete all campaigns? This cannot be undone.')) return;
     localStorage.removeItem(CAMPAIGNS_KEY);
-    document.getElementById('settings-dropdown').classList.remove('open');
-    goHome();
+    showToast('All campaigns cleared');
 }
 
 function clearTemplates() {
     if (!confirm('Delete all login page templates? This cannot be undone.')) return;
     localStorage.removeItem(TEMPLATES_KEY);
-    document.getElementById('settings-dropdown').classList.remove('open');
     renderTemplates();
+    showToast('Login page templates cleared');
 }
 
 // ── View management ────────────────────────────────────────────────────────────
 
 function setNavActive(activeId) {
-    ['nav-new', 'nav-library', 'nav-metrics', 'nav-tools'].forEach(function(id) {
+    ['nav-new', 'nav-library', 'nav-metrics', 'nav-tools', 'nav-settings'].forEach(function(id) {
         var el = document.getElementById(id);
         if (!el) return;
         el.classList.remove('nav-item-primary');
@@ -3894,7 +3912,6 @@ function showLibrary(tab) {
 function toggleTools(e) {
     e.stopPropagation();
     document.getElementById('tools-dropdown').classList.toggle('open');
-    document.getElementById('settings-dropdown').classList.remove('open');
 }
 
 // ── API Keys ───────────────────────────────────────────────────────────────────
