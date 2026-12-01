@@ -2590,7 +2590,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3021,7 +3021,8 @@ const emailTemplates = [
     { id: 'tpl-lastpass-master',    title: 'LastPass — Reset Master Password', category: 'Account Security', desc: 'Security notice urging a master-password reset. Plays on real breach fatigue.',  ref: 'Template 17 — email-templates.md' },
     { id: 'tpl-1password-signin',   title: '1Password — New Sign-in',       category: 'Account Security',   desc: 'New sign-in to your 1Password account from a new device/location.',             ref: 'Template 18 — email-templates.md' },
     { id: 'tpl-bitwarden-device',   title: 'Bitwarden — New Device',        category: 'Account Security',   desc: 'A new device logged in to your vault. Verify or secure the account.',            ref: 'Template 19 — email-templates.md' },
-    { id: 'tpl-wp-admin-login',     title: 'WordPress — Admin Sign-in',     category: 'Account Security',   desc: 'New administrator login to your WordPress site. Targets site owners/admins.',    ref: 'Template 20 — email-templates.md' }
+    { id: 'tpl-wp-admin-login',     title: 'WordPress — Admin Sign-in',     category: 'Account Security',   desc: 'New administrator login to your WordPress site. Targets site owners/admins.',    ref: 'Template 20 — email-templates.md' },
+    { id: 'tpl-teams-meeting',      title: 'Teams — Meeting In Progress',   category: 'Company Events',     desc: 'A Teams compliance briefing "started" — join now to be marked present. Authority + FOMO.', ref: 'Template 21 — email-templates.md' }
 ];
 
 const sets = [
@@ -3056,7 +3057,8 @@ const LIB_NEW_IDS = new Set([
     'zp-aws','zp-nordvpn','zp-clickfix','zp-clickfix-classic',
     // Batch B — password managers + self-hosted WordPress
     'zp-wordpress','zp-bitwarden','zp-lastpass','zp-1password','zp-dashlane','zp-keeper','zp-nordpass',
-    'tpl-lastpass-master','tpl-1password-signin','tpl-bitwarden-device','tpl-wp-admin-login'
+    'tpl-lastpass-master','tpl-1password-signin','tpl-bitwarden-device','tpl-wp-admin-login',
+    'tpl-teams-meeting'
 ]);
 const LIB_REC_IDS = {
     email: new Set(['tpl-password-expiry','tpl-shared-doc','tpl-security-alert','tpl-github-pat','tpl-m365-billing','tpl-clickfix']),
@@ -3071,7 +3073,8 @@ const LIB_ATTACK = {
     'tpl-google-oauth-grant':'T1566.002','tpl-aws-signin':'T1566.002','tpl-nordvpn-billing':'T1566.002',
     'tpl-registrar-billing':'T1566.002','tpl-m365-billing':'T1566.002','tpl-ga-anomaly':'T1566.002',
     'tpl-clickfix':'T1204.004',
-    'tpl-lastpass-master':'T1566.002','tpl-1password-signin':'T1566.002','tpl-bitwarden-device':'T1566.002','tpl-wp-admin-login':'T1566.002'
+    'tpl-lastpass-master':'T1566.002','tpl-1password-signin':'T1566.002','tpl-bitwarden-device':'T1566.002','tpl-wp-admin-login':'T1566.002',
+    'tpl-teams-meeting':'T1566.002'
 };
 (function applyLibraryTags(){
     emailTemplates.forEach((t,i) => { t._ord = 1000 + i; if (LIB_NEW_IDS.has(t.id)) t.isNew = true; if (LIB_REC_IDS.email.has(t.id)) t.rec = true; if (LIB_ATTACK[t.id]) t.attack = LIB_ATTACK[t.id]; });
@@ -6459,6 +6462,46 @@ const emailContent = {
   <a href="#" style="background:#2271b1;color:#fff;padding:11px 28px;text-decoration:none;border-radius:3px;font-weight:600;display:inline-block;">Review site activity</a>
 </p>
 <p style="color:#888;font-size:12px;border-top:1px solid #dcdcde;margin-top:24px;padding-top:12px;">This email was generated automatically by your WordPress site.</p>`
+    },
+    'tpl-teams-meeting': {
+        fromName: 'Microsoft Teams',
+        fromEmail: 'noreply@teams.microsoft.com',
+        subject: 'Your Workplace Safety & Compliance Briefing is starting now',
+        previewText: "We haven't logged your attendance yet — join now so the host can mark you as present.",
+        avatarColor: '#5B5FC7',
+        body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f5;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #e1dfdd; border-radius:4px; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <tbody><tr><td style="padding:20px 32px; border-bottom:1px solid #edebe9;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+<td width="28" height="28" style="width:28px; height:28px; background:#5B5FC7; border-radius:6px; text-align:center; vertical-align:middle; font-size:17px; font-weight:700; color:#ffffff; line-height:28px;">T</td>
+<td style="padding-left:10px; padding-right:10px; font-size:18px; font-weight:600; color:#242424;">Microsoft Teams</td>
+</tr></tbody></table></td></tr>
+  <tr><td style="padding:28px 32px 4px 32px;">
+    <div style="font-size:20px; font-weight:600; color:#242424; line-height:28px;">Your Workplace Safety &amp; Compliance Briefing is now in progress</div>
+    <div style="font-size:14px; color:#424242; line-height:20px; padding-top:8px;">We haven't logged your attendance yet. Join now so the host can record you as present.</div>
+  </td></tr>
+  <tr><td style="padding:16px 32px 4px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e1dfdd; border-radius:4px;">
+      <tbody><tr><td width="4" style="width:4px; background:#5B5FC7;">&nbsp;</td>
+      <td style="padding:12px 16px;">
+        <div style="font-size:14px; font-weight:600; color:#242424; line-height:20px;">Workplace Safety &amp; Compliance Briefing</div>
+        <div style="font-size:12px; color:#616161; line-height:18px; padding-top:2px;">Today, <span translate="no">[Date]</span> &middot; Microsoft Teams meeting</div>
+      </td></tr>
+    </tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 28px 32px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+      <td style="background:#5B5FC7; border-radius:4px;"><a href="#" rel="noreferrer noopener" style="display:inline-block; padding:9px 22px; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none;">Join now</a></td>
+    </tr></tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 24px 32px; background:#faf9f8; border-top:1px solid #edebe9; border-radius:0 0 4px 4px; font-size:12px; color:#605e5c; line-height:18px;">
+    You're receiving this message because you're listed as a participant in this meeting.<br>
+    This message was sent from an unmonitored mailbox. Manage your alerts in Teams under Settings &gt; Notifications.<br><br>
+    <a href="#" rel="noreferrer noopener" style="color:#605e5c; text-decoration:underline;">Privacy Statement</a><br><br>
+    Microsoft Corporation, One Microsoft Way, Redmond, WA 98052 USA
+  </td></tr>
+</tbody></table>
+</td></tr></tbody></table>`
     }
 };
 

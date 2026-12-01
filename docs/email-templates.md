@@ -400,6 +400,21 @@ GitHub, Inc.
 
 ---
 
+## Template 21: Microsoft Teams — Meeting In Progress (Authority + FOMO)
+
+**Subject:** Your Workplace Safety & Compliance Briefing is starting now
+
+**Why it works:**
+- Mirrors Teams' real "meeting notification" layout (purple chrome, meeting card, **Join now** button) that employees click reflexively
+- The "we haven't logged your attendance — join now to be marked present" hook pairs compliance authority with time pressure and fear of being flagged absent
+- A mandatory-briefing pretext is plausible in almost any organization and doesn't depend on the target expecting a specific sender
+
+**Pairs with:** a Microsoft 365 / Teams login landing page. The **Join now** and footer links are placeholders (`href="#"`) — point them at your tracked landing page. **ATT&CK:** T1566.002.
+
+> Reference HTML: `docs/email-samples/MS_Teams_Workplace_Safety_meeting.html`.
+
+---
+
 > **Billing / payment templates — capture note:** The billing-failure pretexts (12–14)
 > deliberately land on the brand's **account login** page (you must sign in before you can
 > "update billing"). This library does **not** capture full card numbers — harvesting real
