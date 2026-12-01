@@ -2590,7 +2590,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.7.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3032,6 +3032,7 @@ const sets = [
     { id: 'set-hr-benefits',     name: 'M365 HR Benefits',           desc: 'Personal financial interest. Best during actual open enrollment season.',           loginPageId: 'microsoft365', emailTemplateId: 'tpl-hr-benefits' },
     { id: 'set-security-alert',  name: 'M365 Security Alert',        desc: 'Fear-based with foreign location detail. Works well on less-trained users.',        loginPageId: 'microsoft365', emailTemplateId: 'tpl-security-alert' },
     { id: 'set-calendar-invite', name: 'M365 Calendar Invite',       desc: 'Executive authority and FOMO. Best with OSINT on exec names.',                     loginPageId: 'microsoft365', emailTemplateId: 'tpl-calendar-invite' },
+    { id: 'set-teams-meeting',   name: 'M365 Teams Meeting',         desc: 'Teams "meeting in progress" lure. Authority + FOMO; join-now click-through to the M365 sign-in.', loginPageId: 'microsoft365', emailTemplateId: 'tpl-teams-meeting' },
     // Batch B — password-manager campaigns
     { id: 'set-lastpass',        name: 'LastPass Master Reset',      desc: 'Breach-fatigue angle. Pairs the master-password reset email with the LastPass vault.', loginPageId: 'zp-lastpass',   emailTemplateId: 'tpl-lastpass-master' },
     { id: 'set-1password',       name: '1Password New Sign-in',      desc: 'New-device alert. High-value: captures email, Secret Key, and master password.',  loginPageId: 'zp-1password',  emailTemplateId: 'tpl-1password-signin' },
