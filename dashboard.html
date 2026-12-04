@@ -2590,7 +2590,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.8.0';
+const APP_VERSION = '2.9.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3025,7 +3025,17 @@ const emailTemplates = [
     { id: 'tpl-teams-meeting',      title: 'Teams — Meeting In Progress',   category: 'Company Events',     desc: 'A Teams compliance briefing "started" — join now to be marked present. Authority + FOMO.', ref: 'Template 21 — email-templates.md' },
     { id: 'tpl-whs-invite',         title: 'Google Calendar — WHS Policy Overview', category: 'Company Events', desc: 'Google Calendar invite to a mandatory Workplace Health & Safety policy briefing. Join with Google Meet to be marked present.', ref: 'Template 22 — email-samples' },
     { id: 'tpl-zoom-whs',           title: 'Zoom — WHS Briefing Confirmation',      category: 'Company Events', desc: 'Zoom registration confirmation for a Workplace Health & Safety briefing. Unique join link + passcode lure.', ref: 'Template 23 — email-samples' },
-    { id: 'tpl-whs-fwd',            title: 'Gmail Forward — Mandatory WHS Briefing', category: 'Company Events', desc: 'Personal-looking coworker forward of a mandatory WHS briefing. Low-tech, high-trust; deadline today.', ref: 'Template 24 — email-samples' }
+    { id: 'tpl-whs-fwd',            title: 'Gmail Forward — Mandatory WHS Briefing', category: 'Company Events', desc: 'Personal-looking coworker forward of a mandatory WHS briefing. Low-tech, high-trust; deadline today.', ref: 'Template 24 — email-samples' },
+    { id: "tpl-openai-billing", title: "OpenAI — Billing Charge", category: "Billing / Payment", desc: "OpenAI \"we charged your card\" receipt for a large API charge. Dispute/review lure.", ref: 'email-samples' },
+    { id: "tpl-teams-planning-moved", title: "Teams — Planning Moved to Today", category: "Company Events", desc: "Teams schedule-change notice: the planning review has been moved to today.", ref: 'email-samples' },
+    { id: "tpl-teams-planning-waiting", title: "Teams — Organizer Waiting", category: "Company Events", desc: "Teams \"organizer is waiting for you\" nudge for the planning review. FOMO + authority.", ref: 'email-samples' },
+    { id: "tpl-zoom-planning-link", title: "Zoom — Quarterly Planning Link", category: "Company Events", desc: "Zoom \"here is your link for today\" for the Quarterly Planning Review.", ref: 'email-samples' },
+    { id: "tpl-zoom-workplace-update", title: "Zoom — Workplace Update (Action Needed)", category: "Account Security", desc: "Zoom \"update required before your next meeting\" prompt. Software-update lure.", ref: 'email-samples' },
+    { id: "tpl-gcal-planning", title: "Google Calendar — Quarterly Planning Review", category: "Company Events", desc: "Google Calendar invite to a Quarterly Planning Review moved to today. Join with Google Meet.", ref: 'email-samples' },
+    { id: "tpl-gmeet-planning", title: "Google Meet — Quarterly Planning (Now)", category: "Company Events", desc: "Reply-thread BEC lure: vendor asks to join a Meet \"now\" to review the planning doc.", ref: 'email-samples' },
+    { id: "tpl-teams-whs-mandatory", title: "Teams — Mandatory WHS Briefing", category: "Company Events", desc: "Teams mandatory WHS briefing invite; attendance recorded. Authority + compliance.", ref: 'email-samples' },
+    { id: "tpl-teams-whs-reminder", title: "Teams — WHS Briefing Started", category: "Company Events", desc: "Teams reminder that the WHS briefing just started. Join-now + attendance pressure.", ref: 'email-samples' },
+    { id: "tpl-zoom-whs-absent", title: "Zoom — Marked Absent (WHS)", category: "Company Events", desc: "Zoom \"you were marked absent\" notice for the WHS briefing. Re-confirm attendance lure.", ref: 'email-samples' }
 ];
 
 const sets = [
@@ -3079,12 +3089,22 @@ const LIB_ATTACK = {
     'tpl-clickfix':'T1204.004',
     'tpl-lastpass-master':'T1566.002','tpl-1password-signin':'T1566.002','tpl-bitwarden-device':'T1566.002','tpl-wp-admin-login':'T1566.002',
     'tpl-teams-meeting':'T1566.002',
-    'tpl-whs-invite':'T1566.002','tpl-zoom-whs':'T1566.002','tpl-whs-fwd':'T1566.002'
+    'tpl-whs-invite':'T1566.002','tpl-zoom-whs':'T1566.002','tpl-whs-fwd':'T1566.002',
+    "tpl-zoom-whs-absent":'T1566.002',"tpl-teams-whs-reminder":'T1566.002',"tpl-teams-whs-mandatory":'T1566.002',"tpl-gmeet-planning":'T1566.002',"tpl-gcal-planning":'T1566.002',"tpl-zoom-workplace-update":'T1566.002',"tpl-zoom-planning-link":'T1566.002',"tpl-teams-planning-waiting":'T1566.002',"tpl-teams-planning-moved":'T1566.002',"tpl-openai-billing":'T1566.002'
 };
 (function applyLibraryTags(){
-    emailTemplates.forEach((t,i) => { t._ord = 1000 + i; if (LIB_NEW_IDS.has(t.id)) t.isNew = true; if (LIB_REC_IDS.email.has(t.id)) t.rec = true; if (LIB_ATTACK[t.id]) t.attack = LIB_ATTACK[t.id]; });
-    builtinLoginPages.forEach((p,i) => { p._ord = i; if (LIB_NEW_IDS.has(p.id)) p.isNew = true; if (LIB_REC_IDS.login.has(p.id)) p.rec = true; });
-    builtinMfaPages.forEach((m,i) => { m._ord = i; if (LIB_NEW_IDS.has(m.id)) m.isNew = true; if (LIB_REC_IDS.mfa.has(m.id)) m.rec = true; });
+    // _ord is the creation/insertion order of each item (higher = added later = newer).
+    // The whole library defaults to "Newest" = sort by _ord descending (date of creation, newest first).
+    emailTemplates.forEach((t,i) => { t._ord = 1000 + i; if (LIB_REC_IDS.email.has(t.id)) t.rec = true; if (LIB_ATTACK[t.id]) t.attack = LIB_ATTACK[t.id]; });
+    builtinLoginPages.forEach((p,i) => { p._ord = i; if (LIB_REC_IDS.login.has(p.id)) p.rec = true; });
+    builtinMfaPages.forEach((m,i) => { m._ord = i; if (LIB_REC_IDS.mfa.has(m.id)) m.rec = true; });
+    // "New" badge = the most recently created items in each section (auto, not a hand-kept list),
+    // so older items drop the badge as newer ones are added.
+    const NEW_WINDOW = 12;
+    [emailTemplates, builtinLoginPages, builtinMfaPages].forEach(arr => {
+        const n = arr.length;
+        arr.forEach((x,i) => { if (i >= n - NEW_WINDOW) x.isNew = true; });
+    });
 })();
 
 // ── Library sort ───────────────────────────────────────────────────────────────
@@ -6606,6 +6626,354 @@ const emailContent = {
 <div>Kind regards,</div><div>Workplace Health &amp; Safety</div></div>
 </div>
 </div>`
+    },
+    "tpl-zoom-whs-absent": {
+        fromName: "Zoom",
+        fromEmail: "no-reply@zoom.us",
+        subject: "Action required: you were marked absent from the WHS policy briefing",
+        previewText: "Our records show you did not join. Re-confirm your attendance to avoid a compliance flag.",
+        avatarColor: "#0B5CFF",
+        body: `<div style="font-family:Aptos, Calibri, Helvetica, Arial, sans-serif; font-size:12pt; color:#000000; line-height:1.35; padding:16px;">
+<p style="margin:0 0 12pt 0;">Hi <span translate="no">John</span>,</p>
+<p style="margin:0 0 12pt 0;">Our records show you weren't marked off at this week's Workplace Health &amp; Safety Policy Briefing.</p>
+<p style="margin:0 0 12pt 0;">A catch-up session is running now. Please join using the details below, and download your copy of the policy from the meeting chat during the session so we can update your record.</p>
+<p style="margin:0 0 12pt 0;">Anyone not marked off by Friday will be followed up with their manager.</p>
+<p style="margin:0 0 12pt 0;">Thank you,<br>Human Resources</p>
+<div style="font-family:Aptos, Calibri, Helvetica, Arial, sans-serif; font-size:12pt; color:#000000; line-height:1.35; padding-top:6pt;">
+<span translate="no">Human Resources</span> is inviting you to a scheduled Zoom meeting.<br><br>
+Topic: Workplace Health &amp; Safety Policy Briefing<br>
+Time: <span translate="no">Dec 04, 2026</span> <span translate="no">5:50 AM</span> (running now)<br><br>
+Join Zoom Meeting<br>
+<a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#0563C1; text-decoration:underline;">https://us06web.zoom.us/j/86230514479?pwd=RkJ1cGd2T3ZQeE5yTWxhU2hYdjR4Zz09.1</a><br><br>
+Meeting ID: 862 3051 4479<br>
+Passcode: 902157<br><br>
+---<br><br>
+Join instructions<br>
+<a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#0563C1; text-decoration:underline;">https://us06web.zoom.us/meetings/86230514479/invitations?signature=Qm9vZnR6eGNrV1lzN0lQ</a>
+</div>
+</div>`
+    },
+    "tpl-teams-whs-reminder": {
+        fromName: "Microsoft Teams",
+        fromEmail: "noreply@email.teams.microsoft.com",
+        subject: "Reminder: Workplace Health & Safety Policy Briefing started 5 minutes ago",
+        previewText: "Your attendance hasn't been recorded yet. Join now so the organizer can mark you present.",
+        avatarColor: "#5B5FC7",
+        body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f5;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #e1dfdd; border-radius:4px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <tbody><tr><td style="padding:20px 32px; border-bottom:1px solid #edebe9;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+<td width="28" height="28" style="width:28px; height:28px; background:#5B5FC7; border-radius:6px; text-align:center; vertical-align:middle; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:17px; font-weight:700; color:#ffffff; line-height:28px;">T</td>
+<td style="padding-left:10px; padding-right:10px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:18px; font-weight:600; color:#242424;">Microsoft Teams</td>
+</tr></tbody></table></td></tr>
+  <tr><td style="padding:28px 32px 4px 32px;">
+    <div style="font-size:20px; font-weight:600; color:#242424; line-height:28px;">Workplace Health &amp; Safety Policy Briefing started 5 minutes ago</div>
+    <div style="font-size:14px; color:#424242; line-height:20px; padding-top:8px;">Your attendance hasn't been recorded yet. Join now so the organizer can mark you as present.</div>
+  </td></tr>
+  <tr><td style="padding:16px 32px 4px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e1dfdd; border-radius:4px;">
+      <tbody><tr><td width="4" style="width:4px; background:#5B5FC7;">&nbsp;</td>
+      <td style="padding:12px 16px;">
+        <div style="font-size:14px; font-weight:600; color:#242424; line-height:20px;">Workplace Health &amp; Safety Policy Briefing</div>
+        <div style="font-size:12px; color:#616161; line-height:18px; padding-top:2px;">Today, <span translate="no">Dec 04, 2026</span> · Microsoft Teams meeting</div>
+      </td></tr>
+    </tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 28px 32px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+      <td style="background:#5B5FC7; border-radius:4px;"><a href="#caniphish-phishing-website" rel="noreferrer noopener" style="display:inline-block; padding:9px 22px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none;">Join now</a></td>
+    </tr></tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 24px 32px; background:#faf9f8; border-top:1px solid #edebe9; border-radius:0 0 4px 4px; font-size:12px; color:#605e5c; line-height:18px;">
+    You're receiving this email because you're a participant in this meeting.<br>
+    This email was sent from an unmonitored mailbox. Update your email preferences in Teams: Settings &gt; Notifications.<br><br>
+    <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#605e5c; text-decoration:underline;">Privacy Statement</a><br><br>
+    Microsoft Corporation, One Microsoft Way, Redmond, WA 98052 USA<br><br>
+    <img src="https://d1yynrqd2fp86j.cloudfront.net/EmailTemplates/Common/images/microsoft-365-logo.png" width="99" height="21" alt="Microsoft" style="display:block; border:0; width:99px; height:21px;">
+  </td></tr>
+</tbody></table>
+</td></tr></tbody></table>`
+    },
+    "tpl-teams-whs-mandatory": {
+        fromName: "Microsoft Teams",
+        fromEmail: "noreply@email.teams.microsoft.com",
+        subject: "Mandatory: Workplace Health & Safety Policy Briefing (attendance recorded)",
+        previewText: "Attendance is recorded. Join the mandatory briefing on the updated WHS policy.",
+        avatarColor: "#5B5FC7",
+        body: `<div style="font-family:Aptos, Calibri, Helvetica, Arial, sans-serif; font-size:12pt; color:#000000; line-height:1.35; padding:16px;">
+<p style="margin:0 0 12pt 0;">Hi everyone,</p>
+<p style="margin:0 0 12pt 0;">All staff are required to attend a short briefing on the updated Workplace Health and Safety Policy (version 3.2), which takes effect this month.</p>
+<p style="margin:0 0 12pt 0;">Today's session starts at <span translate="no">6:00 AM</span> and runs for 30 minutes. During the briefing you'll be asked to download your own copy of the policy from the meeting chat, so we can mark you off as having received it. Attendance and acknowledgements are recorded, as this is a compliance requirement this year.</p>
+<p style="margin:0 0 12pt 0;">Please join from your computer if you can.</p>
+<p style="margin:0 0 12pt 0;">Kind regards,<br>Workplace Health &amp; Safety</p>
+<div style="width:100%;"><span style="white-space:nowrap; color:#5F5F5F; opacity:.36;">________________________________________________________________________________</span></div>
+<div lang="en" style="color:#252424; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <div style="margin-top:24px; margin-bottom:20px;"><span style="font-size:24px; color:#252424;">Microsoft Teams</span> <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="font-size:14px; text-decoration:underline; color:#5B5FC7;">Need help?</a></div>
+  <div style="margin-bottom:6px;"><a href="#caniphish-phishing-website" rel="noreferrer noopener" style="font-size:20px; font-weight:600; text-decoration:underline; color:#5B5FC7;">Join the meeting now</a></div>
+  <div style="margin-bottom:6px; margin-top:20px;"><span style="font-size:14px; color:#616161;">Meeting ID: </span><span style="font-size:14px; color:#252424;">241 907 365 018 4</span></div>
+  <div style="margin-bottom:24px;"><span style="font-size:14px; color:#616161;">Passcode: </span><span style="font-size:14px; color:#252424;">Wm4Ty9Lc</span></div>
+  <div style="margin-bottom:24px; max-width:532px;"><hr style="border:0; background:#D1D1D1; height:1px;"></div>
+  <div><span style="font-size:14px; color:#616161;">For organizers: </span><a href="#caniphish-phishing-website" rel="noreferrer noopener" style="font-size:14px; text-decoration:underline; color:#5B5FC7;">Meeting options</a></div>
+</div>
+<div style="width:100%;"><span style="white-space:nowrap; color:#5F5F5F; opacity:.36;">________________________________________________________________________________</span></div>
+</div>`
+    },
+    "tpl-gmeet-planning": {
+        fromName: "Ethan Brooks",
+        fromEmail: "ethan.brooks@ashgroveadvisory.com",
+        subject: "RE: Contoso Corp quarterly planning: 10 minutes now?",
+        previewText: "Easiest is a quick call now — our finance lead is on the Meet already.",
+        avatarColor: "#00897B",
+        body: `<div dir="ltr" style="font-family:Arial, Helvetica, sans-serif; font-size:small; color:#222222; padding:16px;">
+<div>Hi <span translate="no">John</span>,</div><div><br></div>
+<div>Thanks for getting back to me. Easiest is a quick call now. I'm stuck in back-to-back meetings, so I've asked our finance lead to walk you through the doc. They're on the Meet already:</div><div><br></div>
+<div>Join with Google Meet: <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#1155cc;">meet.google.com/rtk-pmfw-hza</a></div><div><br></div>
+<div>Should only take 10 minutes, and then we can get the proposal over to your team before end of day.</div><div><br></div>
+<div>Cheers,<br>Ethan</div><div><br></div>
+<div><span style="color:#888888;">--<br>Ethan Brooks<br>Account Director | Ashgrove Advisory</span></div>
+<br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On <span translate="no">Dec 04, 2026</span>, <span translate="no">John</span> &lt;<span translate="no">john[.]doe@mybusiness[.]com</span>&gt; wrote:<br></div>
+<blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex; border-left:1px solid rgb(204,204,204); padding-left:1ex;">
+<div dir="ltr">Hi Ethan,<div><br></div><div>Happy to look at the quarterly planning figures for <span translate="no">Contoso Corp</span> today. Can you send the latest version through?</div><div><br></div><div>Thanks,</div><div><span translate="no">John</span></div></div>
+</blockquote></div>
+</div>`
+    },
+    "tpl-gcal-planning": {
+        fromName: "Finance Planning",
+        fromEmail: "calendar-notification@google.com",
+        subject: "Invitation: Quarterly Planning Review @ Fri 4 Dec · 6:10am – 6:40am",
+        previewText: "You have been invited to Quarterly Planning Review. Join with Google Meet.",
+        avatarColor: "#1a73e8",
+        body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f5;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #dadce0; border-radius:8px; font-family:'Google Sans', Roboto, Arial, 'Helvetica Neue', sans-serif; color:#3c4043;">
+  <tbody>
+  <tr><td style="padding:28px 32px 8px 32px;">
+    <div style="font-size:22px; line-height:28px; font-weight:400; color:#3c4043; padding-bottom:20px;">Quarterly Planning Review</div>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;"><tbody><tr>
+      <td style="background:#1a73e8; border-radius:4px;"><a href="#caniphish-phishing-website" style="display:inline-block; padding:10px 24px; font-family:'Google Sans',Roboto,Arial,sans-serif; font-size:14px; font-weight:700; letter-spacing:0.25px; color:#ffffff; text-decoration:none;">Join with Google Meet</a></td>
+    </tr></tbody></table>
+    <div style="font-size:13px; line-height:20px; color:#70757a; padding-bottom:24px;">meet.google.com/qpr-vxkd-tzw</div>
+    <div style="padding-bottom:20px;">
+      <div style="font-size:14px; font-weight:700; color:#3c4043; padding-bottom:4px;">When</div>
+      <div style="font-size:14px; line-height:20px; color:#3c4043;">Friday 4 December · 6:10am – 6:40am</div>
+    </div>
+    <div style="padding-bottom:20px;">
+      <div style="font-size:14px; font-weight:700; color:#3c4043; padding-bottom:4px;">Guests</div>
+      <div style="font-size:14px; line-height:22px; color:#3c4043;">
+        <div><a href="#caniphish-phishing-website" style="color:#3c4043; text-decoration:none;">Finance Planning</a> <span style="color:#70757a;">- organizer</span></div>
+        <div><a href="#caniphish-phishing-website" style="color:#3c4043; text-decoration:none;">john.doe@mybusiness.com</a></div>
+        <div style="padding-top:2px;"><a href="#caniphish-phishing-website" style="color:#1a73e8; text-decoration:none; font-weight:700;">View all guest info</a></div>
+      </div>
+    </div>
+    <div style="padding-bottom:24px;">
+      <div style="font-size:14px; line-height:20px; color:#3c4043;">Moving this up to today. Please have the planning document open: we'll go through your section together on the call.</div>
+    </div>
+    <div style="border-top:1px solid #e0e0e0; padding-top:16px; padding-bottom:4px;">
+      <div style="font-size:14px; color:#3c4043; padding-bottom:10px;">Going? <span style="color:#70757a;">(john.doe@mybusiness.com)</span></div>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+        <td style="border:1px solid #dadce0; border-radius:4px; padding:7px 18px;"><a href="#caniphish-phishing-website" style="font-family:'Google Sans',Roboto,Arial,sans-serif; font-size:14px; color:#1a73e8; text-decoration:none; font-weight:700;">Yes</a></td>
+        <td style="width:8px;"></td>
+        <td style="border:1px solid #dadce0; border-radius:4px; padding:7px 18px;"><a href="#caniphish-phishing-website" style="font-family:'Google Sans',Roboto,Arial,sans-serif; font-size:14px; color:#5f6368; text-decoration:none;">No</a></td>
+        <td style="width:8px;"></td>
+        <td style="border:1px solid #dadce0; border-radius:4px; padding:7px 18px;"><a href="#caniphish-phishing-website" style="font-family:'Google Sans',Roboto,Arial,sans-serif; font-size:14px; color:#5f6368; text-decoration:none;">Maybe</a></td>
+      </tr></tbody></table>
+    </div>
+  </td></tr>
+  <tr><td style="padding:16px 32px 24px 32px; border-top:1px solid #e0e0e0;">
+    <div style="font-size:11px; line-height:16px; color:#70757a;">Invitation from <a href="#caniphish-phishing-website" style="color:#70757a; text-decoration:underline;">Google Calendar</a>. You are receiving this email because you are an attendee of the event.</div>
+  </td></tr>
+  </tbody>
+</table>
+</td></tr></tbody></table>`
+    },
+    "tpl-zoom-workplace-update": {
+        fromName: "Zoom",
+        fromEmail: "no-reply@zoom.us",
+        subject: "Action needed before your next meeting: Zoom Workplace update",
+        previewText: "An update is required before you can join your next meeting.",
+        avatarColor: "#0B5CFF",
+        body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3f4f6;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <tbody><tr><td style="background:#1f2937; padding:16px 28px; font-size:15px; font-weight:600; color:#ffffff;"><span translate="no">Contoso Corp</span> IT <span style="font-weight:400; color:#cbd5e1;">&nbsp;|&nbsp; Service notice</span></td></tr>
+  <tr><td style="padding:28px 28px 8px 28px; font-size:14px; line-height:21px; color:#1f2937;">
+    <p style="margin:0 0 14px 0;">Hi <span translate="no">John</span>,</p>
+    <p style="margin:0 0 14px 0;">A security update for Zoom Workplace is rolling out across <span translate="no">Contoso Corp</span> today. While it installs, the desktop app may fail to open meetings or ask you to sign in again.</p>
+    <p style="margin:0 0 18px 0;">To avoid delays, your next meeting has been set up so you can join it from your browser instead:</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e5e7eb; border-radius:6px;">
+      <tbody><tr><td style="padding:16px 18px;">
+        <div style="font-size:15px; font-weight:600; color:#111827;">Quarterly Planning Review</div>
+        <div style="font-size:13px; color:#6b7280; padding:2px 0 14px 0;">Today at <span translate="no">6:10 AM</span> · Zoom meeting</div>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td style="background:#0B5CFF; border-radius:8px;"><a href="#caniphish-phishing-website" rel="noreferrer noopener" style="display:inline-block; padding:10px 20px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none;">Join from your browser</a></td></tr></tbody></table>
+      </td></tr>
+    </tbody></table>
+    <p style="margin:18px 0 14px 0;">No download is needed. The desktop app will work as normal again once the update finishes.</p>
+    <p style="margin:0 0 20px 0;">Thanks,<br>Desktop Support<br><span translate="no">Contoso Corp</span> IT</p>
+  </td></tr>
+  <tr><td style="padding:14px 28px; border-top:1px solid #e5e7eb; font-size:11px; line-height:16px; color:#9ca3af;">This is an automated message from Desktop Support. Please don't reply to this email.</td></tr>
+</tbody></table>
+</td></tr></tbody></table>`
+    },
+    "tpl-zoom-planning-link": {
+        fromName: "Zoom",
+        fromEmail: "no-reply@zoom.us",
+        subject: "Zoom link for today: Quarterly Planning Review",
+        previewText: "Here is your Zoom link for today's Quarterly Planning Review.",
+        avatarColor: "#0B5CFF",
+        body: `<div style="font-family:Aptos, Calibri, Helvetica, Arial, sans-serif; font-size:12pt; color:#000000; line-height:1.35; padding:16px;">
+<p style="margin:0 0 12pt 0;">Hi <span translate="no">John</span>,</p>
+<p style="margin:0 0 12pt 0;">Before we confirm next quarter's orders with <span translate="no">Contoso Corp</span>, our planning lead would like 20 minutes today to go through the quarterly planning document with you. They'll share it on the call. It should only take a few minutes to review.</p>
+<p style="margin:0 0 12pt 0;">Zoom details are below. If the time doesn't suit, just join when you can and we'll fit you in.</p>
+<p style="margin:0 0 12pt 0;">Kind regards,</p>
+<p style="margin:0 0 12pt 0;">Hana Mori<br>Procurement Coordinator | Yamabiko</p>
+<div style="font-family:Aptos, Calibri, Helvetica, Arial, sans-serif; font-size:12pt; color:#000000; line-height:1.35; padding-top:6pt;">
+<span translate="no">Yamabiko Procurement</span> is inviting you to a scheduled Zoom meeting.<br><br>
+Topic: Quarterly Planning Review<br>
+Time: <span translate="no">Dec 04, 2026</span> <span translate="no">6:15 AM</span><br><br>
+Join Zoom Meeting<br>
+<a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#0563C1; text-decoration:underline;">https://us06web.zoom.us/j/84719265304?pwd=bXNkR3VhT0xqWkFQd2lYc1hrOGZ5dz09.1</a><br><br>
+Meeting ID: 847 1926 5304<br>
+Passcode: 615803<br><br>
+---<br><br>
+Join instructions<br>
+<a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#0563C1; text-decoration:underline;">https://us06web.zoom.us/meetings/84719265304/invitations?signature=Qm9vZnR6eGNrV1lzN0lQ</a>
+</div>
+</div>`
+    },
+    "tpl-teams-planning-waiting": {
+        fromName: "Microsoft Teams",
+        fromEmail: "noreply@email.teams.microsoft.com",
+        subject: "The organizer is waiting for you to join Quarterly Planning Review",
+        previewText: "The organizer is waiting. Join Quarterly Planning Review now.",
+        avatarColor: "#5B5FC7",
+        body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f5;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #e1dfdd; border-radius:4px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <tbody><tr><td style="padding:20px 32px; border-bottom:1px solid #edebe9;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+<td width="28" height="28" style="width:28px; height:28px; background:#5B5FC7; border-radius:6px; text-align:center; vertical-align:middle; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:17px; font-weight:700; color:#ffffff; line-height:28px;">T</td>
+<td style="padding-left:10px; padding-right:10px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:18px; font-weight:600; color:#242424;">Microsoft Teams</td>
+</tr></tbody></table></td></tr>
+  <tr><td style="padding:28px 32px 4px 32px;">
+    <div style="font-size:20px; font-weight:600; color:#242424; line-height:28px;">Quarterly Planning Review has started</div>
+    <div style="font-size:14px; color:#424242; line-height:20px; padding-top:8px;">The organizer is in the meeting and waiting for you to join.</div>
+  </td></tr>
+  <tr><td style="padding:16px 32px 4px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e1dfdd; border-radius:4px;">
+      <tbody><tr><td width="4" style="width:4px; background:#5B5FC7;">&nbsp;</td>
+      <td style="padding:12px 16px;">
+        <div style="font-size:14px; font-weight:600; color:#242424; line-height:20px;">Quarterly Planning Review</div>
+        <div style="font-size:12px; color:#616161; line-height:18px; padding-top:2px;">Today, <span translate="no">Dec 04, 2026</span> · Microsoft Teams meeting</div>
+      </td></tr>
+    </tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 28px 32px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+      <td style="background:#5B5FC7; border-radius:4px;"><a href="#caniphish-phishing-website" rel="noreferrer noopener" style="display:inline-block; padding:9px 22px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none;">Join now</a></td>
+    </tr></tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 24px 32px; background:#faf9f8; border-top:1px solid #edebe9; border-radius:0 0 4px 4px; font-size:12px; color:#605e5c; line-height:18px;">
+    You're receiving this email because you're a participant in this meeting.<br>
+    This email was sent from an unmonitored mailbox. Update your email preferences in Teams: Settings &gt; Notifications.<br><br>
+    <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#605e5c; text-decoration:underline;">Privacy Statement</a><br><br>
+    Microsoft Corporation, One Microsoft Way, Redmond, WA 98052 USA<br><br>
+    <img src="https://d1yynrqd2fp86j.cloudfront.net/EmailTemplates/Common/images/microsoft-365-logo.png" width="99" height="21" alt="Microsoft" style="display:block; border:0; width:99px; height:21px;">
+  </td></tr>
+</tbody></table>
+</td></tr></tbody></table>`
+    },
+    "tpl-teams-planning-moved": {
+        fromName: "Microsoft Teams",
+        fromEmail: "noreply@email.teams.microsoft.com",
+        subject: "Quarterly Planning Review — moved to today",
+        previewText: "The Quarterly Planning Review has been moved to today.",
+        avatarColor: "#5B5FC7",
+        body: `<div style="font-family:Aptos, Calibri, Helvetica, Arial, sans-serif; font-size:12pt; color:#000000; line-height:1.35; padding:16px;">
+<p style="margin:0 0 12pt 0;">Hi <span translate="no">John</span>,</p>
+<p style="margin:0 0 12pt 0;">We've moved your Quarterly Planning Review up to today so we can lock the numbers in before the leadership meeting. It's a short one: 30 minutes, starting at <span translate="no">6:15 AM</span>.</p>
+<p style="margin:0 0 12pt 0;">Our finance lead will walk you through the planning document on the call. There's one section we need you to look over before we wrap up, so please have your work account handy.</p>
+<p style="margin:0 0 12pt 0;">Thanks,<br>Finance Planning</p>
+<div style="width:100%;"><span style="white-space:nowrap; color:#5F5F5F; opacity:.36;">________________________________________________________________________________</span></div>
+<div lang="en" style="color:#252424; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <div style="margin-top:24px; margin-bottom:20px;"><span style="font-size:24px; color:#252424;">Microsoft Teams</span> <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="font-size:14px; text-decoration:underline; color:#5B5FC7;">Need help?</a></div>
+  <div style="margin-bottom:6px;"><a href="#caniphish-phishing-website" rel="noreferrer noopener" style="font-size:20px; font-weight:600; text-decoration:underline; color:#5B5FC7;">Join the meeting now</a></div>
+  <div style="margin-bottom:6px; margin-top:20px;"><span style="font-size:14px; color:#616161;">Meeting ID: </span><span style="font-size:14px; color:#252424;">263 418 970 552 1</span></div>
+  <div style="margin-bottom:24px;"><span style="font-size:14px; color:#616161;">Passcode: </span><span style="font-size:14px; color:#252424;">Hx7Pq2Bd</span></div>
+  <div style="margin-bottom:24px; max-width:532px;"><hr style="border:0; background:#D1D1D1; height:1px;"></div>
+  <div><span style="font-size:14px; color:#616161;">For organizers: </span><a href="#caniphish-phishing-website" rel="noreferrer noopener" style="font-size:14px; text-decoration:underline; color:#5B5FC7;">Meeting options</a></div>
+</div>
+<div style="width:100%;"><span style="white-space:nowrap; color:#5F5F5F; opacity:.36;">________________________________________________________________________________</span></div>
+</div>`
+    },
+    "tpl-openai-billing": {
+        fromName: "OpenAI",
+        fromEmail: "billing@openai.com",
+        subject: "OpenAI billing update: $18,150.01 charge processed",
+        previewText: "We charged $18,150.01 to your card ending 7012. Review, download, or dispute.",
+        avatarColor: "#10A37F",
+        body: `<div class="preheader" style="display: none; max-width: 0; max-height: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: #fff; opacity: 0;"></div>
+<!-- start body -->
+<table border="0" cellpadding="0" cellspacing="0" width="100%"><!-- start body block -->
+<tbody>
+<tr>
+<td align="center"><!-- [if (gte mso 9)|(IE)]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" width="600">
+        <tr>
+        <td align="center" valign="top" width="600">
+        <![endif]-->
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px; width: 100%; background-color: #fff;"><!-- header image -->
+<tbody>
+<tr>
+<td valign="top" style="padding: 27px 20px 24px 15px;">
+<table align="left" width="100%" border="0" cellpadding="0" cellspacing="0" style="min-width: 100%;">
+<tbody>
+<tr>
+<td valign="top" style="padding-top: 0; padding-bottom: 0; text-align: left;"><img align="left" alt="" src="https://d1yynrqd2fp86j.cloudfront.net/EmailTemplates/Common/images/openai-logo-email-header-1.png" width="560" height="51" style="width: 140px; max-width: 100%; padding-bottom: 0; display: inline !important; vertical-align: bottom;"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td align="left" bgcolor="#ffffff" style="padding: 16px 24px; font-size: 16px; line-height: 24px;">
+<p>Hi <span translate="no">Contoso Corp</span>,</p>
+<p>We charged $18,150.01 to your credit card ending in 7012 to fund your OpenAI API credit balance.&nbsp;</p>
+<p>No further action is required unless you need to <a href="#caniphish-phishing-website">review</a>, <a href="#caniphish-phishing-website">download</a>, or <a href="#caniphish-phishing-website">dispute</a> the transaction.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- [if (gte mso 9)|(IE)]>
+        </td>
+        </tr>
+        </table>
+        <![endif]--></td>
+</tr>
+<!-- end body block --><!-- start footer -->
+<tr>
+<td align="center" style="padding: 24px;"><!-- [if (gte mso 9)|(IE)]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" width="600">
+        <tr>
+        <td align="center" valign="top" width="600">
+        <![endif]-->
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px;">
+<tbody>
+<tr>
+<td align="left" style="padding: 4px 24px; font-size: 13px; line-height: 20px; color: #888;">
+<p style="margin: 0;">You received this email because you have a paid account with OpenAI<br>Organization: <span translate="no">Contoso Corp</span> (org-8Dp7oLJ918nv4HASasd0)</p>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- [if (gte mso 9)|(IE)]>
+        </td>
+        </tr>
+        </table>
+        <![endif]--></td>
+</tr>
+<!-- end footer --></tbody>
+</table>
+<!-- end body -->
+<div class="debug-string" style="display: none; max-width: 0; max-height: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: #ececf1; opacity: 0;"></div>`
     }
 };
 
