@@ -120,7 +120,9 @@
         header {
             background: var(--header-bg);
             border-bottom: 1px solid var(--header-border);
-            padding: 0 28px;
+            /* Align header content (logo + nav) with the centered 1100px page column,
+               so the logo lines up with the page content instead of floating at the far edge. */
+            padding: 0 max(28px, calc((100% - 1100px) / 2 + 40px));
             height: 52px;
             display: flex;
             align-items: center;
@@ -1574,6 +1576,107 @@
         .lpc-preview { flex: 1; min-width: 0; background: #e5e7eb; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .lpc-preview iframe { width: 100%; height: 100%; border: none; background: #fff; }
         .lpc-footer { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); justify-content: flex-end; }
+
+        /* ═══ Mobile hamburger + nav drawer (base: hidden on desktop) ═══ */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 42px; height: 42px;
+            background: none; border: none; cursor: pointer;
+            padding: 9px; flex-shrink: 0; margin-left: auto;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .nav-hamburger span {
+            display: block; height: 2px; width: 22px;
+            background: var(--text); border-radius: 2px;
+            transition: transform .22s ease, opacity .18s ease;
+        }
+        .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+        .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 52px; left: 0; right: 0;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--header-border);
+            box-shadow: var(--shadow);
+            z-index: 250;
+            padding: 10px;
+            max-height: calc(100vh - 52px);
+            overflow-y: auto;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .mobile-nav.open { display: flex; }
+        .mobile-nav-item {
+            background: none; border: none; font-family: inherit;
+            font-size: 15px; color: var(--text); text-align: left;
+            padding: 13px 14px; border-radius: 8px; cursor: pointer;
+            width: 100%; display: flex; align-items: center; gap: 8px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .mobile-nav-item:hover, .mobile-nav-item:active { background: var(--accent-dim); color: var(--text); }
+        .mobile-nav-item.primary { background: var(--accent); color: #140a04; font-weight: 600; margin-bottom: 4px; }
+        .mobile-nav-item.primary:hover, .mobile-nav-item.primary:active { background: var(--accent-h); color: #140a04; }
+        .mobile-nav-item.sub { padding-left: 28px; font-size: 14px; color: var(--text2); }
+        .mobile-nav-label {
+            font-size: 11px; text-transform: uppercase; letter-spacing: .5px;
+            color: var(--text3); font-weight: 700; padding: 12px 14px 4px;
+        }
+        .mobile-nav-version { font-size: 11px; color: var(--text3); padding: 14px 14px 6px; font-variant-numeric: tabular-nums; }
+        .mobile-nav-backdrop {
+            display: none; position: fixed; inset: 52px 0 0 0;
+            background: rgba(0,0,0,0.5); z-index: 249;
+        }
+        .mobile-nav-backdrop.open { display: block; }
+
+        /* ═══ Responsive: phones & small tablets ═══ */
+        @media (max-width: 768px) {
+            /* Header → hamburger */
+            header { padding: 0 16px; }
+            .nav-center, .nav-right { display: none; }
+            .nav-hamburger { display: flex; }
+            .nav-brand-text { font-size: 15px; letter-spacing: .1em; }
+
+            /* Page gutters */
+            .page { padding: 20px 16px; }
+
+            /* Hero scales down */
+            #view-home h1 { font-size: 34px !important; }
+            #view-home .page > div > h1 { font-size: 34px !important; }
+
+            /* Wizard: hide the side rail (redundant with the numbered step bar); main goes full width */
+            .wizard-layout { flex-direction: column; min-height: 0; }
+            .wizard-sidebar { display: none; }
+            .wizard-main { padding: 20px 16px; max-width: 100%; }
+            /* Compact the numbered step bar to circles so all 5 steps fit */
+            .wizard-bar { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 24px; }
+            .wstep { flex-shrink: 0; }
+            .wstep > span { display: none; }
+            .wstep-line { max-width: 22px; margin: 0 2px; }
+
+            /* Cloner: columns stack */
+            .cloner-wrap { grid-template-columns: 1fr; height: auto; overflow: visible; }
+            .cloner-settings { max-height: none; }
+
+            /* Detail header & actions stack */
+            .detail-header { flex-direction: column; }
+            .detail-actions { flex-wrap: wrap; }
+
+            /* Two-column tool panels → single column */
+            .resp-grid-2 { grid-template-columns: 1fr !important; }
+
+            /* Summary rows: label above value */
+            .sum-row { flex-direction: column; gap: 2px; }
+            .sum-label { min-width: 0; }
+
+            /* Inbox-preview layout (pretext library) stacks */
+            .pretext-layout { flex-direction: column; max-height: none; }
+        }
     </style>
 </head>
 <body>
@@ -1605,7 +1708,26 @@
         <span id="nav-version" title="App version" style="font-size:11px;color:var(--text3);margin-right:12px;font-variant-numeric:tabular-nums;letter-spacing:.3px;"></span>
         <button class="nav-item" id="nav-settings" onclick="showSettings()">Settings</button>
     </div>
+
+    <!-- Mobile hamburger (shown < 768px) -->
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" onclick="toggleMobileNav(event)">
+        <span></span><span></span><span></span>
+    </button>
 </header>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-nav-backdrop" id="mobile-nav-backdrop" onclick="closeMobileNav()"></div>
+<div class="mobile-nav" id="mobile-nav">
+    <button class="mobile-nav-item primary" onclick="mnav(startWizard)">+ New Campaign</button>
+    <button class="mobile-nav-item" onclick="mnav(showLibrary)">Library</button>
+    <div class="mobile-nav-label">Tools</div>
+    <button class="mobile-nav-item sub" onclick="mnav(showClonerFromTools)">Clone a Page</button>
+    <button class="mobile-nav-item sub" onclick="mnav(showDomainBuilder)">Domain Builder</button>
+    <button class="mobile-nav-item sub" onclick="mnav(showBase64Tool)">Base64 Image Converter</button>
+    <button class="mobile-nav-item sub" onclick="mnav(showSignatureTool)">Email Signature Creator</button>
+    <button class="mobile-nav-item" onclick="mnav(showSettings)">Settings</button>
+    <div class="mobile-nav-version" id="mobile-nav-version"></div>
+</div>
 
 <!-- ═══════════════════════════════════════════
      HOME VIEW
@@ -2381,7 +2503,7 @@
             </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.2fr);gap:22px;align-items:start;">
+        <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.2fr);gap:22px;align-items:start;">
             <!-- Input -->
             <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
                 <div style="display:flex;gap:8px;margin-bottom:16px;">
@@ -2465,7 +2587,7 @@
             </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,1.1fr);gap:22px;align-items:start;">
+        <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,1.1fr);gap:22px;align-items:start;">
             <!-- Form -->
             <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
@@ -2590,13 +2712,45 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.10.0';
+const APP_VERSION = '2.11.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
+    const mnav = document.getElementById('mobile-nav-version');
+    if (mnav) mnav.textContent = 'Pretext v' + APP_VERSION + ' — Authorized Use Only';
     const note = document.getElementById('settings-version-note');
     if (note) note.innerHTML = 'Pretext v' + APP_VERSION + ' &mdash; Authorized Use Only';
 }
+
+// ── Mobile nav drawer ───────────────────────────────────────────────────────────
+function toggleMobileNav(e) {
+    if (e) e.stopPropagation();
+    const m = document.getElementById('mobile-nav');
+    const b = document.getElementById('mobile-nav-backdrop');
+    const h = document.getElementById('nav-hamburger');
+    const open = m.classList.toggle('open');
+    b.classList.toggle('open', open);
+    h.classList.toggle('open', open);
+    h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeMobileNav() {
+    const m = document.getElementById('mobile-nav');
+    if (!m) return;
+    m.classList.remove('open');
+    document.getElementById('mobile-nav-backdrop').classList.remove('open');
+    const h = document.getElementById('nav-hamburger');
+    if (h) { h.classList.remove('open'); h.setAttribute('aria-expanded', 'false'); }
+    document.body.style.overflow = '';
+}
+function mnav(fn) {
+    closeMobileNav();
+    if (typeof fn === 'function') fn();
+}
+// Close drawer if viewport grows back to desktop
+window.addEventListener('resize', function () {
+    if (window.innerWidth > 768) closeMobileNav();
+});
 
 // ── Static Data ────────────────────────────────────────────────────────────────
 
