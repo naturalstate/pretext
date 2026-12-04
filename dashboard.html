@@ -2590,7 +2590,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.9.0';
+const APP_VERSION = '2.10.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -2726,7 +2726,24 @@ const builtinLoginPages = [
     // ── Other / Lures ──
     { id: 'zp-nordvpn',        title: 'NordVPN',             desc: 'Nord Account sign-in. Pairs with the VPN billing-failure email.', file: 'sites/nordvpn/login.html', category: 'Other' },
     { id: 'zp-clickfix',         title: 'ClickFix (Cloudflare)', desc: 'Fake Cloudflare "verify you are human" ClickFix lure. Logs who follows the steps; benign marker only.', file: 'sites/clickfix/login.html', category: 'Other' },
-    { id: 'zp-clickfix-classic', title: 'ClickFix (Classic)',    desc: 'Classic "verification required" lure with paste-and-run steps. Logs follow-through; benign marker only.', file: 'sites/clickfix/classic.html', category: 'Other' }
+    { id: 'zp-clickfix-classic', title: 'ClickFix (Classic)',    desc: 'Classic "verification required" lure with paste-and-run steps. Logs follow-through; benign marker only.', file: 'sites/clickfix/classic.html', category: 'Other' },
+
+    // ── Imported from webarchive captures ──
+    { id: "lp-wa-bank-of-america-online-banking-log-in-user-id", title: "Bank of America", desc: "Bank of America online banking log-in (User ID, then password).", file: "login-pages/imported/bank-of-america-online-banking-log-in-user-id.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
+    { id: "lp-wa-bitwarden-web-vault", title: "Bitwarden Web Vault", desc: "Bitwarden web vault sign-in page.", file: "login-pages/imported/bitwarden-web-vault.html", logo: 'generic', isClone: false, category: "Password Managers" },
+    { id: "lp-wa-generic-dark-login", title: "Generic Dark Login", desc: "Minimal dark-themed generic username/password login.", file: "login-pages/imported/generic-dark-login.html", logo: 'generic', isClone: false, category: "Custom Designs" },
+    { id: "lp-wa-github-login", title: "GitHub Sign-in", desc: "GitHub sign-in page (username/email + password).", file: "login-pages/imported/github-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-google-meet-meeting", title: "Google Meet — Meeting", desc: "Google Meet meeting join screen.", file: "login-pages/imported/google-meet-meeting.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-google-meet-one-on-one-call", title: "Google Meet — 1:1 Call", desc: "Google Meet one-on-one call join screen.", file: "login-pages/imported/google-meet-one-on-one-call.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-microsoft-teams-interactive", title: "Microsoft Teams — Join", desc: "Microsoft Teams \"how do you want to join\" meeting page.", file: "login-pages/imported/microsoft-teams-interactive.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-microsoft-teams-meeting-one-on-one-call", title: "Microsoft Teams — 1:1 Call", desc: "Microsoft Teams one-on-one call join page.", file: "login-pages/imported/microsoft-teams-meeting-one-on-one-call.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-netflix-login", title: "Netflix Sign-in", desc: "Netflix sign-in page (email + password).", file: "login-pages/imported/netflix-login.html", logo: 'generic', isClone: false, category: "Entertainment" },
+    { id: "lp-wa-sign-in-google-accounts", title: "Google Account Sign-in", desc: "Google Accounts sign-in (email/phone step).", file: "login-pages/imported/sign-in-google-accounts.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-sign-in-to-microsoft", title: "Microsoft Sign-in", desc: "Microsoft account sign-in (email/phone step).", file: "login-pages/imported/sign-in-to-microsoft.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-slack-login", title: "Slack Sign-in", desc: "Slack workspace sign-in (SSO + email/password).", file: "login-pages/imported/slack-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-zoom-meeting-one-on-one-call", title: "Zoom — 1:1 Call", desc: "Zoom one-on-one call join screen.", file: "login-pages/imported/zoom-meeting-one-on-one-call.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-zoom-meeting", title: "Zoom — Meeting", desc: "Zoom meeting join screen.", file: "login-pages/imported/zoom-meeting.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-icloud", title: "iCloud Sign-in", desc: "iCloud / Apple ID sign-in (auth form is a captured widget — partial styling).", file: "login-pages/imported/icloud.html", logo: 'generic', isClone: false, category: "Email & Cloud" }
 ];
 
 // ── MFA Pages ─────────────────────────────────────────────────────────────────
@@ -3100,7 +3117,7 @@ const LIB_ATTACK = {
     builtinMfaPages.forEach((m,i) => { m._ord = i; if (LIB_REC_IDS.mfa.has(m.id)) m.rec = true; });
     // "New" badge = the most recently created items in each section (auto, not a hand-kept list),
     // so older items drop the badge as newer ones are added.
-    const NEW_WINDOW = 12;
+    const NEW_WINDOW = 15;
     [emailTemplates, builtinLoginPages, builtinMfaPages].forEach(arr => {
         const n = arr.length;
         arr.forEach((x,i) => { if (i >= n - NEW_WINDOW) x.isNew = true; });

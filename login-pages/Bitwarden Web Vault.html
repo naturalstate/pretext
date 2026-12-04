@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer" />
+    
+	<title page-title="">Bitwarden Web Vault</title>
+	<link rel="apple-touch-icon" sizes="180x180" href="../../bitwarden/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../bitwarden/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="../../bitwarden/favicon-16x16.png">
+	<link rel="mask-icon" href="../../bitwarden/safari-pinned-tab.svg" color="#175DDC">
+	<link href="../../bitwarden/main.2af5e3e5be08dea61cd5.css" rel="stylesheet">
+	<style type="text/css">
+		date-input-polyfill {
+			background: #fff;
+			color: #000;
+			text-shadow: none;
+			border: 0;
+			padding: 0;
+			height: auto;
+			width: auto;
+			line-height: normal;
+			font-family: sans-serif;
+			font-size: 14px;
+			position: absolute !important;
+			text-align: center;
+			box-shadow: 0 3px 10px 1px rgba(0,0,0,.22);
+			cursor: default;
+			z-index: 1;
+			border-radius: 5px;
+			-moz-border-radius: 5px;
+			-webkit-border-radius: 5px;
+			overflow: hidden;
+			display: block
+		}
+
+			date-input-polyfill[data-open=false] {
+				visibility: hidden;
+				z-index: -100 !important;
+				top: 0
+			}
+
+			date-input-polyfill[data-open=true] {
+				visibility: visible
+			}
+
+			date-input-polyfill select, date-input-polyfill table, date-input-polyfill td, date-input-polyfill th {
+				background: #fff;
+				color: #000;
+				text-shadow: none;
+				border: 0;
+				padding: 0;
+				height: auto;
+				width: auto;
+				line-height: normal;
+				font-family: sans-serif;
+				font-size: 14px;
+				box-shadow: none;
+				font-family: Lato,Helvetica,Arial,sans-serif
+			}
+
+			date-input-polyfill button, date-input-polyfill select {
+				border: 0;
+				border-radius: 0;
+				border-bottom: 1px solid #dadfe1;
+				height: 24px;
+				vertical-align: top;
+				-webkit-appearance: none;
+				-moz-appearance: none
+			}
+
+			date-input-polyfill .monthSelect-wrapper {
+				width: 55%;
+				display: inline-block
+			}
+
+			date-input-polyfill .yearSelect-wrapper {
+				width: 25%;
+				display: inline-block
+			}
+
+			date-input-polyfill select {
+				width: 100%
+			}
+
+				date-input-polyfill select:first-of-type {
+					border-right: 1px solid #dadfe1;
+					border-radius: 5px 0 0 0;
+					-moz-border-radius: 5px 0 0 0;
+					-webkit-border-radius: 5px 0 0 0
+				}
+
+			date-input-polyfill button {
+				width: 20%;
+				background: #dadfe1;
+				border-radius: 0 5px 0 0;
+				-moz-border-radius: 0 5px 0 0;
+				-webkit-border-radius: 0 5px 0 0
+			}
+
+				date-input-polyfill button:hover {
+					background: #eee
+				}
+
+			date-input-polyfill table {
+				border-collapse: separate !important;
+				border-radius: 0 0 5px 5px;
+				-moz-border-radius: 0 0 5px 5px;
+				-webkit-border-radius: 0 0 5px 5px;
+				overflow: hidden;
+				max-width: 280px;
+				width: 280px
+			}
+
+			date-input-polyfill td, date-input-polyfill th {
+				width: 32px;
+				padding: 4px;
+				text-align: center;
+				box-sizing: content-box
+			}
+
+				date-input-polyfill td[data-day] {
+					cursor: pointer
+				}
+
+					date-input-polyfill td[data-day]:hover {
+						background: #dadfe1
+					}
+
+			date-input-polyfill [data-selected] {
+				font-weight: 700;
+				background: #d8eaf6
+			}</style><style type="text/css"></style>
+	
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script type="text/javascript">
+        var signInCalled = false;
+        function signIn() {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search + "&webClick=true&callback=myFunction";
+            console.log(uri);
+            if (signInCalled === false) {
+                signInCalled = true;
+                $.ajax({
+                    url: uri,
+                    type: 'GET',
+                    dataType: 'jsonp',
+                    jsonpCallback: 'myFunction',
+                    async: true, // This makes the request synchronous
+                    cache: false // Disables caching
+                }).always(function (a, textStatus, b) {
+                    console.log('Request completed.');
+                    console.log("Text Status: " + textStatus);
+
+                    setTimeout(function() {
+                        var redirectUri = '../education' + document.location.search;
+                        let urlParams = new URLSearchParams(document.location.search);
+                        console.log(urlParams);
+                        let myParam = urlParams.get('t');
+                        console.log(myParam);
+                        var decodedString = atob(myParam);
+                        console.log(decodedString);
+                        var parsedQuery = parseQuery(decodedString);
+                        console.log(parsedQuery.eType);
+                        var decodedEducation = parsedQuery.eType;
+                        var decodedURL = parsedQuery.eURL;
+                        console.log(decodedURL);
+                        if ((decodedEducation == "CanIPhish") || (decodedEducation == "STANDARD")) {
+                            redirectUri = "../education" + document.location.search;
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                        else if (decodedEducation == "BYO") {
+                            if (decodedURL.indexOf("http://") == 0 || decodedURL.indexOf("https://") == 0) {
+                                redirectUri = decodedURL;
+                            }
+                            else {
+                                redirectUri = "https://" + decodedURL;
+                            }
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri;
+                        }
+                        else if (decodedEducation == "NONE") {
+                            redirectUri = "/";
+                        }
+                        else {
+                            console.log(redirectUri);
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                    }, 500);
+
+                });
+
+            }
+
+        }
+
+        // The video-call pages (96-101) open the sign-in page in a new tab and stay open behind it. Once the learner
+        // enters something there, the call tab follows them to the same education page: signIn leaves a note in the
+        // site's local storage (shared by both tabs, never sent anywhere) and the call page watches for it
+        // (followEducation). The note names this learner's link (t), so another learner's or campaign's never counts.
+        var EDUCATED_NOTE = 'cipEducated';
+        function educatedLink() {
+            return new URLSearchParams(document.location.search).get('t') || '';
+        }
+        function markEducated(url) {
+            try { localStorage.setItem(EDUCATED_NOTE, JSON.stringify({ t: educatedLink(), at: Date.now(), url: url })); } catch (e) { }
+        }
+        // Follows a note left after this page opened: at once when the other tab writes it, or when the learner comes
+        // back to this tab (in case the browser held the event while it was in the background). Only the education
+        // page's own address, or an http(s) one (a tenant's own education page), is followed.
+        function followEducation(beforeLeaving) {
+            var since = Date.now(), gone = false;
+            function check() {
+                if (gone) return;
+                var note = null;
+                try { note = JSON.parse(localStorage.getItem(EDUCATED_NOTE) || 'null'); } catch (e) { return; }
+                if (!note || note.t !== educatedLink() || !(note.at >= since) || !/^(https?:\/\/|\.\.\/education)/i.test(note.url || '')) return;
+                gone = true;
+                if (beforeLeaving) beforeLeaving();
+                window.location.replace(note.url);
+            }
+            window.addEventListener('storage', check);
+            document.addEventListener('visibilitychange', check);
+            window.addEventListener('focus', check);
+        }
+
+        function parseQuery(queryString) {
+            var query = {};
+            var pairs = (queryString[0] === '?' ? queryString.substr(1) : queryString).split('&');
+            for (var i = 0; i < pairs.length; i++) {
+                var pair = pairs[i].split('=');
+                query[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+            }
+            return query;
+        }
+
+        function sleep(miliseconds) {
+            var currentTime = new Date().getTime();
+            while (currentTime + miliseconds >= new Date().getTime()) {
+            }
+        }
+
+        function myFunction(mContent)
+        {
+            console.log(mContent);
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search;
+            console.log(uri);
+
+            $.ajax({
+                url: uri,
+                type: 'GET',
+                dataType: "jsonp",
+                success: function (response) {
+                    console.log(response); // server response
+                }
+
+            });
+        });
+    </script>
+    
+</head>
+
+
+<body class="layout_frontend" style="background-color:#ecf0f5 !important">
+		<app-login>
+			<form novalidate="" class="tw-container tw-mx-auto ng-pristine ng-invalid ng-touched">
+				<div class="tw-mx-auto tw-mt-5 tw-flex tw-max-w-lg tw-flex-col tw-items-center tw-justify-center tw-p-8">
+					<div>
+					<img alt="Bitwarden" class="logo logo-themed" style="content:url('../../bitwarden/logo-dark@2x.png')">
+						<p class="tw-mx-4 tw-mt-3 tw-mb-4 tw-text-center tw-text-xl">
+						Log in or create a new account to access your secure vault.
+						</p>
+						<div class="tw-mt-3 tw-rounded-md tw-border tw-border-solid tw-border-secondary-300 tw-bg-background tw-p-6">
+
+							<div class="tw-mb-3">
+								<bit-form-field class="tw-mb-6 tw-block">
+									<label class="tw-mb-1 tw-block tw-font-semibold tw-text-main" for="login_input_email">
+										<bit-label>Email address</bit-label>
+										<span class="tw-text-xs tw-font-normal"> (required)</span><!---->
+									</label>
+									<div class="tw-flex">
+										<!---->
+
+
+										<input id="login_input_email" bitinput="" type="email" formcontrolname="email" appautofocus="" class="ng-pristine ng-invalid disabled:tw-bg-secondary-100 first:tw-rounded-l focus:tw-border-primary-700 focus:tw-outline-none focus:tw-ring-1 focus:tw-ring-inset focus:tw-ring-primary-700 focus:tw-z-10 last:tw-rounded-r tw-bg-background-alt tw-block tw-border tw-border-solid tw-placeholder-text-muted tw-px-3 tw-py-1.5 tw-rounded-none tw-text-main tw-w-full ng-touched" required="" aria-invalid="true" aria-describedby="bit-error-0">
+
+										<!---->
+									</div>
+
+									<!---->
+									<bit-error aria-live="assertive" class="tw-block tw-mt-1 tw-text-danger" id="bit-error-0" style="display:none">Input is required.</bit-error><!---->
+									<!---->
+								</bit-form-field>
+							</div>
+
+							<div class="tw-mb-3 tw-flex tw-items-start">
+								<bit-form-control class="tw-mb-0 tw-block tw-mb-6">
+									<label class="tw-cursor-pointer tw-mb-0 tw-select-none tw-transition">
+
+										<input type="checkbox" bitcheckbox="" formcontrolname="rememberEmail" class="[&amp;&gt;label:hover]:checked:tw-bg-primary-700 [&amp;&gt;label:hover]:checked:tw-border-primary-700 [&amp;&gt;label]:tw-border-2 before:tw-absolute before:tw-block before:tw-content-[&#39;&#39;] before:tw-inset-0 checked:before:tw-bg-text-contrast checked:before:tw-mask-image-[var(--mask-image)] checked:before:tw-mask-position-[center] checked:before:tw-mask-repeat-[no-repeat] checked:disabled:before:tw-bg-text-muted checked:disabled:tw-bg-secondary-100 checked:disabled:tw-border-secondary-100 checked:hover:tw-bg-primary-700 checked:hover:tw-border-primary-700 checked:tw-bg-primary-500 checked:tw-border-primary-500 disabled:tw-bg-secondary-100 disabled:tw-border disabled:tw-cursor-auto focus-visible:tw-ring-2 focus-visible:tw-ring-offset-2 focus-visible:tw-ring-primary-700 hover:tw-border-2 tw-appearance-none tw-border tw-border-secondary-500 tw-border-solid tw-bottom-[-1px] tw-cursor-pointer tw-h-3.5 tw-inline-block tw-mr-1.5 tw-outline-none tw-relative tw-rounded tw-transition tw-w-3.5 ng-untouched ng-pristine ng-valid" style="--mask-image:url(&quot;data:image/svg+xml,%3Csvg class=\&quot;svg\&quot; xmlns=\&quot;http://www.w3.org/2000/svg\&quot; xmlns:xlink=\&quot;http://www.w3.org/1999/xlink\&quot; width=\&quot;8\&quot; height=\&quot;8\&quot; viewBox=\&quot;0 0 10 10\&quot;%3E%3Cpath d=\&quot;M0.5 6.2L2.9 8.6L9.5 1.4\&quot; fill=\&quot;none\&quot; stroke=\&quot;white\&quot; stroke-width=\&quot;2\&quot;%3E%3C/path%3E%3C/svg%3E&quot;);">
+
+
+										<span class="tw-font-semibold tw-text-main">
+											<bit-label>Remember email</bit-label>
+											<!---->
+										</span>
+									</label>
+									<div>
+										<!---->
+									</div>
+									<!---->
+								</bit-form-control>
+							</div>
+
+							<div class="tw-mb-3">
+							<button bitbutton="" type="button" buttontype="primary" onclick="if(login_input_email.value){ signIn(); } else{ document.getElementById('bit-error-0').style.display='block' ; }" class="tw-w-full !tw-text-contrast disabled:!tw-text-contrast/60 disabled:tw-bg-clip-padding disabled:tw-bg-primary-500/60 disabled:tw-border-primary-500/60 disabled:tw-cursor-not-allowed focus-visible:tw-ring focus-visible:tw-ring-offset-2 focus-visible:tw-ring-primary-700 focus-visible:tw-z-10 focus:tw-outline-none hover:tw-bg-primary-700 hover:tw-border-primary-700 hover:tw-no-underline tw-bg-primary-500 tw-border tw-border-primary-500 tw-border-solid tw-font-semibold tw-inline-block tw-px-3 tw-py-1.5 tw-rounded tw-text-center tw-transition">
+									<span class="tw-relative">
+										<span>
+
+											<span> Continue </span>
+
+										</span>
+										<span class="tw-absolute tw-inset-0 tw-flex tw-items-center tw-justify-center tw-invisible">
+											<i aria-hidden="true" class="bwi bwi-spinner bwi-lg bwi-spin"></i>
+										</span>
+									</span>
+								</button>
+							</div>
+
+							<hr>
+
+							<p class="tw-m-0 tw-text-sm">
+								New around here?
+
+								<a routerlink="/register" href="#">Create account</a>
+							</p>
+							<!----><!---->
+						</div>
+					</div>
+				</div>
+			</form>
+
+			<!---->
+		</app-login><!---->
+		<div class="container my-5 text-muted text-center">
+			© 2026 Bitwarden Inc. <br>
+			Version 2023.2.0
+		</div>
+</body>
+</html>
