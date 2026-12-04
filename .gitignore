@@ -10,3 +10,6 @@ usernames.txt
 
 # RDAP cache (regenerated at runtime by bootstrap_cache.php)
 iana_rdap_bootstrap.json
+
+.DS_Store
+**/.DS_Store

@@ -2590,7 +2590,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.8.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3022,7 +3022,10 @@ const emailTemplates = [
     { id: 'tpl-1password-signin',   title: '1Password — New Sign-in',       category: 'Account Security',   desc: 'New sign-in to your 1Password account from a new device/location.',             ref: 'Template 18 — email-templates.md' },
     { id: 'tpl-bitwarden-device',   title: 'Bitwarden — New Device',        category: 'Account Security',   desc: 'A new device logged in to your vault. Verify or secure the account.',            ref: 'Template 19 — email-templates.md' },
     { id: 'tpl-wp-admin-login',     title: 'WordPress — Admin Sign-in',     category: 'Account Security',   desc: 'New administrator login to your WordPress site. Targets site owners/admins.',    ref: 'Template 20 — email-templates.md' },
-    { id: 'tpl-teams-meeting',      title: 'Teams — Meeting In Progress',   category: 'Company Events',     desc: 'A Teams compliance briefing "started" — join now to be marked present. Authority + FOMO.', ref: 'Template 21 — email-templates.md' }
+    { id: 'tpl-teams-meeting',      title: 'Teams — Meeting In Progress',   category: 'Company Events',     desc: 'A Teams compliance briefing "started" — join now to be marked present. Authority + FOMO.', ref: 'Template 21 — email-templates.md' },
+    { id: 'tpl-whs-invite',         title: 'Google Calendar — WHS Policy Overview', category: 'Company Events', desc: 'Google Calendar invite to a mandatory Workplace Health & Safety policy briefing. Join with Google Meet to be marked present.', ref: 'Template 22 — email-samples' },
+    { id: 'tpl-zoom-whs',           title: 'Zoom — WHS Briefing Confirmation',      category: 'Company Events', desc: 'Zoom registration confirmation for a Workplace Health & Safety briefing. Unique join link + passcode lure.', ref: 'Template 23 — email-samples' },
+    { id: 'tpl-whs-fwd',            title: 'Gmail Forward — Mandatory WHS Briefing', category: 'Company Events', desc: 'Personal-looking coworker forward of a mandatory WHS briefing. Low-tech, high-trust; deadline today.', ref: 'Template 24 — email-samples' }
 ];
 
 const sets = [
@@ -3059,7 +3062,7 @@ const LIB_NEW_IDS = new Set([
     // Batch B — password managers + self-hosted WordPress
     'zp-wordpress','zp-bitwarden','zp-lastpass','zp-1password','zp-dashlane','zp-keeper','zp-nordpass',
     'tpl-lastpass-master','tpl-1password-signin','tpl-bitwarden-device','tpl-wp-admin-login',
-    'tpl-teams-meeting'
+    'tpl-teams-meeting','tpl-whs-invite','tpl-zoom-whs','tpl-whs-fwd'
 ]);
 const LIB_REC_IDS = {
     email: new Set(['tpl-password-expiry','tpl-shared-doc','tpl-security-alert','tpl-github-pat','tpl-m365-billing','tpl-clickfix']),
@@ -3075,7 +3078,8 @@ const LIB_ATTACK = {
     'tpl-registrar-billing':'T1566.002','tpl-m365-billing':'T1566.002','tpl-ga-anomaly':'T1566.002',
     'tpl-clickfix':'T1204.004',
     'tpl-lastpass-master':'T1566.002','tpl-1password-signin':'T1566.002','tpl-bitwarden-device':'T1566.002','tpl-wp-admin-login':'T1566.002',
-    'tpl-teams-meeting':'T1566.002'
+    'tpl-teams-meeting':'T1566.002',
+    'tpl-whs-invite':'T1566.002','tpl-zoom-whs':'T1566.002','tpl-whs-fwd':'T1566.002'
 };
 (function applyLibraryTags(){
     emailTemplates.forEach((t,i) => { t._ord = 1000 + i; if (LIB_NEW_IDS.has(t.id)) t.isNew = true; if (LIB_REC_IDS.email.has(t.id)) t.rec = true; if (LIB_ATTACK[t.id]) t.attack = LIB_ATTACK[t.id]; });
@@ -6503,6 +6507,105 @@ const emailContent = {
   </td></tr>
 </tbody></table>
 </td></tr></tbody></table>`
+    },
+    'tpl-whs-invite': {
+        fromName: 'Workplace Health & Safety',
+        fromEmail: 'calendar-notification@google.com',
+        subject: 'Invitation: Workplace Health & Safety Policy Overview @ Tue 21 Nov · 11:00pm – 11:45pm',
+        previewText: 'All staff must attend this short briefing on the updated Workplace Health and Safety Policy. Attendance is recorded.',
+        avatarColor: '#1a73e8',
+        body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f5;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #dadce0; border-radius:8px; font-family:'Google Sans', Roboto, Arial, 'Helvetica Neue', sans-serif; color:#3c4043;">
+  <tbody>
+  <tr><td style="padding:28px 32px 8px 32px;">
+    <div style="font-size:22px; line-height:28px; font-weight:400; color:#3c4043; padding-bottom:20px;">Workplace Health &amp; Safety Policy Overview</div>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;"><tbody><tr>
+      <td style="background:#1a73e8; border-radius:4px;"><a href="#caniphish-phishing-website" style="display:inline-block; padding:10px 24px; font-family:'Google Sans',Roboto,Arial,sans-serif; font-size:14px; font-weight:700; letter-spacing:0.25px; color:#ffffff; text-decoration:none;">Join with Google Meet</a></td>
+    </tr></tbody></table>
+    <div style="font-size:13px; line-height:20px; color:#70757a; padding-bottom:24px;">meet.google.com/wkh-rqbn-yds</div>
+    <div style="padding-bottom:20px;">
+      <div style="font-size:14px; font-weight:700; color:#3c4043; padding-bottom:4px;">When</div>
+      <div style="font-size:14px; line-height:20px; color:#3c4043;">Tuesday 21 November · 11:00pm – 11:45pm</div>
+    </div>
+    <div style="padding-bottom:20px;">
+      <div style="font-size:14px; font-weight:700; color:#3c4043; padding-bottom:4px;">Guests</div>
+      <div style="font-size:14px; line-height:22px; color:#3c4043;">
+        <div><a href="#caniphish-phishing-website" style="color:#3c4043; text-decoration:none;">Workplace Health &amp; Safety</a> <span style="color:#70757a;">- organizer</span></div>
+        <div><a href="#caniphish-phishing-website" style="color:#3c4043; text-decoration:none;">john.doe@mybusiness.com</a></div>
+        <div style="padding-top:2px;"><a href="#caniphish-phishing-website" style="color:#1a73e8; text-decoration:none; font-weight:700;">View all guest info</a></div>
+      </div>
+    </div>
+    <div style="padding-bottom:24px;">
+      <div style="font-size:14px; line-height:20px; color:#3c4043;">All staff must attend this short briefing on the updated Workplace Health and Safety Policy (version 3.2). You'll download your own copy of the policy during the session so we can mark you off. Attendance is recorded.</div>
+    </div>
+    <div style="border-top:1px solid #e0e0e0; padding-top:16px; padding-bottom:4px;">
+      <div style="font-size:14px; color:#3c4043; padding-bottom:10px;">Going? <span style="color:#70757a;">(john.doe@mybusiness.com)</span></div>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+        <td style="border:1px solid #dadce0; border-radius:4px; padding:7px 18px;"><a href="#caniphish-phishing-website" style="font-family:'Google Sans',Roboto,Arial,sans-serif; font-size:14px; color:#1a73e8; text-decoration:none; font-weight:700;">Yes</a></td>
+        <td style="width:8px;"></td>
+        <td style="border:1px solid #dadce0; border-radius:4px; padding:7px 18px;"><a href="#caniphish-phishing-website" style="font-family:'Google Sans',Roboto,Arial,sans-serif; font-size:14px; color:#5f6368; text-decoration:none;">No</a></td>
+        <td style="width:8px;"></td>
+        <td style="border:1px solid #dadce0; border-radius:4px; padding:7px 18px;"><a href="#caniphish-phishing-website" style="font-family:'Google Sans',Roboto,Arial,sans-serif; font-size:14px; color:#5f6368; text-decoration:none;">Maybe</a></td>
+      </tr></tbody></table>
+    </div>
+  </td></tr>
+  <tr><td style="padding:16px 32px 24px 32px; border-top:1px solid #e0e0e0;">
+    <div style="font-size:11px; line-height:16px; color:#70757a;">Invitation from <a href="#caniphish-phishing-website" style="color:#70757a; text-decoration:underline;">Google Calendar</a>. You are receiving this email because you are an attendee on this event.</div>
+  </td></tr>
+  </tbody>
+</table>
+</td></tr></tbody></table>`
+    },
+    'tpl-zoom-whs': {
+        fromName: 'Zoom',
+        fromEmail: 'no-reply@zoom.us',
+        subject: 'Workplace Health & Safety Policy Briefing Confirmation',
+        previewText: 'Thank you for registering. Your join link is unique to you — please do not share it.',
+        avatarColor: '#0B5CFF',
+        body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; font-family:Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif; color:#232333;">
+  <tbody><tr><td style="padding:0 0 22px 0; border-bottom:1px solid #e9e9ed;"><a href="#caniphish-phishing-website" rel="noreferrer noopener"><img src="https://d1yynrqd2fp86j.cloudfront.net/EmailTemplates/Common/images/zoom-logo.png" width="110" height="25" alt="Zoom" style="display:block; border:0; width:110px; height:25px;"></a></td></tr>
+  <tr><td style="padding:26px 0 0 0; font-size:14px; line-height:22px;">
+    <p style="margin:0 0 16px 0;">Hi <span translate="no">John</span>,</p>
+    <p style="margin:0 0 16px 0;">Thank you for registering for "Workplace Health &amp; Safety Policy Briefing".</p>
+    <p style="margin:0 0 16px 0;">Please submit any questions to the meeting host.</p>
+    <p style="margin:0 0 20px 0;"><b>Date Time:</b> <span translate="no">Nov 30, 2026</span> <span translate="no">10:05 PM</span></p>
+    <p style="margin:0 0 10px 0;"><b>Join from PC, Mac, iPad, or Android:</b></p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td style="background:#0B5CFF; border-radius:8px;"><a href="#caniphish-phishing-website" rel="noreferrer noopener" style="display:inline-block; padding:10px 26px; font-family:Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:14px; font-weight:700; color:#ffffff; text-decoration:none;">Join</a></td></tr></tbody></table>
+    <p style="margin:12px 0 16px 0; font-size:12px; color:#747487;">Note: This link should not be shared with others; it is unique to you.</p>
+    <p style="margin:0 0 16px 0;"><b>Passcode:</b> 248315</p>
+    <p style="margin:0 0 20px 0;"><a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">Add to Calendar</a> &nbsp;&nbsp; <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">Add to Google Calendar</a> &nbsp;&nbsp; <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">Add to Yahoo Calendar</a></p>
+    <p style="margin:0 0 16px 0;"><b>Description:</b> All staff are required to attend this briefing on the updated Workplace Health and Safety Policy (version 3.2). Attendance is recorded.</p>
+    <p style="margin:0 0 28px 0;">You can <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">cancel</a> your registration at any time.</p>
+  </td></tr>
+  <tr><td style="padding:20px 0 0 0; border-top:1px solid #e9e9ed; font-size:12px; line-height:18px; color:#747487;">
+    <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#747487; text-decoration:underline;">Privacy &amp; Legal Policies</a><br>
+    Copyright ©2026 Zoom Communications, Inc. All rights reserved.<br>
+    55 Almaden Blvd, San Jose, CA 95113
+  </td></tr>
+</tbody></table>
+</td></tr></tbody></table>`
+    },
+    'tpl-whs-fwd': {
+        fromName: 'Sarah Williams',
+        fromEmail: 'sarah.williams@[company-domain]',
+        subject: 'Fwd: Mandatory: Workplace Health & Safety Policy Briefing',
+        previewText: "Forwarding this from the WHS team — a few people still haven't been marked off, and it closes today.",
+        avatarColor: '#7b1fa2',
+        body: `<div dir="ltr" style="font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:20px; color:#222222; padding:16px;">
+<div>Hi <span translate="no">John</span>,</div><div><br></div>
+<div>Forwarding this from the WHS team. We've still got a few people at <span translate="no">Contoso Corp</span> who haven't been marked off, and it closes today.</div><div><br></div>
+<div>It only takes 15 minutes. Just join the Meet below and download the policy when it's shared in the chat. That's what marks you as done.</div><div><br></div>
+<div>Thanks!<br>Sarah</div><div><br></div>
+<div><span style="color:#888888;">--<br>Sarah Williams<br>Office Coordinator</span></div>
+<br><div class="gmail_quote" style="border-left:2px solid #cccccc; padding-left:12px; margin:0 0 0 2px;"><div dir="ltr" class="gmail_attr">---------- Forwarded message ---------<br>From: <strong class="gmail_sendername" dir="auto">Workplace Health &amp; Safety</strong> <span dir="auto">&lt;whs-notices@securesupportcloud.com&gt;</span><br>Date: <span translate="no">Nov 30, 2026</span><br>Subject: Mandatory: Workplace Health &amp; Safety Policy Briefing<br>To: All Staff<br></div><br><br>
+<div dir="ltr">Hi everyone,<div><br></div><div>All staff must attend a short briefing on the updated Workplace Health and Safety Policy (version 3.2). Attendance is recorded, and you'll download your own copy of the policy during the session so we can mark you off.</div><div><br></div>
+<div><b>Workplace Health &amp; Safety Policy Briefing</b></div><div>Join with Google Meet: <a href="#caniphish-phishing-website" rel="noreferrer noopener" style="color:#1155cc;">meet.google.com/wkh-rqbn-yds</a></div><div><br></div>
+<div>Kind regards,</div><div>Workplace Health &amp; Safety</div></div>
+</div>
+</div>`
     }
 };
 
