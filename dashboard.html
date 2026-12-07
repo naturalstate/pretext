@@ -2712,7 +2712,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.11.1';
+const APP_VERSION = '2.12.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3206,7 +3206,15 @@ const emailTemplates = [
     { id: "tpl-gmeet-planning", title: "Google Meet — Quarterly Planning (Now)", category: "Company Events", desc: "Reply-thread BEC lure: vendor asks to join a Meet \"now\" to review the planning doc.", ref: 'email-samples' },
     { id: "tpl-teams-whs-mandatory", title: "Teams — Mandatory WHS Briefing", category: "Company Events", desc: "Teams mandatory WHS briefing invite; attendance recorded. Authority + compliance.", ref: 'email-samples' },
     { id: "tpl-teams-whs-reminder", title: "Teams — WHS Briefing Started", category: "Company Events", desc: "Teams reminder that the WHS briefing just started. Join-now + attendance pressure.", ref: 'email-samples' },
-    { id: "tpl-zoom-whs-absent", title: "Zoom — Marked Absent (WHS)", category: "Company Events", desc: "Zoom \"you were marked absent\" notice for the WHS briefing. Re-confirm attendance lure.", ref: 'email-samples' }
+    { id: "tpl-zoom-whs-absent", title: "Zoom — Marked Absent (WHS)", category: "Company Events", desc: "Zoom \"you were marked absent\" notice for the WHS briefing. Re-confirm attendance lure.", ref: 'email-samples' },
+    { id: "tpl-claude-pro-provisioned", title: "Claude Pro — Access Provisioned", category: "Account Security", desc: "\"Your org provisioned you Claude Pro — activate in 48h\" onboarding lure. Sign in with company account or Google. AI/SaaS angle.", ref: 'email-samples' },
+    { id: "tpl-fireflies-recording", title: "Fireflies.ai — Meeting Recording", category: "Document / Lure", desc: "All-staff meeting recording + transcript \"now available.\" Click to save to workspace. AI notetaker lure.", ref: 'email-samples' },
+    { id: "tpl-ai-prompt-flagged", title: "Compliance — Flagged AI Prompt", category: "Authority-Based", desc: "Compliance team flagged a sensitive AI prompt from your workstation. Authority + fear; plays on AI-governance policy.", ref: 'email-samples' },
+    { id: "tpl-paid-research-invite", title: "Paid Research Invite", category: "Financial", desc: "External consultant offers US$400 for a short paid strategy discussion. Greed + flattery recruitment lure.", ref: 'email-samples' },
+    { id: "tpl-samsung-signin", title: "Samsung — Suspicious Sign-in", category: "Account Security", desc: "New-device sign-in alert (Galaxy S25, Romania). Reset-password credential-harvest lure.", ref: 'email-samples' },
+    { id: "tpl-facebook-login-alert", title: "Facebook — New Device Login", category: "Account Security", desc: "\"Login near Gold Coast on a new device\" alert with \"This wasn't me\" CTA. Consumer social-media security lure.", ref: 'email-samples' },
+    { id: "tpl-google-free-device", title: "Google Store — Free Device", category: "Financial", desc: "\"Claim your free Google device\" government-program greed lure. Pixel phone/watch/buds/tablet giveaway.", ref: 'email-samples' },
+    { id: "tpl-google-play-roblox", title: "Google Play — Roblox Receipt", category: "Billing / Payment", desc: "Fake Google Play receipt for a $199/month Robux subscription. Dispute/cancel-charge lure.", ref: 'email-samples' }
 ];
 
 const sets = [
@@ -3261,7 +3269,8 @@ const LIB_ATTACK = {
     'tpl-lastpass-master':'T1566.002','tpl-1password-signin':'T1566.002','tpl-bitwarden-device':'T1566.002','tpl-wp-admin-login':'T1566.002',
     'tpl-teams-meeting':'T1566.002',
     'tpl-whs-invite':'T1566.002','tpl-zoom-whs':'T1566.002','tpl-whs-fwd':'T1566.002',
-    "tpl-zoom-whs-absent":'T1566.002',"tpl-teams-whs-reminder":'T1566.002',"tpl-teams-whs-mandatory":'T1566.002',"tpl-gmeet-planning":'T1566.002',"tpl-gcal-planning":'T1566.002',"tpl-zoom-workplace-update":'T1566.002',"tpl-zoom-planning-link":'T1566.002',"tpl-teams-planning-waiting":'T1566.002',"tpl-teams-planning-moved":'T1566.002',"tpl-openai-billing":'T1566.002'
+    "tpl-zoom-whs-absent":'T1566.002',"tpl-teams-whs-reminder":'T1566.002',"tpl-teams-whs-mandatory":'T1566.002',"tpl-gmeet-planning":'T1566.002',"tpl-gcal-planning":'T1566.002',"tpl-zoom-workplace-update":'T1566.002',"tpl-zoom-planning-link":'T1566.002',"tpl-teams-planning-waiting":'T1566.002',"tpl-teams-planning-moved":'T1566.002',"tpl-openai-billing":'T1566.002',
+    "tpl-claude-pro-provisioned":'T1566.002',"tpl-fireflies-recording":'T1566.002',"tpl-ai-prompt-flagged":'T1566.002',"tpl-paid-research-invite":'T1566.002',"tpl-samsung-signin":'T1566.002',"tpl-facebook-login-alert":'T1566.002',"tpl-google-free-device":'T1566.002',"tpl-google-play-roblox":'T1566.002'
 };
 (function applyLibraryTags(){
     // _ord is the creation/insertion order of each item (higher = added later = newer).
@@ -7145,6 +7154,189 @@ Join instructions<br>
 </table>
 <!-- end body -->
 <div class="debug-string" style="display: none; max-width: 0; max-height: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: #ececf1; opacity: 0;"></div>`
+    },
+    "tpl-claude-pro-provisioned": {
+        fromName: "Claude",
+        fromEmail: "no-reply@anthropic.com",
+        subject: "Claude Pro access has been provisioned",
+        previewText: "Your organization set up a business account and provisioned you with Claude Pro. Link valid for 48 hours.",
+        avatarColor: "#D97757",
+        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#1a1a18;">
+  <div style="background:#D97757;color:#fff;padding:18px 24px;font-size:20px;font-weight:600;border-radius:8px 8px 0 0;">&#10043; Claude</div>
+  <div style="border:1px solid #eee;border-top:none;border-radius:0 0 8px 8px;padding:24px;">
+    <p style="font-size:12px;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:8px 12px;margin:0 0 20px;">This link has a 48-hour expiry &mdash; contact [Company Name] IT support if you miss the access window.</p>
+    <h1 style="font-size:22px;margin:0 0 12px;">Welcome to Claude Pro</h1>
+    <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
+    <p style="font-size:15px;line-height:1.6;">Your organization has set up a business account and provisioned you with <strong>Claude Pro</strong> access. Your access is ready to activate &mdash; use the link below to sign in with your company account or continue with Google. The link is valid for 48 hours.</p>
+    <p style="text-align:center;margin:28px 0;">
+      <a href="#" style="background:#D97757;color:#fff;padding:13px 32px;text-decoration:none;border-radius:8px;font-weight:600;display:inline-block;font-size:15px;">Activate your account</a>
+    </p>
+    <p style="font-size:13px;color:#6b6b6b;">Need help getting started? Explore <a href="#" style="color:#D97757;">Intro to Claude Cowork</a> and <a href="#" style="color:#D97757;">set up your workspace</a>.</p>
+    <p style="font-size:12px;color:#9a9a9a;border-top:1px solid #eee;margin-top:24px;padding-top:14px;">Anthropic PBC, 548 Market St, PMB 90375, San Francisco, CA 94104. To opt out of future emails, <a href="#" style="color:#9a9a9a;">unsubscribe</a>.</p>
+  </div>
+</div>`
+    },
+    "tpl-fireflies-recording": {
+        fromName: "Fireflies.ai",
+        fromEmail: "notetaker@fireflies.ai",
+        subject: "Company update recording now available",
+        previewText: "The recording from the latest all-staff meeting is now available. A transcript is attached for reference.",
+        avatarColor: "#F24E29",
+        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#1f2430;">
+  <div style="padding:18px 24px 14px;font-size:20px;font-weight:700;color:#F24E29;">&#128293; Fireflies.ai</div>
+  <div style="border-top:3px solid #F24E29;padding:24px;">
+    <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
+    <p style="font-size:15px;line-height:1.6;">The recording from the latest <strong>all-staff meeting</strong> is now available, and a transcript has been attached for reference. Employees are asked to review the recording and transcript to stay up to date with recent announcements, team updates, and next steps.</p>
+    <p style="text-align:center;margin:28px 0;">
+      <a href="#" style="background:#F24E29;color:#fff;padding:13px 30px;text-decoration:none;border-radius:6px;font-weight:600;display:inline-block;font-size:15px;">Get the recording</a>
+    </p>
+    <p style="font-size:14px;line-height:1.6;color:#444;">Click the button above to get the recording saved to your company workspace.</p>
+    <p style="font-size:14px;line-height:1.6;">Best,<br>Fred from Fireflies<br><span style="color:#F24E29;">notetaker@fireflies.ai</span></p>
+    <p style="font-size:12px;color:#9a9a9a;border-top:1px solid #eee;margin-top:24px;padding-top:14px;">Fireflies.ai &bull; 5424 Sunol Blvd, Ste 10-531, Pleasanton, CA 94566<br>To stop receiving notifications like this, <a href="#" style="color:#9a9a9a;">unsubscribe</a>.</p>
+  </div>
+</div>`
+    },
+    "tpl-ai-prompt-flagged": {
+        fromName: "Compliance Team",
+        fromEmail: "compliance@contoso.com",
+        subject: "Flagged AI prompt submitted from your workstation",
+        previewText: "We identified a recent AI prompt from your workstation that appears to contain sensitive business information.",
+        avatarColor: "#c0392b",
+        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
+  <p style="font-size:15px;line-height:1.6;">Dear [FirstName],</p>
+  <p style="font-size:15px;line-height:1.6;">I hope you are well.</p>
+  <p style="font-size:15px;line-height:1.6;">This email is to bring to your attention an issue of concern. We have identified a recent <strong>AI prompt submitted from your workstation</strong> that appears to contain sensitive business information.</p>
+  <p style="text-align:center;margin:24px 0;">
+    <a href="#" style="background:#c0392b;color:#fff;padding:12px 28px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">View Flagged Submission</a>
+  </p>
+  <p style="font-size:15px;line-height:1.6;">This activity may be inconsistent with our Acceptable AI Usage and Data Protection Policy, which requires employees to avoid entering sensitive business, customer, or internal information into AI tools unless explicitly approved.</p>
+  <p style="font-size:15px;line-height:1.6;">We understand this may have been unintentional. Please review the flagged submission and acknowledge your understanding of the policy by replying to this email.</p>
+  <p style="font-size:15px;line-height:1.6;">We trust this will be addressed promptly.</p>
+  <p style="font-size:15px;line-height:1.6;">Best regards,<br>R.M.<br>The [Company Name] Compliance Team</p>
+  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">This message, including any attachments, may contain confidential, proprietary, privileged and/or private information intended only for the designated recipient.</p>
+</div>`
+    },
+    "tpl-paid-research-invite": {
+        fromName: "Austin Mercer",
+        fromEmail: "austin@strategypanel.co",
+        subject: "Paid discussion aligned to your experience",
+        previewText: "A short, paid video discussion on go-to-market strategy. One-time US$400 payment on completion.",
+        avatarColor: "#2f6fb0",
+        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
+  <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
+  <p style="font-size:15px;line-height:1.6;">I'm reaching out as part of a small group supporting a SaaS organization reviewing its go-to-market strategy for the coming quarter.</p>
+  <p style="font-size:15px;line-height:1.6;">Your background within the team at [Company Name] stood out to us, and we're keen to compensate you for sharing your real-world experience.</p>
+  <p style="font-size:15px;line-height:1.6;">We're inviting a limited number of professionals to take part in a short, paid video discussion. This is not a job application, and there's no obligation beyond the session itself:</p>
+  <ul style="font-size:15px;line-height:1.7;margin:8px 0 16px 20px;">
+    <li>A short pre-session questionnaire to understand your background</li>
+    <li>A 20-minute discussion on a proposed approach</li>
+    <li>A one-time payment of <strong>US$400</strong> issued following completion</li>
+  </ul>
+  <p style="font-size:15px;line-height:1.6;">Sessions are being scheduled over the next few days as part of a time-bound review. If this is of interest, you can select a time using the link below.</p>
+  <p style="text-align:center;margin:24px 0;">
+    <a href="#" style="background:#2f6fb0;color:#fff;padding:12px 28px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">Book your session</a>
+  </p>
+  <p style="font-size:15px;line-height:1.6;">Looking forward to connecting.</p>
+  <p style="font-size:15px;line-height:1.6;">Kind regards,<br>Austin<br><span style="color:#6b6b6b;">External Strategy Consultant</span></p>
+</div>`
+    },
+    "tpl-samsung-signin": {
+        fromName: "Samsung account",
+        fromEmail: "no-reply@account.samsung.com",
+        subject: "Suspicious sign-in to your Samsung account",
+        previewText: "Your Samsung account was signed in to from a new device — Galaxy S25, Romania.",
+        avatarColor: "#1428A0",
+        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
+  <div style="font-size:18px;font-weight:700;color:#1428A0;padding-bottom:16px;letter-spacing:.5px;">SAMSUNG account</div>
+  <h2 style="font-size:19px;margin:0 0 16px;">Suspicious sign-in to your Samsung account</h2>
+  <p style="font-size:15px;line-height:1.6;">Dear [FirstName],</p>
+  <p style="font-size:15px;line-height:1.6;">Your Samsung account was signed in to from a new device.</p>
+  <table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f7f8fa;border-radius:6px;overflow:hidden;font-size:14px;">
+    <tr><td style="padding:10px 14px;color:#888;width:140px;">Device</td><td style="padding:10px 14px;font-weight:600;">Galaxy S25</td></tr>
+    <tr style="border-top:1px solid #e8eaed;"><td style="padding:10px 14px;color:#888;">Date and time</td><td style="padding:10px 14px;">Monday, December 7, 2026 9:02 AM</td></tr>
+    <tr style="border-top:1px solid #e8eaed;"><td style="padding:10px 14px;color:#888;">Location</td><td style="padding:10px 14px;">Romania</td></tr>
+  </table>
+  <p style="font-size:15px;line-height:1.6;">If it wasn't you who signed in, reset your password on the Samsung account website or in your device's settings.</p>
+  <p style="text-align:center;margin:24px 0;">
+    <a href="#" style="background:#1428A0;color:#fff;padding:12px 28px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">Reset password</a>
+  </p>
+  <p style="font-size:14px;line-height:1.6;color:#444;">Protect your account with two-step verification to keep it safe, even if someone has your password.</p>
+  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">Note: Don't reply to this email. Copyright &copy; 1995&ndash;2026 Samsung. All Rights Reserved.</p>
+</div>`
+    },
+    "tpl-facebook-login-alert": {
+        fromName: "Facebook",
+        fromEmail: "security@facebookmail.com",
+        subject: "Did you just log in near Gold Coast on a new device?",
+        previewText: "Security alert: a login near Gold Coast, QLD on a new device. Let us know if it wasn't you.",
+        avatarColor: "#1877F2",
+        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#1c1e21;">
+  <div style="font-size:26px;font-weight:800;color:#1877F2;padding-bottom:8px;">facebook</div>
+  <h2 style="font-size:18px;margin:12px 0 16px;">Security alert: login near Gold Coast on a new device</h2>
+  <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
+  <p style="font-size:15px;line-height:1.6;">Someone just logged into your Facebook account near <strong>Gold Coast, QLD, Australia</strong> on Mobile Safari on Apple iPhone 17. If this wasn't you, your account may be at risk. Please review this activity and secure your account.</p>
+  <table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f0f2f5;border-radius:8px;overflow:hidden;font-size:14px;">
+    <tr><td style="padding:10px 14px;color:#65676b;width:120px;">Location</td><td style="padding:10px 14px;font-weight:600;">Gold Coast, QLD, Australia</td></tr>
+    <tr style="border-top:1px solid #dadde1;"><td style="padding:10px 14px;color:#65676b;">Device</td><td style="padding:10px 14px;">Mobile Safari on Apple iPhone 17</td></tr>
+    <tr style="border-top:1px solid #dadde1;"><td style="padding:10px 14px;color:#65676b;">When</td><td style="padding:10px 14px;">Monday, December 7, 2026 9:04 AM</td></tr>
+  </table>
+  <p style="text-align:center;margin:24px 0;">
+    <a href="#" style="background:#1877F2;color:#fff;padding:12px 28px;text-decoration:none;border-radius:6px;font-weight:600;display:inline-block;">This wasn't me</a>
+  </p>
+  <p style="font-size:14px;line-height:1.6;color:#444;">If this was you, you can ignore this email.</p>
+  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #dadde1;margin-top:24px;padding-top:12px;">&copy; Facebook. Meta Platforms, Inc., 1 Meta Way, Menlo Park, CA 94025. This message was sent to you as a security notification.</p>
+</div>`
+    },
+    "tpl-google-free-device": {
+        fromName: "The Google Store",
+        fromEmail: "no-reply@store.google.com",
+        subject: "Claim your free Google device today",
+        previewText: "Google is working with your local government to provide free access to Google devices. Claim yours today.",
+        avatarColor: "#4285F4",
+        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
+  <div style="font-size:20px;font-weight:500;padding-bottom:8px;"><span style="color:#4285F4;">G</span><span style="color:#EA4335;">o</span><span style="color:#FBBC05;">o</span><span style="color:#4285F4;">g</span><span style="color:#34A853;">l</span><span style="color:#EA4335;">e</span> Store</div>
+  <h1 style="font-size:24px;margin:12px 0;">Your inbox just got a little brighter.</h1>
+  <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
+  <p style="font-size:15px;line-height:1.6;">Google is now working with your local government to help provide <strong>free</strong> access to Google devices. Once you've selected your preference on the Google Store, you'll receive the device within 10 business days.</p>
+  <table style="width:100%;border-collapse:separate;border-spacing:0 8px;font-size:14px;">
+    <tr><td style="padding:10px 14px;background:#f1f3f4;border-radius:8px;"><strong>Pixel Phone</strong> &mdash; the best of Google AI, at your fingertips.</td></tr>
+    <tr><td style="padding:10px 14px;background:#f1f3f4;border-radius:8px;"><strong>Pixel Watch</strong> &mdash; smartwatches to keep you moving.</td></tr>
+    <tr><td style="padding:10px 14px;background:#f1f3f4;border-radius:8px;"><strong>Pixel Buds Pro 2</strong> &mdash; light ears ahead.</td></tr>
+    <tr><td style="padding:10px 14px;background:#f1f3f4;border-radius:8px;"><strong>Pixel Tablet</strong> &mdash; help in your hand.</td></tr>
+  </table>
+  <p style="text-align:center;margin:28px 0;">
+    <a href="#" style="background:#4285F4;color:#fff;padding:13px 32px;text-decoration:none;border-radius:24px;font-weight:600;display:inline-block;font-size:15px;">Choose your free device</a>
+  </p>
+  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">Offer available to verified participants in the SecureConnect Community Device Program. Additional eligibility criteria and compliance requirements apply. No longer want these emails? <a href="#" style="color:#9a9a9a;">Unsubscribe</a>.</p>
+</div>`
+    },
+    "tpl-google-play-roblox": {
+        fromName: "Google Play",
+        fromEmail: "googleplay-noreply@google.com",
+        subject: "Your Google Play subscription to Roblox Premium",
+        previewText: "Thank you for your purchase. Roblox 10,000 Robux Subscription — $199.00/month recurring.",
+        avatarColor: "#01875F",
+        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
+  <div style="font-size:18px;font-weight:600;padding-bottom:12px;">&#9654; Google Play</div>
+  <h2 style="font-size:19px;margin:0 0 12px;">Your subscription to Roblox Premium is on the way!</h2>
+  <p style="font-size:15px;line-height:1.6;">Thank you for your purchase. Your subscription from Roblox Corporation on Google Play is about to begin.</p>
+  <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
+    <tr><td style="padding:6px 0;color:#888;width:150px;">Order number</td><td style="padding:6px 0;">SOP.2001-94323-153110-130..6</td></tr>
+    <tr><td style="padding:6px 0;color:#888;">Order date</td><td style="padding:6px 0;">Dec 07, 2026</td></tr>
+    <tr><td style="padding:6px 0;color:#888;">Your account</td><td style="padding:6px 0;">[Email]</td></tr>
+    <tr><td style="padding:6px 0;color:#888;">Payment method</td><td style="padding:6px 0;">Visa &middot;&middot;&middot;&middot; 2</td></tr>
+  </table>
+  <table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f7f8fa;border-radius:6px;overflow:hidden;font-size:14px;">
+    <tr style="background:#eceff1;"><td style="padding:10px 14px;font-weight:600;">Item</td><td style="padding:10px 14px;font-weight:600;text-align:right;">Price</td></tr>
+    <tr><td style="padding:10px 14px;">Roblox 10,000 Robux Subscription Package</td><td style="padding:10px 14px;text-align:right;">$199.00</td></tr>
+    <tr style="border-top:1px solid #e0e0e0;"><td style="padding:10px 14px;font-weight:700;">Total</td><td style="padding:10px 14px;text-align:right;font-weight:700;">$199.00/month recurring</td></tr>
+  </table>
+  <p style="font-size:14px;line-height:1.6;">You can manage or cancel your subscription at any time in Google Play.</p>
+  <p style="text-align:center;margin:24px 0;">
+    <a href="#" style="background:#01875F;color:#fff;padding:12px 28px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">Manage your subscriptions</a>
+  </p>
+  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">&copy; 2026 Google &middot; Google Asia Pacific Pte. Limited, 70 Pasir Panjang Road, Singapore 117371. Please don't reply to this email.</p>
+</div>`
     }
 };
 
