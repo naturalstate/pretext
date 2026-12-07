@@ -1258,6 +1258,10 @@
         .ep-gmail-date { font-size: 12px; color: #5f6368; margin-left: auto; white-space: nowrap; }
         .ep-gmail.dark .ep-gmail-date { color: #9aa0a6; }
         .ep-gmail-body { padding: 4px 20px 24px 68px; font-size: 13.5px; line-height: 1.65; color: #202124; font-family: Roboto, Arial, sans-serif; }
+        /* Keep imported email images within the preview pane (full-width banners, logos) */
+        .ep-gmail-body img, .ep-outlook-body img, .ep-gmail-reading-card img, .ep-outlook-reading-card img { max-width: 100%; height: auto; }
+        /* Wide fixed-layout imported emails (e.g. 600px marketing templates) scroll instead of clipping */
+        .ep-gmail-body, .ep-outlook-body { overflow-x: auto; }
         .ep-gmail.dark .ep-gmail-body { color: #e8eaed; }
         .ep-gmail-body a { color: #1155CC; }
         .ep-gmail.dark .ep-gmail-body a { color: #8ab4f8; }
@@ -2712,7 +2716,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.12.0';
+const APP_VERSION = '2.13.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -7161,20 +7165,292 @@ Join instructions<br>
         subject: "Claude Pro access has been provisioned",
         previewText: "Your organization set up a business account and provisioned you with Claude Pro. Link valid for 48 hours.",
         avatarColor: "#D97757",
-        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#1a1a18;">
-  <div style="background:#D97757;color:#fff;padding:18px 24px;font-size:20px;font-weight:600;border-radius:8px 8px 0 0;">&#10043; Claude</div>
-  <div style="border:1px solid #eee;border-top:none;border-radius:0 0 8px 8px;padding:24px;">
-    <p style="font-size:12px;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:8px 12px;margin:0 0 20px;">This link has a 48-hour expiry &mdash; contact [Company Name] IT support if you miss the access window.</p>
-    <h1 style="font-size:22px;margin:0 0 12px;">Welcome to Claude Pro</h1>
-    <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
-    <p style="font-size:15px;line-height:1.6;">Your organization has set up a business account and provisioned you with <strong>Claude Pro</strong> access. Your access is ready to activate &mdash; use the link below to sign in with your company account or continue with Google. The link is valid for 48 hours.</p>
-    <p style="text-align:center;margin:28px 0;">
-      <a href="#" style="background:#D97757;color:#fff;padding:13px 32px;text-decoration:none;border-radius:8px;font-weight:600;display:inline-block;font-size:15px;">Activate your account</a>
-    </p>
-    <p style="font-size:13px;color:#6b6b6b;">Need help getting started? Explore <a href="#" style="color:#D97757;">Intro to Claude Cowork</a> and <a href="#" style="color:#D97757;">set up your workspace</a>.</p>
-    <p style="font-size:12px;color:#9a9a9a;border-top:1px solid #eee;margin-top:24px;padding-top:14px;">Anthropic PBC, 548 Market St, PMB 90375, San Francisco, CA 94104. To opt out of future emails, <a href="#" style="color:#9a9a9a;">unsubscribe</a>.</p>
-  </div>
-</div>`
+        body: `<p></p>
+
+<p><span style="color: transparent; visibility: hidden; display: none; opacity: 0; height: 0; width: 0; font-size: 0;">Add your tools. Pick your role. Run tasks in parallel.</span></p>
+<div style="display: none !important; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: 'Inter', Helvetica, Arial;">  ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­   ͏ ­</div>
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="padding: 0; mso-table-lspace: 0; mso-table-rspace: 0; margin: 0 auto !important;">
+<tbody>
+<tr style="margin: 0; padding: 0;">
+<td align="center" valign="top" style="margin: 0; padding: 0;">
+<div role="article" aria-roledescription="email" aria-label="Email from Anthropic" lang="en" dir="ltr" style="margin: 0; padding: 0;">
+<table role="none" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0; padding: 0; mso-table-lspace: 0; mso-table-rspace: 0;">
+<tbody>
+<tr style="margin: 0; padding: 0;">
+<td align="center" style="margin: 0; padding: 0;">
+<table role="none" cellpadding="0" cellspacing="0" border="0" width="640" style="width: 640px; background-color: #d97757;" bgcolor="#D97757" class="full-width content">
+<tbody>
+<tr>
+<td align="center" valign="top" class="container" style="padding: 0;"><a href="#" style="display: block; text-decoration: none; color: #262624; padding: 12px 36px;" rel="noopener">
+<p style="font-size: 15px; line-height: 21px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; margin: 0; color: #262624; font-weight: 400; text-align: center;">This link has a 48 hour expiry - Contact <span translate="no">[Company Name]</span> IT support if you need assistance or miss the access window. →</p>
+</a></td>
+</tr>
+</tbody>
+</table>
+
+<table role="none" cellpadding="0" cellspacing="0" border="0" width="640" style="margin: 0; padding: 0; mso-table-lspace: 0; mso-table-rspace: 0; width: 640px; background-color: #faf9f5;" bgcolor="#faf9f5" class="full-width content">
+<tbody>
+<tr>
+<td align="center" valign="middle" bgcolor="#faf9f5" style="padding: 24px 28px; background-color: #faf9f5;"><a href="#" style="display: inline-block; text-decoration: none;" rel="noopener"> <img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/01-1b5e09346e9544b28df7efb34ed55efa-header-primary.png" alt="Claude" class="light-logo" width="144" style="display: block; border: 0; width: 144px; max-width: 144px; margin: 0 auto;"> <img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/02-2b022c9fc3a648d8a101a94c9ad3c6de-claude_white-1.png" alt="Claude" class="dark-logo" width="144" style="display: none; border: 0; width: 144px; max-width: 144px; margin: 0 auto;"> </a></td>
+</tr>
+<tr style="margin: 0; padding: 0;">
+<td align="center" valign="top" class="container" style="margin: 0; padding: 18px 36px 36px;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin: 0px; padding: 0px; width: 100%; height: 630px;" role="presentation">
+<tbody>
+<tr style="margin: 0px; padding: 0px; height: 38px;">
+<td align="left" style="margin: 0; padding: 0; text-align: left;" valign="top">
+<h1 style="padding: 0; margin: 0; font-size: 32px; font-family: Georgia, 'Times New Roman', serif; color: #262624; line-height: 38px; font-weight: 500;">Welcome to Claude Pro</h1>
+</td>
+</tr>
+
+<tr style="margin: 0px; padding: 0px; height: 60px;">
+<td align="left" style="margin: 0; padding: 0; text-align: left; padding-top: 12px;" valign="top">
+<p style="padding: 0; font-size: 18px; line-height: 24px; font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #262624; font-weight: 400;">Your organization has set up a business account and provisioned you with Claude Pro access. The link is valid for 48 hours.</p>
+</td>
+</tr>
+
+<tr style="margin: 0px; padding: 0px; height: 50px;">
+<td align="left" valign="top" style="margin: 0; padding: 0; text-align: left; padding-top: 16px;">
+<h2 style="padding: 0; margin: 0; font-size: 28px; font-family: Georgia, 'Times New Roman', serif; color: #262624; line-height: 34px; font-weight: 400;"><span style="margin: 0; padding: 0; color: #d97757;">Activate your account</span> using the link</h2>
+</td>
+</tr>
+
+<tr style="margin: 0px; padding: 0px; height: 84px;">
+<td align="left" style="margin: 0; padding: 0; text-align: left; padding-top: 12px;" valign="top">
+<p style="padding: 0; font-size: 18px; line-height: 24px; font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #262624; font-weight: 400;">Your Claude Pro access is ready to activate. Use the link below to sign in with your company account or continue with Google.</p>
+</td>
+</tr>
+
+<tr class="mobile-only" style="margin: 0px; padding: 0px; display: none; max-height: 0px; overflow: hidden; height: 10px;">
+<td align="left" valign="top" style="margin: 0; padding: 0; padding-top: 20px; padding-bottom: 20px; text-align: left;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="mainCta" width="125" height="50" style="margin: 0; padding: 0; mso-table-lspace: 0; mso-table-rspace: 0; width: 125px; height: 50px; border-radius: 10px; background: #141413;">
+<tbody>
+<tr style="margin: 0; padding: 0;">
+<td align="center" valign="middle" style="margin: 0; padding: 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0; padding: 0; mso-table-lspace: 0; mso-table-rspace: 0; border: 0px;">
+<tbody>
+<tr style="margin: 0; padding: 0;">
+<td align="center" valign="middle" height="44" style="margin: 0; padding: 0; color: #ffffff; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;"><a aria-label="Learn more" href="#" class="primaryColor" style="margin: 0; color: #ffffff; display: inline-block; padding: 16px 8px; width: 125px; text-decoration: none; font-size: 16px; line-height: 20px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;" rel="noopener">Learn more</a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+
+<tr class="desktop-only" style="margin: 0px; padding: 0px; height: 92px;">
+<td align="left" valign="top" style="margin: 0; padding: 0; padding-top: 20px; padding-bottom: 20px; text-align: left;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="mainCta" width="125" height="50" style="margin: 0; padding: 0; mso-table-lspace: 0; mso-table-rspace: 0; width: 125px; height: 50px; border-radius: 10px; background: #141413;">
+<tbody>
+<tr style="margin: 0; padding: 0;">
+<td align="center" valign="middle" style="margin: 0; padding: 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0; padding: 0; mso-table-lspace: 0; mso-table-rspace: 0; border: 0px;">
+<tbody>
+<tr style="margin: 0; padding: 0;">
+<td align="center" valign="middle" height="44" style="margin: 0; padding: 0; color: #ffffff; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;"><a aria-label="Get Claude Pro" href="#" class="primaryColor" style="margin: 0; color: #ffffff; display: inline-block; padding: 16px 8px; width: 125px; text-decoration: none; font-size: 16px; line-height: 20px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;" rel="noopener">Get Claude Pro</a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+
+<tr style="margin: 0px; padding: 0px; height: 40px;">
+<td align="left" style="margin: 0; padding: 0; text-align: left; padding-top: 16px;" valign="top">
+<h3 style="padding: 0; margin: 0; font-size: 18px; font-family: Georgia, 'Times New Roman', serif; color: #262624; line-height: 24px; font-weight: 400;"><strong style="margin: 0; padding: 0;">Need help getting&nbsp;started?</strong></h3>
+</td>
+</tr>
+
+<tr style="margin: 0px; padding: 0px; height: 256px;">
+<td align="center" valign="top" style="margin: 0; padding: 0; padding-top: 24px;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin: 0; padding: 0; mso-table-lspace: 0; mso-table-rspace: 0; width: 100%;" role="presentation">
+<tbody>
+<tr style="margin: 0; padding: 0;">
+<td align="center" valign="top" class="expand maxWidthFull" width="272" style="margin: 0; padding: 0; width: 272px; max-width: 272px; background-color: #f5f4ed; border-radius: 20px; padding-bottom: 24px;" bgcolor="#f5f4ed">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin: 0; padding: 0; mso-table-lspace: 0; mso-table-rspace: 0; width: 100%;" role="presentation">
+<tbody>
+<tr style="margin: 0; padding: 0;">
+<td align="center" valign="top" class="center container" style="margin: 0; text-align: center; padding: 0 24px;"><img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/03-d7e6b1750ab650b9--1-.png" alt="Intro to Claude Cowork" class="marAuto" width="70" style="padding: 0; display: block; border: 0; width: 70px; max-width: 70px; margin: 0 auto;"></td>
+</tr>
+<tr style="margin: 0; padding: 0;">
+<td align="center" class="container" style="margin: 0; text-align: center; padding: 12px 24px 0;" valign="top">
+<h4 class="primaryColor" style="padding: 0; margin: 0; font-size: 16px; font-family: Georgia, 'Times New Roman', serif; color: #262624; line-height: 22px; font-weight: bold;">Intro to Claude&nbsp;Cowork</h4>
+</td>
+</tr>
+<tr style="margin: 0; padding: 0;">
+<td align="center" class="container" style="margin: 0; text-align: center; padding: 8px 24px 0;" valign="top">
+<p class="primaryColor" style="padding: 0; font-size: 16px; line-height: 22px; font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #262624; font-weight: 400;">Everything from your first task to file workflows, plugins, and&nbsp;more.</p>
+</td>
+</tr>
+<tr style="margin: 0; padding: 0;">
+<td align="center" class="container" style="margin: 0; text-align: center; padding: 8px 24px 0;" valign="top">
+<p class="primaryColor" style="padding: 0; font-size: 16px; line-height: 22px; font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #262624; font-weight: 400;"><a href="#" style="margin: 0; padding: 0; text-decoration: underline; color: #262624; font-weight: 400;" rel="noopener">Start the&nbsp;course</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td align="center" valign="top" class="expand" style="margin: 0; padding: 0; width: 24px; height: 24px; font-size: 24px; line-height: 24px;" width="24" height="24">&nbsp;</td>
+<td align="center" valign="top" class="expand maxWidthFull" width="272" style="margin: 0; padding: 0; width: 272px; max-width: 272px; background-color: #f5f4ed; border-radius: 20px; padding-bottom: 24px;" bgcolor="#f5f4ed">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin: 0px; padding: 0px; width: 100%; height: 208px;" role="presentation">
+<tbody>
+<tr style="margin: 0px; padding: 0px; height: 70px;">
+<td align="center" valign="top" class="center container" style="margin: 0; text-align: center; padding: 0 24px;"><img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/04-018f13df11c91c56--1-.png" alt="Customize Cowork" class="marAuto" width="70" style="padding: 0; display: block; border: 0; width: 70px; max-width: 70px; margin: 0 auto;"></td>
+</tr>
+<tr style="margin: 0px; padding: 0px; height: 34px;">
+<td align="center" class="container" style="margin: 0; text-align: center; padding: 12px 24px 0;" valign="top">
+<h4 class="primaryColor" style="padding: 0; margin: 0; font-size: 16px; font-family: Georgia, 'Times New Roman', serif; color: #262624; line-height: 22px; font-weight: bold;">Set up your workspace</h4>
+</td>
+</tr>
+<tr style="margin: 0px; padding: 0px; height: 74px;">
+<td align="center" class="container" style="margin: 0; text-align: center; padding: 8px 24px 0;" valign="top">
+<p class="primaryColor" style="padding: 0; font-size: 16px; line-height: 22px; font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #262624; font-weight: 400;">Connect your tools, write your first skill, and bundle it for your&nbsp;team.</p>
+</td>
+</tr>
+<tr style="margin: 0px; padding: 0px; height: 30px;">
+<td align="center" class="container" style="margin: 0; text-align: center; padding: 8px 24px 0;" valign="top">
+<p class="primaryColor" style="padding: 0; font-size: 16px; line-height: 22px; font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #262624; font-weight: 400;"><a href="#" style="margin: 0; padding: 0; text-decoration: underline; color: #262624; font-weight: 400;" rel="noopener">Read the&nbsp;guide</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table role="none" cellpadding="0" cellspacing="0" border="0" width="640" style="width: 640px; background-color: #141414;" bgcolor="#141414" class="full-width footer">
+<tbody>
+<tr>
+<td align="center" valign="top" class="container" style="padding: 32px 36px;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width: 100%;" role="presentation">
+<tbody>
+<tr>
+<td colspan="2" align="center" valign="top" style="padding-bottom: 48px;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width: 100%;" role="presentation">
+<tbody>
+<tr>
+<td align="center" valign="top" style="padding: 24px 48px; border: 1px solid #D97757; border-radius: 10px;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width: 100%;" role="presentation">
+<tbody>
+<tr>
+<td align="center" valign="top" style="text-align: center;">
+<h2 style="margin: 0; font-size: 28px; font-family: Georgia, 'Times New Roman', serif; color: #ffffff; line-height: 34px; font-weight: 400;">Was this email&nbsp;useful?</h2>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" style="padding-top: 16px;">
+<table border="0" cellspacing="0" cellpadding="0" role="presentation">
+<tbody>
+<tr>
+<td align="center" valign="top" class="center" style="text-align: center; padding-right: 12px;"><img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/05-af7623b458fc1f20.png" alt="Thumbs up visual graphic" width="48" style="border: 0; width: 48px; max-width: 48px;"></td>
+<td align="center" valign="top" class="center" style="text-align: center; padding-left: 12px;"><img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/06-3e3d436bc505f397.png" alt="Thumbs down visual graphic" width="48" style="border: 0; width: 48px; max-width: 48px;"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" class="expand footer-apps">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width: 100%;" role="presentation">
+<tbody>
+<tr>
+<td align="center" valign="top" class="center" style="text-align: left;"><a href="#" style="text-decoration: none;" rel="noopener"> <img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/07-2484b55894b6ee74.png" alt="Claude" width="146" style="border: 0; width: 146px; max-width: 146px;"> </a></td>
+</tr>
+<tr>
+<td align="center" valign="top" style="padding-top: 28px;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width: 100%;" role="presentation">
+<tbody>
+<tr>
+<td align="center" valign="top" class="center app-store-left" style="text-align: left;"><a href="#" style="text-decoration: none;" rel="noopener"> <img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/08-b907a8fc019739d7.png" alt="Download on the iOS App Store visual graphic" width="108" style="border: 0; width: 108px; max-width: 108px;"> </a></td>
+<td align="center" valign="top" class="center app-store-right" style="text-align: left;"><a href="#" style="text-decoration: none;" rel="noopener"> <img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/09-9f0c2175bdfc41a1.png" alt="Get it on Google Play visual graphic" width="108" style="border: 0; width: 108px; max-width: 108px;"> </a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td align="center" valign="top" class="expand pt-24 footer-social" style="width: 280px;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width: 100%;" role="presentation">
+<tbody>
+<tr>
+<td align="center" valign="top">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width: 100%;" role="presentation">
+<tbody>
+<tr>
+<td align="center" valign="top" class="center" style="text-align: left; width: 40px;"><a href="#" style="text-decoration: none;" rel="noopener"> <img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/10-e8e41da3af121bf5.png" alt="Instagram" class="marAuto" width="36" style="display: block; border: 0; width: 36px; max-width: 36px;"> </a></td>
+<td align="center" valign="top" class="center" style="text-align: left; width: 40px;"><a href="#" style="text-decoration: none;" rel="noopener"> <img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/11-6265a366a6d91b43.png" alt="LinkedIn" class="marAuto" width="36" style="display: block; border: 0; width: 36px; max-width: 36px;"> </a></td>
+<td align="center" valign="top" class="center" style="text-align: left; width: 40px;"><a href="#" style="text-decoration: none;" rel="noopener"> <img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/12-7ed00bcfd560fe8a.png" alt="X" class="marAuto" width="36" style="display: block; border: 0; width: 36px; max-width: 36px;"> </a></td>
+<td align="center" valign="top" class="center" style="text-align: left; width: 40px;"><a href="#" style="text-decoration: none;" rel="noopener"> <img src="gmail_graphics/email-assets/tpl-claude-pro-provisioned/13-02cf8e7253afdb7a.png" alt="Youtube" class="marAuto" width="36" style="display: block; border: 0; width: 36px; max-width: 36px;"> </a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" style="padding-top: 24px;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width: 100%;" role="presentation">
+<tbody>
+<tr>
+<td align="center" valign="top" style="background-color: #87867f; height: 1px; font-size: 1px; line-height: 1px;" bgcolor="#87867F">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td align="center" style="text-align: left; padding-top: 16px;" class="center" valign="top">
+<p class="footerCopy" style="font-size: 12px; line-height: 16px; font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #b0aea5;">Anthropic PBC, 54‌8 M‌a‌r‌k‌e‌t S‌t, PMB 9‌0‌3‌7‌5, <span style="white-space: nowrap;">Sa‌n F‌r‌a‌n‌c‌i‌s‌c‌o, C‌A</span> <span style="white-space: nowrap;">9‌4‌1‌0‌4</span></p>
+</td>
+</tr>
+<tr>
+<td align="center" style="text-align: left; padding-top: 16px;" class="center" valign="top">
+<p class="footerCopy" style="font-size: 12px; line-height: 16px; font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #b0aea5;">This email was sent to <span style="color: #b0aea5; text-decoration: underline;" translate="no">[Email]</span>. To opt out of future emails, click&nbsp;<a href="#" class="footerCopy" style="color: #b0aea5; text-decoration: underline;" rel="noopener">unsubscribe</a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>`
     },
     "tpl-fireflies-recording": {
         fromName: "Fireflies.ai",
@@ -7182,19 +7458,81 @@ Join instructions<br>
         subject: "Company update recording now available",
         previewText: "The recording from the latest all-staff meeting is now available. A transcript is attached for reference.",
         avatarColor: "#F24E29",
-        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#1f2430;">
-  <div style="padding:18px 24px 14px;font-size:20px;font-weight:700;color:#F24E29;">&#128293; Fireflies.ai</div>
-  <div style="border-top:3px solid #F24E29;padding:24px;">
-    <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
-    <p style="font-size:15px;line-height:1.6;">The recording from the latest <strong>all-staff meeting</strong> is now available, and a transcript has been attached for reference. Employees are asked to review the recording and transcript to stay up to date with recent announcements, team updates, and next steps.</p>
-    <p style="text-align:center;margin:28px 0;">
-      <a href="#" style="background:#F24E29;color:#fff;padding:13px 30px;text-decoration:none;border-radius:6px;font-weight:600;display:inline-block;font-size:15px;">Get the recording</a>
-    </p>
-    <p style="font-size:14px;line-height:1.6;color:#444;">Click the button above to get the recording saved to your company workspace.</p>
-    <p style="font-size:14px;line-height:1.6;">Best,<br>Fred from Fireflies<br><span style="color:#F24E29;">notetaker@fireflies.ai</span></p>
-    <p style="font-size:12px;color:#9a9a9a;border-top:1px solid #eee;margin-top:24px;padding-top:14px;">Fireflies.ai &bull; 5424 Sunol Blvd, Ste 10-531, Pleasanton, CA 94566<br>To stop receiving notifications like this, <a href="#" style="color:#9a9a9a;">unsubscribe</a>.</p>
-  </div>
-</div>`
+        body: `<p></p>
+
+<table align="center" style="width: 80%; padding: 32px 24px 48px; background: #ffffff; max-width: 640px; overflow: hidden;">
+<tbody>
+<tr>
+<td align="center" style="width: 100%;">
+<table align="center" style="max-width: 520px; width: 100%;">
+<tbody>
+<tr>
+<td style="padding-bottom: 40px;"><a href="#" style="text-decoration: none; color: #484f56;"> <img alt="Fireflies Logo" height="24" src="gmail_graphics/email-assets/tpl-fireflies-recording/01-fireflies-logo-full-color.png"> </a></td>
+</tr>
+<tr>
+<td>
+<table cellspacing="0" cellpadding="0" style="border-spacing: 0px; width: 97.3975%; height: 480px;">
+<tbody>
+<tr style="height: 37px;">
+<td style="font-weight: 500; font-size: 18px; line-height: 24px; letter-spacing: -0.02em; color: #22262a; width: 100%;"><strong>Hi there!</strong></td>
+</tr>
+<tr style="height: 127px;">
+<td style="font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.02em; color: #484f56; padding-top: 24px; width: 100%;"><span style="white-space: pre-line;">The recording from the latest all-staff meeting is now available, and a transcript has been attached for reference. Employees are asked to review the recording and transcript to stay up to date with recent announcements, team updates, and next steps.</span></td>
+</tr>
+<tr style="height: 30px;">
+<td style="font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.02em; color: #484f56; padding-top: 24px; width: 100%;"></td>
+</tr>
+<tr style="height: 55px;">
+<td style="font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.02em; color: #484f56; padding-top: 24px; width: 100%;"><a style="font-style: normal; font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.01em; text-decoration-line: underline; color: #6e75ff;" href="#">Click here to get the recording saved to your company workspace.</a></td>
+</tr>
+<tr style="height: 136px;">
+<td style="padding-top: 36px; width: 100%;">
+<table style="border-collapse: collapse; border-spacing: 0;">
+<tbody>
+<tr>
+<td>
+<p class="font-poppins" style="font-size: 16px; line-height: 24px; color: #878f97; margin: 0px;"><strong>Best,</strong></p>
+<p class="font-poppins" style="font-size: 16px; line-height: 28px; margin: 0px; color: #484f56; letter-spacing: -0.32px;"><span style="font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; color: #484f56;">Fred from Fireflies</span> <br><span style="font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; color: #484f56;">Notetaker</span> @ <a href="#">fireflies.ai</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr style="height: 0px;"></tr>
+<tr style="height: 95px;">
+<td style="padding-top: 48px; width: 100%;">
+<table style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+<tbody>
+<tr>
+<td>
+<p class="font-roboto" style="font-weight: 400; font-size: 14px; line-height: 24px; letter-spacing: -0.01em; color: #878f97; margin: 0;">To stop receiving email notifications like this, <a style="font: inherit; text-decoration: underline; color: inherit;" href="#">click here to unsubscribe.</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<table align="center" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+<tbody>
+<tr align="center">
+<td style="text-align: center; padding-top: 30px;">
+<p class="font-roboto" style="font-size: 14px; font-style: normal; font-weight: 300; line-height: 24px; color: #666;"><span style="color: #000000; font-family: Helvetica, Arial, sans-serif;"><span style="font-size: 16px;">Fireflies.ai • 5424 Sunol Blvd , Ste 10-531 Pleasanton, CA 94566</span></span></p>
+<p style="font-family: Roboto, sans-serif; font-size: 14px; font-style: normal; font-weight: 300; line-height: 24px; color: #666;"><span style="color: #000000; font-family: Helvetica, Arial, sans-serif;"><span style="font-size: 16px;"><a href="#" style="font-family: Roboto, sans-serif; font-size: 14px; text-decoration: underline; color: #666;">Privacy Policy</a> • <a href="#" style="font-family: Roboto, sans-serif; font-size: 14px; text-decoration: underline; color: #666;">Terms of Service</a></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>`
     },
     "tpl-ai-prompt-flagged": {
         fromName: "Compliance Team",
@@ -7202,19 +7540,16 @@ Join instructions<br>
         subject: "Flagged AI prompt submitted from your workstation",
         previewText: "We identified a recent AI prompt from your workstation that appears to contain sensitive business information.",
         avatarColor: "#c0392b",
-        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
-  <p style="font-size:15px;line-height:1.6;">Dear [FirstName],</p>
-  <p style="font-size:15px;line-height:1.6;">I hope you are well.</p>
-  <p style="font-size:15px;line-height:1.6;">This email is to bring to your attention an issue of concern. We have identified a recent <strong>AI prompt submitted from your workstation</strong> that appears to contain sensitive business information.</p>
-  <p style="text-align:center;margin:24px 0;">
-    <a href="#" style="background:#c0392b;color:#fff;padding:12px 28px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">View Flagged Submission</a>
-  </p>
-  <p style="font-size:15px;line-height:1.6;">This activity may be inconsistent with our Acceptable AI Usage and Data Protection Policy, which requires employees to avoid entering sensitive business, customer, or internal information into AI tools unless explicitly approved.</p>
-  <p style="font-size:15px;line-height:1.6;">We understand this may have been unintentional. Please review the flagged submission and acknowledge your understanding of the policy by replying to this email.</p>
-  <p style="font-size:15px;line-height:1.6;">We trust this will be addressed promptly.</p>
-  <p style="font-size:15px;line-height:1.6;">Best regards,<br>R.M.<br>The [Company Name] Compliance Team</p>
-  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">This message, including any attachments, may contain confidential, proprietary, privileged and/or private information intended only for the designated recipient.</p>
-</div>`
+        body: `<p data-start="43" data-end="57" class="PDq2pG_selectionAnchorContainer"><span style="font-size: 11pt;">Dear <span translate="no">[FirstName]</span>,<span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></span></p>
+<p data-start="59" data-end="94"><span style="font-size: 11pt;">I hope you are well.</span></p>
+<p data-start="96" data-end="287"><span style="font-size: 11pt;">This email is to bring to your attention an issue of concern. We have identified a recent AI prompt submitted from your workstation that appears to contain sensitive business information.</span></p>
+<p data-start="390" data-end="417" class="PDq2pG_selectionAnchorContainer"><span style="font-size: 11pt;"><a href="#">View Flagged Submission</a><span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></span></p>
+<p data-start="419" data-end="648"><span style="font-size: 11pt;">This activity may be inconsistent with our Acceptable AI Usage and Data Protection Policy, which requires employees to avoid entering sensitive business, customer, or internal information into AI tools unless explicitly approved.</span></p>
+<p data-start="650" data-end="810"><span style="font-size: 11pt;">We understand this may have been unintentional. Please review the flagged submission and acknowledge your understanding of the policy by replying to this email.</span></p>
+<p data-start="812" data-end="940"><span style="font-size: 11pt;">We trust this will be addressed promptly.</span></p>
+<p data-start="942" data-end="955"><span style="font-size: 11pt;">Best regards,</span></p>
+<p data-start="957" data-end="989" class=""><span style="font-size: 11pt;">R.M.</span><br><span style="font-size: 11pt;">The <span translate="no">[Company Name]</span> Compliance Team</span></p>
+<p data-start="1112" data-end="1483" data-is-last-node="" data-is-only-node=""><span style="font-size: 8pt; color: #7e8c8d;">This message, including any attachments, may contain confidential, proprietary, privileged and/or private information. The information is intended for the use of the individual or entity designated above. Any disclosure, reproduction, distribution or other use of this message or any attachments by an individual or entity other than the intended recipient is prohibited.</span></p>`
     },
     "tpl-paid-research-invite": {
         fromName: "Austin Mercer",
@@ -7222,23 +7557,15 @@ Join instructions<br>
         subject: "Paid discussion aligned to your experience",
         previewText: "A short, paid video discussion on go-to-market strategy. One-time US$400 payment on completion.",
         avatarColor: "#2f6fb0",
-        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
-  <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
-  <p style="font-size:15px;line-height:1.6;">I'm reaching out as part of a small group supporting a SaaS organization reviewing its go-to-market strategy for the coming quarter.</p>
-  <p style="font-size:15px;line-height:1.6;">Your background within the team at [Company Name] stood out to us, and we're keen to compensate you for sharing your real-world experience.</p>
-  <p style="font-size:15px;line-height:1.6;">We're inviting a limited number of professionals to take part in a short, paid video discussion. This is not a job application, and there's no obligation beyond the session itself:</p>
-  <ul style="font-size:15px;line-height:1.7;margin:8px 0 16px 20px;">
-    <li>A short pre-session questionnaire to understand your background</li>
-    <li>A 20-minute discussion on a proposed approach</li>
-    <li>A one-time payment of <strong>US$400</strong> issued following completion</li>
-  </ul>
-  <p style="font-size:15px;line-height:1.6;">Sessions are being scheduled over the next few days as part of a time-bound review. If this is of interest, you can select a time using the link below.</p>
-  <p style="text-align:center;margin:24px 0;">
-    <a href="#" style="background:#2f6fb0;color:#fff;padding:12px 28px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">Book your session</a>
-  </p>
-  <p style="font-size:15px;line-height:1.6;">Looking forward to connecting.</p>
-  <p style="font-size:15px;line-height:1.6;">Kind regards,<br>Austin<br><span style="color:#6b6b6b;">External Strategy Consultant</span></p>
-</div>`
+        body: `<p><span style="font-family: helvetica, arial, sans-serif;">Hi <span translate="no">[FirstName]</span>,</span></p>
+<p><span style="font-family: helvetica, arial, sans-serif;">I’m reaching out as part of a small group supporting a SaaS organization reviewing its go-to-market strategy for the coming quarter.</span></p>
+<p><span style="font-family: helvetica, arial, sans-serif;">Your background as a <span translate="no">Developer</span> within the team at [Company Name] stood out to us, and we’re keen to compensate you for sharing your real world experience.</span></p>
+<p><span style="font-family: helvetica, arial, sans-serif;">We’re inviting a limited number of professionals with similar experience to take part in a short, paid video conference discussion focused on go-to-market strategy. This is not a job application, and there’s no obligation beyond the session itself.</span></p>
+<p><span style="font-family: helvetica, arial, sans-serif;">The process is straightforward:</span><br><span style="font-family: helvetica, arial, sans-serif;">• A short pre-session questionnaire to understand your background</span><br><span style="font-family: helvetica, arial, sans-serif;">• A 20 minute discussion hearing your feedback on a proposed approach</span><br><span style="font-family: helvetica, arial, sans-serif;">• A one time payment of US$400 will be issued following completion of the meeting</span></p>
+<p><span style="font-family: helvetica, arial, sans-serif;">Sessions are being scheduled over the next few days as part of a time bound review. If this is of interest, you can select an available time using the link below.</span></p>
+<p><a href="#"><span style="font-family: helvetica, arial, sans-serif;">Book your session</span></a></p>
+<p><span style="font-family: helvetica, arial, sans-serif;">Looking forward to connecting.</span></p>
+<p><span style="font-family: helvetica, arial, sans-serif;">Kind regards,</span><br><span style="font-family: helvetica, arial, sans-serif;">Austin</span><br><span style="font-family: helvetica, arial, sans-serif;">External Strategy Consultant</span></p>`
     },
     "tpl-samsung-signin": {
         fromName: "Samsung account",
@@ -7246,23 +7573,108 @@ Join instructions<br>
         subject: "Suspicious sign-in to your Samsung account",
         previewText: "Your Samsung account was signed in to from a new device — Galaxy S25, Romania.",
         avatarColor: "#1428A0",
-        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
-  <div style="font-size:18px;font-weight:700;color:#1428A0;padding-bottom:16px;letter-spacing:.5px;">SAMSUNG account</div>
-  <h2 style="font-size:19px;margin:0 0 16px;">Suspicious sign-in to your Samsung account</h2>
-  <p style="font-size:15px;line-height:1.6;">Dear [FirstName],</p>
-  <p style="font-size:15px;line-height:1.6;">Your Samsung account was signed in to from a new device.</p>
-  <table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f7f8fa;border-radius:6px;overflow:hidden;font-size:14px;">
-    <tr><td style="padding:10px 14px;color:#888;width:140px;">Device</td><td style="padding:10px 14px;font-weight:600;">Galaxy S25</td></tr>
-    <tr style="border-top:1px solid #e8eaed;"><td style="padding:10px 14px;color:#888;">Date and time</td><td style="padding:10px 14px;">Monday, December 7, 2026 9:02 AM</td></tr>
-    <tr style="border-top:1px solid #e8eaed;"><td style="padding:10px 14px;color:#888;">Location</td><td style="padding:10px 14px;">Romania</td></tr>
-  </table>
-  <p style="font-size:15px;line-height:1.6;">If it wasn't you who signed in, reset your password on the Samsung account website or in your device's settings.</p>
-  <p style="text-align:center;margin:24px 0;">
-    <a href="#" style="background:#1428A0;color:#fff;padding:12px 28px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">Reset password</a>
-  </p>
-  <p style="font-size:14px;line-height:1.6;color:#444;">Protect your account with two-step verification to keep it safe, even if someone has your password.</p>
-  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">Note: Don't reply to this email. Copyright &copy; 1995&ndash;2026 Samsung. All Rights Reserved.</p>
-</div>`
+        body: `<table align="center" border="0" width="100%" style="max-width: 600px;">
+<tbody>
+<tr>
+<td>
+<div style="direction: ltr; text-align: left;">
+<div style="margin: 0 auto; padding: 0; font-size: 24px; color: #252525; font-family: Arial; word-wrap: break-word; word-break: keep-all; box-sizing: border-box;">
+<div style="margin: 0; padding: 23px 24px 23px 24px;">
+<div title="Logo" style="margin: 0; padding: 0;"><img src="gmail_graphics/email-assets/tpl-samsung-signin/01-txt-logo-1.png" alt="Samsung Account" style="height: 25px;" border="0" width="214"></div>
+</div>
+<div style="margin: 0; padding: 40px 40px 37px 40px; box-sizing: border-box;">
+<div title="title" style="margin: 0 0 40px 0; padding: 0; font-size: 24px; line-height: 28px; font-family: Arial; color: #252525;">Suspicious sign-in to your Samsung account</div>
+<div title="text" style="margin: 0 0 40px 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #252525;">Dear <span translate="no">[FirstName]</span>,<br><br>Your Samsung account was signed in to from a new device.</div>
+<div title="box" style="margin: 0 -40px 24px -40px; padding: 24px 39px 24px 39px; border: 1px solid #d6d6d6; border-radius: 26px; background-color: #fcfcfc; color: #252525; font-size: 18px; box-sizing: border-box; display: block;">
+<dl style="margin: 0 0 13px 0; padding: 0 0 13px 0; border-bottom: 1px solid #e6e6e6;">
+<dt style="margin: 0; padding: 0; font-size: 18px; line-height: 24px; color: #252525; font-family: Arial;">Device</dt>
+<dd style="margin: 0; padding: 0; font-size: 14px; line-height: 22px; color: #909090; font-family: Arial;">Galaxy S25</dd>
+</dl>
+<dl style="margin: 0 0 13px 0; padding: 0 0 13px 0; border-bottom: 1px solid #e6e6e6;">
+<dt style="margin: 0; padding: 0; font-size: 18px; line-height: 24px; color: #252525; font-family: Arial;">Date and time</dt>
+<dd style="margin: 0; padding: 0; font-size: 14px; line-height: 22px; color: #909090; font-family: Arial;" translate="no">Monday, December 7, 2026 9:02 AM</dd>
+</dl>
+<dl style="margin: 0; padding: 0;">
+<dt style="margin: 0; padding: 0; font-size: 18px; line-height: 24px; color: #252525; font-family: Arial;">Location</dt>
+<dd style="margin: 0; padding: 0; font-size: 14px; line-height: 22px; color: #909090; font-family: Arial;">Romania</dd>
+</dl>
+</div>
+<br>
+<div title="text" style="margin: 0 0 0 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">If it wasn‘t you who signed in, reset your password on the Samsung account website <a href="#" rel="noopener">https://account.samsung.com</a> or in your device's settings &gt; Samsung account &gt; Profile.</div>
+<div title="button" style="margin: 38px 0 38px 0; padding: 0; text-align: center;"><a href="#" style="margin: 0; padding: 13px 16px 11px 16px; font-family: Arial; box-sizing: border-box; text-align: center; border-radius: 22px; text-decoration: none; color: #ffffff; font-size: 17px; font-weight: bold; background-color: #0072de; width: 280px; display: inline-block;" rel="noopener">Reset password</a></div>
+<div title="text" style="margin: 0 0 16px 0; padding: 0;">
+<p style="margin: 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">On the web:</p>
+<p style="margin: 0; padding: 0; font-size: 13px; line-height: 22px; font-family: Arial; color: #909090;"><a href="#" style="font-size: 13px; line-height: 22px; font-family: Arial; color: #909090; text-decoration: none;" rel="noopener">https://account.samsung.com/accounts/v1/MBR/resetPassword</a></p>
+</div>
+<div title="text" style="margin: 0 0 16px 0; padding: 0;">
+<p style="margin: 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">On your mobile device:</p>
+<p style="margin: 0; padding: 0; font-size: 13px; line-height: 22px; font-family: Arial; color: #909090;"><a href="#" style="font-size: 13px; line-height: 22px; font-family: Arial; color: #909090; text-decoration: none;" rel="noopener">Settings &gt; Samsung account &gt; Security and privacy &gt; Password</a></p>
+</div>
+<div title="bar" style="height: 1px; background-color: #e6e6e6; font-size: 0; padding: 0; margin: 23px 0 40px 0;">&nbsp;</div>
+<div title="title" style="margin: 0 0 24px 0; padding: 0; font-size: 24px; line-height: 28px; font-family: Arial; color: #252525;">Protect your account with two-step verification</div>
+<div title="text" style="margin: 0 0 40px 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">Set up two-step verification to keep your account safe and secure, even if someone has your password.</div>
+<div title="box" style="margin: 0 -40px 24px -40px; padding: 24px 39px 24px 39px; border: 1px solid #d6d6d6; border-radius: 26px; background-color: #fcfcfc; color: #252525; font-size: 18px; box-sizing: border-box; display: block;">
+<div title="2step verification" style="margin: 16px 0 40px 0; padding: 0; text-align: center;"><img src="gmail_graphics/email-assets/tpl-samsung-signin/02-verification-im-210.png" alt="" width="210" height="210" border="0"></div>
+<div title="text" style="margin: 0 0 24px 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">
+<dl style="margin: 0 0 24px 0; padding: 0;">
+<dt style="margin: 0 0 8px 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050; font-weight: bold;">What is two-step verification?</dt>
+<dd style="margin: 0; padding: 0; font-variant-caps: 16px; line-height: 22px; font-family: Arial; color: #505050;">Two-step verification adds an extra layer of security by requiring both a password and your phone to sign in to your account.</dd>
+</dl>
+</div>
+<div title="text" style="margin: 0 0 24px 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">
+<dl style="margin: 0 0 24px 0; padding: 0;">
+<dt style="margin: 0 0 8px 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050; font-weight: bold;">How does it work?</dt>
+<dd style="margin: 0; padding: 0; font-variant-caps: 16px; line-height: 22px; font-family: Arial; color: #505050;">When you sign in, you'll enter your password as usual. We'll then ask you to enter a code from a text message, authenticator app, or your backup codes to finish signing in.</dd>
+</dl>
+</div>
+<div title="more" style="margin: 0; padding: 0; text-align: right; font-size: 16px; line-height: 22px; font-family: Arial; color: #0074d4;"><a href="#" style="font-size: 16px; line-height: 22px; font-family: Arial; color: #0074d4; text-decoration: underline; font-weight: normal;" rel="noopener">Learn more</a></div>
+</div>
+<div title="button" style="margin: 38px 0 38px 0; padding: 0; text-align: center;"><a href="#" style="margin: 0; padding: 13px 16px 11px 16px; font-family: Arial; box-sizing: border-box; text-align: center; border-radius: 22px; text-decoration: none; color: #ffffff; font-size: 17px; font-weight: bold; background-color: #0072de; width: 280px; display: inline-block;" rel="noopener">Set up two-step verification</a></div>
+<div title="text" style="margin: 0 0 16px 0; padding: 0;">
+<p style="margin: 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">On the web:</p>
+<p style="margin: 0; padding: 0; font-size: 13px; line-height: 22px; font-family: Arial; color: #909090;"><a href="#" style="font-size: 13px; line-height: 22px; font-family: Arial; color: #909090; text-decoration: none;" rel="noopener">https://account.samsung.com &gt; Security &gt; Two-step verification</a></p>
+</div>
+<div title="text" style="margin: 0 0 16px 0; padding: 0;">
+<p style="margin: 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">On your mobile device:</p>
+<p style="margin: 0; padding: 0; font-size: 13px; line-height: 22px; font-family: Arial; color: #909090;"><a href="#" style="font-size: 13px; line-height: 22px; font-family: Arial; color: #909090; text-decoration: none;" rel="noopener">Settings &gt; Samsung account &gt; Security and privacy &gt; Two-step verification</a></p>
+</div>
+<div title="bar" style="height: 1px; background-color: #e6e6e6; font-size: 0; padding: 0; margin: 23px 0 40px 0;">&nbsp;</div>
+<div title="title" style="margin: 0 0 40px 0; padding: 0; font-size: 24px; line-height: 28px; font-family: Arial; color: #252525;">See all your signed-in devices</div>
+<div title="text" style="margin: 0 0 40px 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #252525;">Check which devices are signed in to your Samsung account, and sign out of any you no longer use.</div>
+<div title="button" style="margin: 38px 0 38px 0; padding: 0; text-align: center;"><a href="#" style="margin: 0; padding: 13px 16px 11px 16px; font-family: Arial; box-sizing: border-box; text-align: center; border-radius: 22px; text-decoration: none; color: #252525; font-size: 17px; font-weight: bold; background-color: #f0f0f0; width: 280px; display: inline-block;" rel="noopener">See devices</a></div>
+<div title="text" style="margin: 0 0 16px 0; padding: 0;">
+<p style="margin: 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">On the web:</p>
+<p style="margin: 0; padding: 0; font-size: 13px; line-height: 22px; font-family: Arial; color: #909090;"><a href="#" style="font-size: 13px; line-height: 22px; font-family: Arial; color: #909090; text-decoration: none;" rel="noopener">https://account.samsung.com &gt; Security &gt; Devices</a></p>
+</div>
+<div title="text" style="margin: 0 0 16px 0; padding: 0;">
+<p style="margin: 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">On your mobile device:</p>
+<p style="margin: 0; padding: 0; font-size: 13px; line-height: 22px; font-family: Arial; color: #909090;"><a href="#" style="font-size: 13px; line-height: 22px; font-family: Arial; color: #909090; text-decoration: none;" rel="noopener">Settings &gt; Samsung account &gt; Devices</a></p>
+</div>
+<div title="bar" style="height: 1px; background-color: #e6e6e6; font-size: 0; padding: 0; margin: 23px 0 40px 0;">&nbsp;</div>
+<div title="title" style="margin: 0 0 40px 0; padding: 0; font-size: 24px; line-height: 28px; font-family: Arial; color: #252525;">Get help resetting your password</div>
+<div title="text" style="margin: 0 0 40px 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #252525;">If you can't reset your password, contact Customer Service for help keeping your account secure.</div>
+<div title="button" style="margin: 38px 0 38px 0; padding: 0; text-align: center;"><a href="#" style="margin: 0; padding: 13px 16px 11px 16px; font-family: Arial; box-sizing: border-box; text-align: center; border-radius: 22px; text-decoration: none; color: #252525; font-size: 17px; font-weight: bold; background-color: #f0f0f0; width: 280px; display: inline-block;" rel="noopener">Contact Customer Service</a></div>
+<div title="text" style="margin: 0 0 16px 0; padding: 0;">
+<p style="margin: 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">On the web:</p>
+<p style="margin: 0; padding: 0; font-size: 13px; line-height: 22px; font-family: Arial; color: #909090;"><a href="https://help.content.samsung.com/csweb/faq/searchFaq.do" style="font-size: 13px; line-height: 22px; font-family: Arial; color: #909090; text-decoration: none;" rel="noopener">https://help.content.samsung.com/csweb/faq/searchFaq.do</a></p>
+</div>
+<div title="text" style="margin: 0 0 16px 0; padding: 0;">
+<p style="margin: 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #505050;">On your mobile device:</p>
+<p style="margin: 0; padding: 0; font-size: 13px; line-height: 22px; font-family: Arial; color: #909090;"><a href="#" style="font-size: 13px; line-height: 22px; font-family: Arial; color: #909090; text-decoration: none;" rel="noopener">Settings &gt; Samsung account &gt; View more &gt; Help &gt; Contact us</a></p>
+</div>
+<div title="text" style="margin: 40px 0 40px 0; padding: 0; font-size: 16px; line-height: 22px; font-family: Arial; color: #252525;">Your Samsung account team</div>
+<div title="text" style="margin: 0; padding: 0; font-size: 12px; line-height: 16px; font-family: Arial; color: #909090; word-wrap: break-word; word-break: keep-all;">Note: Don't reply to this email. Contact us with any queries by visiting the <br><a href="#" style="color: #0072de; text-decoration: underline;" rel="noopener">Samsung account customer center.</a></div>
+</div>
+</div>
+<div style="margin: 0 auto; padding: 24px 40px 24px 40px;">
+<div style="margin: 0; padding: 0;"><img src="gmail_graphics/email-assets/tpl-samsung-signin/03-txt-foo-logo-16.png" alt="Samsung Account" border="0" style="height: 16px;" width="137"></div>
+<div style="margin: 0; padding: 0; font-size: 10px; font-weight: 300; font-family: Verdana; opacity: 0.6; color: #252525;">Copyright © 1995-2026 Samsung. All Rights Reserved.</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>`
     },
     "tpl-facebook-login-alert": {
         fromName: "Facebook",
@@ -7270,22 +7682,348 @@ Join instructions<br>
         subject: "Did you just log in near Gold Coast on a new device?",
         previewText: "Security alert: a login near Gold Coast, QLD on a new device. Let us know if it wasn't you.",
         avatarColor: "#1877F2",
-        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#1c1e21;">
-  <div style="font-size:26px;font-weight:800;color:#1877F2;padding-bottom:8px;">facebook</div>
-  <h2 style="font-size:18px;margin:12px 0 16px;">Security alert: login near Gold Coast on a new device</h2>
-  <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
-  <p style="font-size:15px;line-height:1.6;">Someone just logged into your Facebook account near <strong>Gold Coast, QLD, Australia</strong> on Mobile Safari on Apple iPhone 17. If this wasn't you, your account may be at risk. Please review this activity and secure your account.</p>
-  <table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f0f2f5;border-radius:8px;overflow:hidden;font-size:14px;">
-    <tr><td style="padding:10px 14px;color:#65676b;width:120px;">Location</td><td style="padding:10px 14px;font-weight:600;">Gold Coast, QLD, Australia</td></tr>
-    <tr style="border-top:1px solid #dadde1;"><td style="padding:10px 14px;color:#65676b;">Device</td><td style="padding:10px 14px;">Mobile Safari on Apple iPhone 17</td></tr>
-    <tr style="border-top:1px solid #dadde1;"><td style="padding:10px 14px;color:#65676b;">When</td><td style="padding:10px 14px;">Monday, December 7, 2026 9:04 AM</td></tr>
-  </table>
-  <p style="text-align:center;margin:24px 0;">
-    <a href="#" style="background:#1877F2;color:#fff;padding:12px 28px;text-decoration:none;border-radius:6px;font-weight:600;display:inline-block;">This wasn't me</a>
-  </p>
-  <p style="font-size:14px;line-height:1.6;color:#444;">If this was you, you can ignore this email.</p>
-  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #dadde1;margin-top:24px;padding-top:12px;">&copy; Facebook. Meta Platforms, Inc., 1 Meta Way, Menlo Park, CA 94025. This message was sent to you as a security notification.</p>
-</div>`
+        body: `<table border="0" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td width="100%" align="center">
+<table border="0" cellspacing="0" cellpadding="0" align="center" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td width="960" align="center">
+<table border="0" cellspacing="0" cellpadding="0" align="center" id="email_table" style="border-collapse: collapse; max-width: 480px; margin: 0 auto;">
+<tbody>
+<tr>
+<td id="email_content" style="font-family: Helvetica Neue,Helvetica,Lucida Grande,tahoma,verdana,arial,sans-serif; background: #ffffff;">
+<table border="0" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td height="20" style="line-height: 20px;" colspan="3">&nbsp;</td>
+</tr>
+<tr>
+<td height="1" colspan="3" style="line-height: 1px;"><span style="color: #ffffff; font-size: 1px; opacity: 0;">Let us know if it wasn't you</span></td>
+</tr>
+<tr>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+<td>
+<table border="0" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse; height: 62.4444px;">
+<tbody>
+<tr style="height: 15px;">
+<td height="15" style="line-height: 15px;" colspan="3">&nbsp;</td>
+</tr>
+<tr style="height: 32px;">
+<td width="32" align="left" valign="middle" style="height: 32; line-height: 0px;"><a href="#" style="color: #1b74e4; text-decoration: none;"><img width="32" src="gmail_graphics/email-assets/tpl-facebook-login-alert/01-fb-logo32sm.png" height="32" style="border: 0;"></a></td>
+<td width="32" align="right" valign="middle" style="height: 32; line-height: 0px;">
+<table border="0" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td><a translate="no" style="color: #141823; text-decoration: none; font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; font-weight: 400; letter-spacing: -0.24px;">[FirstName] [LastName]</a></td>
+<td width="5" style="display: block; width: 5px;">&nbsp;&nbsp;&nbsp;</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr style="border-bottom: 1px solid rgb(232, 234, 238); height: 15.4444px;">
+<td style="line-height: 0; font-size: 0; padding-top: 15px;" colspan="100">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+<td>
+<table border="0" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse; height: 676.556px;">
+<tbody>
+<tr style="height: 28px;">
+<td height="28" style="line-height: 28px;">&nbsp;</td>
+</tr>
+<tr style="height: 59px;">
+<td><span class="mb_work_text" style="font-family: SFProDisplay-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 24px; line-height: 28px; color: #1d2129; word-break: break-word; font-weight: bold; letter-spacing: 0.36px;">Security alert: login near Gold Coast on a new device</span></td>
+</tr>
+<tr style="height: 28px;">
+<td height="28" style="line-height: 28px;">&nbsp;</td>
+</tr>
+<tr style="height: 22.3889px;">
+<td><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #141823; font-weight: 400; letter-spacing: -0.24px;">Hi <span translate="no">[FirstName]</span>,</span></td>
+</tr>
+<tr style="height: 28px;">
+<td height="28" style="line-height: 28px;"></td>
+</tr>
+<tr style="height: 67.1667px;">
+<td><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #141823; font-weight: 400; letter-spacing: -0.24px;">Someone just logged into your Facebook account near Gold Coast, QLD, Australia on Mobile Safari on Apple iPhone 17. If this wasn't you, your account may be at risk. Please review this activity and secure your account.</span></td>
+</tr>
+<tr style="height: 28px;">
+<td height="28" style="line-height: 28px;">&nbsp;</td>
+</tr>
+<tr style="height: 22.3889px;">
+<td><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; font-weight: bold; color: #141823; letter-spacing: -0.24px;">Was this you?</span></td>
+</tr>
+<tr style="height: 28px;">
+<td height="28" style="line-height: 28px;">&nbsp;</td>
+</tr>
+<tr style="height: 337.611px;">
+<td>
+<table border="0" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif; background: #FFFFFF; border: solid 1px #E8EAEE; border-radius: 6px; padding: 16px; display: block;">
+<table border="0" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td align="left" style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif; padding-bottom: 0px;"><img width="500" src="gmail_graphics/email-assets/tpl-facebook-login-alert/02-static-mapGC.png" height="200" style="border: 0; border-radius: 8px; margin-bottom: 10px;"></td>
+</tr>
+<tr>
+<td align="left" style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif; padding-top: 0px; padding-bottom: 0px;">
+<table border="0" width="100%" cellspacing="0" cellpadding="0" align="left" class="ib_t" style="border-collapse: collapse; min-width: 420px;">
+<tbody>
+<tr class="ib_row">
+<td valign="middle" style="padding-right: 10px; font-size: 0px;" class="ib_img"><img width="24" src="gmail_graphics/email-assets/tpl-facebook-login-alert/03-C1sE-8XwBVF.png" height="24" style="border: 0;"></td>
+<td width="100%" valign="middle" style="padding-right: 10px;" class="ib_mid">
+<table border="0" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td align="left" style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif;"><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #141823; font-weight: 400; letter-spacing: -0.24px; ;line-height: 30px;">Gold Coast, QLD, Australia</span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td align="left" style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif; padding-top: 0px; padding-bottom: 0px;">
+<table border="0" width="100%" cellspacing="0" cellpadding="0" align="left" class="ib_t" style="border-collapse: collapse; min-width: 420px;">
+<tbody>
+<tr class="ib_row">
+<td valign="middle" style="padding-right: 10px; font-size: 0px;" class="ib_img"><img width="24" src="gmail_graphics/email-assets/tpl-facebook-login-alert/04-5ogA9DQ0Be2.png" height="24" style="border: 0;"></td>
+<td width="100%" valign="middle" style="padding-right: 10px;" class="ib_mid"><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #141823; font-weight: 400; letter-spacing: -0.24px; ;line-height: 30px;">Mobile Safari on Apple iPhone 17</span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td align="left" style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif; padding-top: 0px;">
+<table border="0" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif;">
+<table border="0" width="100%" cellspacing="0" cellpadding="0" align="left" class="ib_t" style="border-collapse: collapse; min-width: 420px; height: 30px;">
+<tbody>
+<tr class="ib_row" style="height: 30px;">
+<td valign="middle" style="padding-right: 10px; font-size: 0px;" class="ib_img"><img width="24" src="gmail_graphics/email-assets/tpl-facebook-login-alert/05-SAdErb3O185.png" height="24" style="border: 0;"></td>
+<td width="100%" valign="middle" style="padding-right: 10px;" class="ib_mid"><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #141823; font-weight: 400; letter-spacing: -0.24px; ;line-height: 30px;" translate="no">Monday, December 7, 2026 9:04 AM</span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr style="height: 28px;">
+<td height="28" style="line-height: 28px;">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+<td>
+<table border="0" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td height="2" style="line-height: 2px;">&nbsp;</td>
+</tr>
+<tr>
+<td align="middle"><a href="#" style="color: #1b74e4; text-decoration: none;">
+<table border="0" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: initial;">
+<tbody>
+<tr>
+<td style="border-collapse: collapse; border-radius: 6px; text-align: center; display: block; background: #1877f2; padding: 8px 20px 8px 20px;">
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><a href="#" style="color: #1b74e4; text-decoration: none; display: block;"><center><span style="font-size: medium;"><span style="font-family: Helvetica Neue,Helvetica,Lucida Grande,tahoma,verdana,arial,sans-serif; white-space: nowrap; font-weight: bold; vertical-align: middle; color: #ffffff; font-size: 17px;">This&nbsp;wasn't&nbsp;me</span></span></center></a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</a></td>
+</tr>
+<tr>
+<td height="8" style="line-height: 8px;">&nbsp;</td>
+</tr>
+<tr>
+<td height="32" style="line-height: 32px;">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+<td>
+<table border="0" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+<tbody>
+<tr>
+<td><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #141823; font-weight: 400; letter-spacing: -0.24px;">If this was you, you can ignore this email.</span></td>
+</tr>
+<tr>
+<td height="14" style="line-height: 14px;">&nbsp;</td>
+</tr>
+<tr>
+<td><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #141823; font-weight: 400; letter-spacing: -0.24px;">Wondering if this email is really from us? Visit the Help Center to confirm: <a href="#" style="color: #1b74e4; text-decoration: none;">www.facebook.com/help/check-email</a></span></td>
+</tr>
+<tr>
+<td height="14" style="line-height: 14px;">&nbsp;</td>
+</tr>
+<tr>
+<td><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #141823; font-weight: 400; letter-spacing: -0.24px;">To improve your account security, we've enabled login alerts. We'll continue to notify you whenever your username and password are used to login from a new browser or device.</span></td>
+</tr>
+<tr>
+<td height="14" style="line-height: 14px;">&nbsp;</td>
+</tr>
+<tr>
+<td><span class="mb_text" style="font-family: SFProText-Regular, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #141823; font-weight: 400; letter-spacing: -0.24px;">Thanks,<br>Facebook Security</span></td>
+</tr>
+<tr>
+<td height="14" style="line-height: 14px;">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+<td>
+<table border="0" width="100%" cellspacing="0" cellpadding="0" align="left" style="border-collapse: collapse; height: 130.486px;">
+<tbody>
+<tr style="border-top: 1px solid rgb(229, 229, 229); height: 19.375px;">
+<td height="19" style="line-height: 19px;">&nbsp;</td>
+</tr>
+<tr style="height: 101.111px;">
+<td style="font-family: Helvetica Neue,Helvetica,Lucida Grande,tahoma,verdana,arial,sans-serif; font-size: 11px; color: #aaaaaa; line-height: 16px;">
+<table border="0" cellspacing="0" cellpadding="0" style="border-collapse: collapse; width: 100%;">
+<tbody>
+<tr>
+<td align="center" style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif; width: 100%padding-bottom;">from</td>
+</tr>
+<tr>
+<td align="center" style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif; width: 100%padding-top; padding-bottom: 6px;"><img width="74" alt="Meta" height="21" src="gmail_graphics/email-assets/tpl-facebook-login-alert/06-meta-logo-74.png" style="border: 0;"></td>
+</tr>
+<tr>
+<td align="center" style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif; width: 100%padding-top; padding-bottom: 6px;">© Facebook. Meta Platforms, Inc., Attention: Community Support, 1 Meta Way, Menlo Park, CA 94025</td>
+</tr>
+<tr>
+<td align="center" style="font-size: 11px; font-family: LucidaGrande,tahoma,verdana,arial,sans-serif; width: 100%padding-top;">This message was sent to <span translate="no">[Email]</span><a style="color: #1b74e4; text-decoration: none;" href="#"></a>. <br>To help keep your account secure, please don't forward this email. <a style="color: #1b74e4; text-decoration: none;" href="#">Learn more</a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr style="height: 10px;">
+<td height="10" style="line-height: 10px;">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td width="15" style="display: block; width: 15px;">&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td height="20" style="line-height: 20px;" colspan="3">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<span><img src="#" style="border: 0; width: 1px; height: 1px;"></span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>`
     },
     "tpl-google-free-device": {
         fromName: "The Google Store",
@@ -7293,21 +8031,747 @@ Join instructions<br>
         subject: "Claim your free Google device today",
         previewText: "Google is working with your local government to provide free access to Google devices. Claim yours today.",
         avatarColor: "#4285F4",
-        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
-  <div style="font-size:20px;font-weight:500;padding-bottom:8px;"><span style="color:#4285F4;">G</span><span style="color:#EA4335;">o</span><span style="color:#FBBC05;">o</span><span style="color:#4285F4;">g</span><span style="color:#34A853;">l</span><span style="color:#EA4335;">e</span> Store</div>
-  <h1 style="font-size:24px;margin:12px 0;">Your inbox just got a little brighter.</h1>
-  <p style="font-size:15px;line-height:1.6;">Hi [FirstName],</p>
-  <p style="font-size:15px;line-height:1.6;">Google is now working with your local government to help provide <strong>free</strong> access to Google devices. Once you've selected your preference on the Google Store, you'll receive the device within 10 business days.</p>
-  <table style="width:100%;border-collapse:separate;border-spacing:0 8px;font-size:14px;">
-    <tr><td style="padding:10px 14px;background:#f1f3f4;border-radius:8px;"><strong>Pixel Phone</strong> &mdash; the best of Google AI, at your fingertips.</td></tr>
-    <tr><td style="padding:10px 14px;background:#f1f3f4;border-radius:8px;"><strong>Pixel Watch</strong> &mdash; smartwatches to keep you moving.</td></tr>
-    <tr><td style="padding:10px 14px;background:#f1f3f4;border-radius:8px;"><strong>Pixel Buds Pro 2</strong> &mdash; light ears ahead.</td></tr>
-    <tr><td style="padding:10px 14px;background:#f1f3f4;border-radius:8px;"><strong>Pixel Tablet</strong> &mdash; help in your hand.</td></tr>
-  </table>
-  <p style="text-align:center;margin:28px 0;">
-    <a href="#" style="background:#4285F4;color:#fff;padding:13px 32px;text-decoration:none;border-radius:24px;font-weight:600;display:inline-block;font-size:15px;">Choose your free device</a>
-  </p>
-  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">Offer available to verified participants in the SecureConnect Community Device Program. Additional eligibility criteria and compliance requirements apply. No longer want these emails? <a href="#" style="color:#9a9a9a;">Unsubscribe</a>.</p>
+        body: `<div class="root-container" id="bodyTable" style="background-color: #f7f7f7;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td>
+<div style="margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;">
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; border-radius: 0px 0px 0px 0px; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%; border-radius: 0px 0px 0px 0px;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;">
+<div class="content-padding first">
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;">
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper hlb-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%; height: 78.7847px;" width="100%">
+<tbody>
+<tr style="height: 78.7847px;">
+<td class="hlb-block-settings-content" style="vertical-align: top; padding: 32px 20px 8px 20px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="top" class="kl-header-link-bar" style="font-size: 0px; padding: 0px 0px 0px 0px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" style="color: #000000; font-family: Ubuntu, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 22px; table-layout: auto; width: 100%; border: 0;" width="100%">
+<tbody>
+<tr>
+<td align="center" class="hlb-logo" style="display: table-cell; width: 100%; padding-bottom: 10px;">
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; border-spacing: 0px;">
+<tbody>
+<tr>
+<td style="width: 150px;"> <img src="gmail_graphics/email-assets/tpl-google-free-device/01-google-store.png" style="display: block; outline: none; text-decoration: none; height: 48px; width: 250px; background-color: transparent;" width="150"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="background: #ffffff; width: 99.9697%;">
+<tbody>
+<tr>
+<td style="width: 100%;">
+<div style="margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;">
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; border-radius: 0px 0px 0px 0px; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%; border-radius: 0px 0px 0px 0px;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;">
+<div class="content-padding last">
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;">
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px 18px 9px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #00c9a7;">
+<div><span style="font-size: 3px;"></span></div>
+<h4 class="m_-2438807806034293903eds__heading_4 m_-2438807806034293903compact_1__heading" style="font-weight: bold; font-size: 28px; line-height: 120%; font-family: 'Google Sans', Arial, sans-serif; color: #202124; background-color: #ffffff; text-align: center;"><span style="font-size: 32px;">Your inbox just got a little brighter.</span></h4>
+<div><span style="font-size: 3px;"></span></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px 36px 9px 36px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #00c9a7;">
+<div style="text-align: center;"><span style="font-size: 14px; font-family: 'Google Sans', Arial, sans-serif; color: #202124; background-color: #ffffff; text-align: center;">Google is now working with your local government to help provide&nbsp;</span><span class="markyy9d8jp1j" data-markjs="true" data-ogab="" data-ogac="" data-ogsb="" data-ogsc="" style="font-size: 14px; line-height: inherit; font-family: 'Google Sans', Arial, sans-serif; color: #202124; background-color: #ffffff; text-align: center;">free</span><span style="font-size: 14px; font-family: 'Google Sans', Arial, sans-serif; color: #202124; background-color: #ffffff; text-align: center;"> access to Google devices. <a href="#" style="color: #1967d1; text-decoration: none;">Claim yours today.</a></span></div>
+<div style="text-align: center;">&nbsp;</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 40px; line-height: 40px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" class="kl-image" style="font-size: 0px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; border-spacing: 0px;">
+<tbody>
+<tr>
+<td class="kl-img-base-auto-width" style="border: 0; padding: 0px 0px 0px 0px; width: 600px;" valign="top"><img src="gmail_graphics/email-assets/tpl-google-free-device/02-fullbannergoogle.png" style="display: block; outline: none; text-decoration: none; height: 243px; font-size: 13px; width: 600px;" width="600"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 40px; line-height: 40px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;">
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px 36px 9px 36px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #00c9a7;">
+<table border="0" cellpadding="0" cellspacing="0" class="x_compact-1-content" role="presentation" style="font-size: 15px; line-height: inherit; font-family: 'Google Sans', Arial, sans-serif; color: #242424; background-color: #ffffff; text-align: start;" width="100%">
+<tbody>
+<tr>
+<td align="center" class="x_h4" style="font-weight: bold; font-size: 20px; line-height: 150%; font-family: 'Google Sans', Arial, sans-serif; color: #3c4043;">Claim your&nbsp;<span data-markjs="true">free</span> Google device today.</td>
+</tr>
+<tr>
+<td height="8">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" class="x_body" style="font-family: 'Google Sans', Arial, sans-serif; color: #3c4043;">Once you've selected your preference for the Google Store, you'll receive the device within 10 business days.</td>
+</tr>
+<tr>
+<td height="16">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px 18px 9px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="height: 45.9722px;">
+<tbody>
+<tr style="height: 45.9722px;">
+<td align="center" class="kl-button" style="font-size: 0px; padding: 0px; word-break: break-word;" vertical-align="middle">
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; line-height: 100%;">
+<tbody>
+<tr>
+<td align="center" bgcolor="#1967D2" role="presentation" style="border: none; border-radius: 5px; cursor: auto; font-style: normal; mso-padding-alt: 15px 15px 15px 15px; background: #1967D2;" valign="middle"><a href="#" style="display: inline-block; background: #1967D2; color: #fff; font-family: Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-weight: bold; line-height: 100%; letter-spacing: 0; margin: 0; text-decoration: none; text-transform: none; padding: 15px 15px 15px 15px; border-radius: 5px;"> Choose your free device </a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 40px; line-height: 40px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px 18px 9px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-split" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Ubuntu, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color: #000000;">
+<div style="display: table; width: 100%;">
+<div class="kl-split-subblock top" style="display: table-cell; vertical-align: top; width: 50%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td class="spacer" style="padding-left: 0px; padding-right: 18px;" vertical-align="top">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td>
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #00c9a7;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center">
+<table cellpadding="0" cellspacing="0" role="presentation" style="border-radius: 12px; background: #D9D9D9;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="padding: 30px; border-radius: 12px; background: #D9D9D9; font-family: 'Google Sans', Arial, sans-serif; color: #3c4043;">
+<table cellpadding="0" cellspacing="0" role="presentation" style="background: #D9E1F2;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 20px; font-weight: bold; line-height: 150%; background: #D9D9D9;">Phones</td>
+</tr>
+<tr>
+<td height="12" style="background: #D9D9D9;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D9D9D9;">The best of Google AI, at your fingertips.</td>
+</tr>
+<tr>
+<td height="20" style="background: #D9D9D9;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D9D9D9;"><a href="#" style="color: #1967d1; text-decoration: none;">Claim your free Pixel Phone</a></td>
+</tr>
+<tr>
+<td height="20" style="background: #D9D9D9;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D9D9D9;"><img alt="" src="gmail_graphics/email-assets/tpl-google-free-device/03-pixelgrey.png" width="200" height="138"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="kl-split-subblock bottom" style="display: table-cell; vertical-align: top; width: 50%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td class="spacer" style="padding-left: 18px; padding-right: 0px;" vertical-align="top">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td>
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #00c9a7;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center">
+<table cellpadding="0" cellspacing="0" role="presentation" style="border-radius: 12px; background: #D9E1F2;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="padding: 30px; border-radius: 12px; background: #D9E1F2; font-family: 'Google Sans', Arial, sans-serif; color: #3c4043;">
+<table cellpadding="0" cellspacing="0" role="presentation" style="background: #D9E1F2;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 20px; font-weight: bold; line-height: 150%; background: #D9E1F2;">Watches</td>
+</tr>
+<tr>
+<td height="12" style="background: #D9E1F2;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D9E1F2;">Smartwatches to keep you moving.</td>
+</tr>
+<tr>
+<td height="20" style="background: #D9E1F2;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D9E1F2;"><a href="#" style="color: #1967d1; text-decoration: none;">Claim your free Pixel Watch</a></td>
+</tr>
+<tr>
+<td height="20" style="background: #D9E1F2;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D9E1F2;"><img alt="" src="gmail_graphics/email-assets/tpl-google-free-device/04-watches.png" width="200" height="138"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px 18px 9px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-split" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Ubuntu, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color: #000000;">
+<div style="display: table; width: 100%;">
+<div class="kl-split-subblock top" style="display: table-cell; vertical-align: top; width: 50%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td class="spacer" style="padding-left: 0px; padding-right: 18px;" vertical-align="top">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td>
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #00c9a7;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center">
+<table cellpadding="0" cellspacing="0" role="presentation" style="border-radius: 12px; background: #D6D0C9;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="padding: 30px; border-radius: 12px; background: #D6D0C9; font-family: 'Google Sans', Arial, sans-serif; color: #3c4043;">
+<table cellpadding="0" cellspacing="0" role="presentation" style="background: #D6D0C9;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 20px; font-weight: bold; line-height: 150%; background: #D6D0C9;">Earbuds</td>
+</tr>
+<tr>
+<td height="12" style="background: #D6D0C9;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D6D0C9;">Light ears ahead.</td>
+</tr>
+<tr>
+<td height="20" style="background: #D6D0C9;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D6D0C9;"><a href="#" style="color: #1967d1; text-decoration: none;">Claim your free Buds Pro 2</a></td>
+</tr>
+<tr>
+<td height="20" style="background: #D6D0C9;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D6D0C9;"><img alt="" src="gmail_graphics/email-assets/tpl-google-free-device/05-earbuds.png" width="200" height="138"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="kl-split-subblock bottom" style="display: table-cell; vertical-align: top; width: 50%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td class="spacer" style="padding-left: 18px; padding-right: 0px;" vertical-align="top">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td>
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #00c9a7;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center">
+<table cellpadding="0" cellspacing="0" role="presentation" style="border-radius: 12px; background: #D9E1F2;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="padding: 30px; border-radius: 12px; background: #D3D8D6; font-family: 'Google Sans', Arial, sans-serif; color: #3c4043;">
+<table cellpadding="0" cellspacing="0" role="presentation" style="background: #D3D8D6;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 20px; font-weight: bold; line-height: 150%; background: #D3D8D6;">Tablets</td>
+</tr>
+<tr>
+<td height="12" style="background: #D3D8D6;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D3D8D6;">Help in your hand.</td>
+</tr>
+<tr>
+<td height="20" style="background: #D3D8D6;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D3D8D6;"><a href="#" style="color: #1967d1; text-decoration: none;">Claim your free Pixel Tablet</a></td>
+</tr>
+<tr>
+<td height="20" style="background: #D3D8D6;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" style="background: #D3D8D6;"><img alt="" src="gmail_graphics/email-assets/tpl-google-free-device/06-tablets.png" width="200" height="138"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 40px; line-height: 40px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px 36px 9px 36px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #00c9a7;">
+<table border="0" cellpadding="0" cellspacing="0" class="x_compact-1-content" role="presentation" style="font-size: 15px; line-height: inherit; font-family: 'Google Sans', Arial, sans-serif; color: #242424; background-color: #ffffff; text-align: start;" width="100%">
+<tbody>
+<tr>
+<td align="center" class="x_h4" style="font-weight: bold; font-size: 20px; line-height: 150%; font-family: 'Google Sans', Arial, sans-serif; color: #3c4043;">Explore what devices can be claimed on the Google Store.</td>
+</tr>
+<tr>
+<td align="center"><br><br></td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px 18px 9px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" class="kl-button" style="font-size: 0px; padding: 0px; word-break: break-word;" vertical-align="middle">
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; line-height: 100%;">
+<tbody>
+<tr>
+<td align="center" bgcolor="#1967D2" role="presentation" style="border: none; border-radius: 5px; cursor: auto; font-style: normal; mso-padding-alt: 15px 15px 15px 15px; background: #1967D2;" valign="middle"><a href="#" style="display: inline-block; background: #1967D2; color: #fff; font-family: Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-weight: bold; line-height: 100%; letter-spacing: 0; margin: 0; text-decoration: none; text-transform: none; padding: 15px 15px 15px 15px; border-radius: 5px;"> Choose your free device </a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="height: 31.9792px;">
+<tbody></tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 40px; line-height: 40px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100.002%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 9px 18px; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #00c9a7;">
+<div><span style="font-size: 11px; color: #7d7d7d;">1. Offer available to individuals aged 18 years and over who are verified participants in the SecureConnect Community Device Program, administered in partnership with national government authorities. Participation is limited to approved applicants who have successfully completed identity verification and eligibility assessment. Not available to trial applicants or individuals currently enrolled in any other subsidised device initiative funded by government agencies. Government Device Credit will be issued 45 days after confirmed delivery of the approved device and will expire 365 days after the date of issue. No transfer, substitution, resale, or cash equivalent is permitted. Government Device Credit is non refundable and may only be used toward eligible hardware and approved services listed in the SecureConnect portal. Additional eligibility criteria and compliance requirements apply.<br></span><span style="font-size: 11px; color: #7d7d7d;">2. Where an existing device is surrendered as part of the program, it must be in working order, able to power on, and free from significant structural damage. Cosmetic wear is acceptable; however, devices with severe liquid damage, battery swelling, or tampering may be rejected. Participants are solely responsible for backing up and deleting all personal data before dispatch. Surrendered devices will not be returned unless the device is deemed ineligible and the participant elects to have it shipped back at their own cost within 14 days of notification. An identity check will be required at collection or delivery.</span><br><span style="font-size: 11px; color: #7d7d7d;">3. Free delivery (at the lowest cost option) may be discontinued or changed at any time.</span><br><span style="font-size: 11px; color: #7d7d7d;">For devices distributed under the 2026 program cycle: approved hardware models are manufactured using recycled or reclaimed materials ranging between 15% and 72% by total product weight, subject to supplier certification and batch verification standards. <br>** Material composition percentages may vary between production runs.</span></div>
+<div><span style="font-size: 11px; color: #7d7d7d;">&nbsp;</span></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;">
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper kl-text-table-layout" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" class="kl-text" style="font-size: 0px; padding: 9px 18px 9px 18px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 12px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: center; color: #727272;">
+<div>No longer want to receive these emails? <span style="text-decoration: underline;">Unsubscribe.</span></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>`
     },
     "tpl-google-play-roblox": {
@@ -7316,26 +8780,97 @@ Join instructions<br>
         subject: "Your Google Play subscription to Roblox Premium",
         previewText: "Thank you for your purchase. Roblox 10,000 Robux Subscription — $199.00/month recurring.",
         avatarColor: "#01875F",
-        body: `<div style="max-width:560px;width:100%;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#202124;">
-  <div style="font-size:18px;font-weight:600;padding-bottom:12px;">&#9654; Google Play</div>
-  <h2 style="font-size:19px;margin:0 0 12px;">Your subscription to Roblox Premium is on the way!</h2>
-  <p style="font-size:15px;line-height:1.6;">Thank you for your purchase. Your subscription from Roblox Corporation on Google Play is about to begin.</p>
-  <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
-    <tr><td style="padding:6px 0;color:#888;width:150px;">Order number</td><td style="padding:6px 0;">SOP.2001-94323-153110-130..6</td></tr>
-    <tr><td style="padding:6px 0;color:#888;">Order date</td><td style="padding:6px 0;">Dec 07, 2026</td></tr>
-    <tr><td style="padding:6px 0;color:#888;">Your account</td><td style="padding:6px 0;">[Email]</td></tr>
-    <tr><td style="padding:6px 0;color:#888;">Payment method</td><td style="padding:6px 0;">Visa &middot;&middot;&middot;&middot; 2</td></tr>
-  </table>
-  <table style="width:100%;border-collapse:collapse;margin:16px 0;background:#f7f8fa;border-radius:6px;overflow:hidden;font-size:14px;">
-    <tr style="background:#eceff1;"><td style="padding:10px 14px;font-weight:600;">Item</td><td style="padding:10px 14px;font-weight:600;text-align:right;">Price</td></tr>
-    <tr><td style="padding:10px 14px;">Roblox 10,000 Robux Subscription Package</td><td style="padding:10px 14px;text-align:right;">$199.00</td></tr>
-    <tr style="border-top:1px solid #e0e0e0;"><td style="padding:10px 14px;font-weight:700;">Total</td><td style="padding:10px 14px;text-align:right;font-weight:700;">$199.00/month recurring</td></tr>
-  </table>
-  <p style="font-size:14px;line-height:1.6;">You can manage or cancel your subscription at any time in Google Play.</p>
-  <p style="text-align:center;margin:24px 0;">
-    <a href="#" style="background:#01875F;color:#fff;padding:12px 28px;text-decoration:none;border-radius:4px;font-weight:600;display:inline-block;">Manage your subscriptions</a>
-  </p>
-  <p style="font-size:11px;color:#9a9a9a;border-top:1px solid #e8eaed;margin-top:24px;padding-top:12px;">&copy; 2026 Google &middot; Google Asia Pacific Pte. Limited, 70 Pasir Panjang Road, Singapore 117371. Please don't reply to this email.</p>
+        body: `<div style="width: 590px;">
+<div style="background: url('https://d1yynrqd2fp86j.cloudfront.net/EmailTemplates/Common/images/google-play/email_top.png') no-repeat; width: 100%; height: 75px; display: block;">
+<div style="padding-top: 30px; padding-left: 50px; padding-right: 50px;"><a href="#" style="display: inline-block; border-top: 4px solid transparent; border-bottom: 4px solid transparent;" rel="noopener"> <img alt="Google Play" title="Google Play" width="162" src="gmail_graphics/email-assets/tpl-google-play-roblox/01-gplaylogo.png" style="border: none;"> </a></div>
+</div>
+<div style="background: url('https://d1yynrqd2fp86j.cloudfront.net/EmailTemplates/Common/images/google-play/email_mid.png') repeat-y; width: 100%; display: block;">
+<div style="padding-left: 50px; padding-right: 50px; padding-bottom: 1px;">
+<div style="border-bottom: 1px solid #EDEDED;"></div>
+<div style="margin: 20px 0px; font-size: 30px; line-height: 36px; text-align: left;">Your Google Play subscription to Roblox Premium is on the way!</div>
+<div style="text-align: left;">
+<div>Thank you for your purchase. Your subscription from Roblox Corporation on Google Play is about to begin! <a href="#" style="text-decoration: none; color: #1565c0;" rel="noopener">Manage your subscriptions.</a></div>
+<br aria-hidden="true">
+<div style="margin-bottom: 20px; text-align: left;"><b> Order number: </b> SOP.2001-94323-153110-130..6<br><b> Order date: </b><span translate="no">Dec 07, 2026</span><br><b>Your account:</b> <span translate="no">[Email]</span></div>
+</div>
+<div>
+<div></div>
+<span></span>
+<table role="presentation" style="width: 100%; margin: 5px 0;">
+<tbody>
+<tr>
+<td style="text-align: left; font-weight: bold; font-size: 14px; line-height: 21px;">Item</td>
+<td style="text-align: right; font-weight: bold; font-size: 14px; line-height: 21px;" width="70">Price</td>
+</tr>
+</tbody>
+</table>
+<div style="border-bottom: 1px solid #ededed;"></div>
+<table role="presentation" style="width: 100%; margin: 5px 0px; height: 67.5833px;">
+<tbody>
+<tr style="height: 0px;"></tr>
+<tr style="height: 33.7917px;">
+<td style="text-align: left; font-size: 14px; line-height: 21px; padding-right: 10px;">Roblox 10,000 Robux Subscription Package</td>
+<td style="text-align: right; font-size: 14px; line-height: 21px;"><span itemprop="price"> <span>&nbsp;$199.00</span></span></td>
+</tr>
+<tr style="height: 33.7917px;">
+<td style="text-align: left; font-size: 14px; line-height: 21px; padding-right: 10px;"></td>
+<td style="text-align: right; font-size: 14px; line-height: 21px;"></td>
+</tr>
+</tbody>
+</table>
+<div style="border-bottom: 1px solid #EDEDED;"></div>
+<table role="presentation" style="width: 100%; margin: 5px 0;">
+<tbody>
+<tr>
+<td style="text-align: right; font-size: 14px; line-height: 21px;" width="150" colspan="2"><span dir="left">Total</span>: <span> $199.00/month </span></td>
+</tr>
+<tr>
+<td style="text-align: right; font-size: 14px; line-height: 21px;" width="150" colspan="2">Recurring</td>
+</tr>
+</tbody>
+</table>
+<div style="border-bottom: 1px solid #ededed;"></div>
+<table role="presentation" style="width: 100%; margin: 5px 0 15px 0; padding: 0; border-spacing: 0;">
+<tbody>
+<tr>
+<td style="text-align: left; font-weight: bold; font-size: 14px; line-height: 21px; vertical-align: top;">Payment method:</td>
+<td>
+<table role="presentation" style="margin-left: auto; font-size: 14px; line-height: 21px;">
+<tbody>
+<tr>
+<td style="font-size: 14px; line-height: 21px; text-align: right;">Visa-***2</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<div style="border-bottom: 1px solid #ededed;">You can manage or cancel your subscription at any time in Google Play under <a href="#" style="text-decoration: none; color: #1565c0;" rel="noopener">manage your subscriptions.</a></div>
+</div>
+<div style="margin: 48px 0 20px 0; font-size: 10px; line-height: 15px; color: #707070;">By subscribing, you authorise us to charge you the subscription cost (as described above) automatically, charged to the payment method provided until cancelled. <a href="#">Learn how to cancel</a>. Keep this for your records.<br aria-hidden="true"><br aria-hidden="true">Questions? Visit <a href="#">Google Digital Inc.</a>.</div>
+<div style="border-bottom: 1px solid #ededed;"></div>
+<div style="margin: 10px 5px; position: relative; display: inline-block;">
+<table role="presentation">
+<tbody>
+<tr>
+<td aria-hidden="true" style="vertical-align: top;">
+<div style="margin-left: 8px; margin-top: 3px;"><img width="56" src="gmail_graphics/email-assets/tpl-google-play-roblox/02-gstat.png" alt="" title="Google Play"></div>
+</td>
+<td style="vertical-align: top; font-size: 12px; color: #555555; line-height: 18px;">
+<div style="font-size: 14px; line-height: 21px; font-weight: bold; margin-bottom: 8px;">Google Play</div>
+<div style="margin-bottom: 8px;">All your entertainment in one place, available anywhere. <a href="#" style="text-decoration: none; color: #1565c0;" rel="noopener">Learn more</a> <a href="#" style="font-family: 'Droid Sans',Arial,sans-serif; color: #2b7f91; font-size: 14px; text-decoration: none; padding-left: 4px; line-height: 21px; display: inline-block;" rel="noopener">›</a></div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="border-bottom: 1px solid #EDEDED;"></div>
+<div style="margin: 20px 0 0; font-size: 10px; line-height; 15px; color: #707070;">See your <a href="#" style="text-decoration: none; color: #1565c0;" rel="noopener">Google Play order history</a>. <br aria-hidden="true"><br aria-hidden="true">View the Google Play <a href="#" style="text-decoration: none; color: #1565c0;" rel="noopener">Refund Policy</a> and the <a href="#" style="text-decoration: none; color: #1565c0;" rel="noopener">Terms of Service</a>.</div>
+<div style="font-size: 10px; line-height: 15px; color: #707070;"><br aria-hidden="true">© 2026 Google | All Rights Reserved. <br aria-hidden="true">Google Asia Pacific Pte. Limited, 70 Pasir Panjang Road, #03-71, Mapletree Business City, Singapore 117371 <br aria-hidden="true"><br aria-hidden="true">Please don't reply to this email, as we are unable to respond from this email address. If you need support, visit the <a href="#" style="text-decoration: none; color: #1565c0;" rel="noopener">Google Play Help Centre</a>.</div>
+</div>
+</div>
+<div style="background: url('https://d1yynrqd2fp86j.cloudfront.net/EmailTemplates/Common/images/google-play/email-bottom.png') no-repeat; width: 100%; height: 50px; display: block;"></div>
 </div>`
     }
 };
