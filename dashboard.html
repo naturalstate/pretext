@@ -2747,7 +2747,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.24.0';
+const APP_VERSION = '2.25.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -2932,7 +2932,38 @@ const builtinLoginPages = [
     { id: "lp-wa-slack-login", title: "Slack Sign-in", desc: "Slack workspace sign-in (SSO + email/password).", file: "login-pages/imported/slack-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
     { id: "lp-wa-zoom-meeting-one-on-one-call", title: "Zoom — 1:1 Call", desc: "Zoom one-on-one call join screen.", file: "login-pages/imported/zoom-meeting-one-on-one-call.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
     { id: "lp-wa-zoom-meeting", title: "Zoom — Meeting", desc: "Zoom meeting join screen.", file: "login-pages/imported/zoom-meeting.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
-    { id: "lp-wa-icloud", title: "iCloud Sign-in", desc: "iCloud / Apple ID sign-in (auth form is a captured widget — partial styling).", file: "login-pages/imported/icloud.html", logo: 'generic', isClone: false, category: "Email & Cloud" }
+    { id: "lp-wa-icloud", title: "iCloud Sign-in", desc: "iCloud / Apple ID sign-in (auth form is a captured widget — partial styling).", file: "login-pages/imported/icloud.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-1password", title: "1Password Sign-in", desc: "1Password account sign-in (email, Secret Key, and master password).", file: "login-pages/imported/1password-login.html", logo: 'generic', isClone: false, category: "Password Managers" },
+    { id: "lp-wa-adobe-id", title: "Adobe ID Sign-in", desc: "Adobe ID / Creative Cloud sign-in (email, then password).", file: "login-pages/imported/adobe-id-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-atlassian", title: "Atlassian Sign-in", desc: "Atlassian account log-in (Jira / Confluence SSO).", file: "login-pages/imported/atlassian-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-bitwarden-black", title: "Bitwarden (Black Logo)", desc: "Bitwarden web vault login variant with the black wordmark.", file: "login-pages/imported/bitwarden-black-logo.html", logo: 'generic', isClone: false, category: "Password Managers" },
+    { id: "lp-wa-capital-one", title: "Capital One Sign-in", desc: "Capital One online banking sign-in (username + password).", file: "login-pages/imported/capital-one-signin.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
+    { id: "lp-wa-dashlane", title: "Dashlane Sign-in", desc: "Dashlane vault login (email + master password).", file: "login-pages/imported/dashlane-login.html", logo: 'generic', isClone: false, category: "Password Managers" },
+    { id: "lp-wa-docusign", title: "DocuSign Sign-in", desc: "DocuSign account log-in to review and sign documents.", file: "login-pages/imported/docusign-login.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-generic-split-gradient", title: "Split Gradient (Generic)", desc: "Generic split-screen gradient login — brandable username/password.", file: "login-pages/imported/generic-split-gradient.html", logo: 'generic', isClone: false, category: "Custom Designs" },
+    { id: "lp-wa-hsbc", title: "HSBC Personal Banking", desc: "HSBC Personal Internet Banking log-on (username step).", file: "login-pages/imported/hsbc-personal-banking.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
+    { id: "lp-wa-instagram", title: "Instagram Sign-in", desc: "Instagram login (username/email + password).", file: "login-pages/imported/instagram-login.html", logo: 'generic', isClone: false, category: "Social Media" },
+    { id: "lp-wa-lastpass", title: "LastPass Sign-in", desc: "LastPass vault login (email + master password).", file: "login-pages/imported/lastpass-login.html", logo: 'generic', isClone: false, category: "Password Managers" },
+    { id: "lp-wa-udemy", title: "Udemy Sign-in", desc: "Udemy log-in to access courses (email + password).", file: "login-pages/imported/udemy-login.html", logo: 'generic', isClone: false, category: "Other" },
+    { id: "lp-wa-linkedin", title: "LinkedIn Sign-in", desc: "LinkedIn professional network sign-in (email + password).", file: "login-pages/imported/linkedin-login.html", logo: 'generic', isClone: false, category: "Social Media" },
+    { id: "lp-wa-paypal", title: "PayPal Log In", desc: "PayPal account log-in (email + password).", file: "login-pages/imported/paypal-login.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
+    { id: "lp-wa-facebook", title: "Facebook Log In", desc: "Facebook account log-in (email/phone + password).", file: "login-pages/imported/facebook-login.html", logo: 'generic', isClone: false, category: "Social Media" },
+    { id: "lp-wa-dropbox", title: "Dropbox Sign-in", desc: "Dropbox cloud storage sign-in (email + password).", file: "login-pages/imported/dropbox-login.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-xero", title: "Xero Sign-in", desc: "Xero accounting software login (email + password).", file: "login-pages/imported/xero-login.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
+    { id: "lp-wa-bamboohr", title: "BambooHR Sign-in", desc: "BambooHR HR portal login (company domain + credentials).", file: "login-pages/imported/bamboohr-login.html", logo: 'generic', isClone: false, category: "Other" },
+    { id: "lp-wa-commbank", title: "CommBank NetBank", desc: "Commonwealth Bank NetBank log-on (client number + password).", file: "login-pages/imported/commbank-netbank.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
+    { id: "lp-wa-okta", title: "Okta Sign-in", desc: "Okta SSO sign-in (username, then password) — gateway to corporate apps.", file: "login-pages/imported/okta-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-onelogin", title: "OneLogin Sign-in", desc: "OneLogin SSO portal sign-in (email + password).", file: "login-pages/imported/onelogin-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-pento", title: "Pento Sign-in", desc: "Pento payroll platform login (email + password).", file: "login-pages/imported/pento-login.html", logo: 'generic', isClone: false, category: "Other" },
+    { id: "lp-wa-qantas", title: "Qantas Sign-in", desc: "Qantas Frequent Flyer login (membership number + PIN/password).", file: "login-pages/imported/qantas-login.html", logo: 'generic', isClone: false, category: "Other" },
+    { id: "lp-wa-jenkins", title: "Jenkins Sign-in", desc: "Jenkins CI server login (username + password).", file: "login-pages/imported/jenkins-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-ebay", title: "eBay Sign-in", desc: "eBay sign-in (email/username + password).", file: "login-pages/imported/ebay-signin.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
+    { id: "lp-wa-concur", title: "SAP Concur Sign-in", desc: "SAP Concur expense/travel sign-in (email, then SSO/password).", file: "login-pages/imported/sap-concur-login.html", logo: 'generic', isClone: false, category: "Other" },
+    { id: "lp-wa-stripe", title: "Stripe Sign-in", desc: "Stripe dashboard login (email + password).", file: "login-pages/imported/stripe-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-uber", title: "Uber Sign-in", desc: "Uber account sign-in (phone/email + password).", file: "login-pages/imported/uber-login.html", logo: 'generic', isClone: false, category: "Other" },
+    { id: "lp-wa-zendesk", title: "Zendesk Sign-in", desc: "Zendesk support portal sign-in (email + password).", file: "login-pages/imported/zendesk-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-zoom", title: "Zoom Sign-in", desc: "Zoom account sign-in (email + password).", file: "login-pages/imported/zoom-login.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-venmo", title: "Venmo Sign-in", desc: "Venmo login (email/phone + password).", file: "login-pages/imported/venmo-login.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
 ];
 
 // ── MFA Pages ─────────────────────────────────────────────────────────────────

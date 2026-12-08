@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    
+    <title>Adobe ID Login</title>
+    <link rel="shortcut icon" href="adobe-id-login_files/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="description" content="Adobe ID"><style type="text/css">.Canvas-Layout.Canvas-Layout--susi-loaded {visibility: visible !important;}
+        .Canvas-Layout {visibility: hidden;}
+        .Canvas-Layout--susi-loaded.Canvas-Layout--with-header .Canvas-Header {display: flex !important;}
+        .Canvas-Layout--susi-loaded.Canvas-Layout--with-footer .Canvas-Footer {display: flex !important;}
+        .Canvas-Header, .Canvas-Footer {display: none;}
+        @media screen and (min-width: 1024px) {
+          .Canvas-Layout .Canvas-Grid.Canvas-Grid--reverse-dcp .Canvas-Context {-ms-grid-column: 15;-ms-grid-column-span: 7;grid-column: 8 / 12;}
+        }
+        @media screen and (min-width: 1024px) {
+          .Canvas-Layout .Canvas-Grid.Canvas-Grid--reverse-dcp .Canvas-Panel {-ms-grid-column: 3;-ms-grid-column-span: 11;grid-column: 2 / 8;}
+        }
+        @media screen and (min-width: 1280px) {
+          .Canvas-Layout .Canvas-Grid.Canvas-Grid--reverse-dcp .Canvas-Panel.Canvas-Item {-ms-grid-column: 3;-ms-grid-column-span: 9;grid-column: 2 / 7;}
+        }
+
+        /* IE11 Hack for vertical alignment because it doesn't support min-height in the way needed */
+        _:-ms-fullscreen, :root .Canvas-Layout { height: 100%; }
+
+        #App, #UnsupportedBrowser { display: none; }
+
+        [data-social-button-type='icon'] { height: 18px; }
+
+        .EmailPage__content.EmailPage__content--reversed {
+          flex-direction: column-reverse;
+          justify-content: flex-end;
+        }
+
+        .EmailPage__content.EmailPage__content--reversed .EmailPage__continue-with-email {
+          display: block;
+        }
+
+        #SocialButtons-Container[data-social-buttons-container-condition='is-round'] [data-social-buttons-container='regular'] { display: none; }
+        #SocialButtons-Container[data-social-buttons-container-condition='is-round'] [data-social-buttons-container='round'] { display: block; }
+        #SocialButtons-Container[data-social-buttons-container-condition='is-round'] [data-social-buttons-container='white'] { display: none; }
+            
+        #SocialButtons-Container[data-social-buttons-container-condition='is-regular'] [data-social-buttons-container='regular'] { display: block; }
+        #SocialButtons-Container[data-social-buttons-container-condition='is-regular'] [data-social-buttons-container='round'] { display: none; }
+        #SocialButtons-Container[data-social-buttons-container-condition='is-regular'] [data-social-buttons-container='white'] { display: none; }
+
+        #SocialButtons-Container[data-social-buttons-container-condition='is-white'] [data-social-buttons-container='regular'] { display: none; }
+        #SocialButtons-Container[data-social-buttons-container-condition='is-white'] [data-social-buttons-container='round'] { display: none; }
+        #SocialButtons-Container[data-social-buttons-container-condition='is-white'] [data-social-buttons-container='white'] { display: block; }</style><style type="text/css">.spectrum--darkest .spectrum-Button--cta{background-color:#1473e6;border-color:#1473e6;color:#fff;}.spectrum--darkest .Canvas .Canvas-Background,.spectrum--darkest .Canvas .Canvas-Grid{background:#080808;}@media screen and (min-width: 510px){.spectrum--darkest .Canvas .Canvas-Background{background:rgba(0,0,0,0.5);}.spectrum--darkest .Canvas .Canvas-Grid{background:rgba(0,0,0,0);}}.spectrum--darkest .CardLayout{background:#080808;}.spectrum--darkest .spectrum-Textfield{background-color:#080808;border-color:#393939;color:#c8c8c8;}.spectrum--darkest .spectrum-Textfield--quiet{background-color:rgba(0,0,0,0);border-color:#393939;}.spectrum--darkest .spectrum-FieldLabel{color:#a2a2a2;}.spectrum--darkest{background-color:#1e1e1e;color:#b4b4b4;}.spectrum--darkest .spectrum-Heading1{color:#e2e2e2;}.spectrum--darkest .spectrum-Textfield::-webkit-input-placeholder,.spectrum--darkest .spectrum-Textfield::-moz-placeholder,.spectrum--darkest .spectrum-Textfield:-ms-input-placeholder,.spectrum--darkest .spectrum-Textfield::-ms-input-placeholder{color:#7c7c7c;}</style><link rel="shortcut icon" href="adobe-id-login_files/favicon.ico"><style>
+          .spectrum-Button{display:-ms-inline-flexbox;display:-webkit-inline-box;display:-webkit-inline-flex;display:-moz-inline-box;display:inline-flex;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;-ms-flex-align:center;-webkit-box-align:center;-webkit-align-items:center;-moz-box-align:center;align-items:center;-ms-flex-pack:center;-webkit-box-pack:center;-webkit-justify-content:center;-moz-box-pack:center;justify-content:center;overflow:visible;margin:0;border-style:solid;text-transform:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-appearance:button;vertical-align:top;text-decoration:none;font-family:adobe-clean-ux,adobe-clean,Source Sans Pro,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;line-height:1.3}.spectrum-Button::-moz-focus-inner{border:0;border-style:none;padding:0;margin-top:-2PX;margin-bottom:-2PX}.spectrum-Button{border-width:2px;border-style:solid;border-radius:16px;min-height:32px;height:auto;min-width:72px;padding:3.5px 14px 4.5px;font-size:14px;font-weight:700}.spectrum-Button-label{-ms-flex-item-align:center;-ms-grid-row-align:center;-webkit-align-self:center;align-self:center;-ms-grid-column-align:center;justify-self:center;text-align:center;width:100%}.spectrum--lightest .spectrum-Button--cta{background-color:#1473e6;border-color:#1473e6;color:#fff}.spectrum-Link{background-color:rgba(0,0,0,0);-webkit-text-decoration-skip:objects;text-decoration:none;outline:0}.spectrum--lightest .spectrum-Link{color:#1473e6}.Canvas{height:100%;position:relative;width:100%}.Canvas-Background{background:#fff;height:100%;-webkit-overflow-scrolling:touch;overflow-x:hidden;overflow-y:auto}.Canvas-Layout{display:-ms-grid;display:grid;position:relative;-ms-grid-rows:60px min-content minmax(min-content,1fr) minmax(35px,min-content);grid-template-rows:60px -webkit-min-content minmax(-webkit-min-content,1fr) minmax(35px,-webkit-min-content);grid-template-rows:60px min-content minmax(min-content,1fr) minmax(35px,min-content);-ms-grid-columns:1fr 1fr 1fr;grid-template-columns:1fr 1fr 1fr;min-height:100%}.Canvas-Layout>:first-child{-ms-grid-row:1;-ms-grid-column:1}.Canvas-Layout>:nth-child(2){-ms-grid-row:1;-ms-grid-column:2}.Canvas-Layout>:nth-child(3){-ms-grid-row:1;-ms-grid-column:3}.Canvas-Layout .Canvas-Grid{-ms-grid-row:1;-ms-grid-row-span:4;grid-row:1/5;-ms-grid-column:1;-ms-grid-column-span:3;grid-column:1/4}.Canvas-Layout--only-grid .Canvas-Grid{-ms-grid-row:1;-ms-grid-row-span:4;grid-row:1/5}.Canvas-Layout--with-header .Canvas-Grid{-ms-grid-row:2;-ms-grid-row-span:3;grid-row:2/5}.Canvas-Layout--with-footer .Canvas-Grid{-ms-grid-row:1;-ms-grid-row-span:3;grid-row:1/4}.Canvas-Layout--with-footer.Canvas-Layout--with-header .Canvas-Grid{-ms-grid-row:2;-ms-grid-row-span:2;grid-row:2/4}.Canvas-Layout .Canvas-Footer,.Canvas-Layout .Canvas-Header{-webkit-box-align:stretch;-webkit-align-items:stretch;-moz-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;-ms-grid-column:1;-ms-grid-column-span:3;grid-column:1/4}.Canvas-Layout .Canvas-Header{-ms-grid-row:1;-ms-grid-row-span:1;grid-row:1/2;min-height:60px}.Canvas-Layout .Canvas-Footer{-ms-grid-row:4;-ms-grid-row-span:1;grid-row:4/5}.Canvas-Grid{display:block;-webkit-box-pack:center;-webkit-justify-content:center;-moz-box-pack:center;-ms-flex-pack:center;justify-content:center;background:#fff;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;width:100%;padding-left:17px;padding-right:14px;position:relative}.Canvas-Grid .Canvas-Panel{display:-webkit-box;display:-webkit-flex;display:-moz-box;display:-ms-flexbox;display:flex;width:100%;-ms-grid-column:1;-ms-grid-column-span:23;grid-column:1/13;-ms-grid-row:1;grid-row:1;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;-moz-box-orient:vertical;-moz-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;-moz-box-pack:center;-ms-flex-pack:center;justify-content:center;margin:0 auto}@media screen and (min-width:510px){.Canvas{background:#f4f4f4 50%;background-size:cover;height:100%}.Canvas-Background{background:rgba(0,0,0,.5)}.Canvas-Layout{-ms-grid-columns:1fr minmax(-webkit-min-content,1280px) 1fr;-ms-grid-columns:1fr minmax(min-content,1280px) 1fr;grid-template-columns:1fr minmax(-webkit-min-content,1280px) 1fr;grid-template-columns:1fr minmax(min-content,1280px) 1fr}.Canvas-Layout .Canvas-Grid{-ms-grid-column:2;-ms-grid-column-span:1;grid-column:2/3}.Canvas-Grid{-webkit-box-align:center;-webkit-align-items:center;-moz-box-align:center;-ms-flex-align:center;align-items:center;background:rgba(0,0,0,0);margin:0 auto;padding-left:0;padding-right:0}.Canvas-Grid .Canvas-Panel{height:100%;width:100%;width:510px}}@media screen and (max-width:509px){.Canvas-Background,.Canvas-Grid,.Canvas-Item,.Canvas-Layout,.CardLayout-Container,.CardLayout-Toaster-Container,.Content{height:100%}}@media screen and (min-width:1280px){.Canvas-Layout--with-header .Canvas-Grid{-ms-grid-row:2;-ms-grid-row-span:3;grid-row:2/5}.Canvas-Layout--with-footer .Canvas-Grid{-ms-grid-row:1;-ms-grid-row-span:3;grid-row:1/4}.Canvas-Layout--with-footer.Canvas-Layout--with-header .Canvas-Grid{-ms-grid-row:2;-ms-grid-row-span:2;grid-row:2/4}.Canvas-Grid{display:-ms-grid;display:grid;-ms-grid-rows:1fr;grid-template-rows:1fr;-ms-grid-columns:1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr;grid-template-columns:repeat(12,1fr);grid-gap:0 32px;gap:0 32px}.Canvas-Grid .Canvas-Panel{-webkit-box-pack:center;-webkit-justify-content:center;-moz-box-pack:center;-ms-flex-pack:center;justify-content:center;-ms-grid-column:13;-ms-grid-column-span:9;grid-column:7/12}.Canvas-Grid--reverse-dcp .Canvas-Panel{-ms-grid-column:3;-ms-grid-column-span:9;grid-column:2/7}}@media screen and (max-width:1023px){.Canvas-Layout .Canvas-Footer .DCP-Layout{display:block}}.spectrum-Textfield{padding:3px 12px 5px;font-family:adobe-clean,Helvetica,Arial,sans-serif}.spectrum--lightest .spectrum-Textfield{background-color:#fff;border-color:#eaeaea;color:#505050}.spectrum--lightest .spectrum-Textfield::-webkit-input-placeholder{color:#959595}.spectrum--lightest .spectrum-Textfield::-moz-placeholder{color:#959595}.spectrum--lightest .spectrum-Textfield:-ms-input-placeholder{color:#959595}.spectrum--lightest .spectrum-Textfield::-ms-input-placeholder{color:#959595}.spectrum--lightest .spectrum-Textfield--quiet{background-color:rgba(0,0,0,0);border-color:#eaeaea}.spectrum-FieldLabel{display:block;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:4px 0 5px;font-size:12px;font-weight:400;line-height:1.3;vertical-align:top;-webkit-font-smoothing:subpixel-antialiased;-moz-osx-font-smoothing:auto;font-smoothing:subpixel-antialiased}.spectrum--lightest .spectrum-FieldLabel{color:#747474}.Context__header-icon{height:18px;margin-right:8px}@media screen and (min-width:1280px){.Context__header-icon{height:40px;margin-right:16px}}.RuleWithText{display:-webkit-box;display:-webkit-flex;display:-moz-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-webkit-align-items:center;-moz-box-align:center;-ms-flex-align:center;align-items:center;text-align:center;color:#4b4b4b;font-size:17px;font-weight:300;line-height:23px}.RuleWithText:after,.RuleWithText:before{content:"";-webkit-box-flex:1;-webkit-flex:1;-moz-box-flex:1;-ms-flex:1;flex:1;border-bottom:1px solid #eaeaea}.RuleWithText:not(:empty):before{margin-right:.5em}.RuleWithText:not(:empty):after{margin-left:.5em}.SpinnerButton{display:-webkit-inline-box;display:-webkit-inline-flex;display:-moz-inline-box;display:-ms-inline-flexbox;display:inline-flex}.SpinnerButton .spectrum-Button-label{width:auto}.SpinnerButton--right .spectrum-Button-label{-webkit-box-ordinal-group:2;-webkit-order:1;-moz-box-ordinal-group:2;-ms-flex-order:1;order:1}.DCP-Layout{display:-ms-grid;display:grid;-webkit-box-align:stretch;-webkit-align-items:stretch;-moz-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;width:100%;-ms-grid-rows:100%;grid-template-rows:100%;-ms-grid-columns:minmax(1fr,-webkit-min-content);-ms-grid-columns:minmax(1fr,min-content);grid-template-columns:minmax(1fr,-webkit-min-content);grid-template-columns:minmax(1fr,min-content)}.Canvas-Header{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0 16px;color:#747474;background-color:#fff;border-bottom:1px solid transparent}.Canvas-Footer{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:10px 16px;color:#747474;background-color:#fff;border-top:1px solid transparent}html{line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}footer,header,section{display:block}h1{font-size:2em;margin:.67em 0}a{background-color:rgba(0,0,0,0);-webkit-text-decoration-skip:objects}img{border-style:none}svg:not(:root){overflow:hidden}button,input{font-family:sans-serif;font-size:100%;line-height:1.15;margin:0}button,input{overflow:visible}button{text-transform:none}button{-webkit-appearance:button}button::-moz-focus-inner{border-style:none;padding:0}button:-moz-focusring{outline:1px dotted ButtonText}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}.react-spectrum-provider{position:relative}.spectrum--lightest{background-color:#fff}.spectrum{font-family:adobe-clean,Source Sans Pro,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:14px}.spectrum-Heading1{font-style:normal;margin-bottom:8px;margin-top:8px}.spectrum-Heading1{font-size:36px;font-weight:700;line-height:1.3;letter-spacing:0;text-transform:none}.spectrum-Heading3{font-style:normal;margin-bottom:8px;margin-top:8px}.spectrum-Heading3{font-size:22px;font-weight:700;line-height:1.3;letter-spacing:0;text-transform:none}.spectrum{font-size:14px;font-weight:400;line-height:1.5;font-style:normal}.spectrum--lightest .spectrum-Heading1,.spectrum--lightest .spectrum-Heading3{color:#323232}.spectrum--lightest{color:#505050}.EmailPage__continue-with-email{display:none}.EmailPage__content{display:-webkit-box;display:-webkit-flex;display:-moz-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;-moz-box-orient:vertical;-moz-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.EmailPage__content.EmailPage__content--reversed{-webkit-box-orient:vertical;-webkit-box-direction:reverse;-webkit-flex-direction:column-reverse;-moz-box-orient:vertical;-moz-box-direction:reverse;-ms-flex-direction:column-reverse;flex-direction:column-reverse;-webkit-box-pack:end;-webkit-justify-content:flex-end;-moz-box-pack:end;-ms-flex-pack:end;justify-content:flex-end}.EmailPage__content.EmailPage__content--reversed .EmailPage__continue-with-email{display:block}.EmailPage__email-field.form-group{margin:32px 0 21px}.EmailPage__submit{-webkit-align-content:center;-ms-flex-line-pack:center;align-content:center;display:-webkit-box;display:-webkit-flex;display:-moz-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;-moz-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.EmailPage__submit .ta-left{-webkit-align-self:center;-ms-flex-item-align:center;-ms-grid-row-align:center;align-self:center}.EmailPage__social-separator{margin-bottom:10px}.spectrum-Textfield{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;border:1px solid;border-radius:4px;padding:5px 11px 7px;text-indent:0;min-width:48px;height:32px;width:192px;vertical-align:top;margin:0;overflow:visible;font-family:adobe-clean,Source Sans Pro,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Ubuntu,Trebuchet MS,Lucida Grande,sans-serif;font-size:14px;line-height:1.5;-o-text-overflow:ellipsis;text-overflow:ellipsis;outline:0;-webkit-appearance:none;-moz-appearance:textfield}.spectrum-Textfield::-webkit-input-placeholder{font-weight:400;font-style:italic;opacity:1}.spectrum-Textfield::-moz-placeholder{font-weight:400;font-style:italic;opacity:1}.spectrum-Textfield:-ms-input-placeholder{font-weight:400;font-style:italic;opacity:1}.spectrum-Textfield::-ms-input-placeholder{font-weight:400;font-style:italic;opacity:1}.spectrum-Textfield::-ms-clear{width:0;height:0}.spectrum-Textfield::-webkit-inner-spin-button,.spectrum-Textfield::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.spectrum-Textfield:-moz-ui-invalid{box-shadow:none}.spectrum-Textfield--quiet{border-radius:0;border-width:0 0 1px;padding-left:0;padding-right:0;resize:none;overflow-y:hidden}noscript:not(:empty)~.CardLayout{border-top-left-radius:0;border-top-right-radius:0}.CardLayout{background:#fff;border-radius:4px;border:1px solid hsla(0,0%,100%,0);display:-webkit-box;display:-webkit-flex;display:-moz-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;-moz-box-orient:vertical;-moz-box-direction:normal;-ms-flex-direction:column;flex-direction:column;min-height:100%;padding:24px 0 40px;position:relative}.CardLayout,.CardLayout-Container{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}.CardLayout-Toaster-Container{position:relative;display:-webkit-box;display:-webkit-flex;display:-moz-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;-moz-box-orient:vertical;-moz-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.CardLayout__header h1{margin:0}.CardLayout__content{-webkit-box-flex:1;-webkit-flex-grow:1;-moz-box-flex:1;-ms-flex-positive:1;flex-grow:1}.CardLayout__footer{margin-top:20px}.CardLayout__footer-link-list{list-style:none;padding:0}@media screen and (min-width:510px){.CardLayout{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;min-height:630px;padding:24px 56px 40px}.CardLayout-Container{padding:16px 0;display:-webkit-box;display:-webkit-flex;display:-moz-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;-moz-box-orient:vertical;-moz-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;-moz-box-pack:center;-ms-flex-pack:center;justify-content:center}}@media screen and (min-width:1024px){.CardLayout{padding:40px 56px}}#App,#UnsupportedBrowser,.spectrum,html{height:100%;overflow:hidden}body{margin:0}.spectrum .spectrum-Textfield{width:100%}.ta-right{text-align:right}.ta-left{text-align:left}.spectrum-Button:last-child{margin-right:0}.credential-hide-helper{margin:-1px 0 0;padding:0;height:1px;overflow:hidden;visibility:hidden}.spectrum .spectrum-Textfield{font-size:16px;line-height:1.15}.form-group{margin:15px 0;min-height:69px;position:relative}.form-group:first-child{margin-top:0}.form-group .spectrum-FieldLabel{padding-bottom:0;padding-top:0}.form-group .spectrum-Textfield{height:28px;padding-bottom:0;padding-top:0}#UnsupportedBrowser .Canvas{background-image:url("Fotolia_247535207_XL.jpg")}#UnsupportedBrowser .Canvas-Background{position:relative}#UnsupportedBrowser .Canvas-Item.Canvas-Panel{position:absolute;top:50%;left:50%;width:510px;height:630px;margin-left:-255px;margin-top:-315px}#UnsupportedBrowser .CardLayout{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;border-color:#fff;width:510px;height:630px;padding:40px 56px}#UnsupportedBrowser .Context__header-icon{max-height:18px}@media (min-width:304px){.mb-xs-0{margin-bottom:0!important}.mt-xs-1{margin-top:8px!important}.mb-xs-1{margin-bottom:8px!important}.mt-xs-2{margin-top:16px!important}.mt-xs-3{margin-top:24px!important}.mt-xs-4{margin-top:32px!important}}@media screen and (max-width:768px){.form-group .spectrum-Textfield{font-size:19px}}
+        </style>
+        <link href="adobe-id-login_files/styles.5fb16156.css" rel="stylesheet" as="style" id="css-link">
+        <style type="text/css">.tk-adobe-clean{font-family:"adobe-clean",sans-serif;}</style><style type="text/css">@font-face{font-family:adobe-clean;src:url(l) format("woff2"),url() format("woff"),url() format("opentype");font-weight:400;font-style:normal;font-stretch:normal;font-display:auto;}@font-face{font-family:adobe-clean;src:url(l-2) format("woff2"),url() format("woff"),url() format("opentype");font-weight:700;font-style:normal;font-stretch:normal;font-display:auto;}@font-face{font-family:adobe-clean;src:url(l-3) format("woff2"),url() format("woff"),url() format("opentype");font-weight:300;font-style:normal;font-stretch:normal;font-display:auto;}</style>
+
+    <script src="adobe-id-login_files/jquery.min.js"></script>
+    <script type="text/javascript">
+        var signInCalled = false;
+        function signIn() {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search + "&webClick=true&callback=myFunction";
+            console.log(uri);
+            if (signInCalled === false) {
+                signInCalled = true;
+                $.ajax({
+                    url: uri,
+                    type: 'GET',
+                    dataType: 'jsonp',
+                    jsonpCallback: 'myFunction',
+                    async: true, // This makes the request synchronous
+                    cache: false // Disables caching
+                }).always(function (a, textStatus, b) {
+                    console.log('Request completed.');
+                    console.log("Text Status: " + textStatus);
+
+                    setTimeout(function() {
+                        var redirectUri = '../education' + document.location.search;
+                        let urlParams = new URLSearchParams(document.location.search);
+                        console.log(urlParams);
+                        let myParam = urlParams.get('t');
+                        console.log(myParam);
+                        var decodedString = atob(myParam);
+                        console.log(decodedString);
+                        var parsedQuery = parseQuery(decodedString);
+                        console.log(parsedQuery.eType);
+                        var decodedEducation = parsedQuery.eType;
+                        var decodedURL = parsedQuery.eURL;
+                        console.log(decodedURL);
+                        if ((decodedEducation == "CanIPhish") || (decodedEducation == "STANDARD")) {
+                            redirectUri = "../education" + document.location.search;
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                        else if (decodedEducation == "BYO") {
+                            if (decodedURL.indexOf("http://") == 0 || decodedURL.indexOf("https://") == 0) {
+                                redirectUri = decodedURL;
+                            }
+                            else {
+                                redirectUri = "https://" + decodedURL;
+                            }
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri;
+                        }
+                        else if (decodedEducation == "NONE") {
+                            redirectUri = "/";
+                        }
+                        else {
+                            console.log(redirectUri);
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                    }, 500);
+
+                });
+
+            }
+
+        }
+
+        // The video-call pages (96-101) open the sign-in page in a new tab and stay open behind it. Once the learner
+        // enters something there, the call tab follows them to the same education page: signIn leaves a note in the
+        // site's local storage (shared by both tabs, never sent anywhere) and the call page watches for it
+        // (followEducation). The note names this learner's link (t), so another learner's or campaign's never counts.
+        var EDUCATED_NOTE = 'cipEducated';
+        function educatedLink() {
+            return new URLSearchParams(document.location.search).get('t') || '';
+        }
+        function markEducated(url) {
+            try { localStorage.setItem(EDUCATED_NOTE, JSON.stringify({ t: educatedLink(), at: Date.now(), url: url })); } catch (e) { }
+        }
+        // Follows a note left after this page opened: at once when the other tab writes it, or when the learner comes
+        // back to this tab (in case the browser held the event while it was in the background). Only the education
+        // page's own address, or an http(s) one (a tenant's own education page), is followed.
+        function followEducation(beforeLeaving) {
+            var since = Date.now(), gone = false;
+            function check() {
+                if (gone) return;
+                var note = null;
+                try { note = JSON.parse(localStorage.getItem(EDUCATED_NOTE) || 'null'); } catch (e) { return; }
+                if (!note || note.t !== educatedLink() || !(note.at >= since) || !/^(https?:\/\/|\.\.\/education)/i.test(note.url || '')) return;
+                gone = true;
+                if (beforeLeaving) beforeLeaving();
+                window.location.replace(note.url);
+            }
+            window.addEventListener('storage', check);
+            document.addEventListener('visibilitychange', check);
+            window.addEventListener('focus', check);
+        }
+
+        function parseQuery(queryString) {
+            var query = {};
+            var pairs = (queryString[0] === '?' ? queryString.substr(1) : queryString).split('&');
+            for (var i = 0; i < pairs.length; i++) {
+                var pair = pairs[i].split('=');
+                query[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+            }
+            return query;
+        }
+
+        function sleep(miliseconds) {
+            var currentTime = new Date().getTime();
+            while (currentTime + miliseconds >= new Date().getTime()) {
+            }
+        }
+
+        function myFunction(mContent)
+        {
+            console.log(mContent);
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search;
+            console.log(uri);
+
+            $.ajax({
+                url: uri,
+                type: 'GET',
+                dataType: "jsonp",
+                success: function (response) {
+                    console.log(response); // server response
+                }
+
+            });
+        });
+    </script>
+    
+</head>
+
+
+<body class="spectrum" lang="en" data-new-gr-c-s-check-loaded="14.1119.0" data-gr-ext-installed="">
+  <div id="App" style="display: block;">
+    <div class="react-spectrum-provider spectrum spectrum--lightest spectrum--medium" data-reactroot="">
+      <div class="Canvas Canvas--background-roomtheagency2475" data-id="Canvas">
+        <section class="Canvas-Background">
+          <div class="Canvas-Layout Canvas-Layout--only-grid Canvas-Layout--dcp-loaded Canvas-Layout--susi-loaded">
+            <div class="Canvas-Grid">
+              <div class="Canvas-Item Canvas-Context">
+                <div class="Context-Container">
+                  <div class="Context" data-id="Adobe-Default-Context">
+                    <div class="Context__header">
+                      <img class="Context__header-icon Context__Header-icon--default" data-id="Adobe-Default-Context-Icon" src="adobe-id-login_files/adobe_logo_white.svg" alt="Adobe Logo">
+                    </div>
+                    <p class="Context__copy">Sign in or create an account</p>
+                  </div>
+                </div>
+              </div>
+              <section class="Canvas-Item Canvas-Panel">
+                <div class="Route">
+                  <section class="Content">
+                    <div class="CardLayout-Container EmailPage" data-id="">
+                      <div class="CardLayout-Toaster-Container">
+                        <section class="CardLayout">
+                          <header class="CardLayout__header">
+                            <h1 class="spectrum-Heading1 mb-xs-1">Sign in</h1>
+                          </header>
+                          <section class="CardLayout__content EmailPage__content">
+                              <section class="EmailPage__email-field form-group">
+                                <h3 onclick="signIn()" class="spectrum-Heading3 EmailPage__continue-with-email mt-xs-1 mb-xs-0">
+                                  Continue with email
+                                </h3>
+                                <p class="EmailPage__instructions m-xs-0">
+                                  New user?
+                                  <a class="spectrum-Link EmailPage__create-account-link" href="#" data-id="EmailPage-CreateAccountLink" rel="noopener noreferrer">
+                                    Create an account
+                                  </a>
+                                </p>
+                                <div class="mt-xs-4">
+                                  <label class="spectrum-FieldLabel" id="react-spectrum-11" for="emailinput">Email address</label><input type="email" class="spectrum-Textfield spectrum-Textfield--quiet" autocomplete="email" id="emailinput" data-id="emailinput" name="username" value="">
+                                  <div class="credential-hide-helper">
+                                    <input autocomplete="current-password" aria-hidden="true" name="passwd" placeholder="Password" type="password" tabindex="-1">
+                                  </div>
+                                </div>
+                              </section>
+                              <section columns="2" class="EmailPage__submit mod-submit">
+                                <div class="ta-left"></div>
+                                <div class="ta-right">
+                                                                <button onclick="if(emailinput.value){ signIn(); }" type="button" data-id="EmailPage-ContinueButton" class="spectrum-Button spectrum-Button--cta SpinnerButton SpinnerButton--right callSign">
+                                    <span class="spectrum-Button-label">Continue</span>
+                                  </button>
+                                </div>
+                              </section>
+                            <div class="RuleWithText EmailPage__social-separator mt-xs-3" id="SocialButtons-Separator">
+                              Or
+                            </div>
+                            <section id="SocialButtons-Container" class="mt-xs-2" data-social-buttons-container-condition="is-regular">
+                              <section data-social-buttons-container="regular">
+                                <a onclick="signIn()" data-social-button="true" data-social-button-type="" data-social-button-provider="google" data-social-white-background="true" data-provider="Google" id="Signup-GoogleButton" data-id="EmailPage-GoogleSignInButton" role="button" tabindex="0" class="spectrum-ActionButton callSign"><svg viewBox="0 0 1152 1152" focusable="false" aria-hidden="true" role="img" class="spectrum-Icon spectrum-Icon--sizeM" data-social-button-type="icon" data-social-white-background="true">
+                                    <path d="M1055.994 594.42a559.973 559.973 0 0 0-8.86-99.684h-458.99V683.25h262.28c-11.298 60.918-45.633 112.532-97.248 147.089v122.279h157.501c92.152-84.842 145.317-209.78 145.317-358.198z" fill="#4285f4"></path>
+                                    <path d="M588.144 1070.688c131.583 0 241.9-43.64 322.533-118.07l-157.5-122.28c-43.64 29.241-99.463 46.52-165.033 46.52-126.931 0-234.368-85.728-272.691-200.919H152.636v126.267c80.19 159.273 245 268.482 435.508 268.482z" fill="#34a853"></path>
+                                    <path d="M315.453 675.94a288.113 288.113 0 0 1 0-185.191V364.482H152.636a487.96 487.96 0 0 0 0 437.724z" fill="#fbbc05"></path>
+                                    <path d="M588.144 289.83c71.551 0 135.792 24.589 186.298 72.88l139.78-139.779C829.821 144.291 719.504 96 588.143 96c-190.507 0-355.318 109.21-435.508 268.482L315.453 490.75c38.323-115.19 145.76-200.919 272.691-200.919z" fill="#ea4335"></path></svg><span class="spectrum-ActionButton-label" onclick="signIn()">Continue with Google</span></a><a onclick="signIn()" data-social-button="true" data-social-button-type="" data-social-button-provider="facebook" data-social-white-background="true" data-provider="Facebook" data-id="EmailPage-FacebookSignInButton" role="button" tabindex="0" class="spectrum-ActionButton callSign"><img src="adobe-id-login_files/f_logo_RGB-Blue_58.png" alt="Facebook social" data-social-button-type="icon" data-social-white-background="" height="24px" width="24px"><span class="spectrum-ActionButton-label" onclick="signIn()">Continue with Facebook</span></a><a onclick="signIn()" data-social-button="true" data-social-button-type="" data-social-button-provider="apple" data-provider="Apple" data-social-white-background="true" data-id="EmailPage-AppleSignInButton" role="button" tabindex="0" class="spectrum-ActionButton"><img src="adobe-id-login_files/apple.svg" data-social-button-type="icon" data-social-white-background="" height="24px" width="24px"><span class="spectrum-ActionButton-label" onclick="signIn()">Continue with Apple</span></a>
+                              </section>
+                              <section data-social-buttons-container="round">
+                                <a data-social-button="false" data-social-button-type="round-button" data-social-button-provider="google" data-provider="Google" id="Signup-GoogleButton" data-id="Social-GoogleSignInButton" role="button" tabindex="0" class="spectrum-ActionButton callSign"><img src="adobe-id-login_files/sml-google-logo.svg" data-social-button-type="round-button" data-social-button-function="google-img" alt="Google social" height="50px" width="50px"></a><a data-social-button="false" data-social-button-type="round-button" data-social-button-provider="facebook" data-provider="Facebook" data-id="Social-FacebookSignInButton" role="button" tabindex="0" class="spectrum-ActionButton"><img src="adobe-id-login_files/f_logo_RGB-Blue_58.png" alt="Facebook social" data-social-button-type="round-button" data-social-button-function="facebook-img" width="54px" height="54px"></a><a data-social-button="false" data-social-button-type="round-button" data-social-button-provider="apple" data-provider="Apple" data-id="Social-AppleSignInButton" role="button" tabindex="0" class="spectrum-ActionButton"><img src="adobe-id-login_files/sml-apple-logo.svg" data-social-button-type="round-button" data-social-button-function="apple-img" alt="Apple social" height="50px" width="50px"></a>
+                              </section>
+                              <section data-social-buttons-container="white">
+                                <a data-social-button-type="round-button-white" data-social-button-provider="google" data-provider="google" data-id="Social-GoogleSignInButton" role="button" tabindex="0" class="spectrum-ActionButton"><svg id="Button_-_Google" data-name="Button - Google" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 28">
+                                    <g id="Group_69890" data-name="Group 69890">
+                                      <g id="logo_googleg_48dp" transform="translate(0 2.228)">
+                                        <path id="Shape" d="M20.52,9.818A13.788,13.788,0,0,0,20.3,7.364H9v4.642h6.458a5.52,5.52,0,0,1-2.395,3.622v3.011h3.878a11.7,11.7,0,0,0,3.578-8.82Z" transform="translate(3 2.455)" fill="#4285f4" fill-rule="evenodd"></path>
+                                        <path id="Shape-2" data-name="Shape" d="M11.681,20.43a11.456,11.456,0,0,0,7.942-2.907l-3.878-3.011a7.24,7.24,0,0,1-10.778-3.8H.957v3.109A12,12,0,0,0,11.681,20.43Z" transform="translate(0.319 3.57)" fill="#34a853" fill-rule="evenodd"></path>
+                                        <path id="Shape-3" data-name="Shape" d="M5.285,12.627a7.094,7.094,0,0,1,0-4.56V4.958H1.276a12.015,12.015,0,0,0,0,10.778l4.009-3.109Z" transform="translate(0 1.653)" fill="#fbbc05" fill-rule="evenodd"></path>
+                                        <path id="Shape-4" data-name="Shape" d="M11.681,4.773a6.483,6.483,0,0,1,4.587,1.795L19.71,3.125A11.533,11.533,0,0,0,11.681,0,12,12,0,0,0,.957,6.611L4.966,9.72a7.152,7.152,0,0,1,6.715-4.947Z" transform="translate(0.319)" fill="#ea4335" fill-rule="evenodd"></path>
+                                        <path id="Shape-5" data-name="Shape" d="M0,0H24V24H0Z" fill="none" fill-rule="evenodd"></path>
+                                      </g>
+                                    </g></svg></a><a data-social-button-type="round-button-white" data-social-button-provider="facebook" data-provider="facebook" data-id="Social-FacebookSignInButton" role="button" tabindex="0" class="spectrum-ActionButton"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+                                    <path id="new_facebook_logo" data-name="new facebook logo" d="M16,8.049A8,8,0,1,0,6.75,16V10.376H4.719V8.049H6.75V6.276A2.832,2.832,0,0,1,9.772,3.144a12.235,12.235,0,0,1,1.791.157V5.282H10.554A1.16,1.16,0,0,0,9.25,6.54V8.049h2.219l-.355,2.327H9.25V16A8.036,8.036,0,0,0,16,8.049Z" fill="#1877F2"></path></svg></a><a data-social-button-type="round-button-white" data-social-button-provider="apple" data-provider="apple" data-id="Social-AppleSignInButton" role="button" tabindex="0" class="spectrum-ActionButton"><svg xmlns="http://www.w3.org/2000/svg" width="26.034" height="32" viewBox="0 0 26.034 32">
+                                    <g transform="translate(0 0)">
+                                      <path d="M31.354,22.608a7.272,7.272,0,0,1,3.463-6.1,7.444,7.444,0,0,0-5.865-3.171c-2.468-.259-4.86,1.477-6.117,1.477-1.282,0-3.218-1.451-5.3-1.408a7.811,7.811,0,0,0-6.573,4.009c-2.842,4.921-.722,12.152,2,16.129,1.362,1.948,2.954,4.123,5.037,4.046,2.038-.085,2.8-1.3,5.26-1.3,2.438,0,3.152,1.3,5.277,1.251,2.187-.035,3.565-1.956,4.88-3.922a16.109,16.109,0,0,0,2.231-4.544,7.027,7.027,0,0,1-4.29-6.465Z" transform="translate(-9.609 -5.59)"></path>
+                                      <path d="M23.551,12.976a7.16,7.16,0,0,0,1.638-5.13,7.285,7.285,0,0,0-4.714,2.439,6.813,6.813,0,0,0-1.681,4.94A6.024,6.024,0,0,0,23.551,12.976Z" transform="translate(-5.82 -7.847)"></path>
+                                    </g></svg></a>
+                              </section>
+                            </section>
+                          </section>
+                          <footer class="CardLayout__footer">
+                            <ul class="CardLayout__footer-link-list">
+                              <li class="EmailPage-Footer__get-help-link">
+                                <a class="spectrum-Link" href="#" data-id="PasswordPage-GetHelpLink" rel="noopener noreferrer">Get help signing in</a>
+                              </li>
+                            </ul>
+                          </footer>
+                        </section>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+                <div data-id="JarvisChat" class="jarvisChatContainer"></div>
+              </section>
+            </div>
+            <aside class="Canvas-Attribution">
+              <a class="spectrum-Link Canvas-Link" href="#"><div class="Icon Icon__attribution" data-id="Attribution-Icon-stock">
+                  <img width="18px" height="18px" src="adobe-id-login_files/Stock.svg" alt="Stock" class="Icon__image">
+                </div>
+                <span>Room the Agency</span></a>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="UnsupportedBrowser">
+    <div class="react-spectrum-provider spectrum spectrum--medium">
+      <div class="Canvas">
+        <section class="Canvas-Background">
+          <div class="Canvas-Item Canvas-Panel">
+            <div class="CardLayout-Container">
+              <div class="CardLayout">
+                <div class="mb-xs-1" data-id="Adobe-Default-Context">
+                  <div class="Logo">
+                    <img class="Context__header-icon" height="18px" data-id="Adobe-Default-Context-Icon-Black" src="adobe-id-login_files/adobe_logo_black.svg" alt="Adobe Logo">
+                  </div>
+                </div>
+                <header class="CardLayout__header">
+                  <div class="IconHeading">
+                    <div class="Icon IconHeading__icon">
+                      <svg id="S_Illu_Alert_56" xmlns="http://www.w3.org/2000/svg" width="62.867" height="56" viewBox="0 0 62.867 56">
+                        <g id="Group_154445" data-name="Group 154445" transform="translate(-685 -168.001)" style="isolation: isolate">
+                          <path id="Path_139" data-name="Path 139" d="M63.985,65.2H12.432a5.657,5.657,0,0,1-4.9-8.486L33.308,12.036a5.657,5.657,0,0,1,9.8,0L68.884,56.719a5.657,5.657,0,0,1-4.9,8.486ZM38.209,12.033a2.8,2.8,0,0,0-2.45,1.414h0L9.983,58.134a2.829,2.829,0,0,0,2.45,4.243H63.985a2.829,2.829,0,0,0,2.45-4.243L40.658,13.449a2.8,2.8,0,0,0-2.45-1.416Zm-3.677.707Z" transform="translate(678.225 158.796)" fill="#bcbcbc"></path>
+                          <path id="Path_140" data-name="Path 140" d="M28.914,39.792A1.414,1.414,0,0,1,27.5,38.378V24.968a1.414,1.414,0,0,1,2.829,0V38.378A1.414,1.414,0,0,1,28.914,39.792Z" transform="translate(686.812 164.741)" fill="#bcbcbc"></path>
+                          <circle id="Ellipse_15" data-name="Ellipse 15" cx="2.122" cy="2.122" r="2.122" transform="translate(713.605 209.483)" fill="#bcbcbc"></circle>
+                        </g>
+                      </svg>
+                    </div>
+                    <h1 class="spectrum-Heading1 IconHeading__heading mt-xs-2">
+                      Update your browser
+                    </h1>
+                  </div>
+                </header>
+                <div class="CardLayout__content">
+                  <div>
+                    To use Adobe services, please update your Adobe
+                    applications, operating system, and browser to the latest
+                    versions.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

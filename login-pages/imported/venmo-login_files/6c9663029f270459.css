@@ -1,0 +1,68 @@
+@font-face{font-family:"Scto Grotesk A";font-style:normal;font-weight:400;src:local("Scto Grotesk A"),url("/static/fonts/Scto-Grotesk-A-Regular.woff") format("woff")}@font-face{font-family:"Scto Grotesk A Italic";font-style:italic;font-weight:400;src:local("Scto Grotesk A Italic"),url("/static/fonts/Scto-Grotesk-A-Regular-Italic.woff") format("woff")}@font-face{font-family:"Scto Grotesk A Medium";font-style:normal;font-weight:500;src:local("Scto Grotesk A Medium"),url("/static/fonts/Scto-Grotesk-A-Medium.woff") format("woff")}@font-face{font-family:"Scto Grotesk A Bold";font-style:normal;font-weight:700;src:local("Scto Grotesk A Bold"),url("/static/fonts/Scto-Grotesk-A-Bold.woff") format("woff")}@font-face{font-family:"Athletics Regular";font-style:normal;font-weight:400;src:local("Athletics"),url("/static/fonts/Athletics-Regular.woff") format("woff")}@font-face{font-family:"Athletics Medium";font-style:normal;font-weight:500;src:local("Athletics"),url("/static/fonts/Athletics-Medium.woff") format("woff")}@font-face{font-family:"Athletics Bold";font-style:normal;font-weight:700;src:local("Athletics Bold"),url("/static/fonts/Athletics-Bold.woff") format("woff")}.__404_errorPage__n0thi{margin:auto;margin-top:15%}.__404_errorPage__n0thi>img{margin-top:56px;display:block;width:24rem;margin-left:auto;margin-right:auto}
+@font-face{font-family:"Scto Grotesk A";font-style:normal;font-weight:400;src:local("Scto Grotesk A"),url("/static/fonts/Scto-Grotesk-A-Regular.woff") format("woff")}@font-face{font-family:"Scto Grotesk A Italic";font-style:italic;font-weight:400;src:local("Scto Grotesk A Italic"),url("/static/fonts/Scto-Grotesk-A-Regular-Italic.woff") format("woff")}@font-face{font-family:"Scto Grotesk A Medium";font-style:normal;font-weight:500;src:local("Scto Grotesk A Medium"),url("/static/fonts/Scto-Grotesk-A-Medium.woff") format("woff")}@font-face{font-family:"Scto Grotesk A Bold";font-style:normal;font-weight:700;src:local("Scto Grotesk A Bold"),url("/static/fonts/Scto-Grotesk-A-Bold.woff") format("woff")}@font-face{font-family:"Athletics Regular";font-style:normal;font-weight:400;src:local("Athletics"),url("/static/fonts/Athletics-Regular.woff") format("woff")}@font-face{font-family:"Athletics Medium";font-style:normal;font-weight:500;src:local("Athletics"),url("/static/fonts/Athletics-Medium.woff") format("woff")}@font-face{font-family:"Athletics Bold";font-style:normal;font-weight:700;src:local("Athletics Bold"),url("/static/fonts/Athletics-Bold.woff") format("woff")}.layout_siteContainer__ASl4v{height:100vh;width:100%;display:grid;grid-template-columns:1fr}.layout_siteBody__HLXUM{display:flex;flex-direction:column}.layout_siteContent__blfnd{display:flex;overflow-y:hidden;flex-grow:1}.layout_shrinkToContainer__ngCrK{height:100%}.layout_leftContainer__oiJzq{height:100%;border-right:1px solid #ccc;width:317px;min-width:317px;overflow-y:auto;-ms-overflow-style:none;scrollbar-width:none}@media(max-width: 960px){.layout_leftContainer__oiJzq{display:none}}.layout_leftContainer__oiJzq::-webkit-scrollbar{display:none}.layout_leftInnerContainer__mXbdm{padding-top:1.7rem;padding-right:16px;padding-left:40px;padding-bottom:1.7rem}.layout_rightContainer__R036c{display:flex;flex-direction:column;width:100%}@media(max-width: 960px){.layout_rightContainer__R036c{padding-top:1rem}}@media(min-width: 960px){.layout_rightContainer__R036c.layout_rightContainerTopMargin__clkoE{padding-top:3.26rem}}.layout_menuIconContainer__JxiF_{border:0;margin:0;padding:0;background-color:transparent;background-color:initial;display:flex;justify-content:center;align-items:center;width:28px;height:28px;position:absolute;margin-top:.3rem;z-index:1}@media(min-width: 961px){.layout_menuIconContainer__JxiF_{display:none}}.layout_menuIconContainer__JxiF_ svg{color:#888c94;height:24px;width:24px}.layout_menuIconContainer__JxiF_ svg:hover{color:#6b6e76}.layout_menuIconContainer__JxiF_:focus{border-radius:50%;outline:1px solid #6b6e76}.layout_menuIconContainer__JxiF_:active{border-radius:50%;background-color:#6b6e76}.layout_menuIconContainer__JxiF_:active svg{color:#fff}.layout_mobileNavCloseButton__PjuuJ{position:absolute;top:10px;right:11px;height:24px;width:24px}.layout_mobileNavCloseButton__PjuuJ svg{color:#fff}.layout_rightInnerContent__NE5kq{flex:1 0 auto;position:relative}.layout_rightInnerContent__NE5kq.layout_rightContainerLeftRightMargin__aX2DF{margin-left:12%;margin-right:12%}@media(max-width: 960px){.layout_rightInnerContent__NE5kq.layout_rightContainerLeftRightMargin__aX2DF{margin-left:16px;margin-right:16px}}.layout_wrapper___amDM{margin:0 auto;height:100%}.layout_wrapper___amDM.layout_maxWidth__omDBF{max-width:60rem}.layout_footer__CI9P8{border-top:1px solid #ccc;flex-shrink:0}@media(max-width: 960px){.layout_hideMobileFooter__TaAHR{display:none}}.layout_logoContainer__bMMpq{margin-top:.3em;display:inline-block}.layout_logo__JeTsS{height:1.56rem;color:#008cff}hr.layout_ccDivider__HED9d{margin-top:14px;margin-bottom:12px}@media(max-width: 960px){hr.layout_ccDivider__HED9d{margin-top:0}}.layout_containerLogoButton__FqKsx{position:fixed;bottom:0;left:0;padding:16px;width:100%;border-radius:8px 8px 0px 0px;background-color:#fff;box-shadow:0px 0px 4px 0px #00000033}@media(max-width: 1560px){.layout_payOrRequestButton__4xwuL[class^=vLogoButton]{padding:12px 24px}}@media(max-width: 1260px){.layout_payOrRequestButton__4xwuL[class^=vLogoButton]{padding:12px}}@media(min-width: 960px){.layout_payOrRequestButton__4xwuL[class^=vLogoButton]{margin-top:16px;margin-bottom:40px}}.layout_buttonNoMargin__KdhMV[class^=vLogoButton]{margin-top:0px}.layout_toastContainer__6Fd_9{position:fixed;z-index:1501;display:flex;flex-direction:column-reverse;top:43px}.layout_toastContainer__6Fd_9>*{padding-bottom:16px;position:relative !important;display:block !important}@media(min-width: 600px){.layout_toastContainer__6Fd_9{right:32px}}@media(max-width: 600px){.layout_toastContainer__6Fd_9{top:16px}}.layout_mobileNavGreeting__2msU6{margin-top:1.5rem;font-size:1.5rem;font-family:"Athletics Medium"}.layout_mobileListContainer__FQV6Z{padding:0}.layout_mobileNavHeader__XM__m{font-size:.85rem}.layout_mobileNavBalanceContainer__SZU48{margin-top:1rem;margin-bottom:1rem;display:flex;align-content:flex-end;margin-left:auto}.layout_mobileNavTransferBalance___gXOU{margin-left:auto}.layout_list__YRKpm{width:100%;position:fixed;overflow:auto;max-height:88vmax;padding:16px !important}@media screen and (max-width: 960px){.layout_list__YRKpm{padding:16px 16px 16px 24px !important}}.layout_logoOverBlue__nqPiC{display:block;margin:-27px -16px -27px -40px;padding:27px 16px 27px 40px;height:100px;overflow:hidden;position:relative}.layout_logoOverBlue__nqPiC::before{border-radius:100%;position:absolute;background:#0074de;right:-180px;left:-180px;top:-180px;content:"";bottom:0;z-index:-1}@media screen and (min-width: 550px)and (max-width: 724px){.layout_logoOverBlue__nqPiC::before{right:-140px;left:-140px;top:-44px}}@media screen and (min-width: 725px)and (max-width: 1024px){.layout_logoOverBlue__nqPiC::before{right:-180;left:-180px;top:-20px}}
+@font-face{font-family:"Scto Grotesk A";font-style:normal;font-weight:400;src:local("Scto Grotesk A"),url("/static/fonts/Scto-Grotesk-A-Regular.woff") format("woff")}@font-face{font-family:"Scto Grotesk A Italic";font-style:italic;font-weight:400;src:local("Scto Grotesk A Italic"),url("/static/fonts/Scto-Grotesk-A-Regular-Italic.woff") format("woff")}@font-face{font-family:"Scto Grotesk A Medium";font-style:normal;font-weight:500;src:local("Scto Grotesk A Medium"),url("/static/fonts/Scto-Grotesk-A-Medium.woff") format("woff")}@font-face{font-family:"Scto Grotesk A Bold";font-style:normal;font-weight:700;src:local("Scto Grotesk A Bold"),url("/static/fonts/Scto-Grotesk-A-Bold.woff") format("woff")}@font-face{font-family:"Athletics Regular";font-style:normal;font-weight:400;src:local("Athletics"),url("/static/fonts/Athletics-Regular.woff") format("woff")}@font-face{font-family:"Athletics Medium";font-style:normal;font-weight:500;src:local("Athletics"),url("/static/fonts/Athletics-Medium.woff") format("woff")}@font-face{font-family:"Athletics Bold";font-style:normal;font-weight:700;src:local("Athletics Bold"),url("/static/fonts/Athletics-Bold.woff") format("woff")}html,body,#__next{height:100%}body{font-family:"Scto Grotesk A";margin:0 auto}h1,h2,h3,h4,h5{font-family:"Athletics Regular"}a{color:#0074de;font-family:"Scto Grotesk A Bold";text-decoration:none;line-height:20px}a:focus{outline:1px #0074de solid}.webviews{display:flex;flex-direction:column;height:100%;padding:56px 16px 16px 16px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.LinkButtonPrimary a{color:#fff}.LinkButtonSecondary:hover a,.LinkButtonSecondary:active a,.LinkButtonSecondary.Mui-focusVisible a{color:#fff}.MuiPaperRounded .MuiPaper-rounded{border-radius:12px}.MuiPaperRounded .MuiBackdrop-root{background-color:rgba(0,0,0,.8)}#plaidParent #plaid-link-iframe-1{position:relative !important;width:500px;height:600px}.transparentBody{background-color:#00000033}
+/* Make clicks pass-through */
+#nprogress {
+  pointer-events: none;
+}
+
+#nprogress .bar {
+  background: #29d;
+
+  position: fixed;
+  z-index: 1031;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+}
+
+/* Fancy blur effect */
+#nprogress .peg {
+  display: block;
+  position: absolute;
+  right: 0px;
+  width: 100px;
+  height: 100%;
+  box-shadow: 0 0 10px #29d, 0 0 5px #29d;
+  opacity: 1.0;
+  transform: rotate(3deg) translate(0px, -4px);
+}
+
+/* Remove these to get rid of the spinner */
+#nprogress .spinner {
+  display: block;
+  position: fixed;
+  z-index: 1031;
+  top: 15px;
+  right: 15px;
+}
+
+#nprogress .spinner-icon {
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+
+  border: solid 2px transparent;
+  border-top-color: #29d;
+  border-left-color: #29d;
+  border-radius: 50%;
+  animation: nprogress-spinner 400ms linear infinite;
+}
+
+.nprogress-custom-parent {
+  overflow: hidden;
+  position: relative;
+}
+
+.nprogress-custom-parent #nprogress .spinner,
+.nprogress-custom-parent #nprogress .bar {
+  position: absolute;
+}
+@keyframes nprogress-spinner {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+

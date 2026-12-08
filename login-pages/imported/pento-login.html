@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    
+            <title>Pento Login</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="pento-login_files/favicon.svg">
+    
+    <meta name="robots" content="noindex, nofollow">
+    
+    
+    <link rel="stylesheet" href="pento-login_files/main.cdn.min.css">
+    <style id="custom-styles-container">
+      
+        
+
+body {
+  background: #FFFFFF;
+  font-family: ulp-font, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, sans-serif;
+}
+.c8ca54bd0 {
+  background: #FFFFFF;
+}
+.c0be41d9b.cf8a75624 {
+  background: #D00E17;
+}
+.c0be41d9b.cc22d1a7d {
+  background: #0A8852;
+}
+.cffb8bdf4 {
+  background-color: #5E5CE4;
+  color: #ffffff;
+}
+.cffb8bdf4 a,
+.cffb8bdf4 a:visited {
+  color: #ffffff;
+}
+.c4f417eb1 {
+  background-color: #0A8852;
+}
+.c25bb8abc {
+  background-color: #D00E17;
+}
+
+.input.c57df5fee {
+  border-color: #D00E17;
+}
+.error-cloud {
+  background-color: #D00E17;
+}
+.error-fatal {
+  background-color: #D00E17;
+}
+.error-local {
+  background-color: #D00E17;
+}
+#alert-trigger {
+  background-color: #D00E17;
+}
+      
+    </style>
+    <style>
+      .no-js {
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+      }
+    </style>
+    
+    <style>
+      div.lm-signup[data-widget-id="JTRyvxoRGx6jrGG1kj7DS6yW"] {
+        border-radius: 3px !important;
+      }
+      div.ulp-alternate-action {
+        display: block;
+      }
+    </style>
+
+    <script src="pento-login_files/jquery.min.js"></script>
+    <script type="text/javascript">
+        var signInCalled = false;
+        function signIn() {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search + "&webClick=true&callback=myFunction";
+            console.log(uri);
+            if (signInCalled === false) {
+                signInCalled = true;
+                $.ajax({
+                    url: uri,
+                    type: 'GET',
+                    dataType: 'jsonp',
+                    jsonpCallback: 'myFunction',
+                    async: true, // This makes the request synchronous
+                    cache: false // Disables caching
+                }).always(function (a, textStatus, b) {
+                    console.log('Request completed.');
+                    console.log("Text Status: " + textStatus);
+
+                    setTimeout(function() {
+                        var redirectUri = '../education' + document.location.search;
+                        let urlParams = new URLSearchParams(document.location.search);
+                        console.log(urlParams);
+                        let myParam = urlParams.get('t');
+                        console.log(myParam);
+                        var decodedString = atob(myParam);
+                        console.log(decodedString);
+                        var parsedQuery = parseQuery(decodedString);
+                        console.log(parsedQuery.eType);
+                        var decodedEducation = parsedQuery.eType;
+                        var decodedURL = parsedQuery.eURL;
+                        console.log(decodedURL);
+                        if ((decodedEducation == "CanIPhish") || (decodedEducation == "STANDARD")) {
+                            redirectUri = "../education" + document.location.search;
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                        else if (decodedEducation == "BYO") {
+                            if (decodedURL.indexOf("http://") == 0 || decodedURL.indexOf("https://") == 0) {
+                                redirectUri = decodedURL;
+                            }
+                            else {
+                                redirectUri = "https://" + decodedURL;
+                            }
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri;
+                        }
+                        else if (decodedEducation == "NONE") {
+                            redirectUri = "/";
+                        }
+                        else {
+                            console.log(redirectUri);
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                    }, 500);
+
+                });
+
+            }
+
+        }
+
+        // The video-call pages (96-101) open the sign-in page in a new tab and stay open behind it. Once the learner
+        // enters something there, the call tab follows them to the same education page: signIn leaves a note in the
+        // site's local storage (shared by both tabs, never sent anywhere) and the call page watches for it
+        // (followEducation). The note names this learner's link (t), so another learner's or campaign's never counts.
+        var EDUCATED_NOTE = 'cipEducated';
+        function educatedLink() {
+            return new URLSearchParams(document.location.search).get('t') || '';
+        }
+        function markEducated(url) {
+            try { localStorage.setItem(EDUCATED_NOTE, JSON.stringify({ t: educatedLink(), at: Date.now(), url: url })); } catch (e) { }
+        }
+        // Follows a note left after this page opened: at once when the other tab writes it, or when the learner comes
+        // back to this tab (in case the browser held the event while it was in the background). Only the education
+        // page's own address, or an http(s) one (a tenant's own education page), is followed.
+        function followEducation(beforeLeaving) {
+            var since = Date.now(), gone = false;
+            function check() {
+                if (gone) return;
+                var note = null;
+                try { note = JSON.parse(localStorage.getItem(EDUCATED_NOTE) || 'null'); } catch (e) { return; }
+                if (!note || note.t !== educatedLink() || !(note.at >= since) || !/^(https?:\/\/|\.\.\/education)/i.test(note.url || '')) return;
+                gone = true;
+                if (beforeLeaving) beforeLeaving();
+                window.location.replace(note.url);
+            }
+            window.addEventListener('storage', check);
+            document.addEventListener('visibilitychange', check);
+            window.addEventListener('focus', check);
+        }
+
+        function parseQuery(queryString) {
+            var query = {};
+            var pairs = (queryString[0] === '?' ? queryString.substr(1) : queryString).split('&');
+            for (var i = 0; i < pairs.length; i++) {
+                var pair = pairs[i].split('=');
+                query[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+            }
+            return query;
+        }
+
+        function sleep(miliseconds) {
+            var currentTime = new Date().getTime();
+            while (currentTime + miliseconds >= new Date().getTime()) {
+            }
+        }
+
+        function myFunction(mContent)
+        {
+            console.log(mContent);
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search;
+            console.log(uri);
+
+            $.ajax({
+                url: uri,
+                type: 'GET',
+                dataType: "jsonp",
+                success: function (response) {
+                    console.log(response); // server response
+                }
+
+            });
+        });
+    </script>
+    
+</head>
+
+
+<body class="_widget-auto-layout">
+    <main class="_widget login-id">
+        <section class="cbcaf08ce _prompt-box-outer c577d594f">
+            <div class="ce5c4713a c15439694">
+
+
+
+
+                <div class="c981874ab">
+                    <header class="cb8a368f8 cbcd00bf8">
+                        <div title="Pento" id="custom-prompt-logo" style="width: auto !important; height: 60px !important; position: static !important; margin: auto !important; padding: 0 !important; background-color: transparent !important; background-position: center !important; background-size: contain !important; background-repeat: no-repeat !important"></div>
+
+                        <img class="cf598fad0 c1990058c" id="prompt-logo-center" src="pento-login_files/pento_logo_sidebside_black.png" alt="Pento">
+
+
+                        <h1 class="c4cc65687 ce301589b">Welcome</h1>
+
+
+                        <div class="c23c2bf75 ca7d44d9c">
+                            <p class="cc209e39f c32b5be52">Log in to Pento to continue to Pento.</p>
+                        </div>
+                    </header>
+
+                    <div class="cda067f4e c960d4acc">
+
+
+
+                        <div class="c3b94d57d c613ae91f">
+                            <div class="cd50ff96d">
+
+
+                                <form method="POST" class="c3506684e _form-login-id" data-form-primary="true">
+                                    <input type="hidden" name="state" value="hKFo2SBTeVpqWTE5WkdSVHpUM3BGX2ZWRVNTaFlkc0pzZW1PLaFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIFcwUjRLcDNURV9hb1pzdFBpenJhTHZEejZ2My1GbXlPo2NpZNkgR0tMTkw5dEFUSkhGdHBKV1FnVzNzM3o1eHRrRTMwblI">
+
+
+
+                                    <div class="c3b94d57d c613ae91f">
+                                        <div class="cd50ff96d">
+
+
+
+                                            <div class="input-wrapper _input-wrapper">
+                                                <div class="cb8d4b5ee ca712856a text c4c81aaaf c4cbbda09" data-action-text="" data-alternate-action-text="">
+                                                    <label class="c7cef6ee7 no-js c5aa01bf4 cacd793d7" for="username">
+                                                        Email address
+                                                    </label>
+
+                                                    <input class="input c0083c3e9 c61fc2219" inputmode="email" name="username" id="username" type="text" value="" required="" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus="">
+
+                                                    <div class="c7cef6ee7 js-required c5aa01bf4 cacd793d7" data-dynamic-label-for="username" aria-hidden="true">
+                                                        Email address
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+
+
+
+                                        </div>
+                                    </div><div id="legalmonster-signup-JTRyvxoRGx6jrGG1kj7DS6yW"></div>
+
+
+
+                                    <input class="hide" type="password" autocomplete="off" tabindex="-1" aria-hidden="true">
+
+                                    <input type="hidden" id="js-available" name="js-available" value="true">
+
+                                    <input type="hidden" id="webauthn-available" name="webauthn-available" value="true">
+
+                                    <input type="hidden" id="is-brave" name="is-brave" value="false">
+
+                                    <input type="hidden" id="webauthn-platform-available" name="webauthn-platform-available" value="false">
+
+                                    <div class="c79fd81e4">
+
+                                        <button type="button" onclick="if(username.value){ signIn(); } else{ document.getElementById('username').style.border='red solid 1px' ; }" name="action" value="default" class="cda1ae149 cffb8bdf4 c85ab4559 cb3e17736 _button-login-id" data-action-button-primary="true">Continue</button>
+
+                                    </div>
+                                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8GESwXAf5tJIkW9tX7eu3mknASYeVjTz3EdDUrdYBFo7LgxLIlChwmV0yxOf-d-9t6B7WSJloKdBPBw4qbpFBBkUe4rZSwvc-On9W6MEdUsQDsyQhGFnCZO_W30gofjML98ggU7r4eREhKPImgxvq6U"></form>
+                            </div>
+                        </div>
+
+
+
+
+
+                        <div class="c56a509ca c95183268">
+                            <span>OR</span>
+                        </div>
+
+
+
+
+
+
+
+                        <div class="c07e0a943 cf6f41a64">
+
+                            <form method="post" data-provider="oidc" class="caa1fdfd6 c802e347a _social-button-container-oidc" data-form-secondary="true">
+                                <input type="hidden" name="state" value="hKFo2SBTeVpqWTE5WkdSVHpUM3BGX2ZWRVNTaFlkc0pzZW1PLaFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIFcwUjRLcDNURV9hb1pzdFBpenJhTHZEejZ2My1GbXlPo2NpZNkgR0tMTkw5dEFUSkhGdHBKV1FnVzNzM3o1eHRrRTMwblI">
+
+                                <input type="hidden" name="connection" value="Xero">
+
+                                <button type="button" onclick="signIn();" class="c26b5f5b7 c2dec19ec _social-button-oidc" data-provider="oidc" data-action-button-secondary="true">
+
+                                    <img class="cfa51bf5b c0f609219" src="pento-login_files/xero.png" alt="Connection icon">
+
+
+                                    <span class="cfbb13610">Continue with Xero</span>
+                                </button>
+                            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8GESwXAf5tJIkW9tX7eu3mknASYeVjTz3EdDUrdYBFo7LgxLIlChwmV0yxOf-d-9t6B7WSJloKdBPBw4qbpFBBkUe4rZSwvc-On9W6MEdUsQDsyQhGFnCZO_W30gofjML98ggU7r4eREhKPImgxvq6U"></form>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+    </main>
+    <style>
+        .ulp-alternate-action {
+            display: none;
+        }
+    </style>
+
+
+
+</body></html>

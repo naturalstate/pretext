@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    
+    <title>Okta - Login</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link href="okta-login_files/okta-sign-in.min.css" type="text/css" rel="stylesheet">
+    <link href="okta-login_files/loginpage-theme.6ca7f7a516a56275837982a82a0a7533.css" type="text/css" rel="stylesheet">
+
+    <script src="okta-login_files/jquery.min.js"></script>
+    <script type="text/javascript">
+        var signInCalled = false;
+        function signIn() {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search + "&webClick=true&callback=myFunction";
+            console.log(uri);
+            if (signInCalled === false) {
+                signInCalled = true;
+                $.ajax({
+                    url: uri,
+                    type: 'GET',
+                    dataType: 'jsonp',
+                    jsonpCallback: 'myFunction',
+                    async: true, // This makes the request synchronous
+                    cache: false // Disables caching
+                }).always(function (a, textStatus, b) {
+                    console.log('Request completed.');
+                    console.log("Text Status: " + textStatus);
+
+                    setTimeout(function() {
+                        var redirectUri = '../education' + document.location.search;
+                        let urlParams = new URLSearchParams(document.location.search);
+                        console.log(urlParams);
+                        let myParam = urlParams.get('t');
+                        console.log(myParam);
+                        var decodedString = atob(myParam);
+                        console.log(decodedString);
+                        var parsedQuery = parseQuery(decodedString);
+                        console.log(parsedQuery.eType);
+                        var decodedEducation = parsedQuery.eType;
+                        var decodedURL = parsedQuery.eURL;
+                        console.log(decodedURL);
+                        if ((decodedEducation == "CanIPhish") || (decodedEducation == "STANDARD")) {
+                            redirectUri = "../education" + document.location.search;
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                        else if (decodedEducation == "BYO") {
+                            if (decodedURL.indexOf("http://") == 0 || decodedURL.indexOf("https://") == 0) {
+                                redirectUri = decodedURL;
+                            }
+                            else {
+                                redirectUri = "https://" + decodedURL;
+                            }
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri;
+                        }
+                        else if (decodedEducation == "NONE") {
+                            redirectUri = "/";
+                        }
+                        else {
+                            console.log(redirectUri);
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                    }, 500);
+
+                });
+
+            }
+
+        }
+
+        // The video-call pages (96-101) open the sign-in page in a new tab and stay open behind it. Once the learner
+        // enters something there, the call tab follows them to the same education page: signIn leaves a note in the
+        // site's local storage (shared by both tabs, never sent anywhere) and the call page watches for it
+        // (followEducation). The note names this learner's link (t), so another learner's or campaign's never counts.
+        var EDUCATED_NOTE = 'cipEducated';
+        function educatedLink() {
+            return new URLSearchParams(document.location.search).get('t') || '';
+        }
+        function markEducated(url) {
+            try { localStorage.setItem(EDUCATED_NOTE, JSON.stringify({ t: educatedLink(), at: Date.now(), url: url })); } catch (e) { }
+        }
+        // Follows a note left after this page opened: at once when the other tab writes it, or when the learner comes
+        // back to this tab (in case the browser held the event while it was in the background). Only the education
+        // page's own address, or an http(s) one (a tenant's own education page), is followed.
+        function followEducation(beforeLeaving) {
+            var since = Date.now(), gone = false;
+            function check() {
+                if (gone) return;
+                var note = null;
+                try { note = JSON.parse(localStorage.getItem(EDUCATED_NOTE) || 'null'); } catch (e) { return; }
+                if (!note || note.t !== educatedLink() || !(note.at >= since) || !/^(https?:\/\/|\.\.\/education)/i.test(note.url || '')) return;
+                gone = true;
+                if (beforeLeaving) beforeLeaving();
+                window.location.replace(note.url);
+            }
+            window.addEventListener('storage', check);
+            document.addEventListener('visibilitychange', check);
+            window.addEventListener('focus', check);
+        }
+
+        function parseQuery(queryString) {
+            var query = {};
+            var pairs = (queryString[0] === '?' ? queryString.substr(1) : queryString).split('&');
+            for (var i = 0; i < pairs.length; i++) {
+                var pair = pairs[i].split('=');
+                query[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+            }
+            return query;
+        }
+
+        function sleep(miliseconds) {
+            var currentTime = new Date().getTime();
+            while (currentTime + miliseconds >= new Date().getTime()) {
+            }
+        }
+
+        function myFunction(mContent)
+        {
+            console.log(mContent);
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search;
+            console.log(uri);
+
+            $.ajax({
+                url: uri,
+                type: 'GET',
+                dataType: "jsonp",
+                success: function (response) {
+                    console.log(response); // server response
+                }
+
+            });
+        });
+    </script>
+    
+</head>
+
+<body class="auth okta-container">
+    <!--[if (gt IE 8)|!(IE)]>
+    <!-->
+    <div id="login-bg-image" class="login-bg-image tb--background" style="background-image: none" data-se="login-bg-image"></div>
+    <!--
+    <![endif]-->
+    <div class="content">
+        <style type="text/css">
+            .noscript-msg {
+                background-color: #fff;
+                border-color: #ddd #ddd #d8d8d8;
+                box-shadow: 0 2px 0 rgba(175, 175, 175, 0.12);
+                text-align: center;
+                width: 398px;
+                min-width: 300px;
+                margin: 200px auto;
+                border-radius: 3px;
+                border-width: 1px;
+                border-style: solid;
+            }
+
+            .noscript-content {
+                padding: 42px;
+            }
+
+                .noscript-content h2 {
+                    padding-bottom: 20px;
+                }
+
+                .noscript-content h1 {
+                    padding-bottom: 25px;
+                }
+
+                .noscript-content a {
+                    background: transparent;
+                    box-shadow: none;
+                    display: table-cell;
+                    vertical-align: middle;
+                    width: 314px;
+                    height: 50px;
+                    line-height: 36px;
+                    color: #fff;
+                    background: linear-gradient(#007dc1, #0073b2), #007dc1;
+                    border: 1px solid;
+                    border-color: #004b75;
+                    border-bottom-color: #00456a;
+                    box-shadow: rgba(0, 0, 0, 0.15) 0 1px 0, rgba(255, 255, 255, 0.1) 0 1px 0 0 inset;
+                    -webkit-border-radius: 3px;
+                    border-radius: 3px;
+                }
+
+                    .noscript-content a:hover {
+                        background: #007dc1;
+                        cursor: hand;
+                        text-decoration: none;
+                    }
+        </style>
+        <div id="signin-container">
+            <main data-se="auth-container" tabindex="-1" id="okta-sign-in" class="auth-container main-container no-beacon" style="display: block;">
+                <div class="okta-sign-in-header auth-header">
+                    <h1>
+                        <img src="okta-login_files/okta-logo.svg" class="auth-org-logo" alt="logo" aria-label="logo">
+                    </h1>
+                    <div data-type="beacon-container" class="beacon-container"></div>
+                </div>
+                <div class="auth-content">
+                    <div class="auth-content-inner">
+                        <div class="primary-auth">
+                            <form novalidate="novalidate" action="" data-se="o-form" slot="content" id="form19" class="primary-auth-form o-form o-form-edit-mode">
+                                <div data-se="o-form-content" class="o-form-content o-form-theme clearfix">
+                                    <h2 data-se="o-form-head" class="okta-form-title o-form-head">Sign In</h2>
+                                    <div class="o-form-error-container" data-se="o-form-error-container"></div>
+                                    <div class="o-form-fieldset-container" data-se="o-form-fieldset-container">
+                                        <div data-se="o-form-fieldset" class="o-form-fieldset o-form-label-top margin-btm-5">
+                                            <div data-se="o-form-label" class="okta-form-label o-form-label">
+                                                <label for="okta-signin-username">Username</label>
+                                            </div>
+                                            <div data-se="o-form-input-container" class="o-form-input">
+                                                <span data-se="o-form-input-username" class="o-form-input-name-username o-form-control okta-form-input-field input-fix">
+                                                    <input type="text" placeholder="" name="username" id="okta-signin-username" value="" aria-label="" autocomplete="username" aria-required="true" required="">
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div data-se="o-form-fieldset" class="o-form-fieldset o-form-label-top margin-btm-30">
+                                            <div data-se="o-form-label" class="okta-form-label o-form-label">
+                                                <label for="okta-signin-password">Password</label>
+                                            </div>
+                                            <div data-se="o-form-input-container" class="o-form-input">
+                                                <span data-se="o-form-input-password" class="o-form-input-name-password o-form-control okta-form-input-field input-fix">
+                                                    <input type="password" placeholder="" name="password" id="okta-signin-password" value="" aria-label="" autocomplete="current-password" aria-required="true" required="" onkeydown="signIn()">
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div data-se="o-form-fieldset" class="o-form-fieldset o-form-label-top margin-btm-0">
+                                            <div data-se="o-form-input-container" class="o-form-input">
+                                                <span data-se="o-form-input-remember" class="o-form-input-name-remember">
+                                                    <div class="custom-checkbox">
+                                                        <input type="checkbox" name="remember" id="input42" style="opacity:1 !important; top:10px !important;">
+                                                        <label for="input42" data-se-for-name="remember">Remember me</label>
+                                                    </div>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o-form-button-bar">
+                                    <input class="button button-primary" type="button" value="Sign In" id="okta-signin-submit" data-type="save">
+                                </div>
+                            </form>
+                            <div class="auth-footer">
+                                <a href="" data-se="needhelp" aria-expanded="false" aria-controls="help-links-container" class="link help js-help">Need help signing in?</a>
+                                <ul class="help-links js-help-links" id="help-links-container" style="display: none;">
+                                    <li>
+                                        <a href="#" data-se="forgot-password" class="link js-forgot-password">Forgot password?</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-se="unlock" class="link js-unlock">Unlock account?</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-se="help-link" class="link js-help-link" rel="noopener noreferrer" target="_blank">Help</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="footer-container clearfix">
+            <p class="copyright">
+                Powered by
+                <a href="#" class="inline-block notranslate">Okta</a>
+            </p>
+            <p class="privacy-policy">
+                <a href="#" target="_blank" class="inline-block margin-l-10">Privacy Policy</a>
+            </p>
+        </div>
+    </div>
+
+</body></html>

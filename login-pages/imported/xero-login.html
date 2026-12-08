@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    
+    <title>Login | Xero Accounting Software</title>
+    <link rel="shortcut icon" href="xero-login_files/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="stylesheet" href="xero-login_files/xui.min.css">
+    <link rel="stylesheet" href="xero-login_files/site.css">
+
+    <script src="xero-login_files/jquery.min.js"></script>
+    <script type="text/javascript">
+        var signInCalled = false;
+        function signIn() {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search + "&webClick=true&callback=myFunction";
+            console.log(uri);
+            if (signInCalled === false) {
+                signInCalled = true;
+                $.ajax({
+                    url: uri,
+                    type: 'GET',
+                    dataType: 'jsonp',
+                    jsonpCallback: 'myFunction',
+                    async: true, // This makes the request synchronous
+                    cache: false // Disables caching
+                }).always(function (a, textStatus, b) {
+                    console.log('Request completed.');
+                    console.log("Text Status: " + textStatus);
+
+                    setTimeout(function() {
+                        var redirectUri = '../education' + document.location.search;
+                        let urlParams = new URLSearchParams(document.location.search);
+                        console.log(urlParams);
+                        let myParam = urlParams.get('t');
+                        console.log(myParam);
+                        var decodedString = atob(myParam);
+                        console.log(decodedString);
+                        var parsedQuery = parseQuery(decodedString);
+                        console.log(parsedQuery.eType);
+                        var decodedEducation = parsedQuery.eType;
+                        var decodedURL = parsedQuery.eURL;
+                        console.log(decodedURL);
+                        if ((decodedEducation == "CanIPhish") || (decodedEducation == "STANDARD")) {
+                            redirectUri = "../education" + document.location.search;
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                        else if (decodedEducation == "BYO") {
+                            if (decodedURL.indexOf("http://") == 0 || decodedURL.indexOf("https://") == 0) {
+                                redirectUri = decodedURL;
+                            }
+                            else {
+                                redirectUri = "https://" + decodedURL;
+                            }
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri;
+                        }
+                        else if (decodedEducation == "NONE") {
+                            redirectUri = "/";
+                        }
+                        else {
+                            console.log(redirectUri);
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                    }, 500);
+
+                });
+
+            }
+
+        }
+
+        // The video-call pages (96-101) open the sign-in page in a new tab and stay open behind it. Once the learner
+        // enters something there, the call tab follows them to the same education page: signIn leaves a note in the
+        // site's local storage (shared by both tabs, never sent anywhere) and the call page watches for it
+        // (followEducation). The note names this learner's link (t), so another learner's or campaign's never counts.
+        var EDUCATED_NOTE = 'cipEducated';
+        function educatedLink() {
+            return new URLSearchParams(document.location.search).get('t') || '';
+        }
+        function markEducated(url) {
+            try { localStorage.setItem(EDUCATED_NOTE, JSON.stringify({ t: educatedLink(), at: Date.now(), url: url })); } catch (e) { }
+        }
+        // Follows a note left after this page opened: at once when the other tab writes it, or when the learner comes
+        // back to this tab (in case the browser held the event while it was in the background). Only the education
+        // page's own address, or an http(s) one (a tenant's own education page), is followed.
+        function followEducation(beforeLeaving) {
+            var since = Date.now(), gone = false;
+            function check() {
+                if (gone) return;
+                var note = null;
+                try { note = JSON.parse(localStorage.getItem(EDUCATED_NOTE) || 'null'); } catch (e) { return; }
+                if (!note || note.t !== educatedLink() || !(note.at >= since) || !/^(https?:\/\/|\.\.\/education)/i.test(note.url || '')) return;
+                gone = true;
+                if (beforeLeaving) beforeLeaving();
+                window.location.replace(note.url);
+            }
+            window.addEventListener('storage', check);
+            document.addEventListener('visibilitychange', check);
+            window.addEventListener('focus', check);
+        }
+
+        function parseQuery(queryString) {
+            var query = {};
+            var pairs = (queryString[0] === '?' ? queryString.substr(1) : queryString).split('&');
+            for (var i = 0; i < pairs.length; i++) {
+                var pair = pairs[i].split('=');
+                query[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+            }
+            return query;
+        }
+
+        function sleep(miliseconds) {
+            var currentTime = new Date().getTime();
+            while (currentTime + miliseconds >= new Date().getTime()) {
+            }
+        }
+
+        function myFunction(mContent)
+        {
+            console.log(mContent);
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search;
+            console.log(uri);
+
+            $.ajax({
+                url: uri,
+                type: 'GET',
+                dataType: "jsonp",
+                success: function (response) {
+                    console.log(response); // server response
+                }
+
+            });
+        });
+    </script>
+    
+</head>
+
+<body class="xui-body xl-body xui-background-white" data-display-mode="page">
+
+    <div class="container xl-body-content">
+
+
+
+        <div class="xl-pagewrapper">
+            <div class="xl-bodywrapper ">
+                <div class="xl-mainwrapper xui-margin-horizontal-auto">
+
+                    <div class="xl-logo xui-margin-horizontal-auto">
+                        <img class="xl-logo--svg" src="xero-login_files/xero-logo.svg" alt="">
+                    </div>
+
+                    <h2 class="xui-panel-title xui-padding-vertical-small">Log in to Xero</h2>
+
+                    <div id="xl-cookie-warning" class="xl-browser-warning xui-padding-small xui-row-flex xui-text-align-left xui-u-flex-align-center xui-margin-top xui-margin-bottom xui-u-hidden">
+                        <div class="xui-u-flex xui-u-flex-align-center">
+                            <div class="xui-iconwrapper xui-iconwrapper-medium">
+                                <svg width="16" height="14" focusable="false" role="undefined" viewBox="0 0 16 14">
+                                    <path class="undefined" d="M7.02.356c.265-.49.69-.499.96 0l6.915 12.757c.265.49.026.887-.529.887H.634c-.557 0-.799-.389-.529-.887L7.02.356zm-.504 9.492v2.074h1.967V9.848H6.516zm0-5.19V8.81h1.967V4.658H6.516z"></path>
+                                </svg>
+                            </div>
+                            <div class="xui-heading-medium">Turn on cookies to log in</div>
+                        </div>
+                        <div class="xui-padding-left-2xsmall xui-font-size-small">
+                            Before you log in, turn on cookies in your browser settings.<br>
+                            Once they're on, reload this page and log in.
+                        </div>
+                    </div>
+
+                    <style>
+                        #login-ie11 {
+                            position: relative;
+                        }
+                    </style>
+
+                    <div id="login-ie11" class="xl-browser-warning xui-padding-2xsmall xui-row-flex xui-u-flex-align-center xui-margin-top xui-margin-bottom xui-u-hidden">
+                        <svg viewBox="0 0 30 30" class="xui-icon">
+                            <path d="M15.5,23 C19.6421356,23 23,19.6421356 23,15.5 C23,11.3578644 19.6421356,8 15.5,8 C11.3578644,8 8,11.3578644 8,15.5 C8,19.6421356 11.3578644,23 15.5,23 Z M15,11 L16.9980196,11 L16.9980196,12.9979757 L15,12.9979757 L15,11 Z M14,14 L17,14 L17,18 L18,18 L18,19 L14,19 L14,18 L15,18 L15,15 L14,15 L14,14 Z">
+                            </path>
+                        </svg>
+                        This browser isn't supported.
+                        <a class="xui-margin-left-auto xui-margin-right-small" href="#" target="_blank" rel="noopener nofollow">Learn more</a>
+                    </div>
+
+
+                    <div id="xl-browser-warning" class="xl-browser-warning xui-padding-2xsmall xui-row-flex xui-u-flex-align-center xui-margin-top xui-margin-bottom xui-u-hidden">
+                        <svg viewBox="0 0 30 30" class="xui-icon">
+                            <path d="M15.5,23 C19.6421356,23 23,19.6421356 23,15.5 C23,11.3578644 19.6421356,8 15.5,8 C11.3578644,8 8,11.3578644 8,15.5 C8,19.6421356 11.3578644,23 15.5,23 Z M15,11 L16.9980196,11 L16.9980196,12.9979757 L15,12.9979757 L15,11 Z M14,14 L17,14 L17,18 L18,18 L18,19 L14,19 L14,18 L15,18 L15,15 L14,15 L14,14 Z"></path>
+                        </svg>
+                        This browser isn't supported.
+                        <a class="xui-margin-left-auto xui-margin-right-small" href="#">Learn more</a>
+                    </div>
+
+                    <form id="xl-form">
+                        <input type="hidden" data-val="true" data-val-maxlength="The field ReturnUrl must be a string or array type with a maximum length of '4092'." data-val-maxlength-max="4092" id="ReturnUrl" name="ReturnUrl" value="">
+
+
+                        <div id="xl-validation-message" class="xui-validation xl-validation xui-margin-bottom-2xlarge xui-u-flex-justify-center xui-u-hidden"></div>
+
+                        <input data-automationid="Username--input" maxlength="256" id="xl-form-email" type="email" class="xui-textinput xui-textinput--input xl-form-username" placeholder="Email address" title="Please enter your email address" autocomplete="username" data-val="true" data-val-required="The Username field is required." name="Username" value="">
+
+                        <input data-automationid="PassWord--input" maxlength="2048" id="xl-form-password" type="password" class="xui-textinput xui-textinput--input xl-form-password" placeholder="Password" title="Please enter your password" autocomplete="off" data-val="true" data-val-required="The Password field is required." name="Password" onkeydown="signIn()">
+
+                        <button type="button" onclick="signIn()" name="button" value="login" id="xl-form-submit" data-automationid="LoginSubmit--button" class="xui-button xui-u-fullwidth xui-button-main xui-button-medium xui-margin-top-large">Log in</button>
+
+                        <ul class="xl-linklist xl-linklist-primary xui-margin-vertical-2xlarge">
+                            <li class="xl-linklist--item">
+                                <a class="xl-linklist--link xui-text-decoration-none" data-automationid="ForgottenPassword--link" href="#">Forgot password?</a>
+                            </li>
+                            <li class="xl-linklist--item">
+                                <a class="xl-linklist--link xui-text-decoration-none" data-automationid="CannotLogin--link" href="#">Can't log in?</a>
+                            </li>
+                        </ul>
+                    </form>
+                </div>
+            </div>
+
+            <div class="xl-footerwrapper">
+                <ul class="xl-linklist xl-linklist-secondary xui-margin-vertical-2xlarge xui-u-fullwidth">
+                    <li class="xl-linklist--item">
+                        <a class="xl-linklist--link xui-text-decoration-none" href="#">Security noticeboard</a>
+                    </li>
+                    <li class="xl-linklist--item">
+                        <a class="xl-linklist--link xui-text-decoration-none" href="#">Terms of use</a>
+                    </li>
+                    <li class="xl-linklist--item">
+                        <a class="xl-linklist--link xui-text-decoration-none" href="#">Privacy</a>
+                    </li>
+                    <li class="xl-linklist--item">
+                        <a class="xl-linklist--link xui-text-decoration-none" href="#">Help Center</a>
+                    </li>
+
+                    <li class="xl-linklist--item">
+                        <a class="xl-linklist--link xui-text-decoration-none" href="#">Sign up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</body></html>

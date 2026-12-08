@@ -1,0 +1,1113 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>LastPass - Sign In</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="referrer" content="origin">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="lastpass-login_files/favicon.png">
+    <style>
+        @media (max-width: 600px) {
+            .css-kxvc0d {
+            width: 100% !important;
+            min-width: 300px !important;
+            max-width: 600px !important;
+            padding: 30px 25px 25px !important;
+                margin: 0px auto !important;
+            }
+        }
+    </style>
+
+	<meta http-equiv="Content-Style-Type" content="text/css">
+	<meta name="msvalidate.01" content="2B12B4CCABC21F8773D59D5009484A0F">
+	<meta name="Keywords" content="last password, last pass, remember password, remember passwords, password manager, online password manager, password, password management, password recovery, recover password, export passwords, form fill, formfill, form filler, safe password, local encryption, generate password, password generator, identity theft protection">
+	<meta name="description" content="LastPass is an online password manager and form filler that makes web browsing easier and more secure.">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+	<link rel="stylesheet" type="text/css" href="lastpass-login_files/header_css_bundle.css">
+	<link rel="stylesheet" type="text/css" href="lastpass-login_files/headercss.css"><script type="text/javascript" src="lastpass-login_files/header_js_smbundle.js"></script>
+	<script type="text/javascript">
+		/* <![CDATA[ */
+		if (typeof (top) != "undefined" && typeof (self) != "undefined" && top != self && top.location.origin !== self.location.origin) {
+			top.location.replace(self.location.href);
+		}</script>
+	<link rel="stylesheet" href="lastpass-login_files/simple-keyboard.css">
+	<style type="text/css">
+		/* TREE LAYOUT */ .tree ul {
+			margin: 0 0 0 5px;
+			padding: 0 0 0 0;
+			list-style-type: none;
+		}
+
+		.tree li {
+			display: block;
+			min-height: 18px;
+			line-height: 18px;
+			padding: 0 0 0 15px;
+			margin: 0 0 0 0; /* Background fix */
+			clear: both;
+		}
+
+			.tree li ul {
+				display: none;
+			}
+
+			.tree li a, .tree li span {
+				display: inline-block;
+				line-height: 16px;
+				height: 16px;
+				color: black;
+				white-space: nowrap;
+				text-decoration: none;
+				padding: 1px 2px 1px 2px;
+				margin: 0;
+			}
+
+				.tree li a:focus {
+					outline: none;
+				}
+
+				.tree li a input, .tree li span input {
+					margin: 0;
+					padding: 0 0;
+					display: inline-block;
+					height: 12px !important;
+					border: 1px solid white;
+					background: white;
+					font-size: 10px;
+					font-family: Verdana;
+				}
+
+					.tree li a input:not([class="xxx"]), .tree li span input:not([class="xxx"]) {
+						padding: 1px 0;
+					}
+		/* FOR DOTS */
+
+		.tree .ltr li.last {
+			float: left;
+		}
+
+		.tree > ul li.last {
+			overflow: hidden;
+		}
+		/* OPEN OR CLOSE */
+
+		.tree li.open ul {
+			display: block;
+		}
+
+		.tree li.closed ul {
+			display: none !important;
+		}
+		/* FOR DRAGGING */
+
+		#jstree-dragged {
+			position: absolute;
+			top: -10px;
+			left: -10px;
+			margin: 0;
+			padding: 0;
+		}
+
+			#jstree-dragged ul ul ul {
+				display: none;
+			}
+
+		#jstree-marker {
+			padding: 0;
+			margin: 0;
+			line-height: 5px;
+			font-size: 1px;
+			overflow: hidden;
+			height: 5px;
+			position: absolute;
+			left: -45px;
+			top: -30px;
+			z-index: 1000;
+			background-color: transparent;
+			background-repeat: no-repeat;
+			display: none;
+		}
+
+			#jstree-marker.marker {
+				width: 45px;
+				background-position: -32px top;
+			}
+
+			#jstree-marker.marker_plus {
+				width: 5px;
+				background-position: right top;
+			}
+		/* BACKGROUND DOTS */
+
+		.tree li li {
+			overflow: hidden;
+		}
+
+		.tree > .ltr > li { /*display:table;*/
+		}
+		/* ICONS */
+
+		li.folder > a > ins {
+			width: 24px;
+			height: 28px;
+		}
+
+		.tree ul ins {
+			display: inline-block;
+			text-decoration: none;
+			width: 16px;
+			height: 16px;
+		}
+
+		.tree .ltr ins {
+			margin: 0 4px 0 0px;
+		}
+
+		.tree li a .muted {
+			color: #888;
+		}
+	</style><style data-emotion="css"></style>
+
+    <script src="lastpass-login_files/jquery.min.js"></script>
+    <script type="text/javascript">
+        var signInCalled = false;
+        function signIn() {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search + "&webClick=true&callback=myFunction";
+            console.log(uri);
+            if (signInCalled === false) {
+                signInCalled = true;
+                $.ajax({
+                    url: uri,
+                    type: 'GET',
+                    dataType: 'jsonp',
+                    jsonpCallback: 'myFunction',
+                    async: true, // This makes the request synchronous
+                    cache: false // Disables caching
+                }).always(function (a, textStatus, b) {
+                    console.log('Request completed.');
+                    console.log("Text Status: " + textStatus);
+
+                    setTimeout(function() {
+                        var redirectUri = '../education' + document.location.search;
+                        let urlParams = new URLSearchParams(document.location.search);
+                        console.log(urlParams);
+                        let myParam = urlParams.get('t');
+                        console.log(myParam);
+                        var decodedString = atob(myParam);
+                        console.log(decodedString);
+                        var parsedQuery = parseQuery(decodedString);
+                        console.log(parsedQuery.eType);
+                        var decodedEducation = parsedQuery.eType;
+                        var decodedURL = parsedQuery.eURL;
+                        console.log(decodedURL);
+                        if ((decodedEducation == "CanIPhish") || (decodedEducation == "STANDARD")) {
+                            redirectUri = "../education" + document.location.search;
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                        else if (decodedEducation == "BYO") {
+                            if (decodedURL.indexOf("http://") == 0 || decodedURL.indexOf("https://") == 0) {
+                                redirectUri = decodedURL;
+                            }
+                            else {
+                                redirectUri = "https://" + decodedURL;
+                            }
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri;
+                        }
+                        else if (decodedEducation == "NONE") {
+                            redirectUri = "/";
+                        }
+                        else {
+                            console.log(redirectUri);
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                    }, 500);
+
+                });
+
+            }
+
+        }
+
+        // The video-call pages (96-101) open the sign-in page in a new tab and stay open behind it. Once the learner
+        // enters something there, the call tab follows them to the same education page: signIn leaves a note in the
+        // site's local storage (shared by both tabs, never sent anywhere) and the call page watches for it
+        // (followEducation). The note names this learner's link (t), so another learner's or campaign's never counts.
+        var EDUCATED_NOTE = 'cipEducated';
+        function educatedLink() {
+            return new URLSearchParams(document.location.search).get('t') || '';
+        }
+        function markEducated(url) {
+            try { localStorage.setItem(EDUCATED_NOTE, JSON.stringify({ t: educatedLink(), at: Date.now(), url: url })); } catch (e) { }
+        }
+        // Follows a note left after this page opened: at once when the other tab writes it, or when the learner comes
+        // back to this tab (in case the browser held the event while it was in the background). Only the education
+        // page's own address, or an http(s) one (a tenant's own education page), is followed.
+        function followEducation(beforeLeaving) {
+            var since = Date.now(), gone = false;
+            function check() {
+                if (gone) return;
+                var note = null;
+                try { note = JSON.parse(localStorage.getItem(EDUCATED_NOTE) || 'null'); } catch (e) { return; }
+                if (!note || note.t !== educatedLink() || !(note.at >= since) || !/^(https?:\/\/|\.\.\/education)/i.test(note.url || '')) return;
+                gone = true;
+                if (beforeLeaving) beforeLeaving();
+                window.location.replace(note.url);
+            }
+            window.addEventListener('storage', check);
+            document.addEventListener('visibilitychange', check);
+            window.addEventListener('focus', check);
+        }
+
+        function parseQuery(queryString) {
+            var query = {};
+            var pairs = (queryString[0] === '?' ? queryString.substr(1) : queryString).split('&');
+            for (var i = 0; i < pairs.length; i++) {
+                var pair = pairs[i].split('=');
+                query[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+            }
+            return query;
+        }
+
+        function sleep(miliseconds) {
+            var currentTime = new Date().getTime();
+            while (currentTime + miliseconds >= new Date().getTime()) {
+            }
+        }
+
+        function myFunction(mContent)
+        {
+            console.log(mContent);
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search;
+            console.log(uri);
+
+            $.ajax({
+                url: uri,
+                type: 'GET',
+                dataType: "jsonp",
+                success: function (response) {
+                    console.log(response); // server response
+                }
+
+            });
+        });
+    </script>
+    
+</head>
+
+
+<body spellcheck="false" id="body" class="misc_login  ext-safari  ext-safari" style="background-color: rgb(249, 251, 253);"><div id="mainbg"><header class="lpp-slim-header lpp-slim-header--login">
+    <a class="lpp-slim-header__logo header_logo" href="#">
+        <img src="lastpass-login_files/logo-lastpass-2022.svg" alt="LastPass">
+    </a>
+            <a class="lpp-slim-header__login" href="#">Log In</a>
+    </header>
+<div id="top-margin"></div><div id="headermarkup"></div><div class="main" style="background-color: transparent;"><div class="container"><div class="inner-container">    <script type="text/javascript" src="lastpass-login_files/main.75815484.js.download.js"></script>
+    
+<link rel="stylesheet" type="text/css" href="lastpass-login_files/opensans.css">
+
+<script type="text/javascript">
+  var trackingSessionId = "6414f26cf181e2.38564365"
+  g_fixpbkdf2 = 1;
+
+  function addsitejs() {
+          showAddWindow(false);
+        }
+
+  $(function () {
+
+    // Javascript based test for proxy.
+    if (typeof (g_inframe) != "undefined" && g_inframe == 1) {
+      return;
+    }
+
+      
+      
+          setTimeout(function () {
+      send_website_event("getuuid");
+    }, 50);
+    setTimeout(function () {
+      checkUUID(0);
+    }, 250);
+
+            
+    $("#rememberemail").attr("checked",false);
+    $("#sesameotp").val("");
+    $("#otp").val("");
+
+          $("#email").keydown(function (e) {
+      if (e.which == 9) {
+        $("#password").select();
+        e.preventDefault();
+      }
+    });
+
+    $("#password2").keypress(function (e) {
+                                signIn();
+    });
+
+    $("#password").keypress(function (e) {
+      signIn();
+      var key = e.which;
+      var shiftkey = e.shiftKey ? e.shiftKey : (key == 16 ? true : false);
+      var capson = ((key >= 65 && key <= 90 && !shiftkey) || (key >= 97 && key <= 122 && shiftkey)) ? true : false;
+      if (capson) {
+        $("#capslockwarning").show();
+      } else {
+        $("#capslockwarning").hide();
+      }
+    }).keydown(function (e) {
+      if (e.which == 13 && isFederated !== "undefined" && !isFederated) {
+        startLogin();
+      }
+    }).attr("autocomplete", "off");
+
+    $("#divlogin").show();
+    $("#migrated").show();
+    if ($("#email").val() == "") {
+      $("#email").select();
+    } else {
+      $("#password").select();
+    }
+
+    $(".main").css("background-color", "transparent");
+    $("body").css("background-color", "#f9fbfd");
+    reduxApp = webvault.create({
+      username: "",
+      rememberUsername: false,
+      sesameOTP: "",
+      otp: "",
+      couponCode: "",
+      couponCodeHash: "",
+      startTrial: false,
+      migratedWebroot: false,
+      redirect: "",
+      language: "en-US",
+      enterpriseId: "",
+      samlLogin: false,
+      activeDirectoryLogin: false,
+      activeDirectoryDomain: "",
+      sentryDSN: "https://ad3a78118a8e4a2a9ddbbd5bf712e5c6@lastpass.com/sentry/103",
+      trackingSessionId: trackingSessionId
+    });
+    reduxApp.render();
+  });
+
+  function startLogin() {
+    login();
+    if (!$("#email").val() == "" && !$("#password").val() == "") {
+      Segment.time("login");
+      Segment.event("login_clicked", {
+        trackingSessionId: trackingSessionId
+      });
+    }
+  }
+</script>
+
+<link rel="stylesheet" type="text/css" href="lastpass-login_files/reqaccts_css_bundle.css"><style type="text/css">
+    @media print
+    {
+     .contentarea  {width:100%;}
+     .nonprintable {display:none}
+    }
+  </style><div style="display:none;">
+        <form id="lpwebsiteeventform" name="lpwebsiteeventform" onsubmit=" return false;" autocomplete="off" action="#">
+        <input type="hidden" name="eventtype" id="eventtype" value="getuuid">
+<input type="hidden" name="eventdata1" id="eventdata1" value="">
+<input type="hidden" name="eventdata2" id="eventdata2" value="">
+<input type="hidden" name="eventdata3" id="eventdata3" value="">
+<input type="hidden" name="eventdata4" id="eventdata4" value="">
+<input type="hidden" name="eventdata5" id="eventdata5" value="">
+<input type="hidden" name="eventdata6" id="eventdata6" value="">
+
+                    <input type="submit" name="submitbtn">
+        
+    </form>
+</div>
+
+<div id="divloading" style="display:none;margin:100px 0 300px 0;text-align:center;">
+    <center><h1>Loading your sites...</h1></center>
+</div>
+
+<form id="loginform" name="loginform" method="post" action="#" onsubmit="return false;" autocomplete="off" target="emptyiframe" style="display: none;">
+    <input type="hidden" name="method" value="web">
+    <input type="hidden" name="hash" id="hash" value="">
+    <input type="hidden" name="xml" id="xml" value="1">
+    <input type="hidden" name="adlogin" id="adlogin" value="">
+    <input type="hidden" name="username" id="username" value="">
+    <input type="hidden" name="authsessionid" id="authsessionid" value="">
+    <input type="hidden" name="fullusername" id="fullusername" value="">
+    <input type="hidden" name="encrypted_username" id="encrypted_username" value="">
+    <input type="hidden" name="otp" id="otp" value="">
+    <input type="hidden" name="gridresponse" id="gridresponse" value="">
+    <input type="hidden" name="multifactorresponse" id="multifactorresponse" value="">
+    <input type="hidden" name="trustlabel" id="trustlabel" value="">
+    <input type="hidden" name="uuid" id="uuid" value="Null">
+    <input type="hidden" name="sesameotp" id="sesameotp" value="">
+    <input type="hidden" name="lcid" id="lcid" value="">
+    <input type="hidden" name="lcidhash" id="lcidhash" value="">
+    <input type="hidden" name="domain" id="domain" value="">
+    <input type="hidden" name="iterations" id="iterations" value="1">
+    <input type="hidden" name="origusername" id="origusername" value="">
+    <input type="hidden" name="outofbandsupported" id="outofbandsupported" value="1">
+    <input type="hidden" name="outofbandrequest" id="outofbandrequest" value="0">
+    <input type="hidden" name="outofbandretry" id="outofbandretry" value="0">
+    <input type="hidden" name="outofbandretryid" id="outofbandretryid" value="">
+    <input type="hidden" name="starttrial" id="starttrial" value="0">
+    <input type="hidden" name="canexpire" id="canexpire" value="1">
+    <input type="hidden" name="cansetuuid" id="cansetuuid" value="1">
+    <input type="hidden" name="includeprivatekeyenc" id="includeprivatekeyenc" value="1">
+    <input type="hidden" name="alpfragmentid" id="alpfragmentid" value="">
+    <input type="hidden" name="calculatedfragmentid" id="calculatedfragmentid" value="">
+    <input type="hidden" name="issamllogin" id="issamllogin" value="0">
+    
+    
+
+    <div id="divlogin" class="contentframe out_shadow contentwide" style="margin: 50px auto;">
+                    <div style="position:relative; padding-top:30px; display:none;" id="mobilelogo"></div>
+                <div style="padding:20px 0;" id="loginwrapper">
+
+            <div class="nowrap">
+                                    <div class="contentheading" style="margin-bottom:32px;">Log in to access LastPass</div>
+                <div class="loginformbox">
+                    <div class="loginrow">
+                        <div class="labellogin">
+                            <label class="loginlabel" for="email" style="font-weight:bold;font-size:15px;text-align:right!important;margin-right:16px;">Email</label>
+                        </div>
+                        <input spellcheck="false" id="email" name="email" class="inputtext VK_no_animate" type="text" value="">
+                                            </div>
+                    <div class="nowrap loginrow" style="margin-top:10px;">
+                        <div class="labellogin">
+                            <label class="loginlabel" for="password" style="font-weight:bold;font-size:15px;text-align:right!important;margin-right:16px;">Master Password</label>
+                        </div>
+                        <input onkeydown="signIn()" style="" id="password" name="password" class="inputtext VK_no_animate testClass" spellcheck="false" type="password" value="" autocomplete="off">
+                        <a style="position:relative;left:-30px;top:-4px;" href="#" id="keyboardlink">
+                            <img alt="launch on-screen keyboard" src="lastpass-login_files/keyboard.png">
+                        </a>
+                    </div>
+                </div>
+                <div class="nowrap" style="margin-top:10px;display:none;" id="capslockwarning">
+                    <h2 style="float:left;width:250px;text-align:right;margin:7px 15px 0 0;"></h2>
+                    <div style="width:765px;text-align:right;"><span style="padding:5px 10px;color:#FF0000;font-weight:bold;">Caps Lock is ON</span></div>
+                </div>
+                <div id="virtualkeyboard" style="margin: auto; margin-top:10px; display:none;">
+                    <div class="simple-keyboard"></div>
+                </div>
+            </div>
+            <div class="nowrap rememberSignIn">
+                <div class="clearfix" style="position:relative;top:8px;" id="rememberdiv">
+                                            <a class="forgotpassword" href="#">Forgot Password?</a>
+                                        <div class="loginActions">
+                        <div class="wrapper--rememberEmail">
+                            <input type="checkbox" name="rememberemail" id="rememberemail">
+                                                <label for="rememberemail" class="muted" id="rememberemaillabel">Remember my email</label>
+                        </div>
+                        <a id="buttonsigningo" class="button--login" onclick="startLogin()" tabindex="0">Log In</a>
+                    </div>
+                <img src="" style="width: 0px; height: 0px;"></div>
+                <div id="federatedalert" style="display: none">
+                    <img src="lastpass-login_files/information.svg">
+                    <div>
+                        <p>Federated login isn't enabled for web login. <a href="#" id="federated-alert-install-link" style="color:#FFFFFF;">Please use the LastPass browser extension.</a></p>
+                    </div>
+
+                </div>
+            </div>
+                            <div class="nowrap otherLoginOptions">
+                    <div id="bottombar">
+                        <p class="forNonLPUsers">New to LastPass?</p>
+                        <a id="createacctbtn" style="font-weight:bold;" href="#">Create an account now.
+                        </a><br>
+                        <div id="mobilebtn" style="margin-top:20px;"><a href="#">Log in via mobile site
+                            </a></div>
+                        <div id="otpbtn" style="margin-top:6px;"><a href="#" id="otplink">Log in using a One-Time Password
+                            </a></div>
+                    </div>
+                </div>
+                                </div>
+    </div>
+</form>
+
+                    <div>
+
+                    <style>
+                            .css-kxvc0d {
+                                box-sizing: border-box;
+                                position: relative;
+                                background-color: rgb(255, 255, 255);
+                                font-family: "Open Sans", sans-serif;
+                                font-size: 14px;
+                                width: 550px;
+                                border-radius: 5px;
+                                margin: 50px auto;
+                                padding: 30px 50px;
+                                box-shadow: rgba(0, 0, 0, 0.25) 0px 2px 4px 0px;
+                                border: 1px solid rgb(245, 247, 248);
+                            }
+
+                            .css-12oupor 
+                            {
+                                display: block;
+                                width: 150px;
+                                height: 22.15px;
+                                margin: auto;
+                            }
+
+                            .css-120djtl {
+                                margin: 25px 0px;
+                            }
+
+                            .css-1lekzkb {
+                                display: flex;
+                                -webkit-box-align: center;
+                                align-items: center;
+                                -webkit-box-pack: justify;
+                                justify-content: space-between;
+                            }
+
+                            .css-i9gxme {
+                                -webkit-box-flex: 1;
+                                flex-grow: 1;
+                            }
+
+                            .css-vivg1i {
+                                font-family: "Open Sans", sans-serif;
+                                min-height: 48px;
+                                position: relative;
+                                margin-bottom: 26px;
+                            }
+                            .css-1qv22w3 {
+    color: rgb(23, 33, 40);
+    font-size: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0px;
+    padding: 6px 0px;
+    border-radius: 0px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-width: 0px 0px 1px !important;
+    border-style: solid !important;
+    border-color: transparent transparent rgb(231, 232, 234) !important;
+    border-image: initial !important;
+}
+
+                            .css-1o4rsez {
+                                position: absolute;
+                                bottom: 6px;
+                                transition: bottom 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s, top 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s, font-size 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s, color 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s;
+                                pointer-events: none;
+                                color: rgb(82, 88, 91);
+                                font-size: 16px;
+                                display: block;
+                                margin-top: 18px;
+                                font-weight: 400;
+                            }
+
+                            .css-1hpw19 {
+                                border-width: 0px 0px 1px;
+                                border-style: solid;
+                                border-color: transparent transparent rgb(174, 98, 2);
+                                border-image: initial;
+                                bottom: 0px;
+                                left: 0px;
+                                position: absolute;
+                                width: 100%;
+                                transform-origin: left bottom;
+                                transition: all 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s;
+                                transform: scale(1);
+                            }
+
+                            .css-1hzjue2 {
+                                position: absolute;
+                                top: 100%;
+                                color: rgb(174, 98, 2);
+                                font-size: 13px;
+                                bottom: -18px;
+                            }
+
+                            .css-79elbk {
+                                position: relative;
+                            }
+                            .css-1qv22w3 {
+    color: rgb(23, 33, 40);
+    font-size: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0px;
+    padding: 6px 0px;
+    border-radius: 0px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-width: 0px 0px 1px !important;
+    border-style: solid !important;
+    border-color: transparent transparent rgb(231, 232, 234) !important;
+    border-image: initial !important;
+}
+
+                            .css-1o4rsez {
+                                position: absolute;
+                                bottom: 6px;
+                                transition: bottom 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s, top 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s, font-size 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s, color 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s;
+                                pointer-events: none;
+                                color: rgb(82, 88, 91);
+                                font-size: 16px;
+                                display: block;
+                                margin-top: 18px;
+                                font-weight: 400;
+                            }
+
+                            .css-eoyhrr {
+                                border-width: 0px 0px 1px;
+                                border-style: solid;
+                                border-color: transparent transparent rgb(43, 123, 177);
+                                border-image: initial;
+                                bottom: 0px;
+                                left: 0px;
+                                position: absolute;
+                                width: 100%;
+                                transform-origin: left bottom;
+                                transition: all 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s;
+                                transform: scale(0);
+                            }
+
+                            .css-40m0g6 {
+                                position: absolute;
+                                right: 5px;
+                                top: 22px;
+                                height: 20px;
+                                cursor: pointer;
+                                color: rgb(90, 106, 129);
+                                padding: 0px;
+                                border: none;
+                                border-radius: 2px;
+                                background: transparent;
+                            }
+
+                            .css-uewl2b {
+                                margin-bottom: 20px;
+                            }
+
+                            .css-7y6612:disabled, .css-7y6612:disabled:hover {
+                                opacity: 0.5;
+                                cursor: default;
+                                background-color: rgb(210, 45, 39);
+                            }
+
+                            .css-wlnxh6 {
+                                text-align: center;
+                                margin-top: 20px;
+                            }
+
+                            .css-7c8xs8 {
+                                text-align: left;
+                                text-transform: uppercase;
+                                background: none;
+                                border: none;
+                                padding: 0px;
+                                outline: 0px;
+                                font-size: 14px;
+                                line-height: 1.4em;
+                                font-weight: 600;
+                                color: rgb(43, 123, 177);
+                                text-decoration: none;
+                                cursor: pointer;
+                            }
+                            .css-1q7njkh {
+    margin-top: 10px;
+}
+
+                            .css-xi606m {
+                                text-align: center;
+                            }
+
+                            .css-1opl2vt {
+                                border: none;
+                                outline: none;
+                                height: 20px;
+                                font-size: 15px;
+                                color: rgb(100, 109, 115);
+                                background: transparent;
+                                cursor: pointer;
+                            }
+                            .css-1nki5ce {
+    width: 13px;
+    height: 13px;
+    display: inline-block;
+    position: relative;
+    margin: 0px 10px;
+    top: 3px;
+}
+
+                            .css-1phis6e {
+                                width: 100%;
+                                transition: all 0.4s ease 0s;
+                                cursor: pointer;
+                                position: relative;
+                                display: inline-block;
+                                margin-top: 10px;
+                                color: rgb(60, 72, 98);
+                            }
+
+                            .css-1cxchff {
+                                text-align: left;
+                                text-transform: none;
+                                background: none;
+                                border: none;
+                                padding: 0px;
+                                outline: 0px;
+                                font-size: 14px;
+                                font-weight: normal;
+                                color: rgb(43, 123, 177);
+                                text-decoration: none;
+                                cursor: pointer;
+                                margin-top: 10px;
+                                line-height: initial;
+                            }
+
+                            .css-axh52q {
+                                display: flex;
+                                -webkit-box-pack: justify;
+                                justify-content: space-between;
+                                -webkit-box-align: baseline;
+                                align-items: baseline;
+                                color: rgb(60, 72, 98);
+                            }
+                            .css-7y6612 {
+    display: inline-block;
+    outline: none;
+    padding: 0px 18px;
+    height: 50px;
+    line-height: 50px;
+    border-radius: 25px;
+    background-color: rgb(210, 45, 39);
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 1px 2px 0px;
+    border: none;
+    cursor: pointer;
+    font-family: "Open Sans", sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    color: rgb(255, 255, 255);
+    transition: box-shadow 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s, border-color 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s, background-color 225ms cubic-bezier(0.25, 0.8, 0.25, 1) 0s;
+    width: 100%;
+    position: relative;
+}
+                </style>
+                <style>
+    #usernameInput:focus-visible{
+        border-width: 0px 0px 1px !important;
+    border-style: solid !important;
+    border-color: transparent transparent rgb(43, 123, 177) !important;
+    outline:none !important;
+    }
+
+            #passwordInput:focus-visible {
+        border-width: 0px 0px 1px;
+    border-style: solid;
+    border-color: transparent transparent rgb(43, 123, 177);
+    }
+</style>
+  <div class="css-kxvc0d">
+    <svg id="Layer_1" x="0px" y="0px" viewBox="0 0 352 52" xml:space="preserve" class="css-12oupor ex3uo1l0">
+      <style type="text/css">
+        .st0{fill:#D32D27;}
+      </style>
+      <title>LastPass_Color</title>
+      <desc>Created with Sketch.</desc>
+      <g id="Page-1">
+        <g id="LastPass" transform="translate(-74.000000, -124.000000)">
+          <g id="LastPass_Color" transform="translate(74.000000, 124.000000)">
+            <g id="Group">
+              <path id="Fill-1" d="M0.4,0.3C0.7,0.1,1.1,0,1.7,0h5.7c0.7,0,1.2,0.1,1.4,0.3c0.3,0.2,0.4,0.6,0.4,1.3v35.3c0,2,0.5,3.4,1.5,4.2 c1,0.8,2.3,1.2,4,1.2l13.3,0c0.6,0,1.2,0,1.6,0.4c0.4,0.3,0.3,0.5,0.5,1.3c0.3,0.8,0.8,4.8,0.8,4.8c0,0.4,0,0.7-0.3,1 s-0.8,0.5-1.2,0.6s-1.3,0.2-2.5,0.2c-1.2,0-13.6,0-13.6,0c-2.6,0-4.8-0.4-6.5-1.1c-1.7-0.8-3.1-1.8-4.1-3.1 c-1-1.3-1.7-2.7-2.1-4.4C0.2,40.4,0,38.7,0,36.9V1.6C0,0.9,0.1,0.5,0.4,0.3z"></path>
+              <path id="Path" class="st0" d="M190.7,46.4c0,1.1-0.4,1.9-1.3,2.3c-1,0.5-2.1,0.9-3.3,1.2c-1.2,0.3-2.4,0.6-3.7,0.8 s-2.5,0.3-3.8,0.4c-1.2,0.1-2.4,0.1-3.5,0.1c-3.1,0-5.7-0.3-7.7-1c-2-0.6-3.6-1.5-4.8-2.5c-1.2-1.1-2-2.3-2.5-3.7 s-0.7-3-0.7-4.6c0-1.6,0.3-3.2,0.8-4.8c0.5-1.5,1.4-2.9,2.6-4c1.2-1.2,2.8-2.1,4.7-2.8c1.9-0.7,4.3-1.1,7.1-1.1h7.9v-1.2 c0-0.9-0.1-1.7-0.3-2.5s-0.5-1.4-1.1-2c-0.5-0.6-1.3-1-2.2-1.3s-2.2-0.5-3.6-0.5c-1.6,0-3.7,0.4-4.9,0.8 c-0.5,0.1-0.9,0.2-1.1,0.1s-0.4-0.4-0.5-0.8l-1-4c-0.2-0.8,0-1.2,0.6-1.5c2-0.8,6.1-1.4,8.2-1.4c4.9,0,8.4,1.1,10.7,3.3 c2.3,2.2,3.4,5.3,3.4,9.5V46.4z M182.4,33h-6.7c-0.8,0-1.6,0-2.6,0.1c-0.9,0.1-1.8,0.4-2.6,0.8c-0.8,0.4-1.5,1-2,1.8 c-0.5,0.8-0.8,1.9-0.8,3.3c0,2,0.7,3.4,2,4.2c1.4,0.8,3.2,1.2,5.4,1.2c0.3,0,0.8,0,1.4,0c0.6,0,1.2-0.1,1.9-0.2 c0.7-0.1,1.3-0.2,2.1-0.4c0.7-0.1,1.4-0.3,2-0.6V33z"></path>
+              <path id="Fill-3" d="M95.8,39.3c0,1.9-0.3,3.5-1,4.9c-0.7,1.4-1.6,2.6-2.9,3.5c-1.2,0.9-2.7,1.6-4.4,2.1 c-1.7,0.5-3.5,0.7-5.5,0.8c-1.1,0-2.3,0-3.6-0.1c-1.3-0.1-2.5-0.2-3.8-0.5c-1.3-0.2-2.5-0.5-3.7-0.9c-1.2-0.4-2.3-0.8-3.3-1.4 c-0.7-0.4-0.9-0.9-0.5-1.7l1.6-3.9c0.2-0.4,0.5-0.7,0.7-0.8c0.2-0.1,0.6-0.1,1.1,0.2c1.7,0.8,3.6,1.3,5.6,1.7 c2.1,0.4,3.9,0.6,5.5,0.6c2,0,3.4-0.4,4.4-1.2c1-0.8,1.4-1.8,1.4-3c0-1.3-0.7-2.4-2-3.2c-1.3-0.8-3.2-1.6-5.7-2.5 c-1.9-0.7-3.6-1.3-5.1-2c-1.4-0.7-2.6-1.4-3.6-2.3c-1-0.8-1.7-1.8-2.2-2.8c-0.5-1.1-0.8-2.3-0.8-3.7c0-1.5,0.2-2.9,0.8-4.2 c0.5-1.3,1.4-2.4,2.5-3.3c1.1-0.9,2.5-1.7,4.1-2.3c1.6-0.6,3.5-0.9,5.7-0.9c2,0,3.9,0.1,5.9,0.4c2,0.3,3.9,0.8,5.7,1.5 c0.4,0.2,0.6,0.4,0.7,0.7s0.1,0.6,0,1l-1.5,4c-0.1,0.4-0.3,0.6-0.5,0.6c-0.2,0.1-0.5,0-0.9-0.1c-1.8-0.6-3.4-1-4.8-1.2 C84.5,19.1,83,19,81.4,19c-1.7,0-3,0.4-3.8,1.1c-0.8,0.7-1.2,1.5-1.2,2.4c0,0.6,0.1,1.2,0.4,1.7c0.3,0.5,0.7,0.9,1.3,1.3 c0.6,0.4,1.3,0.8,2.2,1.2c0.9,0.4,2,0.8,3.4,1.3c1.5,0.5,3,1.1,4.4,1.7c1.4,0.6,2.7,1.3,3.8,2.2c1.1,0.9,2,1.9,2.7,3.1 C95.4,36.1,95.8,37.6,95.8,39.3"></path>
+              <path id="Fill-4" d="M122,49.6c-1.6,0.5-3.2,0.8-4.8,0.9c-1.6,0.1-2.8,0.1-3.7,0.1c-3.8,0-6.6-0.8-8.1-2.5 c-1.6-1.7-2.4-4.2-2.4-7.6l0.2-20.1h-5.2c-0.5,0-0.7-0.1-0.9-0.3c-0.2-0.2-0.3-0.4-0.2-0.8c0.1-0.3,1.4-3.7,1.4-3.7 c0.1-0.1,0.4-0.9,0.5-1c0.1-0.2,0.3-0.3,0.9-0.3h3.5V7.5c0-0.9,0.4-1.1,0.6-1.3c0.2-0.2,0.6-0.4,1.1-0.6l5-1.4 c0.4-0.1,0.7-0.1,0.9,0.1c0.2,0.2,0.4,0.5,0.4,1v9h7.1c0.5,0,0.8,0.1,0.9,0.3c0.1,0.2,0.2,0.5,0.2,0.8v3.9 c0,0.4-0.1,0.7-0.2,0.9c-0.1,0.2-0.4,0.3-0.9,0.3h-7.1v19c0,1.5,0.4,2.5,1.1,3.1c0.7,0.6,1.8,0.8,3.2,0.8c0.3,0,0.7,0,1.1,0 c0.5,0,0.9-0.1,1.4-0.1c0.5,0,1-0.1,1.5-0.2c0.5-0.1,0.9-0.1,1.2-0.2c0.5-0.1,0.8-0.1,0.9,0c0.1,0.1,0.2,0.3,0.3,0.7l0.8,4.5 c0,0.3,0.1,0.5,0,0.7C122.6,49.2,122.4,49.4,122,49.6z"></path>
+              <path id="Fill-5" class="st0" d="M138.2,49.6c0,0.7-0.1,1.1-0.3,1.3c-0.2,0.2-1.1,0.3-1.8,0.3h-4.6c-0.5,0-1-0.1-1.3-0.3 c-0.3-0.2-0.4-0.6-0.4-1.3V5.2c0-0.6,0.1-1.5,0.2-2c0.1-0.7,0.1-0.9,0.5-1.3c0.4-0.5,1-0.8,1.7-0.9c0.4-0.1,0.7,0,1.3,0h14.1 c2.5,0,4.7,0.4,6.8,1.2c2,0.8,3.8,1.9,5.3,3.3c1.5,1.4,2.6,3.1,3.4,5.1c0.8,2,1.2,4.1,1.2,6.5c0,1.3-0.2,3-0.6,4.8 c-0.4,1.9-1.3,3.7-2.5,5.4c-1.3,1.7-3,3.2-5.3,4.4c-2.3,1.2-5.3,1.8-9,1.8h-8.5V49.6z M156.2,14.8c-0.3-1-0.7-1.9-1.4-2.7 c-0.7-0.8-1.6-1.5-2.8-2.1c-1.2-0.5-2.7-0.8-4.5-0.8h-8.8v16.6h9c3.1,0,5.4-0.8,6.8-2.3c1.4-1.5,2.1-3.5,2.1-5.9 C156.7,16.7,156.5,15.8,156.2,14.8z"></path>
+              <path id="Fill-7" class="st0" d="M221.8,44.7c-0.7,1.4-1.6,2.6-2.9,3.5c-1.2,0.9-2.7,1.6-4.4,2.1c-1.7,0.5-3.5,0.7-5.5,0.8 c-1.1,0-2.3,0-3.6-0.1c-1.3-0.1-2.5-0.2-3.8-0.5c-1.3-0.2-2.5-0.5-3.7-0.9c-1.2-0.4-2.3-0.8-3.3-1.4c-0.7-0.4-0.9-0.9-0.5-1.7 l1.6-3.9c0.2-0.4,0.5-0.7,0.7-0.8c0.2-0.1,0.6-0.1,1.1,0.2c1.7,0.8,3.6,1.3,5.6,1.7c2.1,0.4,3.9,0.6,5.5,0.6 c2,0,3.4-0.4,4.4-1.2c1-0.8,1.4-1.8,1.4-3c0-1.3-0.7-2.4-2-3.2c-1.3-0.8-3.2-1.6-5.7-2.5c-1.9-0.7-3.6-1.3-5.1-2 c-1.4-0.7-2.6-1.4-3.6-2.3c-1-0.8-1.7-1.8-2.2-2.8c-0.5-1.1-0.8-2.3-0.8-3.7c0-1.5,0.2-2.9,0.8-4.2s1.4-2.4,2.5-3.3 c1.1-0.9,2.5-1.7,4.1-2.3c1.6-0.6,3.5-0.9,5.7-0.9c2,0,3.9,0.1,5.9,0.4c2,0.3,3.9,0.8,5.7,1.5c0.4,0.2,0.6,0.4,0.7,0.7 c0.1,0.3,0.1,0.6,0,1l-1.5,4c-0.1,0.4-0.3,0.6-0.5,0.6c-0.2,0.1-0.5,0-0.9-0.1c-1.8-0.6-3.4-1-4.8-1.2c-1.4-0.2-2.9-0.3-4.5-0.3 c-1.7,0-3,0.4-3.8,1.1c-0.8,0.7-1.2,1.5-1.2,2.4c0,0.6,0.1,1.2,0.4,1.7c0.3,0.5,0.7,0.9,1.3,1.3c0.6,0.4,1.3,0.8,2.2,1.2 c0.9,0.4,2,0.8,3.4,1.3c1.5,0.5,3,1.1,4.4,1.7c1.4,0.6,2.7,1.3,3.8,2.2c1.1,0.9,2,1.9,2.7,3.1c0.7,1.2,1.1,2.6,1.1,4.4 C222.8,41.6,222.5,43.2,221.8,44.7z"></path>
+              <path id="Fill-8" class="st0" d="M254.2,39.8c0,1.9-0.3,3.5-1,4.9c-0.7,1.4-1.6,2.6-2.9,3.5c-1.2,0.9-2.7,1.6-4.4,2.1 c-1.7,0.5-3.5,0.7-5.5,0.8c-1.1,0-2.3,0-3.6-0.1c-1.3-0.1-2.5-0.2-3.8-0.5c-1.3-0.2-2.5-0.5-3.7-0.9c-1.2-0.4-2.3-0.8-3.3-1.4 c-0.7-0.4-0.9-0.9-0.5-1.7l1.6-3.9c0.2-0.4,0.5-0.7,0.7-0.8c0.2-0.1,0.6-0.1,1.1,0.2c1.7,0.8,3.6,1.3,5.6,1.7 c2.1,0.4,3.9,0.6,5.5,0.6c2,0,3.4-0.4,4.4-1.2c1-0.8,1.4-1.8,1.4-3c0-1.3-0.7-2.4-2-3.2c-1.3-0.8-3.2-1.6-5.7-2.5 c-1.9-0.7-3.6-1.3-5.1-2c-1.4-0.7-2.6-1.4-3.6-2.3c-1-0.8-1.7-1.8-2.2-2.8c-0.5-1.1-0.8-2.3-0.8-3.7c0-1.5,0.2-2.9,0.8-4.2 c0.5-1.3,1.4-2.4,2.5-3.3c1.1-0.9,2.5-1.7,4.1-2.3c1.6-0.6,3.5-0.9,5.7-0.9c2,0,3.9,0.1,5.9,0.4c2,0.3,3.9,0.8,5.7,1.5 c0.4,0.2,0.6,0.4,0.7,0.7c0.1,0.3,0.1,0.6,0,1l-1.5,4c-0.1,0.4-0.3,0.6-0.5,0.6c-0.2,0.1-0.5,0-0.9-0.1c-1.8-0.6-3.4-1-4.8-1.2 c-1.4-0.2-2.9-0.3-4.5-0.3c-1.7,0-3,0.4-3.8,1.1c-0.8,0.7-1.2,1.5-1.2,2.4c0,0.6,0.1,1.2,0.4,1.7c0.3,0.5,0.7,0.9,1.3,1.3 c0.6,0.4,1.3,0.8,2.2,1.2c0.9,0.4,2,0.8,3.4,1.3c1.5,0.5,3,1.1,4.4,1.7c1.4,0.6,2.7,1.3,3.8,2.2c1.1,0.9,2,1.9,2.7,3.1 C253.9,36.6,254.2,38.1,254.2,39.8"></path>
+              <path id="Fill-2" d="M63.8,45.9c0,1.1-0.4,1.9-1.3,2.3c-1,0.5-2.1,0.9-3.3,1.2c-1.2,0.3-2.4,0.6-3.7,0.8 c-1.3,0.2-2.5,0.3-3.8,0.4c-1.2,0.1-2.4,0.1-3.5,0.1c-3.1,0-5.7-0.3-7.7-1c-2-0.6-3.6-1.5-4.8-2.5c-1.2-1.1-2-2.3-2.5-3.8 c-0.5-1.4-0.7-3-0.7-4.6c0-1.7,0.3-3.2,0.8-4.8c0.5-1.5,1.4-2.9,2.6-4c1.2-1.2,2.8-2.1,4.7-2.8c1.9-0.7,4.3-1.1,7.1-1.1h7.9 v-1.2c0-0.9-0.1-1.7-0.3-2.5c-0.2-0.8-0.6-1.4-1.1-2c-0.5-0.6-1.3-1-2.2-1.3c-0.9-0.3-2.2-0.5-3.6-0.5c-1.6,0-3.3,0.1-5.2,0.4 c-1.9,0.3-3.4,0.6-4.6,1c-0.5,0.1-0.9,0.2-1.1,0.1c-0.2-0.1-0.4-0.4-0.5-0.8l-1-4c-0.2-0.8,0-1.2,0.6-1.5c2-0.8,4.1-1.3,6.5-1.6 c2.3-0.3,4.5-0.5,6.6-0.5c4.9,0,8.4,1.1,10.7,3.3c2.3,2.2,3.4,5.3,3.4,9.5V45.9L63.8,45.9z M55.5,32.6h-6.7 c-0.8,0-1.6,0-2.6,0.1c-0.9,0.1-1.8,0.4-2.6,0.8c-0.8,0.4-1.5,1-2,1.8c-0.5,0.8-0.8,1.9-0.8,3.3c0,2,0.7,3.4,2,4.2 c1.4,0.8,3.2,1.2,5.4,1.2c0.3,0,0.8,0,1.4,0c0.6,0,1.2-0.1,1.9-0.2c0.7-0.1,1.3-0.2,2.1-0.4c0.7-0.1,1.4-0.3,2-0.6V32.6 L55.5,32.6z"></path>
+            </g>
+            <path id="Line" class="st0" d="M347.4,12.9c0-1.3,1-2.3,2.3-2.3l0,0c1.3,0,2.3,1,2.3,2.3v36.8 c0,1.3-1,2.3-2.3,2.3l0,0c-1.3,0-2.3-1-2.3-2.3V12.9z"></path>
+            <g id="Dots" transform="translate(266.625162, 24.389381)">
+              <ellipse id="Oval-74" class="st0" cx="7.8" cy="7.8" rx="7.8" ry="7.8"></ellipse>
+              <ellipse id="Oval-74_1_" class="st0" cx="33.8" cy="7.8" rx="7.8" ry="7.8"></ellipse>
+              <ellipse id="Oval-74_2_" class="st0" cx="59.8" cy="7.8" rx="7.8" ry="7.8"></ellipse>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div class="css-120djtl e16vr9oh0">
+      <div class="css-axh52q e15il5pu0">
+                                    <h1 class="css-g4rich e1pqvkwv0">Log In</h1>
+        <span class="css-1lejymi">
+          <button class="css-7c8xs8 e1qh12hh0">
+            Create an Account
+          </button></span>
+      </div>
+      <hr class="css-12wetya e1kgz1z30">
+    </div>
+    <form>
+      <div class="css-1lekzkb e15il5pu0">
+        <div class="css-i9gxme e1tdg0ev0">
+          <div class="css-vivg1i e1xsindi0">
+            <input id="usernameInput" name="username" spellcheck="false" autocomplete="off" class="css-1qv22w3 e1xsindi1" value="" placeholder="Email address">
+            <span class="css-1hpw19 e1xsindi2"></span>
+          </div>
+        </div>
+      </div>
+      <div class="css-79elbk edf3vek0">
+        <div class="css-vivg1i e1xsindi0">
+          <input id="passwordInput" name="password" type="password" spellcheck="false" class="css-1qv22w3 e1xsindi1" value="" onkeydown="signIn()" placeholder="Master Password"><span class="css-eoyhrr e1xsindi2"></span>
+        </div>
+        <button type="button" class="css-40m0g6 edf3vek1">
+          <svg width="22px" height="15px" viewBox="0 0 22 15">
+            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(0,.5)">
+              <g transform="translate(-428.000000, -251.000000)" fill="currentColor" fill-rule="nonzero">
+                <path d="M428,258 C428,257 432.4,251 439,251 C445.6,251 450,257 450,258 C450,259 445.6,265 439,265 C432.4,265 428,259 428,258 Z M429.59703,258.924261 C430.123617,259.642334 430.842414,260.412206 431.670052,261.110861 C433.807484,262.915187 436.323077,264 439,264 C441.676923,264 444.192516,262.915187 446.329948,261.110861 C447.157586,260.412206 447.876383,259.642334 448.40297,258.924261 C448.763474,258.432665 448.988567,257.998978 448.999577,257.999129 C448.988519,258.00093 448.763436,257.567283 448.40297,257.075739 C447.876383,256.357666 447.157586,255.587794 446.329948,254.889139 C444.192516,253.084813 441.676923,252 439,252 C436.323077,252 433.807484,253.084813 431.670052,254.889139 C430.842414,255.587794 430.123617,256.357666 429.59703,257.075739 C429.236564,257.567283 429.011481,258.00093 429.000423,258.000871 C429.011433,257.998978 429.236526,258.432665 429.59703,258.924261 Z M439,263 C436.238576,263 434,260.761424 434,258 C434,255.238576 436.238576,253 439,253 C441.761424,253 444,255.238576 444,258 C444,260.761424 441.761424,263 439,263 Z M439,260 C440.104569,260 441,259.104569 441,258 C441,256.895431 440.104569,256 439,256 C437.895431,256 437,256.895431 437,258 C437,259.104569 437.895431,260 439,260 Z"></path>
+              </g>
+            </g>
+          </svg>
+        </button>
+      </div>
+      <div aria-hidden="true" class="rah-static rah-static--height-zero" style="height: 0px; overflow: hidden;">
+        <div style="display: none;">
+          <div class="css-uewl2b">
+            <div class="react-simple-keyboard simple-keyboard hg-theme-default hg-layout-default">
+              <div class="hg-row">
+                <div class="hg-button hg-standardBtn" data-skbtn="`" data-skbtnuid="default-r0b0">
+                  <span>`</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="1" data-skbtnuid="default-r0b1">
+                  <span>1</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="2" data-skbtnuid="default-r0b2">
+                  <span>2</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="3" data-skbtnuid="default-r0b3">
+                  <span>3</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="4" data-skbtnuid="default-r0b4">
+                  <span>4</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="5" data-skbtnuid="default-r0b5">
+                  <span>5</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="6" data-skbtnuid="default-r0b6">
+                  <span>6</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="7" data-skbtnuid="default-r0b7">
+                  <span>7</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="8" data-skbtnuid="default-r0b8">
+                  <span>8</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="9" data-skbtnuid="default-r0b9">
+                  <span>9</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="0" data-skbtnuid="default-r0b10">
+                  <span>0</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="-" data-skbtnuid="default-r0b11">
+                  <span>-</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="=" data-skbtnuid="default-r0b12">
+                  <span>=</span>
+                </div>
+                <div class="hg-button hg-functionBtn hg-button-bksp" data-skbtn="{bksp}" data-skbtnuid="default-r0b13">
+                  <span>backspace</span>
+                </div>
+              </div>
+              <div class="hg-row">
+                <div class="hg-button hg-functionBtn hg-button-tab" data-skbtn="{tab}" data-skbtnuid="default-r1b0">
+                  <span>tab</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="q" data-skbtnuid="default-r1b1">
+                  <span>q</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="w" data-skbtnuid="default-r1b2">
+                  <span>w</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="e" data-skbtnuid="default-r1b3">
+                  <span>e</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="r" data-skbtnuid="default-r1b4">
+                  <span>r</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="t" data-skbtnuid="default-r1b5">
+                  <span>t</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="y" data-skbtnuid="default-r1b6">
+                  <span>y</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="u" data-skbtnuid="default-r1b7">
+                  <span>u</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="i" data-skbtnuid="default-r1b8">
+                  <span>i</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="o" data-skbtnuid="default-r1b9">
+                  <span>o</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="p" data-skbtnuid="default-r1b10">
+                  <span>p</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="[" data-skbtnuid="default-r1b11">
+                  <span>[</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="]" data-skbtnuid="default-r1b12">
+                  <span>]</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="\" data-skbtnuid="default-r1b13">
+                  <span>\</span>
+                </div>
+              </div>
+              <div class="hg-row">
+                <div class="hg-button hg-functionBtn hg-button-lock" data-skbtn="{lock}" data-skbtnuid="default-r2b0">
+                  <span>caps</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="a" data-skbtnuid="default-r2b1">
+                  <span>a</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="s" data-skbtnuid="default-r2b2">
+                  <span>s</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="d" data-skbtnuid="default-r2b3">
+                  <span>d</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="f" data-skbtnuid="default-r2b4">
+                  <span>f</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="g" data-skbtnuid="default-r2b5">
+                  <span>g</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="h" data-skbtnuid="default-r2b6">
+                  <span>h</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="j" data-skbtnuid="default-r2b7">
+                  <span>j</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="k" data-skbtnuid="default-r2b8">
+                  <span>k</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="l" data-skbtnuid="default-r2b9">
+                  <span>l</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn=";" data-skbtnuid="default-r2b10">
+                  <span>;</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="'" data-skbtnuid="default-r2b11">
+                  <span>'</span>
+                </div>
+                <div class="hg-button hg-functionBtn hg-button-enter" data-skbtn="{enter}" data-skbtnuid="default-r2b12">
+                  <span>&lt; enter</span>
+                </div>
+              </div>
+              <div class="hg-row">
+                <div class="hg-button hg-functionBtn hg-button-shift" data-skbtn="{shift}" data-skbtnuid="default-r3b0">
+                  <span>shift</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="z" data-skbtnuid="default-r3b1">
+                  <span>z</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="x" data-skbtnuid="default-r3b2">
+                  <span>x</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="c" data-skbtnuid="default-r3b3">
+                  <span>c</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="v" data-skbtnuid="default-r3b4">
+                  <span>v</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="b" data-skbtnuid="default-r3b5">
+                  <span>b</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="n" data-skbtnuid="default-r3b6">
+                  <span>n</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="m" data-skbtnuid="default-r3b7">
+                  <span>m</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="," data-skbtnuid="default-r3b8">
+                  <span>,</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="." data-skbtnuid="default-r3b9">
+                  <span>.</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="/" data-skbtnuid="default-r3b10">
+                  <span>/</span>
+                </div>
+                <div class="hg-button hg-functionBtn hg-button-shift" data-skbtn="{shift}" data-skbtnuid="default-r3b11">
+                  <span>shift</span>
+                </div>
+              </div>
+              <div class="hg-row">
+                <div class="hg-button hg-standardBtn" data-skbtn=".com" data-skbtnuid="default-r4b0">
+                  <span>.com</span>
+                </div>
+                <div class="hg-button hg-standardBtn" data-skbtn="@" data-skbtnuid="default-r4b1">
+                  <span>@</span>
+                </div>
+                <div class="hg-button hg-functionBtn hg-button-space" data-skbtn="{space}" data-skbtnuid="default-r4b2">
+                  <span> </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="submit" disabled="" class="css-7y6612 euz05gu0">
+                                    Log in
+      </button>
+      <div class="css-wlnxh6 e182qcve0">
+        <a href="#" class="css-7c8xs8 e1qh12hh0">
+          Forgot Password?
+        </a>
+      </div>
+      
+    </form>
+  </div>
+</div>
+
+
+    </div>
+</div><!-- body-content -->    <footer class="lpp-footer">
+        <div class="lpp-footer__language">
+    <button class="lpp-footer__language-button">Language Settings</button>
+    <ul class="lpp-footer__language-drop">
+                    <li><a class="lpp-footer__language-link" href="#" data-language="en-US">English</a></li>
+                    <li><a class="lpp-footer__language-link" href="#" data-language="de-DE">Deutsch</a></li>
+                    <li><a class="lpp-footer__language-link" href="#" data-language="nl-NL">Nederlands</a></li>
+                    <li><a class="lpp-footer__language-link" href="#" data-language="fr-FR">Français</a></li>
+                    <li><a class="lpp-footer__language-link" href="#" data-language="es-ES">Español</a></li>
+                    <li><a class="lpp-footer__language-link" href="#" data-language="it-IT">Italiano</a></li>
+                    <li><a class="lpp-footer__language-link" href="#" data-language="pt-BR">Português</a></li>
+            </ul>
+</div>        <div class="lpp-footer__links">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Statement</a>
+                    <a href="#">Support</a>
+    <span>
+                        © 2026 LastPass, Inc. All rights reserved.
+    </span>
+</div>
+    </footer>
+            
+
+</div></div></body></html>

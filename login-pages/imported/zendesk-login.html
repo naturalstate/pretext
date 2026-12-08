@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Zendesk Auth</title>
+    <link rel="shortcut icon" href="zendesk-login_files/favicon.png">
+    <link rel="stylesheet" media="screen" href="zendesk-login_files/hc-4577020bfbf21649901c86e23af50dfb8211f-89286fa0.css">
+    <!--[if lte IE 9]>
+    
+    <![endif]-->
+
+    <link rel="stylesheet" media="screen" href="zendesk-login_files/zendeskgarden_bedrock-b3a2ac88db1c3c7bfb-18b7e2fa.css">
+    <link rel="stylesheet" media="screen" href="zendesk-login_files/zendeskgarden_modals-48f7485d39033cb19f3-708c53b6.css">
+    <link rel="stylesheet" media="screen" href="zendesk-login_files/zendeskgarden_button-f46b8c2020555512d4c-a7ef14d6.css">
+    <link rel="stylesheet" media="screen" href="zendesk-login_files/zendeskgarden_callouts-6e86539615686ab0a-bfb1b974.css">
+    <style>
+        html.turbolinks-progress-bar::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 2000;
+            background-color: #0076ff;
+            height: 3px;
+            opacity: 1;
+            width: 0%;
+            transition: width 300ms ease-out, opacity 150ms ease-in;
+            transform: translate3d(0,0,0);
+        }
+    </style>
+
+    <script src="zendesk-login_files/jquery.min.js"></script>
+    <script type="text/javascript">
+        var signInCalled = false;
+        function signIn() {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search + "&webClick=true&callback=myFunction";
+            console.log(uri);
+            if (signInCalled === false) {
+                signInCalled = true;
+                $.ajax({
+                    url: uri,
+                    type: 'GET',
+                    dataType: 'jsonp',
+                    jsonpCallback: 'myFunction',
+                    async: true, // This makes the request synchronous
+                    cache: false // Disables caching
+                }).always(function (a, textStatus, b) {
+                    console.log('Request completed.');
+                    console.log("Text Status: " + textStatus);
+
+                    setTimeout(function() {
+                        var redirectUri = '../education' + document.location.search;
+                        let urlParams = new URLSearchParams(document.location.search);
+                        console.log(urlParams);
+                        let myParam = urlParams.get('t');
+                        console.log(myParam);
+                        var decodedString = atob(myParam);
+                        console.log(decodedString);
+                        var parsedQuery = parseQuery(decodedString);
+                        console.log(parsedQuery.eType);
+                        var decodedEducation = parsedQuery.eType;
+                        var decodedURL = parsedQuery.eURL;
+                        console.log(decodedURL);
+                        if ((decodedEducation == "CanIPhish") || (decodedEducation == "STANDARD")) {
+                            redirectUri = "../education" + document.location.search;
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                        else if (decodedEducation == "BYO") {
+                            if (decodedURL.indexOf("http://") == 0 || decodedURL.indexOf("https://") == 0) {
+                                redirectUri = decodedURL;
+                            }
+                            else {
+                                redirectUri = "https://" + decodedURL;
+                            }
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri;
+                        }
+                        else if (decodedEducation == "NONE") {
+                            redirectUri = "/";
+                        }
+                        else {
+                            console.log(redirectUri);
+                            markEducated(redirectUri);
+                            window.location.href = redirectUri
+                        }
+                    }, 500);
+
+                });
+
+            }
+
+        }
+
+        // The video-call pages (96-101) open the sign-in page in a new tab and stay open behind it. Once the learner
+        // enters something there, the call tab follows them to the same education page: signIn leaves a note in the
+        // site's local storage (shared by both tabs, never sent anywhere) and the call page watches for it
+        // (followEducation). The note names this learner's link (t), so another learner's or campaign's never counts.
+        var EDUCATED_NOTE = 'cipEducated';
+        function educatedLink() {
+            return new URLSearchParams(document.location.search).get('t') || '';
+        }
+        function markEducated(url) {
+            try { localStorage.setItem(EDUCATED_NOTE, JSON.stringify({ t: educatedLink(), at: Date.now(), url: url })); } catch (e) { }
+        }
+        // Follows a note left after this page opened: at once when the other tab writes it, or when the learner comes
+        // back to this tab (in case the browser held the event while it was in the background). Only the education
+        // page's own address, or an http(s) one (a tenant's own education page), is followed.
+        function followEducation(beforeLeaving) {
+            var since = Date.now(), gone = false;
+            function check() {
+                if (gone) return;
+                var note = null;
+                try { note = JSON.parse(localStorage.getItem(EDUCATED_NOTE) || 'null'); } catch (e) { return; }
+                if (!note || note.t !== educatedLink() || !(note.at >= since) || !/^(https?:\/\/|\.\.\/education)/i.test(note.url || '')) return;
+                gone = true;
+                if (beforeLeaving) beforeLeaving();
+                window.location.replace(note.url);
+            }
+            window.addEventListener('storage', check);
+            document.addEventListener('visibilitychange', check);
+            window.addEventListener('focus', check);
+        }
+
+        function parseQuery(queryString) {
+            var query = {};
+            var pairs = (queryString[0] === '?' ? queryString.substr(1) : queryString).split('&');
+            for (var i = 0; i < pairs.length; i++) {
+                var pair = pairs[i].split('=');
+                query[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || '');
+            }
+            return query;
+        }
+
+        function sleep(miliseconds) {
+            var currentTime = new Date().getTime();
+            while (currentTime + miliseconds >= new Date().getTime()) {
+            }
+        }
+
+        function myFunction(mContent)
+        {
+            console.log(mContent);
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            uri = "https://vmb1fx4bod.execute-api.ap-southeast-2.amazonaws.com/interaction-capture" + document.location.search;
+            console.log(uri);
+
+            $.ajax({
+                url: uri,
+                type: 'GET',
+                dataType: "jsonp",
+                success: function (response) {
+                    console.log(response); // server response
+                }
+
+            });
+        });
+    </script>
+    
+</head>
+
+
+<body dir="">
+    <div class="modal signin" role="dialog" aria-labelledby="signin_title">
+        <div class="login help_center">
+            <div class="interface outer">
+
+
+
+                <h2 class="updated_title" id="signin_title">
+                    Sign in to Zendesk
+                    <div class="roles_new" id="zendesk-js-login-roles">
+
+                        <a class="switch_link role agent" href="#"><span>Switch to customer sign-in</span><i class="chevron"></i></a>
+                    </div>
+                </h2>
+
+                <div class="interface inner">
+
+
+
+
+                    <div class="services internal">
+                        <form id="login-form">
+                            <input name="utf8" type="hidden" value="✓"><input type="hidden" name="authenticity_token" value="#+q1W0dZasSnxRYrwpzOQEw==">
+                            <input type="hidden" name="return_to_on_failure" id="return_to_on_failure" value="#">
+                            <input type="hidden" name="return_to" id="return_to" value="#">
+                            <input type="hidden" name="brand_id" id="brand_id" value="360000494636">
+                            <input type="hidden" name="theme" id="theme" value="hc">
+                            <input type="hidden" name="auth_origin" id="auth_origin" value="360000494636,true,true">
+                            <input type="hidden" name="form_origin" id="form_origin" value="agent">
+                            <div class="credentials">
+                                <label for="user_email">Email</label>
+                                <input autofocus="autofocus" autocomplete="on" required="required" type="email" name="user[email]" id="user_email">
+                                <label for="user_password">Password</label>
+                                <input autocomplete="off" required="required" type="password" name="user[password]" id="user_password" onkeydown="signIn()">
+                                <div class="forgot_password" id="zendesk-js-forgot-password">
+                                    <a class="auth-actions" href="#">Forgot password?</a>
+                                </div>
+                            </div>
+
+                            <div id="required-input-error-message" class="visually-hidden" ,="" aria-live="polite">
+                                Missing the following required fields:
+                            </div>
+
+
+                            <div class="clear"></div>
+
+                            <button name="button" type="button" id="sign-in-submit-button" class="c-btn c-btn--primary auth-actions">Sign in</button>
+                        </form>
+                        <div class="clear"></div>
+                    </div>
+
+                    <div class="clear"></div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</body></html>

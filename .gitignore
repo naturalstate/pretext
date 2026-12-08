@@ -13,3 +13,8 @@ iana_rdap_bootstrap.json
 
 .DS_Store
 **/.DS_Store
+
+# Raw Safari webarchive sources (converted output lives in login-pages/imported/)
+login-pages/*.webarchive
+login-pages/imported/_contact.html
+gmail_graphics/_thumbsrc/
