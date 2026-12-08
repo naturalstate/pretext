@@ -2733,7 +2733,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.17.1';
+const APP_VERSION = '2.18.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3256,6 +3256,21 @@ const emailTemplates = [
     { id: "tpl-github-oauth-app", title: "GitHub — OAuth App Added", category: "Account Security", desc: "GitHub OAuth-app-added notice; account-security lure.", ref: 'email-samples' },
     { id: "tpl-stripe-password-update", title: "Stripe — Password Updated", category: "Account Security", desc: "Stripe password-changed notice; credential-harvest lure.", ref: 'email-samples' },
     { id: "tpl-zoom-invite", title: "Zoom — All-Hands Invite", category: "Document / Lure", desc: "Zoom all-hands meeting invitation; join-link lure.", ref: 'email-samples' },
+    { id: "tpl-tiktok-new-device", title: "TikTok — New Device Login", category: "Account Security", desc: "TikTok new-device login alert; secure-account credential lure.", ref: 'email-samples' },
+    { id: "tpl-uber-new-device", title: "Uber — New Device Sign-in", category: "Account Security", desc: "Uber new-device sign-in alert; account-security lure.", ref: 'email-samples' },
+    { id: "tpl-adobe-security-changed", title: "Adobe — Security Profile Changed", category: "Account Security", desc: "Adobe security-profile-changed alert; credential lure.", ref: 'email-samples' },
+    { id: "tpl-1password-password-change", title: "1Password — Password Changed", category: "Account Security", desc: "1Password password-changed notice; credential-harvest lure.", ref: 'email-samples' },
+    { id: "tpl-bitwarden-new-device", title: "Bitwarden — New Device Login", category: "Account Security", desc: "Bitwarden new-device login notification; credential lure.", ref: 'email-samples' },
+    { id: "tpl-lastpass-login-allowed", title: "LastPass — Login Allowed", category: "Account Security", desc: "LastPass login-allowed security notice; credential lure.", ref: 'email-samples' },
+    { id: "tpl-dashlane-new-device", title: "Dashlane — Device Code", category: "Account Security", desc: "Dashlane new-device verification code; credential lure.", ref: 'email-samples' },
+    { id: "tpl-venmo-payment", title: "Venmo — Payment Received", category: "Billing / Payment", desc: "Venmo payment-received notification; dispute/claim lure.", ref: 'email-samples' },
+    { id: "tpl-wise-signup-bonus", title: "Wise — Sign-up Bonus", category: "Financial", desc: "Wise too-good-to-be-true sign-up bonus; greed lure.", ref: 'email-samples' },
+    { id: "tpl-revolut-terms", title: "Revolut — Updated Terms", category: "Account Security", desc: "Revolut updated-terms notice; account-review lure.", ref: 'email-samples' },
+    { id: "tpl-shopify-unknown-bill", title: "Shopify — Activity Statement", category: "Billing / Payment", desc: "Shopify activity-statement bill; view/dispute lure.", ref: 'email-samples' },
+    { id: "tpl-xero-password-expiry", title: "Xero — Password Expiring", category: "Account Security", desc: "Xero password-expiry notice; credential-harvest lure.", ref: 'email-samples' },
+    { id: "tpl-quickbooks-delete-user", title: "QuickBooks — User Invited", category: "Account Security", desc: "QuickBooks user-invited confirmation; credential lure.", ref: 'email-samples' },
+    { id: "tpl-fedex-shipment", title: "FedEx — Shipment Tracking", category: "Document / Lure", desc: "FedEx shipment-tracking notification; track-package lure.", ref: 'email-samples' },
+    { id: "tpl-canada-post-parcel", title: "Canada Post — Delivery Failed", category: "Document / Lure", desc: "Canada Post failed-delivery notice; reschedule-delivery lure.", ref: 'email-samples' },
 ];
 
 const sets = [
@@ -3301,6 +3316,7 @@ const LIB_REC_IDS = {
 };
 // Primary MITRE ATT&CK technique per email template (credential-harvest links = T1566.002).
 const LIB_ATTACK = {
+    "tpl-tiktok-new-device":'T1566.002',"tpl-uber-new-device":'T1566.002',"tpl-adobe-security-changed":'T1566.002',"tpl-1password-password-change":'T1566.002',"tpl-bitwarden-new-device":'T1566.002',"tpl-lastpass-login-allowed":'T1566.002',"tpl-dashlane-new-device":'T1566.002',"tpl-venmo-payment":'T1566.002',"tpl-wise-signup-bonus":'T1566.002',"tpl-revolut-terms":'T1566.002',"tpl-shopify-unknown-bill":'T1566.002',"tpl-xero-password-expiry":'T1566.002',"tpl-quickbooks-delete-user":'T1566.002',"tpl-fedex-shipment":'T1566.002',"tpl-canada-post-parcel":'T1566.002',
     "tpl-m365-quarantine":'T1566.002',"tpl-office365-password-reset":'T1566.002',"tpl-adobe-acrobat-sign":'T1566.002',"tpl-slack-password-reset":'T1566.002',"tpl-dropbox-verify-login":'T1566.002',"tpl-instagram-verify-login":'T1566.002',"tpl-apple-tax-invoice":'T1566.002',"tpl-amazon-black-friday":'T1566.002',"tpl-amex-card-confirmation":'T1566.002',"tpl-bofa-suspicious-activity":'T1566.002',"tpl-gmail-blocked-login":'T1566.002',"tpl-salesforce-reset-password":'T1566.002',"tpl-github-oauth-app":'T1566.002',"tpl-stripe-password-update":'T1566.002',"tpl-zoom-invite":'T1566.002',
     "tpl-microsoft-security-alert":'T1566.002',"tpl-netflix-password-reset":'T1566.002',"tpl-linkedin-password-reset":'T1566.002',"tpl-docusign-sign-document":'T1566.002',"tpl-paypal-verify-login":'T1566.002',
     'tpl-password-expiry':'T1566.002','tpl-shared-doc':'T1566.002','tpl-it-security':'T1566.002',

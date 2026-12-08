@@ -2,6 +2,9287 @@
    Split out of dashboard.html so the page stays light. Loaded from <head> BEFORE
    the main inline script, which references the global `emailContent`. */
 var emailContent = {
+    "tpl-tiktok-new-device": {
+        fromName: "TikTok",
+        fromEmail: "tiktok@cloud-notification-services.com",
+        subject: "New Device Login",
+        previewText: "New Device Login To verify your new device, enter this code in TikTok: 846752 Verification",
+        avatarColor: "#010101",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><meta name="Generator" content="Microsoft Word 15 (filtered)">
+<style type="text/css"><!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Helvetica;
+	panose-1:2 11 6 4 2 2 2 2 2 4;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:8.0pt;
+	margin-left:0cm;
+	line-height:107%;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;}
+p.MsoNoSpacing, li.MsoNoSpacing, div.MsoNoSpacing
+	{margin:0cm;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+.MsoChpDefault
+	{font-family:"Calibri",sans-serif;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:107%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+</head><body><div class="WordSection1">
+<p class="MsoNormal">&nbsp;</p>
+
+<table border="1" cellpadding="0" cellspacing="0" class="MsoTableGrid" style="border-collapse:collapse;border:none">
+	<tbody>
+		<tr style="height:161.6pt">
+			<td style="width:249.45pt;border:none;padding:0cm 5.4pt 0cm 5.4pt;
+  height:161.6pt" valign="top" width="333">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoTableGrid" style="width:350.75pt;border-collapse:collapse;border:none" width="468">
+				<tbody>
+					<tr style="height:36.25pt">
+						<td style="width:350.75pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:36.25pt" valign="top" width="468">
+						<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#222222"><a href="{{.URL}}"><img id="Picture 1199088012" src="gmail_graphics/email-assets/tpl-tiktok-new-device/01-TikTok.png" style="width: 450px; height: 120px;"></a></span></p>
+						</td>
+					</tr>
+					<tr style="height:7.95pt">
+						<td style="width:350.75pt;background:#D9D9D9;
+    padding:0cm 5.4pt 0cm 5.4pt;height:7.95pt" valign="top" width="468">
+						<p class="MsoNoSpacing"><b><span style="font-size:18.0pt;color:black">New Device Login</span></b></p>
+						</td>
+					</tr>
+					<tr style="height:36.25pt">
+						<td style="width:350.75pt;background:#F2F2F2;
+    padding:0cm 5.4pt 0cm 5.4pt;height:36.25pt" valign="top" width="468">
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">To verify your new device, enter this code in TikTok:</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><b><span style="font-size:14.0pt;color:black">846752</span></b></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">Verification codes expire after 48 hours.</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">If you have not signed on using a new device, we recommend resetting your password immediately with the link below.</span></p>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+						</td>
+					</tr>
+					<tr style="height:50.4pt">
+						<td style="width:350.75pt;background:#F2F2F2;
+    padding:0cm 5.4pt 0cm 5.4pt;height:50.4pt" valign="top" width="468">
+						<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal">&nbsp;</p>
+
+						<div align="center">
+						<table border="1" cellpadding="0" cellspacing="0" class="MsoTableGrid" style="border-collapse:collapse;border:none">
+							<tbody>
+								<tr style="height:22.85pt">
+									<td style="width:134.75pt;border:none;background:
+      black;padding:0cm 5.4pt 0cm 5.4pt;height:22.85pt" valign="top" width="180">
+									<p align="center" class="MsoNoSpacing" style="text-align:center"><a href="{{.URL}}" style="text-decoration:none;"><b><span style="font-size:16.0pt;color:white">Reset Password</span></b></a></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+						</td>
+					</tr>
+					<tr style="height:36.25pt">
+						<td style="width:350.75pt;background:#F2F2F2;
+    padding:0cm 5.4pt 0cm 5.4pt;height:36.25pt" valign="top" width="468">
+						<p class="MsoNoSpacing">&nbsp;</p>
+						</td>
+					</tr>
+					<tr style="height:34.15pt">
+						<td style="width:350.75pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:34.15pt" valign="top" width="468">
+						<p class="MsoNoSpacing"><span style="color:#767171">Tik Tok Support Team</span></p>
+
+						<p class="MsoNoSpacing"><span style="color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="color:#767171">TikTok Help Center: </span><span style="color:#E81840"><a href="{{.URL}}"><span style="color:#E81840">https://support.tiktok.com/</span></a></span></p>
+						</td>
+					</tr>
+					<tr style="height:36.25pt">
+						<td style="width:350.75pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:36.25pt" valign="top" width="468">
+						<p class="MsoNormal" style="margin-bottom:8.0pt;line-height:13.5pt"><span style="font-size:11.5pt;color:#767171">Have a question?</span></p>
+
+						<p class="MsoNormal" style="margin-bottom:8.0pt;line-height:13.5pt"><span style="font-size:11.5pt;color:#767171">Check out our help center or contact us in the app using </span><b><span style="font-size:11.5pt;color:#005B9E">Settings &gt; Report a Problem.</span></b></p>
+
+						<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:11.5pt;color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:11.5pt;color:#767171">This is an automatically generated email. Replies to this email address aren't monitored.</span></p>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+
+						<table border="1" cellpadding="0" cellspacing="0" class="MsoTableGrid" style="border-collapse:collapse;border:none">
+							<tbody>
+								<tr>
+									<td style="width:339.45pt;border:none;padding:0cm 5.4pt 0cm 5.4pt" valign="top" width="453">
+									<p class="MsoNormal" style="line-height:13.5pt"><span style="font-size:
+      9.0pt;color:#767171">This email was generated for </span><span style="font-size:9.0pt"><a href="{{.URL}}">[Email]</a>&nbsp;</span></p>
+
+									<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt;
+      word-break:break-all"><span style="font-size:9.0pt"><a data-saferedirecturl="https://www.google.com/url?q=https://www.tiktok.com/en/privacy-policy?lang%3Den&amp;source=gmail&amp;ust=1691043482855000&amp;usg=AOvVaw19wmby0S3SDucb1TxMWVL9" href="{{.URL}}" style="color:rgba(22,24,35,0.5)">Privacy Policy </a></span></p>
+
+									<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:9.0pt;color:#767171">TikTok, 10100 Venice Bivd, Culver City, CA 90232</span></p>
+
+									<p class="MsoNoSpacing">&nbsp;</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal">&nbsp;</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p class="MsoNormal">&nbsp;</p>
+</div>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div class="WordSection1">
+<p class="MsoNormal">&nbsp;</p>
+
+<table border="1" cellpadding="0" cellspacing="0" class="MsoTableGrid" style="border-collapse:collapse;border:none">
+	<tbody>
+		<tr style="height:161.6pt">
+			<td style="width:249.45pt;border:none;padding:0cm 5.4pt 0cm 5.4pt;
+  height:161.6pt" valign="top" width="333">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoTableGrid" style="width:350.75pt;border-collapse:collapse;border:none" width="468">
+				<tbody>
+					<tr style="height:36.25pt">
+						<td style="width:350.75pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:36.25pt" valign="top" width="468">
+						<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#222222"><a href="{{.URL}}"><img id="Picture 1199088012" src="gmail_graphics/email-assets/tpl-tiktok-new-device/01-TikTok.png" style="width: 450px; height: 120px;"></a></span></p>
+						</td>
+					</tr>
+					<tr style="height:7.95pt">
+						<td style="width:350.75pt;background:#D9D9D9;
+    padding:0cm 5.4pt 0cm 5.4pt;height:7.95pt" valign="top" width="468">
+						<p class="MsoNoSpacing"><b><span style="font-size:18.0pt;color:black">New Device Login</span></b></p>
+						</td>
+					</tr>
+					<tr style="height:36.25pt">
+						<td style="width:350.75pt;background:#F2F2F2;
+    padding:0cm 5.4pt 0cm 5.4pt;height:36.25pt" valign="top" width="468">
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">To verify your new device, enter this code in TikTok:</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><b><span style="font-size:14.0pt;color:black">846752</span></b></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">Verification codes expire after 48 hours.</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="font-size:12.0pt;color:#767171">If you have not signed on using a new device, we recommend resetting your password immediately with the link below.</span></p>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+						</td>
+					</tr>
+					<tr style="height:50.4pt">
+						<td style="width:350.75pt;background:#F2F2F2;
+    padding:0cm 5.4pt 0cm 5.4pt;height:50.4pt" valign="top" width="468">
+						<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal">&nbsp;</p>
+
+						<div align="center">
+						<table border="1" cellpadding="0" cellspacing="0" class="MsoTableGrid" style="border-collapse:collapse;border:none">
+							<tbody>
+								<tr style="height:22.85pt">
+									<td style="width:134.75pt;border:none;background:
+      black;padding:0cm 5.4pt 0cm 5.4pt;height:22.85pt" valign="top" width="180">
+									<p align="center" class="MsoNoSpacing" style="text-align:center"><a href="{{.URL}}" style="text-decoration:none;"><b><span style="font-size:16.0pt;color:white">Reset Password</span></b></a></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+						</td>
+					</tr>
+					<tr style="height:36.25pt">
+						<td style="width:350.75pt;background:#F2F2F2;
+    padding:0cm 5.4pt 0cm 5.4pt;height:36.25pt" valign="top" width="468">
+						<p class="MsoNoSpacing">&nbsp;</p>
+						</td>
+					</tr>
+					<tr style="height:34.15pt">
+						<td style="width:350.75pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:34.15pt" valign="top" width="468">
+						<p class="MsoNoSpacing"><span style="color:#767171">Tik Tok Support Team</span></p>
+
+						<p class="MsoNoSpacing"><span style="color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNoSpacing"><span style="color:#767171">TikTok Help Center: </span><span style="color:#E81840"><a href="{{.URL}}"><span style="color:#E81840">https://support.tiktok.com/</span></a></span></p>
+						</td>
+					</tr>
+					<tr style="height:36.25pt">
+						<td style="width:350.75pt;padding:0cm 5.4pt 0cm 5.4pt;
+    height:36.25pt" valign="top" width="468">
+						<p class="MsoNormal" style="margin-bottom:8.0pt;line-height:13.5pt"><span style="font-size:11.5pt;color:#767171">Have a question?</span></p>
+
+						<p class="MsoNormal" style="margin-bottom:8.0pt;line-height:13.5pt"><span style="font-size:11.5pt;color:#767171">Check out our help center or contact us in the app using </span><b><span style="font-size:11.5pt;color:#005B9E">Settings &gt; Report a Problem.</span></b></p>
+
+						<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:11.5pt;color:#767171">&nbsp;</span></p>
+
+						<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:11.5pt;color:#767171">This is an automatically generated email. Replies to this email address aren't monitored.</span></p>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+
+						<table border="1" cellpadding="0" cellspacing="0" class="MsoTableGrid" style="border-collapse:collapse;border:none">
+							<tbody>
+								<tr>
+									<td style="width:339.45pt;border:none;padding:0cm 5.4pt 0cm 5.4pt" valign="top" width="453">
+									<p class="MsoNormal" style="line-height:13.5pt"><span style="font-size:
+      9.0pt;color:#767171">This email was generated for </span><span style="font-size:9.0pt"><a href="{{.URL}}">[Email]</a>&nbsp;</span></p>
+
+									<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt;
+      word-break:break-all"><span style="font-size:9.0pt"><a data-saferedirecturl="https://www.google.com/url?q=https://www.tiktok.com/en/privacy-policy?lang%3Den&amp;source=gmail&amp;ust=1691043482855000&amp;usg=AOvVaw19wmby0S3SDucb1TxMWVL9" href="{{.URL}}" style="color:rgba(22,24,35,0.5)">Privacy Policy </a></span></p>
+
+									<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:9.0pt;color:#767171">TikTok, 10100 Venice Bivd, Culver City, CA 90232</span></p>
+
+									<p class="MsoNoSpacing">&nbsp;</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p class="MsoNoSpacing">&nbsp;</p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal">&nbsp;</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p class="MsoNormal">&nbsp;</p>
+</div>`
+    },
+    "tpl-uber-new-device": {
+        fromName: "Uber Alerts",
+        fromEmail: "uber@cloud-notification-services.com",
+        subject: "New device sign-in",
+        previewText: "New device sign-in It looks like your Uber account was used to sign in on a new device. Pl",
+        avatarColor: "#010101",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+<!-- saved from url=(0128)https://d1yynrqd2fp86j.cloudfront.net/Users/3433186e-5c85-4ccc-90f5-e128a4ccdc31/Emails/Uber-New-Device-Sign-in.html -->
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252"></head><body><p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><span style="display:none">Your Uber account has been signed into from a new device. </span></span></span></span></p>
+
+<table class="Table" style="width:100.0%; background:#d6d6d5; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+	<tbody>
+		<tr>
+			<td style="background:#d6d6d5; padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" style="width:525.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="700">
+				<tbody>
+					<tr>
+						<td background="https://d1yynrqd2fp86j.cloudfront.net/EmailTemplates/Common/images/uber/darkmode_BG_white.jpg" style="padding:0cm 0cm 0cm 0cm">
+						<table class="Table" data-blockuuid="f7e35fca-fb3e-4dae-b0d3-251cc49bc779" style="max-width:525.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+							<tbody>
+								<tr>
+									<td style="background:white; padding:0cm 0cm 0cm 0cm">
+									<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+										<tbody>
+											<tr>
+												<td style="background:white; padding:7.5pt 10.5pt 7.5pt 0cm">
+												<table class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="width:10.5pt; padding:0cm 0cm 0cm 0cm" width="14">
+															<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-uber-new-device/01-sp_12x12.png" style="-ms-interpolation-mode:bicubic; max-width:100%; outline:none; clear:both; display:block; text-decoration:none; width:14px; height:54px"></span></span></p>
+															</td>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<table class="Table" style="width:504.0pt; border-collapse:collapse; display:inline-block; border:undefined" width="672">
+																<tbody>
+																	<tr>
+																		<td style="width:42.0pt; padding:0cm 0cm 0cm 0cm" width="56">
+																		<table class="Table" style="max-width:42.0pt; border-collapse:collapse; border-spacing:0; display:inline-block; border:undefined">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																					<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																						<tbody>
+																							<tr style="height:1.5pt">
+																								<td style="padding:0cm 0cm 0cm 0cm; height:1.5pt">
+																								<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif">&nbsp; </span></span></p>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																		<td style="width:462.0pt; padding:0cm 0cm 0cm 0cm" width="616">
+																		<table class="Table" style="max-width:462.0pt; border-collapse:collapse; border-spacing:0; display:inline-block; border:undefined">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 0cm 0cm 0cm">
+																					<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table align="left" class="Table" style="width:462.0pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border-spacing:0; display:inline-block; border:undefined" width="616">
+																									<tbody>
+																										<tr>
+																											<td style="width:306.0pt; padding:0cm 0cm 0cm 0cm" width="408">
+																											<table class="Table" style="max-width:306.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																														<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																															<tbody>
+																																<tr>
+																																	<td style="padding:0cm 0cm 0cm 0cm">
+																																	<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																		<tbody>
+																																			<tr>
+																																				<td style="padding:0cm 0cm 0cm 0cm">
+																																				<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Uber" id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-uber-new-device/02-uber-logo-69x43_2x_black.png" style="-ms-interpolation-mode:bicubic; max-width:100%; outline:none; clear:both; display:block; text-decoration:none; width:69px; height:43px"></span></span></a></span></span></span></p>
+																																				</td>
+																																			</tr>
+																																		</tbody>
+																																	</table>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																											<td style="width:156.0pt; padding:0cm 0cm 0cm 0cm" width="208">&nbsp;</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table class="Table" style="max-width:525.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" style="width:100.0%; background:white; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="background:white; padding:0cm 0cm 0cm 0cm">
+															<table align="center" class="Table" style="width:525.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="700">
+																<tbody>
+																	<tr>
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="background:white; padding:0cm 0cm 0cm 0cm">
+																					<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																									<tbody>
+																										<tr>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																												<tbody>
+																													<tr>
+																														<td style="padding:0cm 0cm 0cm 0cm">
+																														<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																															<tbody>
+																																<tr>
+																																	<td style="padding:0cm 0cm 0cm 0cm">
+																																	<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																		<tbody>
+																																			<tr>
+																																				<td style="padding:0cm 0cm 0cm 0cm">
+																																				<table class="Table" style="width:100.0%; background:#eeeeee; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																					<tbody>
+																																						<tr>
+																																							<td style="background:#eeeeee; padding:0cm 10.5pt 0cm 10.5pt">
+																																							<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																								<tbody>
+																																									<tr>
+																																										<td style="padding:22.5pt 0cm 0cm 0cm">
+																																										<table align="center" class="Table" style="width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="560">
+																																											<tbody>
+																																												<tr>
+																																													<td style="padding:0cm 0cm 0cm 0cm">
+																																													<table align="center" class="Table" style="max-width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																																														<tbody>
+																																															<tr>
+																																																<td style="padding:0cm 0cm 0cm 0cm">
+																																																<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																	<tbody>
+																																																		<tr>
+																																																			<td style="padding:0cm 0cm 0cm 0cm">
+																																																			<table align="left" class="Table" style="width:378.0pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border:undefined" width="504">
+																																																				<tbody>
+																																																					<tr>
+																																																						<td style="padding:0cm 0cm 0cm 0cm">
+																																																						<table align="left" class="Table" style="max-width:378.0pt; border-collapse:collapse; border:undefined">
+																																																							<tbody>
+																																																								<tr>
+																																																									<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																									<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																										<tbody>
+																																																											<tr>
+																																																												<td style="padding:0cm 0cm 0cm 0cm">
+																																																												<table align="left" class="Table" style="width:90.0%; border-collapse:collapse; border:undefined" width="90%">
+																																																													<tbody>
+																																																														<tr>
+																																																															<td style="">
+																																																															<p><span style="font-size:11pt"><span style="line-height:37.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:33.0pt"><span style="font-family:UberMove-Medium"><span style="color:black">New device sign-in</span></span></span></span></span></span></p>
+																																																															</td>
+																																																														</tr>
+																																																													</tbody>
+																																																												</table>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 24.0pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">It looks like your Uber account was used to sign in on a new device. Please review the details below to confirm it was you. </span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																										</tbody>
+																																																									</table>
+																																																									</td>
+																																																								</tr>
+																																																							</tbody>
+																																																						</table>
+																																																						</td>
+																																																					</tr>
+																																																				</tbody>
+																																																			</table>
+																																																			</td>
+																																																		</tr>
+																																																	</tbody>
+																																																</table>
+																																																</td>
+																																															</tr>
+																																														</tbody>
+																																													</table>
+																																													</td>
+																																												</tr>
+																																											</tbody>
+																																										</table>
+																																										</td>
+																																									</tr>
+																																								</tbody>
+																																							</table>
+																																							</td>
+																																						</tr>
+																																					</tbody>
+																																				</table>
+
+																																				<table class="Table" style="width:100.0%; background:#eeeeee; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																					<tbody>
+																																						<tr>
+																																							<td style="background:#eeeeee; padding:0cm 0cm 0cm 0cm">
+																																							<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																								<tbody>
+																																									<tr>
+																																										<td style="padding:0cm 0cm 0cm 0cm">
+																																										<table align="center" class="Table" style="width:441.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="588">
+																																											<tbody>
+																																												<tr>
+																																													<td style="padding:0cm 0cm 0cm 0cm">
+																																													<table align="center" class="Table" style="max-width:441.0pt; background:white; border-collapse:collapse; border-spacing:0; border:undefined">
+																																														<tbody>
+																																															<tr>
+																																																<td style="background:white; padding:0cm 10.5pt 0cm 10.5pt">
+																																																<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																																	<tbody>
+																																																		<tr>
+																																																			<td style="padding:18.0pt 0cm 18.0pt 0cm">
+																																																			<table align="left" class="Table" style="width:378.0pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border-spacing:0; border:undefined" width="504">
+																																																				<tbody>
+																																																					<tr>
+																																																						<td style="padding:0cm 0cm 0cm 0cm">
+																																																						<table align="left" class="Table" style="max-width:378.0pt; border-collapse:collapse; border:undefined">
+																																																							<tbody>
+																																																								<tr>
+																																																									<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																									<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																										<tbody>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">Date and time of sign-in: <strong><span style="font-family:UberMoveText-Regular">Tuesday, December 8, 2026 12:58 AM</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">Sign-in country: <strong><span style="font-family:UberMoveText-Regular">Singapore</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">Sign-in city: <strong><span style="font-family:UberMoveText-Regular">Marina Bay</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">Type of device: <strong><span style="font-family:UberMoveText-Regular">Chrome</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">IP address: <strong><span style="font-family:UberMoveText-Regular">112.213.214.63</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																										</tbody>
+																																																									</table>
+																																																									</td>
+																																																								</tr>
+																																																							</tbody>
+																																																						</table>
+																																																						</td>
+																																																					</tr>
+																																																				</tbody>
+																																																			</table>
+																																																			</td>
+																																																		</tr>
+																																																	</tbody>
+																																																</table>
+																																																</td>
+																																															</tr>
+																																														</tbody>
+																																													</table>
+																																													</td>
+																																												</tr>
+																																											</tbody>
+																																										</table>
+																																										</td>
+																																									</tr>
+																																								</tbody>
+																																							</table>
+																																							</td>
+																																						</tr>
+																																					</tbody>
+																																				</table>
+
+																																				<table class="Table" style="width:100.0%; background:#eeeeee; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																					<tbody>
+																																						<tr>
+																																							<td style="background:#eeeeee; padding:0cm 10.5pt 0cm 10.5pt">
+																																							<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																								<tbody>
+																																									<tr>
+																																										<td style="padding:24.75pt 0cm 0cm 0cm">
+																																										<table align="center" class="Table" style="width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="560">
+																																											<tbody>
+																																												<tr>
+																																													<td style="padding:0cm 0cm 0cm 0cm">
+																																													<table align="center" class="Table" style="max-width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																																														<tbody>
+																																															<tr>
+																																																<td style="padding:0cm 0cm 0cm 0cm">
+																																																<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																																	<tbody>
+																																																		<tr>
+																																																			<td style="padding:0cm 0cm 0cm 0cm">
+																																																			<table align="left" class="Table" style="width:420.0pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border-spacing:0; border:undefined" width="560">
+																																																				<tbody>
+																																																					<tr>
+																																																						<td style="width:294.0pt; padding:0cm 0cm 0cm 0cm" width="392">
+																																																						<table align="left" class="Table" style="max-width:294.0pt; border-collapse:collapse; border:undefined">
+																																																							<tbody>
+																																																								<tr>
+																																																									<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																									<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																										<tbody>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">If this wasn't you, reset your password below.</span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:11.25pt 0cm 0cm 0cm">
+																																																												<table align="left" class="Table" style="width:187.5pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border:undefined" width="250">
+																																																													<tbody>
+																																																														<tr>
+																																																															<td style="padding:0cm 0cm 0cm 0cm">
+																																																															<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Bold"><a href="{{.URL}}" style="border-radius:0px; display:inline-block; min-width:100px; transition:all 0.2s ease-in; color:blue; text-decoration:underline; background-color:black; border:solid black 6.0pt; background:black; padding:0cm"><span style=""><span style="color:white; background-color:black"><span style="letter-spacing:.75pt"><span style="float:left">Reset password</span> </span></span></span></a></span></span></span></span></span></p>
+																																																															</td>
+																																																														</tr>
+																																																													</tbody>
+																																																												</table>
+																																																												</td>
+																																																											</tr>
+																																																										</tbody>
+																																																									</table>
+																																																									</td>
+																																																								</tr>
+																																																							</tbody>
+																																																						</table>
+																																																						</td>
+																																																						<td style="width:126.0pt; padding:0cm 0cm 0cm 0cm" width="168">
+																																																						<table align="left" class="Table" style="max-width:126.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																																																							<tbody>
+																																																								<tr>
+																																																									<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																									<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																																										<tbody>
+																																																											<tr>
+																																																												<td style="padding:0cm 0cm 0cm 0cm">
+																																																												<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img alt=" " id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-uber-new-device/03-aad40cb7-e90e-4116-9ceb-c0d6ea14fab4_EM3_IMG1_144x150_2x.png" style="-ms-interpolation-mode:bicubic; outline:none; clear:both; display:block; height:auto; max-width:338px; text-decoration:none; width:144px"></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																										</tbody>
+																																																									</table>
+																																																									</td>
+																																																								</tr>
+																																																							</tbody>
+																																																						</table>
+																																																						</td>
+																																																					</tr>
+																																																				</tbody>
+																																																			</table>
+																																																			</td>
+																																																		</tr>
+																																																	</tbody>
+																																																</table>
+																																																</td>
+																																															</tr>
+																																														</tbody>
+																																													</table>
+																																													</td>
+																																												</tr>
+																																											</tbody>
+																																										</table>
+																																										</td>
+																																									</tr>
+																																								</tbody>
+																																							</table>
+																																							</td>
+																																						</tr>
+																																					</tbody>
+																																				</table>
+
+																																				<table class="Table" data-blockuuid="5f99ffb0-ac11-4156-8d17-8e0ea4c7fe16" style="width:100.0%; background:white; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																					<tbody>
+																																						<tr>
+																																							<td style="background:white; padding:0cm 10.5pt 0cm 10.5pt">
+																																							<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																								<tbody>
+																																									<tr>
+																																										<td style="padding:30.0pt 0cm 22.5pt 0cm">
+																																										<table align="center" class="Table" style="width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="560">
+																																											<tbody>
+																																												<tr>
+																																													<td style="padding:0cm 0cm 0cm 0cm">
+																																													<table align="center" class="Table" style="max-width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																																														<tbody>
+																																															<tr>
+																																																<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																	<tbody>
+																																																		<tr>
+																																																			<td style="width:42.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="56">
+																																																			<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1028" src="gmail_graphics/email-assets/tpl-uber-new-device/04-aad40cb7-e90e-4116-9ceb-c0d6ea14fab4_EM3_IC1_32x32.png" style="-ms-interpolation-mode:bicubic; outline:none; clear:both; display:block; height:auto; max-width:32px; text-decoration:none; width:32px"></span></span></p>
+																																																			</td>
+																																																			<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+																																																			<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																																				<tbody>
+																																																					<tr>
+																																																						<td style="padding:0cm 0cm 5.25pt 0cm">
+																																																						<p><span style="font-size:11pt"><span style="line-height:19.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:15.0pt"><span style="font-family:UberMoveText-Bold"><span style="color:black">Want even more control over your account?</span></span></span></span></span></span></p>
+																																																						</td>
+																																																					</tr>
+																																																					<tr>
+																																																						<td style="padding:0cm 0cm 5.25pt 0cm">
+																																																						<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">You can set up <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#266ef1">2-step verification</span></a> for added protection.</span></span></span></span></span></span></p>
+																																																						</td>
+																																																					</tr>
+																																																				</tbody>
+																																																			</table>
+																																																			</td>
+																																																		</tr>
+																																																	</tbody>
+																																																</table>
+																																																</td>
+																																															</tr>
+																																														</tbody>
+																																													</table>
+																																													</td>
+																																												</tr>
+																																											</tbody>
+																																										</table>
+																																										</td>
+																																									</tr>
+																																								</tbody>
+																																							</table>
+																																							</td>
+																																						</tr>
+																																					</tbody>
+																																				</table>
+																																				</td>
+																																			</tr>
+																																		</tbody>
+																																	</table>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img aria-hidden="true" id="_x0000_i1029" src="#" style="display:block; width:1px; height:1px"><img id="_x0000_i1030" src="#" style="border-bottom-width:0in; border-left-width:0in; border-right-width:0in; border-top-width:0in; height:1px; padding-bottom:0in; padding-left:0in; padding-right:0in; padding-top:0in; width:1px"></span></span></p>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><span style="display:none">Your Uber account has been signed into from a new device. </span></span></span></span></p>
+
+<table class="Table" style="width:100.0%; background:#d6d6d5; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+	<tbody>
+		<tr>
+			<td style="background:#d6d6d5; padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" style="width:525.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="700">
+				<tbody>
+					<tr>
+						<td background="https://d1yynrqd2fp86j.cloudfront.net/EmailTemplates/Common/images/uber/darkmode_BG_white.jpg" style="padding:0cm 0cm 0cm 0cm">
+						<table class="Table" data-blockuuid="f7e35fca-fb3e-4dae-b0d3-251cc49bc779" style="max-width:525.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+							<tbody>
+								<tr>
+									<td style="background:white; padding:0cm 0cm 0cm 0cm">
+									<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+										<tbody>
+											<tr>
+												<td style="background:white; padding:7.5pt 10.5pt 7.5pt 0cm">
+												<table class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="width:10.5pt; padding:0cm 0cm 0cm 0cm" width="14">
+															<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-uber-new-device/01-sp_12x12.png" style="-ms-interpolation-mode:bicubic; max-width:100%; outline:none; clear:both; display:block; text-decoration:none; width:14px; height:54px"></span></span></p>
+															</td>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<table class="Table" style="width:504.0pt; border-collapse:collapse; display:inline-block; border:undefined" width="672">
+																<tbody>
+																	<tr>
+																		<td style="width:42.0pt; padding:0cm 0cm 0cm 0cm" width="56">
+																		<table class="Table" style="max-width:42.0pt; border-collapse:collapse; border-spacing:0; display:inline-block; border:undefined">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																					<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																						<tbody>
+																							<tr style="height:1.5pt">
+																								<td style="padding:0cm 0cm 0cm 0cm; height:1.5pt">
+																								<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif">&nbsp; </span></span></p>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																		<td style="width:462.0pt; padding:0cm 0cm 0cm 0cm" width="616">
+																		<table class="Table" style="max-width:462.0pt; border-collapse:collapse; border-spacing:0; display:inline-block; border:undefined">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 0cm 0cm 0cm">
+																					<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table align="left" class="Table" style="width:462.0pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border-spacing:0; display:inline-block; border:undefined" width="616">
+																									<tbody>
+																										<tr>
+																											<td style="width:306.0pt; padding:0cm 0cm 0cm 0cm" width="408">
+																											<table class="Table" style="max-width:306.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																														<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																															<tbody>
+																																<tr>
+																																	<td style="padding:0cm 0cm 0cm 0cm">
+																																	<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																		<tbody>
+																																			<tr>
+																																				<td style="padding:0cm 0cm 0cm 0cm">
+																																				<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Uber" id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-uber-new-device/02-uber-logo-69x43_2x_black.png" style="-ms-interpolation-mode:bicubic; max-width:100%; outline:none; clear:both; display:block; text-decoration:none; width:69px; height:43px"></span></span></a></span></span></span></p>
+																																				</td>
+																																			</tr>
+																																		</tbody>
+																																	</table>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																											<td style="width:156.0pt; padding:0cm 0cm 0cm 0cm" width="208">&nbsp;</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table class="Table" style="max-width:525.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" style="width:100.0%; background:white; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="background:white; padding:0cm 0cm 0cm 0cm">
+															<table align="center" class="Table" style="width:525.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="700">
+																<tbody>
+																	<tr>
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="background:white; padding:0cm 0cm 0cm 0cm">
+																					<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																									<tbody>
+																										<tr>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																												<tbody>
+																													<tr>
+																														<td style="padding:0cm 0cm 0cm 0cm">
+																														<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																															<tbody>
+																																<tr>
+																																	<td style="padding:0cm 0cm 0cm 0cm">
+																																	<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																		<tbody>
+																																			<tr>
+																																				<td style="padding:0cm 0cm 0cm 0cm">
+																																				<table class="Table" style="width:100.0%; background:#eeeeee; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																					<tbody>
+																																						<tr>
+																																							<td style="background:#eeeeee; padding:0cm 10.5pt 0cm 10.5pt">
+																																							<table align="center" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																								<tbody>
+																																									<tr>
+																																										<td style="padding:22.5pt 0cm 0cm 0cm">
+																																										<table align="center" class="Table" style="width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="560">
+																																											<tbody>
+																																												<tr>
+																																													<td style="padding:0cm 0cm 0cm 0cm">
+																																													<table align="center" class="Table" style="max-width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																																														<tbody>
+																																															<tr>
+																																																<td style="padding:0cm 0cm 0cm 0cm">
+																																																<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																	<tbody>
+																																																		<tr>
+																																																			<td style="padding:0cm 0cm 0cm 0cm">
+																																																			<table align="left" class="Table" style="width:378.0pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border:undefined" width="504">
+																																																				<tbody>
+																																																					<tr>
+																																																						<td style="padding:0cm 0cm 0cm 0cm">
+																																																						<table align="left" class="Table" style="max-width:378.0pt; border-collapse:collapse; border:undefined">
+																																																							<tbody>
+																																																								<tr>
+																																																									<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																									<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																										<tbody>
+																																																											<tr>
+																																																												<td style="padding:0cm 0cm 0cm 0cm">
+																																																												<table align="left" class="Table" style="width:90.0%; border-collapse:collapse; border:undefined" width="90%">
+																																																													<tbody>
+																																																														<tr>
+																																																															<td style="">
+																																																															<p><span style="font-size:11pt"><span style="line-height:37.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:33.0pt"><span style="font-family:UberMove-Medium"><span style="color:black">New device sign-in</span></span></span></span></span></span></p>
+																																																															</td>
+																																																														</tr>
+																																																													</tbody>
+																																																												</table>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 24.0pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">It looks like your Uber account was used to sign in on a new device. Please review the details below to confirm it was you. </span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																										</tbody>
+																																																									</table>
+																																																									</td>
+																																																								</tr>
+																																																							</tbody>
+																																																						</table>
+																																																						</td>
+																																																					</tr>
+																																																				</tbody>
+																																																			</table>
+																																																			</td>
+																																																		</tr>
+																																																	</tbody>
+																																																</table>
+																																																</td>
+																																															</tr>
+																																														</tbody>
+																																													</table>
+																																													</td>
+																																												</tr>
+																																											</tbody>
+																																										</table>
+																																										</td>
+																																									</tr>
+																																								</tbody>
+																																							</table>
+																																							</td>
+																																						</tr>
+																																					</tbody>
+																																				</table>
+
+																																				<table class="Table" style="width:100.0%; background:#eeeeee; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																					<tbody>
+																																						<tr>
+																																							<td style="background:#eeeeee; padding:0cm 0cm 0cm 0cm">
+																																							<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																								<tbody>
+																																									<tr>
+																																										<td style="padding:0cm 0cm 0cm 0cm">
+																																										<table align="center" class="Table" style="width:441.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="588">
+																																											<tbody>
+																																												<tr>
+																																													<td style="padding:0cm 0cm 0cm 0cm">
+																																													<table align="center" class="Table" style="max-width:441.0pt; background:white; border-collapse:collapse; border-spacing:0; border:undefined">
+																																														<tbody>
+																																															<tr>
+																																																<td style="background:white; padding:0cm 10.5pt 0cm 10.5pt">
+																																																<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																																	<tbody>
+																																																		<tr>
+																																																			<td style="padding:18.0pt 0cm 18.0pt 0cm">
+																																																			<table align="left" class="Table" style="width:378.0pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border-spacing:0; border:undefined" width="504">
+																																																				<tbody>
+																																																					<tr>
+																																																						<td style="padding:0cm 0cm 0cm 0cm">
+																																																						<table align="left" class="Table" style="max-width:378.0pt; border-collapse:collapse; border:undefined">
+																																																							<tbody>
+																																																								<tr>
+																																																									<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																									<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																										<tbody>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">Date and time of sign-in: <strong><span style="font-family:UberMoveText-Regular">Tuesday, December 8, 2026 12:58 AM</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">Sign-in country: <strong><span style="font-family:UberMoveText-Regular">Singapore</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">Sign-in city: <strong><span style="font-family:UberMoveText-Regular">Marina Bay</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">Type of device: <strong><span style="font-family:UberMoveText-Regular">Chrome</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">IP address: <strong><span style="font-family:UberMoveText-Regular">112.213.214.63</span></strong></span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																										</tbody>
+																																																									</table>
+																																																									</td>
+																																																								</tr>
+																																																							</tbody>
+																																																						</table>
+																																																						</td>
+																																																					</tr>
+																																																				</tbody>
+																																																			</table>
+																																																			</td>
+																																																		</tr>
+																																																	</tbody>
+																																																</table>
+																																																</td>
+																																															</tr>
+																																														</tbody>
+																																													</table>
+																																													</td>
+																																												</tr>
+																																											</tbody>
+																																										</table>
+																																										</td>
+																																									</tr>
+																																								</tbody>
+																																							</table>
+																																							</td>
+																																						</tr>
+																																					</tbody>
+																																				</table>
+
+																																				<table class="Table" style="width:100.0%; background:#eeeeee; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																					<tbody>
+																																						<tr>
+																																							<td style="background:#eeeeee; padding:0cm 10.5pt 0cm 10.5pt">
+																																							<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																								<tbody>
+																																									<tr>
+																																										<td style="padding:24.75pt 0cm 0cm 0cm">
+																																										<table align="center" class="Table" style="width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="560">
+																																											<tbody>
+																																												<tr>
+																																													<td style="padding:0cm 0cm 0cm 0cm">
+																																													<table align="center" class="Table" style="max-width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																																														<tbody>
+																																															<tr>
+																																																<td style="padding:0cm 0cm 0cm 0cm">
+																																																<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																																	<tbody>
+																																																		<tr>
+																																																			<td style="padding:0cm 0cm 0cm 0cm">
+																																																			<table align="left" class="Table" style="width:420.0pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border-spacing:0; border:undefined" width="560">
+																																																				<tbody>
+																																																					<tr>
+																																																						<td style="width:294.0pt; padding:0cm 0cm 0cm 0cm" width="392">
+																																																						<table align="left" class="Table" style="max-width:294.0pt; border-collapse:collapse; border:undefined">
+																																																							<tbody>
+																																																								<tr>
+																																																									<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																									<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																										<tbody>
+																																																											<tr>
+																																																												<td style="padding:5.25pt 0cm 5.25pt 0cm">
+																																																												<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">If this wasn't you, reset your password below.</span></span></span></span></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																											<tr>
+																																																												<td style="padding:11.25pt 0cm 0cm 0cm">
+																																																												<table align="left" class="Table" style="width:187.5pt; border-collapse:collapse; margin-left:-3px; margin-right:-3px; border:undefined" width="250">
+																																																													<tbody>
+																																																														<tr>
+																																																															<td style="padding:0cm 0cm 0cm 0cm">
+																																																															<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Bold"><a href="{{.URL}}" style="border-radius:0px; display:inline-block; min-width:100px; transition:all 0.2s ease-in; color:blue; text-decoration:underline; background-color:black; border:solid black 6.0pt; background:black; padding:0cm"><span style=""><span style="color:white; background-color:black"><span style="letter-spacing:.75pt"><span style="float:left">Reset password</span> </span></span></span></a></span></span></span></span></span></p>
+																																																															</td>
+																																																														</tr>
+																																																													</tbody>
+																																																												</table>
+																																																												</td>
+																																																											</tr>
+																																																										</tbody>
+																																																									</table>
+																																																									</td>
+																																																								</tr>
+																																																							</tbody>
+																																																						</table>
+																																																						</td>
+																																																						<td style="width:126.0pt; padding:0cm 0cm 0cm 0cm" width="168">
+																																																						<table align="left" class="Table" style="max-width:126.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																																																							<tbody>
+																																																								<tr>
+																																																									<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																									<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																																										<tbody>
+																																																											<tr>
+																																																												<td style="padding:0cm 0cm 0cm 0cm">
+																																																												<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img alt=" " id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-uber-new-device/03-aad40cb7-e90e-4116-9ceb-c0d6ea14fab4_EM3_IMG1_144x150_2x.png" style="-ms-interpolation-mode:bicubic; outline:none; clear:both; display:block; height:auto; max-width:338px; text-decoration:none; width:144px"></span></span></p>
+																																																												</td>
+																																																											</tr>
+																																																										</tbody>
+																																																									</table>
+																																																									</td>
+																																																								</tr>
+																																																							</tbody>
+																																																						</table>
+																																																						</td>
+																																																					</tr>
+																																																				</tbody>
+																																																			</table>
+																																																			</td>
+																																																		</tr>
+																																																	</tbody>
+																																																</table>
+																																																</td>
+																																															</tr>
+																																														</tbody>
+																																													</table>
+																																													</td>
+																																												</tr>
+																																											</tbody>
+																																										</table>
+																																										</td>
+																																									</tr>
+																																								</tbody>
+																																							</table>
+																																							</td>
+																																						</tr>
+																																					</tbody>
+																																				</table>
+
+																																				<table class="Table" data-blockuuid="5f99ffb0-ac11-4156-8d17-8e0ea4c7fe16" style="width:100.0%; background:white; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																					<tbody>
+																																						<tr>
+																																							<td style="background:white; padding:0cm 10.5pt 0cm 10.5pt">
+																																							<table class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																								<tbody>
+																																									<tr>
+																																										<td style="padding:30.0pt 0cm 22.5pt 0cm">
+																																										<table align="center" class="Table" style="width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined" width="560">
+																																											<tbody>
+																																												<tr>
+																																													<td style="padding:0cm 0cm 0cm 0cm">
+																																													<table align="center" class="Table" style="max-width:420.0pt; border-collapse:collapse; border-spacing:0; border:undefined">
+																																														<tbody>
+																																															<tr>
+																																																<td style="padding:0cm 9.0pt 0cm 9.0pt">
+																																																<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																																																	<tbody>
+																																																		<tr>
+																																																			<td style="width:42.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="56">
+																																																			<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1028" src="gmail_graphics/email-assets/tpl-uber-new-device/04-aad40cb7-e90e-4116-9ceb-c0d6ea14fab4_EM3_IC1_32x32.png" style="-ms-interpolation-mode:bicubic; outline:none; clear:both; display:block; height:auto; max-width:32px; text-decoration:none; width:32px"></span></span></p>
+																																																			</td>
+																																																			<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+																																																			<table align="left" class="Table" style="width:100.0%; border-collapse:collapse; border-spacing:0; border:undefined" width="100%">
+																																																				<tbody>
+																																																					<tr>
+																																																						<td style="padding:0cm 0cm 5.25pt 0cm">
+																																																						<p><span style="font-size:11pt"><span style="line-height:19.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:15.0pt"><span style="font-family:UberMoveText-Bold"><span style="color:black">Want even more control over your account?</span></span></span></span></span></span></p>
+																																																						</td>
+																																																					</tr>
+																																																					<tr>
+																																																						<td style="padding:0cm 0cm 5.25pt 0cm">
+																																																						<p><span style="font-size:11pt"><span style="line-height:16.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:UberMoveText-Regular"><span style="color:black">You can set up <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#266ef1">2-step verification</span></a> for added protection.</span></span></span></span></span></span></p>
+																																																						</td>
+																																																					</tr>
+																																																				</tbody>
+																																																			</table>
+																																																			</td>
+																																																		</tr>
+																																																	</tbody>
+																																																</table>
+																																																</td>
+																																															</tr>
+																																														</tbody>
+																																													</table>
+																																													</td>
+																																												</tr>
+																																											</tbody>
+																																										</table>
+																																										</td>
+																																									</tr>
+																																								</tbody>
+																																							</table>
+																																							</td>
+																																						</tr>
+																																					</tbody>
+																																				</table>
+																																				</td>
+																																			</tr>
+																																		</tbody>
+																																	</table>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img aria-hidden="true" id="_x0000_i1029" src="#" style="display:block; width:1px; height:1px"><img id="_x0000_i1030" src="#" style="border-bottom-width:0in; border-left-width:0in; border-right-width:0in; border-top-width:0in; height:1px; padding-bottom:0in; padding-left:0in; padding-right:0in; padding-top:0in; width:1px"></span></span></p>`
+    },
+    "tpl-adobe-security-changed": {
+        fromName: "Adobe",
+        fromEmail: "adobe@authwebmail.com",
+        subject: "Your Adobe security profile has changed",
+        previewText: "Your Adobe security profile has changed Hi [FirstName], Recently, you made changes to your",
+        avatarColor: "#FA0F00",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><p style="font-size:1pt; color:white; font-family:Calibri, sans-serif; display:none;">Review your changes</p>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><meta name="Generator" content="Microsoft Word 15 (filtered)">
+<style type="text/css"><!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Helvetica;
+	panose-1:2 11 6 4 2 2 2 2 2 4;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:8.0pt;
+	margin-left:0cm;
+	line-height:107%;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+.MsoChpDefault
+	{font-family:"Calibri",sans-serif;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:107%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+<div class="WordSection1">
+<div align="center">
+<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:375.0pt;border-collapse:collapse" width="500">
+	<tbody>
+		<tr>
+			<td style="padding:37.5pt 0cm 0cm 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:9.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#FF3C00"><img alt="Adobe" id="Picture 2" src="gmail_graphics/email-assets/tpl-adobe-security-changed/01-Adobe-Header-Logo.png" style="width: 108px; height: 28px;"></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding:48.75pt 0cm 37.5pt 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:19.5pt"><b><span style="font-size:18.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#505050">Your Adobe security profile has changed</span></b><br>
+			<br>
+			<span style="font-size:13.5pt;
+  font-family:&quot;Helvetica&quot;,sans-serif;color:#505050">Hi [FirstName],<br>
+			<br>
+			Recently, you made changes to your Adobe security profile.<br>
+			<br>
+			You activated 2-Step Verification.</span></p>
+
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:19.5pt">&nbsp;</p>
+
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:19.5pt"><span style="font-size:13.5pt;
+  font-family:&quot;Helvetica&quot;,sans-serif;color:#505050">Don't recognize this activity? </span><span style="font-size:14.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#555555"><a href="{{.URL}}"><b><span style="color:#1473E6">Change your password immediately</span></b></a></span></p>
+
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:19.5pt"><br>
+			<br>
+			<span style="font-size:13.5pt;
+  font-family:&quot;Helvetica&quot;,sans-serif;color:#505050"><b>How will this affect you:</b><br>
+			<br>
+			From now on, whenever you sign in you will need to approve a request we send to an app or enter a sign-in code.<b>&nbsp;We strongly recommend registering multiple methods of verification</b>&nbsp;to ensure you are always able to access your account, even if you lose access to one of your verification methods.</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif;display:none">&nbsp;</span></p>
+
+<div align="center">
+<table border="1" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;background:#F7F8F9;border-collapse:collapse;border:none" width="600">
+	<tbody>
+		<tr>
+			<td style="width:22.5pt;border-top:solid #CECECE 1.0pt;border-left:
+  none;border-bottom:solid #CECECE 1.0pt;border-right:none;padding:0cm 0cm 0cm 0cm" width="30">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif;color:black">&nbsp;</span></p>
+			</td>
+			<td style="border-top:solid #CECECE 1.0pt;border-left:none;border-bottom:
+  solid #CECECE 1.0pt;border-right:none;padding:22.5pt 0cm 22.5pt 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:14.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#555555">For more information on keeping your account secure<br>
+			<a href="{{.URL}}"><b><span style="color:#1473E6">Contact us</span></b></a></span></p>
+			</td>
+			<td style="width:22.5pt;border-top:solid #CECECE 1.0pt;border-left:
+  none;border-bottom:solid #CECECE 1.0pt;border-right:none;padding:0cm 0cm 0cm 0cm" width="30">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif;color:black">&nbsp;</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif;display:none">&nbsp;</span></p>
+
+<div align="center">
+<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:375.0pt;border-collapse:collapse" width="500">
+	<tbody>
+		<tr>
+			<td style="padding:30.0pt 0cm 0cm 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:9.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#FF3C00"><img alt="Adobe" id="Picture 1" src="gmail_graphics/email-assets/tpl-adobe-security-changed/02-Adobe-square.png" style="border-width: 0px; border-style: solid; width: 30px; height: 41px;"></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding:45.0pt 0cm 0cm 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:24.0pt"><span style="font-size:12.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#959595"><a href="{{.URL}}"><span style="color:#959595">Manage Account</span></a><br>
+			<a href="{{.URL}}"><span style="color:#959595">Customer Support</span></a><br>
+			<a href="{{.URL}}"><span style="color:#959595">Forums</span></a></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding:37.5pt 0cm 75.0pt 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:8.5pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#959595">Adobe and the Adobe logo are either registered trademarks or trademarks of Adobe in the United States and/or other countries. All other trademarks are the property of their respective owners.<br>
+			<br>
+			Adobe Systems Software Ireland Ltd is invoicing in its capacity as duly authorized agent for Adobe Australia Trading Pty Ltd. Darling Park, Tower 2, 27th Floor, 201 Sussex Street, Sydney NSW 2000, Australia</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p class="MsoNormal">&nbsp;</p>
+</div>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<p style="font-size:1pt; color:white; font-family:Calibri, sans-serif; display:none;">Review your changes</p>
+
+
+<div class="WordSection1">
+<div align="center">
+<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:375.0pt;border-collapse:collapse" width="500">
+	<tbody>
+		<tr>
+			<td style="padding:37.5pt 0cm 0cm 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:9.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#FF3C00"><img alt="Adobe" id="Picture 2" src="gmail_graphics/email-assets/tpl-adobe-security-changed/01-Adobe-Header-Logo.png" style="width: 108px; height: 28px;"></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding:48.75pt 0cm 37.5pt 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:19.5pt"><b><span style="font-size:18.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#505050">Your Adobe security profile has changed</span></b><br>
+			<br>
+			<span style="font-size:13.5pt;
+  font-family:&quot;Helvetica&quot;,sans-serif;color:#505050">Hi [FirstName],<br>
+			<br>
+			Recently, you made changes to your Adobe security profile.<br>
+			<br>
+			You activated 2-Step Verification.</span></p>
+
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:19.5pt">&nbsp;</p>
+
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:19.5pt"><span style="font-size:13.5pt;
+  font-family:&quot;Helvetica&quot;,sans-serif;color:#505050">Don't recognize this activity? </span><span style="font-size:14.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#555555"><a href="{{.URL}}"><b><span style="color:#1473E6">Change your password immediately</span></b></a></span></p>
+
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:19.5pt"><br>
+			<br>
+			<span style="font-size:13.5pt;
+  font-family:&quot;Helvetica&quot;,sans-serif;color:#505050"><b>How will this affect you:</b><br>
+			<br>
+			From now on, whenever you sign in you will need to approve a request we send to an app or enter a sign-in code.<b>&nbsp;We strongly recommend registering multiple methods of verification</b>&nbsp;to ensure you are always able to access your account, even if you lose access to one of your verification methods.</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif;display:none">&nbsp;</span></p>
+
+<div align="center">
+<table border="1" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;background:#F7F8F9;border-collapse:collapse;border:none" width="600">
+	<tbody>
+		<tr>
+			<td style="width:22.5pt;border-top:solid #CECECE 1.0pt;border-left:
+  none;border-bottom:solid #CECECE 1.0pt;border-right:none;padding:0cm 0cm 0cm 0cm" width="30">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif;color:black">&nbsp;</span></p>
+			</td>
+			<td style="border-top:solid #CECECE 1.0pt;border-left:none;border-bottom:
+  solid #CECECE 1.0pt;border-right:none;padding:22.5pt 0cm 22.5pt 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:14.0pt;font-family:&quot;Arial&quot;,sans-serif;color:#555555">For more information on keeping your account secure<br>
+			<a href="{{.URL}}"><b><span style="color:#1473E6">Contact us</span></b></a></span></p>
+			</td>
+			<td style="width:22.5pt;border-top:solid #CECECE 1.0pt;border-left:
+  none;border-bottom:solid #CECECE 1.0pt;border-right:none;padding:0cm 0cm 0cm 0cm" width="30">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif;color:black">&nbsp;</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p class="MsoNormal" style="margin-bottom:0cm;line-height:normal"><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif;display:none">&nbsp;</span></p>
+
+<div align="center">
+<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:375.0pt;border-collapse:collapse" width="500">
+	<tbody>
+		<tr>
+			<td style="padding:30.0pt 0cm 0cm 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:9.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#FF3C00"><img alt="Adobe" id="Picture 1" src="gmail_graphics/email-assets/tpl-adobe-security-changed/02-Adobe-square.png" style="border-width: 0px; border-style: solid; width: 30px; height: 41px;"></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding:45.0pt 0cm 0cm 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:24.0pt"><span style="font-size:12.0pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#959595"><a href="{{.URL}}"><span style="color:#959595">Manage Account</span></a><br>
+			<a href="{{.URL}}"><span style="color:#959595">Customer Support</span></a><br>
+			<a href="{{.URL}}"><span style="color:#959595">Forums</span></a></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding:37.5pt 0cm 75.0pt 0cm">
+			<p class="MsoNormal" style="margin-bottom:0cm;line-height:13.5pt"><span style="font-size:8.5pt;font-family:&quot;Helvetica&quot;,sans-serif;color:#959595">Adobe and the Adobe logo are either registered trademarks or trademarks of Adobe in the United States and/or other countries. All other trademarks are the property of their respective owners.<br>
+			<br>
+			Adobe Systems Software Ireland Ltd is invoicing in its capacity as duly authorized agent for Adobe Australia Trading Pty Ltd. Darling Park, Tower 2, 27th Floor, 201 Sussex Street, Sydney NSW 2000, Australia</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p class="MsoNormal">&nbsp;</p>
+</div>`
+    },
+    "tpl-1password-password-change": {
+        fromName: "1Password",
+        fromEmail: "hello.1password@webnotifications.net",
+        subject: "The password for your 1Password account has been changed",
+        previewText: "Hi [FirstName] [LastName], The password for your 1Password account has been changed. If yo",
+        avatarColor: "#0572EC",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<style type="text/css">/* reset */
+  #outlook a {padding:0;} /* Force Outlook to provide a "view in browser" menu link. */
+  .ExternalClass {width:100%;} /* Force Hotmail to display emails at full width */
+  .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;} /* Forces Hotmail to display normal line spacing.  More on that: http://www.emailonacid.com/forum/viewthread/43/ */
+  p {margin: 0; padding: 0; font-size: 0px; line-height: 0px;} /* squash Exact Target injected paragraphs */
+  table td {border-collapse: collapse;} /* Outlook 07, 10 padding issue fix */
+  table {border-collapse: collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; } /* remove spacing around Outlook 07, 10 tables */
+
+  /* bring inline */
+  img {display: block; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic;}
+  a img {border: none;}
+  a.phone {text-decoration: none; color: #000001 !important; pointer-events: auto; cursor: default;} /* phone link, use as wrapper on phone numbers */
+  span {font-size: 13px; line-height: 17px; font-family: monospace; color: #000001;}
+</style>
+<!--[if gte mso 9]>
+  <style>
+  /* Target Outlook 2007 and 2010 */
+  </style>
+<![endif]--><!-- body wrapper -->
+</head><body><table border="0" cellpadding="0" cellspacing="0" style="margin:0; padding:0; width:100%; line-height: 100% !important;">
+	<tbody>
+		<tr>
+			<td valign="top"><!-- edge wrapper -->
+			<table align="center" border="0" cellpadding="0" cellspacing="0" width="600">
+				<tbody>
+					<tr>
+						<td valign="top"><!-- content wrapper -->
+						<table align="center" border="0" cellpadding="0" cellspacing="0" width="560">
+							<tbody>
+								<tr>
+									<td style="vertical-align: top;" valign="top"><!-- ///////////////////////////////////////////////////// -->
+									<div class="WordSection1">
+									<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width: 100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<p align="center" class="MsoNormal" style="text-align:center"><img height="82" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-1password-password-change/01-1password-icon.png" style="display:block!important;max-width:600px!important;margin:auto!important;
+  clear:both!important;padding-top:7px" width="82"><o:p></o:p></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<p class="MsoNormal"><span style="mso-fareast-font-family:&quot;Times New Roman&quot;;
+display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+									<div align="center">
+									<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;mso-cellspacing:0cm;mso-yfti-tbllook:1184;mso-padding-alt:
+ 0cm 0cm 0cm 0cm" width="100%">
+										<tbody>
+											<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+												<td style="border:solid #F4F6F7 1.0pt;border-top:none;mso-border-left-alt:
+  solid #F4F6F7 .75pt;mso-border-bottom-alt:solid #F4F6F7 .75pt;mso-border-right-alt:
+  solid #F4F6F7 .75pt;background:white;padding:0cm 22.5pt 0cm 22.5pt;
+  border-radius: 4px">
+												<div>
+												<div align="center">
+												<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;mso-cellspacing:0cm;mso-yfti-tbllook:1184;mso-padding-alt:
+   0cm 0cm 0cm 0cm" width="100%">
+													<tbody>
+														<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<div align="center">
+															<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;mso-cellspacing:0cm;mso-yfti-tbllook:
+     1184;mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+																<tbody>
+																	<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<h5 align="center" style="text-align:center"><span style="font-size:16.0pt;
+      font-family:&quot;Helvetica&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#505A78;font-weight:normal">Hi [FirstName] [LastName],<o:p></o:p></span></h5>
+																		</td>
+																	</tr>
+																	<tr style="mso-yfti-irow:1">
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<p><span style="font-family:&quot;Helvetica&quot;,sans-serif">The password for your 1Password account has been changed. <o:p></o:p></span></p>
+																		</td>
+																	</tr>
+																	<tr style="mso-yfti-irow:2;mso-yfti-lastrow:yes">
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<p><span style="font-family:&quot;Helvetica&quot;,sans-serif">If you didn’t change your password, <a href="{{.URL}}">click here to reverse&nbsp;this change</a>&nbsp;in the next 24&nbsp;hours. <o:p></o:p></span></p>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</div>
+												</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<p class="MsoNormal"><span style="mso-fareast-font-family:&quot;Times New Roman&quot;;
+display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+									<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;mso-cellspacing:0cm;mso-yfti-tbllook:1184;mso-padding-alt:
+ 0cm 0cm 0cm 0cm" width="100%">
+										<tbody>
+											<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<div align="center"><img border="0" height="25" id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-1password-password-change/02-1password-logo.png" style="display:block;margin-top:30px" width="137"></div>
+												</td>
+											</tr>
+											<tr style="mso-yfti-irow:1;mso-yfti-lastrow:yes">
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<p align="center" style="text-align:center"><span style="font-size:10.0pt;
+  font-family:&quot;Helvetica&quot;,sans-serif;color:#A8B1BB">made by <a href="{{.URL}}" style="text-decoration:none!important"><b><span style="color:#1A8CFF">1Password</span></b></a> • sent to: <a href="{{.URL}}">[Email]</a><br>
+												4711 Yonge St. 10th Floor • Toronto • Ontario • M2N 6K8 • Canada<o:p></o:p></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<p class="MsoNormal"><span style="mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p>&nbsp;</o:p></span></p>
+									</div>
+									<!-- //////////// --></td>
+								</tr>
+							</tbody>
+						</table>
+						<!-- / content wrapper --></td>
+					</tr>
+				</tbody>
+			</table>
+			<!-- / edge wrapper --></td>
+		</tr>
+	</tbody>
+</table>
+<!-- / page wrapper --><style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table border="0" cellpadding="0" cellspacing="0" style="margin:0; padding:0; width:100%; line-height: 100% !important;">
+	<tbody>
+		<tr>
+			<td valign="top">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" width="600">
+				<tbody>
+					<tr>
+						<td valign="top">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" width="560">
+							<tbody>
+								<tr>
+									<td style="vertical-align: top;" valign="top">
+									<div class="WordSection1">
+									<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width: 100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<p align="center" class="MsoNormal" style="text-align:center"><img height="82" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-1password-password-change/01-1password-icon.png" style="display:block!important;max-width:600px!important;margin:auto!important;
+  clear:both!important;padding-top:7px" width="82"><o:p></o:p></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<p class="MsoNormal"><span style="mso-fareast-font-family:&quot;Times New Roman&quot;;
+display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+									<div align="center">
+									<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;mso-cellspacing:0cm;mso-yfti-tbllook:1184;mso-padding-alt:
+ 0cm 0cm 0cm 0cm" width="100%">
+										<tbody>
+											<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+												<td style="border:solid #F4F6F7 1.0pt;border-top:none;mso-border-left-alt:
+  solid #F4F6F7 .75pt;mso-border-bottom-alt:solid #F4F6F7 .75pt;mso-border-right-alt:
+  solid #F4F6F7 .75pt;background:white;padding:0cm 22.5pt 0cm 22.5pt;
+  border-radius: 4px">
+												<div>
+												<div align="center">
+												<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;mso-cellspacing:0cm;mso-yfti-tbllook:1184;mso-padding-alt:
+   0cm 0cm 0cm 0cm" width="100%">
+													<tbody>
+														<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<div align="center">
+															<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;mso-cellspacing:0cm;mso-yfti-tbllook:
+     1184;mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+																<tbody>
+																	<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<h5 align="center" style="text-align:center"><span style="font-size:16.0pt;
+      font-family:&quot;Helvetica&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#505A78;font-weight:normal">Hi [FirstName] [LastName],<o:p></o:p></span></h5>
+																		</td>
+																	</tr>
+																	<tr style="mso-yfti-irow:1">
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<p><span style="font-family:&quot;Helvetica&quot;,sans-serif">The password for your 1Password account has been changed. <o:p></o:p></span></p>
+																		</td>
+																	</tr>
+																	<tr style="mso-yfti-irow:2;mso-yfti-lastrow:yes">
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<p><span style="font-family:&quot;Helvetica&quot;,sans-serif">If you didn’t change your password, <a href="{{.URL}}">click here to reverse&nbsp;this change</a>&nbsp;in the next 24&nbsp;hours. <o:p></o:p></span></p>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</div>
+												</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<p class="MsoNormal"><span style="mso-fareast-font-family:&quot;Times New Roman&quot;;
+display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+									<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;mso-cellspacing:0cm;mso-yfti-tbllook:1184;mso-padding-alt:
+ 0cm 0cm 0cm 0cm" width="100%">
+										<tbody>
+											<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<div align="center"><img border="0" height="25" id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-1password-password-change/02-1password-logo.png" style="display:block;margin-top:30px" width="137"></div>
+												</td>
+											</tr>
+											<tr style="mso-yfti-irow:1;mso-yfti-lastrow:yes">
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<p align="center" style="text-align:center"><span style="font-size:10.0pt;
+  font-family:&quot;Helvetica&quot;,sans-serif;color:#A8B1BB">made by <a href="{{.URL}}" style="text-decoration:none!important"><b><span style="color:#1A8CFF">1Password</span></b></a> • sent to: <a href="{{.URL}}">[Email]</a><br>
+												4711 Yonge St. 10th Floor • Toronto • Ontario • M2N 6K8 • Canada<o:p></o:p></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<p class="MsoNormal"><span style="mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p>&nbsp;</o:p></span></p>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>`
+    },
+    "tpl-bitwarden-new-device": {
+        fromName: "Bitwarden",
+        fromEmail: "no-reply.bitwarden@cloud-notification-services.com",
+        subject: "New Device Logged In From Safari",
+        previewText: "Your Bitwarden account was just logged into from a new device. Date: Tuesday, December 8, ",
+        avatarColor: "#175DDC",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+</head><body><table class="Table" style="width:100.0%; background:#f6f6f6; border:undefined" width="100%">
+	<tbody>
+		<tr>
+			<td style="background:#f6f6f6; width:100.0%; padding:0cm 0cm 0cm 0cm" width="100%">
+			<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm">&nbsp;</td>
+						<td style="width:450.0pt; padding:0cm 0cm 15.0pt 0cm" valign="top" width="600">
+						<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding:15.0pt 0cm 7.5pt 0cm">
+									<p align="center" style="text-align:center"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/01-logo-horizontal-blue.png" style="width:250px; height:39px"></span></span></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p align="center" style="text-align:center">&nbsp;</p>
+
+						<table align="center" class="Table" style="background:white; border:none; border-radius:3px">
+							<tbody>
+								<tr style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+									<td style="border:none; background:white; padding:15.0pt 15.0pt 15.0pt 15.0pt" valign="top">
+									<table class="Table" style="width:100.0%; box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none; border:undefined" width="100%">
+										<tbody>
+											<tr style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<td style="padding:0cm 0cm 7.5pt 0cm" valign="top">
+												<p><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#333333">Your Bitwarden account was just logged into from a new device. </span></span></span></span></span></span></span></span></span></span></span></span></p>
+												</td>
+											</tr>
+											<tr style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<td style="padding:0cm 0cm 7.5pt 0cm" valign="top">
+												<p><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><b style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none"><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#333333">Date:</span></span></span></b><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#333333" translate="no"> Tuesday, December 8, 2026 12:58 AM<br style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<b style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">IP Address:</b> 159.196.12.160<br style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<b style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">Device Type:</b> Safari </span></span></span></span></span></span></span></span></span></span></span></span></p>
+												</td>
+											</tr>
+											<tr style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+												<p><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#333333">You can deauthorize all devices that have access to your account from the <a clicktracking="off" href="{{.URL}}" style="-webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none; box-sizing:border-box; color:blue; text-decoration:underline"><span style="color:#175ddc">web vault</span></a> under Settings |&nbsp;My Account |&nbsp;Deauthorize Sessions. Or <a href="{{.URL}}"><span style="color:#175ddc">click here</span></a>, to perform a password reset.</span></span></span></span></span></span></span></span></span></span></span></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p align="center" style="text-align:center">&nbsp;</p>
+
+						<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding:11.25pt 0cm 0cm 0cm" valign="top">
+									<table align="center" class="Table" style="border:undefined">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Twitter" id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/02-mail-twitter.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Reddit" id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/03-mail-reddit.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="CommunityForums" id="_x0000_i1028" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/04-mail-discourse.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="GitHub" id="_x0000_i1029" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/05-mail-github.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Youtube" id="_x0000_i1030" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/06-mail-youtube.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="LinkedIn" id="_x0000_i1031" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/07-mail-linkedin.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Facebook" id="_x0000_i1032" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/08-mail-facebook.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:11.25pt 0cm 0cm 0cm" valign="top">
+									<p align="center" style="text-align:center"><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:10.5pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#666666">© 2026 Bitwarden Inc. </span></span></span></span></span></span></span></span></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+						<td style="padding:0cm 0cm 0cm 0cm">&nbsp;</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table class="Table" style="width:100.0%; background:#f6f6f6; border:undefined" width="100%">
+	<tbody>
+		<tr>
+			<td style="background:#f6f6f6; width:100.0%; padding:0cm 0cm 0cm 0cm" width="100%">
+			<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm">&nbsp;</td>
+						<td style="width:450.0pt; padding:0cm 0cm 15.0pt 0cm" valign="top" width="600">
+						<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding:15.0pt 0cm 7.5pt 0cm">
+									<p align="center" style="text-align:center"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/01-logo-horizontal-blue.png" style="width:250px; height:39px"></span></span></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p align="center" style="text-align:center">&nbsp;</p>
+
+						<table align="center" class="Table" style="background:white; border:none; border-radius:3px">
+							<tbody>
+								<tr style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+									<td style="border:none; background:white; padding:15.0pt 15.0pt 15.0pt 15.0pt" valign="top">
+									<table class="Table" style="width:100.0%; box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none; border:undefined" width="100%">
+										<tbody>
+											<tr style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<td style="padding:0cm 0cm 7.5pt 0cm" valign="top">
+												<p><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#333333">Your Bitwarden account was just logged into from a new device. </span></span></span></span></span></span></span></span></span></span></span></span></p>
+												</td>
+											</tr>
+											<tr style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<td style="padding:0cm 0cm 7.5pt 0cm" valign="top">
+												<p><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><b style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none"><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#333333">Date:</span></span></span></b><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#333333" translate="no"> Tuesday, December 8, 2026 12:58 AM<br style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<b style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">IP Address:</b> 159.196.12.160<br style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<b style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">Device Type:</b> Safari </span></span></span></span></span></span></span></span></span></span></span></span></p>
+												</td>
+											</tr>
+											<tr style="box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none">
+												<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+												<p><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#333333">You can deauthorize all devices that have access to your account from the <a clicktracking="off" href="{{.URL}}" style="-webkit-font-smoothing:antialiased; -webkit-text-size-adjust:none; box-sizing:border-box; color:blue; text-decoration:underline"><span style="color:#175ddc">web vault</span></a> under Settings |&nbsp;My Account |&nbsp;Deauthorize Sessions. Or <a href="{{.URL}}"><span style="color:#175ddc">click here</span></a>, to perform a password reset.</span></span></span></span></span></span></span></span></span></span></span></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p align="center" style="text-align:center">&nbsp;</p>
+
+						<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding:11.25pt 0cm 0cm 0cm" valign="top">
+									<table align="center" class="Table" style="border:undefined">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Twitter" id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/02-mail-twitter.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Reddit" id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/03-mail-reddit.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="CommunityForums" id="_x0000_i1028" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/04-mail-discourse.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="GitHub" id="_x0000_i1029" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/05-mail-github.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Youtube" id="_x0000_i1030" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/06-mail-youtube.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="LinkedIn" id="_x0000_i1031" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/07-mail-linkedin.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+												<td style="padding:0cm 7.5pt 0cm 7.5pt" valign="top">
+												<p><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Facebook" id="_x0000_i1032" src="gmail_graphics/email-assets/tpl-bitwarden-new-device/08-mail-facebook.png" style="width:30px; height:30px"></span></span></a></span></span></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:11.25pt 0cm 0cm 0cm" valign="top">
+									<p align="center" style="text-align:center"><span style="box-sizing:border-box"><span style="-webkit-font-smoothing:antialiased"><span style="-webkit-text-size-adjust:none"><span style="font-size:11pt"><span style="line-height:18.75pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:10.5pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#666666">© 2026 Bitwarden Inc. </span></span></span></span></span></span></span></span></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+						<td style="padding:0cm 0cm 0cm 0cm">&nbsp;</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>`
+    },
+    "tpl-lastpass-login-allowed": {
+        fromName: "LastPass",
+        fromEmail: "support.lastpass@alerting-services.com",
+        subject: "LastPass Security Notification: Login attempt allowed",
+        previewText: "Login attempt successful Hello [FirstName], Someone just used your master password to try ",
+        avatarColor: "#D32D27",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><div>
+<div>
+<p class="MsoNormal">&nbsp;</p>
+
+<div>
+<div align="center">
+<table border="1" cellpadding="0" cellspacing="0" style="max-width:450.0pt;background:white;border:none;border-top:solid #3b4a54 4.5pt;border-spacing:0">
+	<tbody>
+		<tr>
+			<td style="border:none;padding:0cm 0cm 0cm 0cm">
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" style="max-width:360.0pt">
+				<tbody>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<p class="MsoNormal"><span style="font-size:11.5pt">&nbsp;</span></p>
+						</td>
+					</tr>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm;border-spacing:0" valign="top">
+						<p class="MsoNormal"><a href="{{.URL}}"><span style="font-size:11.5pt;text-decoration:none"><img border="0" class="CToWUd" data-bit="iit" data-image-whitelisted="" height="34" id="m_5945748287975174877Picture_x0020_1" src="gmail_graphics/email-assets/tpl-lastpass-login-allowed/01-lastpass-logo.png" style="width:3.9895in;height:.3541in" width="383"></span></a></p>
+						</td>
+					</tr>
+					<tr>
+						<td style="border:none;border-bottom:solid #979797 1.0pt;padding:0cm 0cm 0cm 0cm">
+						<p align="center" class="MsoNormal" style="text-align:center"><span style="font-size:11.5pt">&nbsp;</span></p>
+						</td>
+					</tr>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<p class="MsoNormal"><span style="font-size:11.5pt">&nbsp;</span></p>
+						</td>
+					</tr>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm;border-spacing:0" valign="top">
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" style="width:360.0pt;border-spacing:0" width="480">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm;border-spacing:0">
+									<p class="MsoNormal"><b><span style="font-size:13.5pt;color:#3b4a54">Login attempt successful</span></b></p>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<div align="center">
+									<table border="0" cellpadding="0" cellspacing="0" style="width:360.0pt;border-spacing:0;word-break:break-word" width="480">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<div>
+												<p class="MsoNormal" style="margin-bottom:12.0pt;line-height:16.5pt"><span style="font-size:11.5pt;color:#111111">Hello [FirstName],<br>
+												<br>
+												<b>Someone just used your master password</b> to try to log in to your account from a device or location we didn't recognize. LastPass allowed this attempt, but you should take a closer look.</span></p>
+
+												<div>
+												<p class="MsoNormal" style="line-height:16.5pt"><b><span style="font-size:13.5pt;color:#3b4a54">Was this you?</span></b></p>
+												</div>
+
+												<p class="MsoNormal" style="line-height:16.5pt"><span style="font-size:11.5pt;color:#111111">&nbsp;</span></p>
+
+												<div style="border:solid #dddddd 1.0pt;padding:8.0pt 8.0pt 8.0pt 8.0pt">
+												<table border="0" cellpadding="0">
+													<tbody>
+														<tr>
+															<td style="padding:7.5pt 7.5pt 7.5pt 7.5pt">
+															<p class="MsoNormal"><b>Account</b></p>
+															</td>
+															<td style="padding:.75pt .75pt .75pt .75pt">
+															<p class="MsoNormal"><a href="{{.URL}}">[Email]</a></p>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:7.5pt 7.5pt 7.5pt 7.5pt">
+															<p class="MsoNormal"><b>Time</b></p>
+															</td>
+															<td style="padding:.75pt .75pt .75pt .75pt">
+															<p class="MsoNormal">Tuesday, December 8, 2026 12:58 AM</p>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:7.5pt 7.5pt 7.5pt 7.5pt">
+															<p class="MsoNormal"><b>Location</b></p>
+															</td>
+															<td style="padding:.75pt .75pt .75pt .75pt">
+															<p class="MsoNormal">Ang Mo Kio, Singapore</p>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:7.5pt 7.5pt 7.5pt 7.5pt">
+															<p class="MsoNormal"><b>IP address</b></p>
+															</td>
+															<td style="padding:.75pt .75pt .75pt .75pt">
+															<p class="MsoNormal">159.192.13.147</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</div>
+
+												<p class="MsoNormal" style="line-height:16.5pt"><span style="font-size:11.5pt;color:#111111">&nbsp;</span></p>
+
+												<div>
+												<p class="MsoNormal" style="line-height:16.5pt"><b><span style="font-size:13.5pt;color:#3b4a54">Yes, it was me</span></b></p>
+												</div>
+
+												<div style="border:solid #c84f3d 1.0pt;padding:0cm 0cm 0cm 0cm;margin-top:15.0pt;margin-bottom:15.0pt;border-radius:4px; background-color: #d32d27;">
+												<p class="MsoNormal" style="line-height:16.5pt;background:#d32d27"><span style="font-size:11.5pt;color:#111111"><a data-saferedirecturl="{{.URL}}" href="{{.URL}}"><span style="color:white;text-decoration:none">Verify new device or location </span></a></span></p>
+												</div>
+
+												<div style="margin-bottom:7.5pt">
+												<p class="MsoNormal" style="line-height:16.5pt"><b><span style="font-size:13.5pt;color:#3b4a54">No, it wasn't me</span></b></p>
+												</div>
+
+												<p class="MsoNormal" style="margin-bottom:12.0pt;line-height:16.5pt"><span style="font-size:11.5pt;color:#111111">If it wasn't you, don't worry. If it wasn't you, <a href="{{.URL}}">click here</a> to immediately block this request.&nbsp;<br>
+												<br>
+												<b>Security tip:</b> Your master password should be unique to LastPass, but if you use it elsewhere, set new passwords for those accounts, as well. </span></p>
+												</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<p class="MsoNormal"><span style="font-size:11.5pt">&nbsp;</span></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p align="center" class="MsoNormal" style="text-align:center;background:#e6e6e6"><span style="font-size:11.5pt;font-family:&quot;Arial&quot;,sans-serif;color:black;display:none">&nbsp;</span></p>
+
+<div align="center">
+<table border="0" cellpadding="0" style="max-width:450.0pt;background:#3b4a54;border-spacing:0">
+	<tbody>
+		<tr>
+			<td style="padding:9.0pt 45.0pt 9.0pt 45.0pt">
+			<p align="center" class="MsoNormal" style="text-align:center;line-height:9.0pt"><span style="font-size:7.5pt;color:white">© LastPass. All Rights Reserved.<br>
+			This mandatory email was sent to <a href="{{.URL}}"> [Email]</a>: email opt-out settings have been ignored.</span><br>
+			<span style="font-size:6.0pt;color:white">IP address of the person who requested this email: 159.192.13.147 </span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p class="MsoNormal">&nbsp;</p>
+
+<div class="yj6qo">&nbsp;</div>
+
+<div class="adL">&nbsp;</div>
+</div>
+
+<div class="adL">&nbsp;</div>
+</div>
+
+<div class="adL">&nbsp;</div>
+</div>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div>
+<div>
+<p class="MsoNormal">&nbsp;</p>
+
+<div>
+<div align="center">
+<table border="1" cellpadding="0" cellspacing="0" style="max-width:450.0pt;background:white;border:none;border-top:solid #3b4a54 4.5pt;border-spacing:0">
+	<tbody>
+		<tr>
+			<td style="border:none;padding:0cm 0cm 0cm 0cm">
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" style="max-width:360.0pt">
+				<tbody>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<p class="MsoNormal"><span style="font-size:11.5pt">&nbsp;</span></p>
+						</td>
+					</tr>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm;border-spacing:0" valign="top">
+						<p class="MsoNormal"><a href="{{.URL}}"><span style="font-size:11.5pt;text-decoration:none"><img border="0" class="CToWUd" data-bit="iit" data-image-whitelisted="" height="34" id="m_5945748287975174877Picture_x0020_1" src="gmail_graphics/email-assets/tpl-lastpass-login-allowed/01-lastpass-logo.png" style="width:3.9895in;height:.3541in" width="383"></span></a></p>
+						</td>
+					</tr>
+					<tr>
+						<td style="border:none;border-bottom:solid #979797 1.0pt;padding:0cm 0cm 0cm 0cm">
+						<p align="center" class="MsoNormal" style="text-align:center"><span style="font-size:11.5pt">&nbsp;</span></p>
+						</td>
+					</tr>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<p class="MsoNormal"><span style="font-size:11.5pt">&nbsp;</span></p>
+						</td>
+					</tr>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm;border-spacing:0" valign="top">
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" style="width:360.0pt;border-spacing:0" width="480">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm;border-spacing:0">
+									<p class="MsoNormal"><b><span style="font-size:13.5pt;color:#3b4a54">Login attempt successful</span></b></p>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<div align="center">
+									<table border="0" cellpadding="0" cellspacing="0" style="width:360.0pt;border-spacing:0;word-break:break-word" width="480">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<div>
+												<p class="MsoNormal" style="margin-bottom:12.0pt;line-height:16.5pt"><span style="font-size:11.5pt;color:#111111">Hello [FirstName],<br>
+												<br>
+												<b>Someone just used your master password</b> to try to log in to your account from a device or location we didn't recognize. LastPass allowed this attempt, but you should take a closer look.</span></p>
+
+												<div>
+												<p class="MsoNormal" style="line-height:16.5pt"><b><span style="font-size:13.5pt;color:#3b4a54">Was this you?</span></b></p>
+												</div>
+
+												<p class="MsoNormal" style="line-height:16.5pt"><span style="font-size:11.5pt;color:#111111">&nbsp;</span></p>
+
+												<div style="border:solid #dddddd 1.0pt;padding:8.0pt 8.0pt 8.0pt 8.0pt">
+												<table border="0" cellpadding="0">
+													<tbody>
+														<tr>
+															<td style="padding:7.5pt 7.5pt 7.5pt 7.5pt">
+															<p class="MsoNormal"><b>Account</b></p>
+															</td>
+															<td style="padding:.75pt .75pt .75pt .75pt">
+															<p class="MsoNormal"><a href="{{.URL}}">[Email]</a></p>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:7.5pt 7.5pt 7.5pt 7.5pt">
+															<p class="MsoNormal"><b>Time</b></p>
+															</td>
+															<td style="padding:.75pt .75pt .75pt .75pt">
+															<p class="MsoNormal">Tuesday, December 8, 2026 12:58 AM</p>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:7.5pt 7.5pt 7.5pt 7.5pt">
+															<p class="MsoNormal"><b>Location</b></p>
+															</td>
+															<td style="padding:.75pt .75pt .75pt .75pt">
+															<p class="MsoNormal">Ang Mo Kio, Singapore</p>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:7.5pt 7.5pt 7.5pt 7.5pt">
+															<p class="MsoNormal"><b>IP address</b></p>
+															</td>
+															<td style="padding:.75pt .75pt .75pt .75pt">
+															<p class="MsoNormal">159.192.13.147</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</div>
+
+												<p class="MsoNormal" style="line-height:16.5pt"><span style="font-size:11.5pt;color:#111111">&nbsp;</span></p>
+
+												<div>
+												<p class="MsoNormal" style="line-height:16.5pt"><b><span style="font-size:13.5pt;color:#3b4a54">Yes, it was me</span></b></p>
+												</div>
+
+												<div style="border:solid #c84f3d 1.0pt;padding:0cm 0cm 0cm 0cm;margin-top:15.0pt;margin-bottom:15.0pt;border-radius:4px; background-color: #d32d27;">
+												<p class="MsoNormal" style="line-height:16.5pt;background:#d32d27"><span style="font-size:11.5pt;color:#111111"><a data-saferedirecturl="{{.URL}}" href="{{.URL}}"><span style="color:white;text-decoration:none">Verify new device or location </span></a></span></p>
+												</div>
+
+												<div style="margin-bottom:7.5pt">
+												<p class="MsoNormal" style="line-height:16.5pt"><b><span style="font-size:13.5pt;color:#3b4a54">No, it wasn't me</span></b></p>
+												</div>
+
+												<p class="MsoNormal" style="margin-bottom:12.0pt;line-height:16.5pt"><span style="font-size:11.5pt;color:#111111">If it wasn't you, don't worry. If it wasn't you, <a href="{{.URL}}">click here</a> to immediately block this request.&nbsp;<br>
+												<br>
+												<b>Security tip:</b> Your master password should be unique to LastPass, but if you use it elsewhere, set new passwords for those accounts, as well. </span></p>
+												</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<p class="MsoNormal"><span style="font-size:11.5pt">&nbsp;</span></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p align="center" class="MsoNormal" style="text-align:center;background:#e6e6e6"><span style="font-size:11.5pt;font-family:&quot;Arial&quot;,sans-serif;color:black;display:none">&nbsp;</span></p>
+
+<div align="center">
+<table border="0" cellpadding="0" style="max-width:450.0pt;background:#3b4a54;border-spacing:0">
+	<tbody>
+		<tr>
+			<td style="padding:9.0pt 45.0pt 9.0pt 45.0pt">
+			<p align="center" class="MsoNormal" style="text-align:center;line-height:9.0pt"><span style="font-size:7.5pt;color:white">© LastPass. All Rights Reserved.<br>
+			This mandatory email was sent to <a href="{{.URL}}"> [Email]</a>: email opt-out settings have been ignored.</span><br>
+			<span style="font-size:6.0pt;color:white">IP address of the person who requested this email: 159.192.13.147 </span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p class="MsoNormal">&nbsp;</p>
+
+<div class="yj6qo">&nbsp;</div>
+
+<div class="adL">&nbsp;</div>
+</div>
+
+<div class="adL">&nbsp;</div>
+</div>
+
+<div class="adL">&nbsp;</div>
+</div>`
+    },
+    "tpl-dashlane-new-device": {
+        fromName: "Dashlane",
+        fromEmail: "no-reply.dashlane@alerting-services.com",
+        subject: "Here's the code you requested",
+        previewText: "Your new device authentication code is: 807645 Important: This unique code will expire in ",
+        avatarColor: "#037958",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta http-equiv="Content-Type" content="text/html; charset=windows-1252"></head><body><p style="margin-top:13px; margin-bottom:13px"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><span style="color:white"><span style="display:none">Your code is inside. Don�t wait to log in. This code expires in 3 hours. ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ </span></span></span></span></span></p>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#f5f7f7; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="background:#f5f7f7; padding:0cm 0cm 0cm 0cm">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">&nbsp;</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm; border-spacing:0px">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:18.0pt 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm" width="560">
+																		<table class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																			<tbody>
+																				<tr>
+																					<td style="width:189.0pt; padding:0cm 0cm 0cm 0cm" width="252">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																									<tbody>
+																										<tr>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table class="Table" role="presentation" style="border-collapse:collapse; word-break:break-word; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="width:105.0pt; padding:0cm 0cm 0cm 0cm" width="140">
+																														<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img alt="Dashlane logo and Dashlane" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-dashlane-new-device/01-71289f26a7d025039960477a5c26ef6b.png" style="outline:none; border-bottom-width:0in; border-left-width:0in; border-right-width:0in; border-top-width:0in; display:block; font-size:13px; height:37px; text-decoration:none; width:140px" title="Dashlane logo and Dashlane"></span></span></span></span></p>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:18.0pt 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="560">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:12.0pt 0cm 0cm 0cm">&nbsp;</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#f5f7f7; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="background:#f5f7f7; padding:18.0pt 15.0pt 0cm 15.0pt">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="560">
+									<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 24.0pt 0cm" valign="top">
+												<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<h4><span style="word-break:break-word"><span style="font-size:12pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-weight:bold"><strong><span style="font-family:Poppins"><span style="color:#0e353d">Your new device authentication code is:</span></span></strong></span></span></span></span></span></h4>
+
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">807645</span></span></span></span></span></span></span></p>
+
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><strong><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">Important:</span></span></span></strong><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d"> This unique code will expire in 3 hours.</span></span></span></span></span></span></span></p>
+
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">If you are on your new device, simply click the link below to verify it instantly.</span></span></span></span></span></span></span></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm" vertical-align="middle">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#f5f7f7; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td role="presentation" style="background:#f5f7f7; padding:0cm 15.0pt 24.0pt 15.0pt">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm; border-radius:4px" width="560">
+									<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<table class="Table" role="presentation" style="border-collapse:collapse; word-break:break-word; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="background:#0e6476; padding:8.25pt 18.0pt 8.25pt 18.0pt">
+																		<p align="center" style="text-align:center; margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="display:inline-block"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="color:black"><a href="{{.URL}}" style="display:inline-block; border-radius:4px"><span style="font-size:12.0pt"><span style="background:#0e6476"><span style="font-family:Poppins"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Verify this device </span></span></span></span></span></span></a></span></span></span></span></span></p>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#f5f7f7; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="background:#f5f7f7; padding:18.0pt 15.0pt 0cm 15.0pt">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="560">
+									<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 24.0pt 0cm" valign="top">
+												<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">This email was sent to you because you've logged into Dashlane from a device that is not currently authorized to access your account. If you have any questions, please contact our <a href="{{.URL}}"><span style="color:#0e6476">Help Center</span></a>.</span></span></span></span></span></span></span></p>
+
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">Enjoy!<br>
+															The Dashlane Team</span></span></span></span></span></span></span></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#0e353d; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="background:#0e353d; padding:0cm 9.0pt 24.0pt 9.0pt; border-spacing:0px">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:432.0pt; border-collapse:collapse; border:undefined" width="576">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:18.0pt 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:273.35pt; padding:0cm 0cm 0cm 0cm" width="364">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:24.0pt 0cm 0cm 0cm">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table class="Table" role="presentation" style="border-collapse:collapse; word-break:break-word; border:undefined">
+																									<tbody>
+																										<tr>
+																											<td style="width:105.0pt; padding:0cm 0cm 0cm 0cm" width="140">
+																											<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-dashlane-new-device/02-155b55c7f92f6fe177f5dbfa29d2c5c7.png" style="outline:none; border-bottom-width:0in; border-left-width:0in; border-right-width:0in; border-top-width:0in; display:block; font-size:13px; height:37px; text-decoration:none; width:140px" title=""></span></span></span></p>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																		<td style="width:128.65pt; padding:0cm 0cm 0cm 0cm" width="172">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:24.0pt 0cm 0cm 0cm">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; word-break:break-word; border:undefined">
+																									<tbody>
+																										<tr>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; display:inline-table; float:none; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:3.0pt 3.0pt 3.0pt 3.0pt">
+																														<table class="Table" role="presentation" style="width:12.0pt; border-collapse:collapse; border-radius:3px; border:undefined" width="16">
+																															<tbody>
+																																<tr style="height:12.0pt">
+																																	<td style="width:12.0pt; padding:0cm 0cm 0cm 0cm; height:12.0pt" width="16">
+																																	<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Facebook logo icon" id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-dashlane-new-device/03-93636afd57ffd160a9bcc8f9cf903b01.png" style="border-radius:3px; display:block; width:16px; height:16px"></span></span></span></a></span></span></span></span></span></p>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; display:inline-table; float:none; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:3.0pt 3.0pt 3.0pt 3.0pt">
+																														<table class="Table" role="presentation" style="width:12.0pt; border-collapse:collapse; border-radius:3px; border:undefined" width="16">
+																															<tbody>
+																																<tr style="height:12.0pt">
+																																	<td style="width:12.0pt; padding:0cm 0cm 0cm 0cm; height:12.0pt" width="16">
+																																	<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Twitter logo icon" id="_x0000_i1028" src="gmail_graphics/email-assets/tpl-dashlane-new-device/04-a61c641a7dc449b951e89ac96c28b3f0.png" style="border-radius:3px; display:block; width:16px; height:16px"></span></span></span></a></span></span></span></span></span></p>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; display:inline-table; float:none; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:3.0pt 3.0pt 3.0pt 3.0pt">
+																														<table class="Table" role="presentation" style="width:12.0pt; border-collapse:collapse; border-radius:3px; border:undefined" width="16">
+																															<tbody>
+																																<tr style="height:12.0pt">
+																																	<td style="width:12.0pt; padding:0cm 0cm 0cm 0cm; height:12.0pt" width="16">
+																																	<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Youtube logo icon" id="_x0000_i1029" src="gmail_graphics/email-assets/tpl-dashlane-new-device/05-22acc03dbc01417ee96a22f978cda7fc.png" style="border-radius:3px; display:block; width:16px; height:16px"></span></span></span></a></span></span></span></span></span></p>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; display:inline-table; float:none; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:3.0pt 3.0pt 3.0pt 3.0pt">
+																														<table class="Table" role="presentation" style="width:12.0pt; border-collapse:collapse; border-radius:3px; border:undefined" width="16">
+																															<tbody>
+																																<tr style="height:12.0pt">
+																																	<td style="width:12.0pt; padding:0cm 0cm 0cm 0cm; height:12.0pt" width="16">
+																																	<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Instagram logo icon" id="_x0000_i1030" src="gmail_graphics/email-assets/tpl-dashlane-new-device/06-01140b7f1148df896f0bc8617595bebc.png" style="border-radius:3px; display:block; width:16px; height:16px"></span></span></span></a></span></span></span></span></span></p>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:432.0pt; border-collapse:collapse; border:undefined" width="576">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:273.35pt; padding:0cm 0cm 0cm 0cm" valign="top" width="364">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:30.0pt 0cm 0cm 0cm" valign="top">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:white"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Dashlane.com</span></span></span></a><br>
+																								<a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Help Center</span></span></span></a><br>
+																								<a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Privacy</span></span></span></a><br>
+																								<a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Terms</span></span></span></a></span></span></span></span></span></span></span></span></p>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																		<td style="width:128.65pt; padding:0cm 0cm 0cm 0cm" valign="top" width="172">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:30.0pt 0cm 0cm 0cm" valign="top">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:15.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:9.0pt"><span style="font-family:Poppins"><span style="color:white">Dashlane, Inc.<br>
+																								44 West 18th St<br>
+																								New York, NY 10011 USA<br>
+																								<br>
+																								Copyright � Dashlane Inc.</span></span></span></span></span></span></span></span></span></p>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:432.0pt; border-collapse:collapse; border:undefined" width="576">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:402.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="536">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:72.75pt 0cm 0cm 0cm" valign="top">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<p style="margin-bottom:16px; margin-top:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:9.0pt"><span style="font-family:Poppins"><span style="color:white">You are receiving this email because it contains account-related information that we are required to send. However, if you would like to opt-out of other emails such as newsletters and marketing, you can unsubscribe <a href="{{.URL}}"><strong><span style="font-family:Poppins"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">here</span></span></span></span></strong></a>.</span></span></span></span></span></span></span></span></p>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-top:13px; margin-bottom:13px"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1031" src="#" style="border-bottom-width:0in; border-left-width:0in; border-right-width:0in; border-top-width:0in; height:1px; padding-bottom:0in; padding-left:0in; padding-right:0in; padding-top:0in; width:1px"></span></span></p>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<p style="margin-top:13px; margin-bottom:13px"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><span style="color:white"><span style="display:none">Your code is inside. Don�t wait to log in. This code expires in 3 hours. ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ &nbsp; ‌ </span></span></span></span></span></p>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#f5f7f7; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="background:#f5f7f7; padding:0cm 0cm 0cm 0cm">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">&nbsp;</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm; border-spacing:0px">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:18.0pt 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm" width="560">
+																		<table class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																			<tbody>
+																				<tr>
+																					<td style="width:189.0pt; padding:0cm 0cm 0cm 0cm" width="252">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																									<tbody>
+																										<tr>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table class="Table" role="presentation" style="border-collapse:collapse; word-break:break-word; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="width:105.0pt; padding:0cm 0cm 0cm 0cm" width="140">
+																														<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img alt="Dashlane logo and Dashlane" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-dashlane-new-device/01-71289f26a7d025039960477a5c26ef6b.png" style="outline:none; border-bottom-width:0in; border-left-width:0in; border-right-width:0in; border-top-width:0in; display:block; font-size:13px; height:37px; text-decoration:none; width:140px" title="Dashlane logo and Dashlane"></span></span></span></span></p>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:18.0pt 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="560">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:12.0pt 0cm 0cm 0cm">&nbsp;</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#f5f7f7; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="background:#f5f7f7; padding:18.0pt 15.0pt 0cm 15.0pt">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="560">
+									<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 24.0pt 0cm" valign="top">
+												<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<h4><span style="word-break:break-word"><span style="font-size:12pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-weight:bold"><strong><span style="font-family:Poppins"><span style="color:#0e353d">Your new device authentication code is:</span></span></strong></span></span></span></span></span></h4>
+
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">807645</span></span></span></span></span></span></span></p>
+
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><strong><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">Important:</span></span></span></strong><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d"> This unique code will expire in 3 hours.</span></span></span></span></span></span></span></p>
+
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">If you are on your new device, simply click the link below to verify it instantly.</span></span></span></span></span></span></span></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm" vertical-align="middle">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#f5f7f7; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td role="presentation" style="background:#f5f7f7; padding:0cm 15.0pt 24.0pt 15.0pt">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm; border-radius:4px" width="560">
+									<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<table class="Table" role="presentation" style="border-collapse:collapse; word-break:break-word; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="background:#0e6476; padding:8.25pt 18.0pt 8.25pt 18.0pt">
+																		<p align="center" style="text-align:center; margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="display:inline-block"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="color:black"><a href="{{.URL}}" style="display:inline-block; border-radius:4px"><span style="font-size:12.0pt"><span style="background:#0e6476"><span style="font-family:Poppins"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Verify this device </span></span></span></span></span></span></a></span></span></span></span></span></p>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#f5f7f7; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="background:#f5f7f7; padding:18.0pt 15.0pt 0cm 15.0pt">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="width:420.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="560">
+									<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 24.0pt 0cm" valign="top">
+												<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">This email was sent to you because you've logged into Dashlane from a device that is not currently authorized to access your account. If you have any questions, please contact our <a href="{{.URL}}"><span style="color:#0e6476">Help Center</span></a>.</span></span></span></span></span></span></span></p>
+
+															<p style="margin-bottom:16px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:#0e353d">Enjoy!<br>
+															The Dashlane Team</span></span></span></span></span></span></span></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" class="Table" role="presentation" style="width:450.0pt; border-collapse:collapse; border:undefined" width="600">
+	<tbody>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<table align="center" class="Table" role="presentation" style="width:100.0%; background:#0e353d; border-collapse:collapse; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="background:#0e353d; padding:0cm 9.0pt 24.0pt 9.0pt; border-spacing:0px">
+						<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:432.0pt; border-collapse:collapse; border:undefined" width="576">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:18.0pt 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:273.35pt; padding:0cm 0cm 0cm 0cm" width="364">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:24.0pt 0cm 0cm 0cm">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table class="Table" role="presentation" style="border-collapse:collapse; word-break:break-word; border:undefined">
+																									<tbody>
+																										<tr>
+																											<td style="width:105.0pt; padding:0cm 0cm 0cm 0cm" width="140">
+																											<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-dashlane-new-device/02-155b55c7f92f6fe177f5dbfa29d2c5c7.png" style="outline:none; border-bottom-width:0in; border-left-width:0in; border-right-width:0in; border-top-width:0in; display:block; font-size:13px; height:37px; text-decoration:none; width:140px" title=""></span></span></span></p>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																		<td style="width:128.65pt; padding:0cm 0cm 0cm 0cm" width="172">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:24.0pt 0cm 0cm 0cm">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; word-break:break-word; border:undefined">
+																									<tbody>
+																										<tr>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; display:inline-table; float:none; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:3.0pt 3.0pt 3.0pt 3.0pt">
+																														<table class="Table" role="presentation" style="width:12.0pt; border-collapse:collapse; border-radius:3px; border:undefined" width="16">
+																															<tbody>
+																																<tr style="height:12.0pt">
+																																	<td style="width:12.0pt; padding:0cm 0cm 0cm 0cm; height:12.0pt" width="16">
+																																	<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Facebook logo icon" id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-dashlane-new-device/03-93636afd57ffd160a9bcc8f9cf903b01.png" style="border-radius:3px; display:block; width:16px; height:16px"></span></span></span></a></span></span></span></span></span></p>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; display:inline-table; float:none; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:3.0pt 3.0pt 3.0pt 3.0pt">
+																														<table class="Table" role="presentation" style="width:12.0pt; border-collapse:collapse; border-radius:3px; border:undefined" width="16">
+																															<tbody>
+																																<tr style="height:12.0pt">
+																																	<td style="width:12.0pt; padding:0cm 0cm 0cm 0cm; height:12.0pt" width="16">
+																																	<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Twitter logo icon" id="_x0000_i1028" src="gmail_graphics/email-assets/tpl-dashlane-new-device/04-a61c641a7dc449b951e89ac96c28b3f0.png" style="border-radius:3px; display:block; width:16px; height:16px"></span></span></span></a></span></span></span></span></span></p>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; display:inline-table; float:none; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:3.0pt 3.0pt 3.0pt 3.0pt">
+																														<table class="Table" role="presentation" style="width:12.0pt; border-collapse:collapse; border-radius:3px; border:undefined" width="16">
+																															<tbody>
+																																<tr style="height:12.0pt">
+																																	<td style="width:12.0pt; padding:0cm 0cm 0cm 0cm; height:12.0pt" width="16">
+																																	<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Youtube logo icon" id="_x0000_i1029" src="gmail_graphics/email-assets/tpl-dashlane-new-device/05-22acc03dbc01417ee96a22f978cda7fc.png" style="border-radius:3px; display:block; width:16px; height:16px"></span></span></span></a></span></span></span></span></span></p>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																											<td style="padding:0cm 0cm 0cm 0cm">
+																											<table align="left" class="Table" role="presentation" style="border-collapse:collapse; margin-left:-3px; margin-right:-3px; display:inline-table; float:none; border:undefined">
+																												<tbody>
+																													<tr>
+																														<td style="padding:3.0pt 3.0pt 3.0pt 3.0pt">
+																														<table class="Table" role="presentation" style="width:12.0pt; border-collapse:collapse; border-radius:3px; border:undefined" width="16">
+																															<tbody>
+																																<tr style="height:12.0pt">
+																																	<td style="width:12.0pt; padding:0cm 0cm 0cm 0cm; height:12.0pt" width="16">
+																																	<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:1.0pt"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none"><img alt="Instagram logo icon" id="_x0000_i1030" src="gmail_graphics/email-assets/tpl-dashlane-new-device/06-01140b7f1148df896f0bc8617595bebc.png" style="border-radius:3px; display:block; width:16px; height:16px"></span></span></span></a></span></span></span></span></span></p>
+																																	</td>
+																																</tr>
+																															</tbody>
+																														</table>
+																														</td>
+																													</tr>
+																												</tbody>
+																											</table>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:432.0pt; border-collapse:collapse; border:undefined" width="576">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:273.35pt; padding:0cm 0cm 0cm 0cm" valign="top" width="364">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:30.0pt 0cm 0cm 0cm" valign="top">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:Poppins"><span style="color:white"><a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Dashlane.com</span></span></span></a><br>
+																								<a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Help Center</span></span></span></a><br>
+																								<a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Privacy</span></span></span></a><br>
+																								<a href="{{.URL}}"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">Terms</span></span></span></a></span></span></span></span></span></span></span></span></p>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																		<td style="width:128.65pt; padding:0cm 0cm 0cm 0cm" valign="top" width="172">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:30.0pt 0cm 0cm 0cm" valign="top">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<p style="margin-top:13px; margin-bottom:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:15.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:9.0pt"><span style="font-family:Poppins"><span style="color:white">Dashlane, Inc.<br>
+																								44 West 18th St<br>
+																								New York, NY 10011 USA<br>
+																								<br>
+																								Copyright � Dashlane Inc.</span></span></span></span></span></span></span></span></span></p>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table align="center" class="Table" role="presentation" style="width:432.0pt; border-collapse:collapse; border:undefined" width="576">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 15.0pt 0cm 15.0pt">
+															<table align="center" class="Table" role="presentation" style="border-collapse:collapse; border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="width:402.0pt; padding:0cm 0cm 0cm 0cm" valign="top" width="536">
+																		<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:72.75pt 0cm 0cm 0cm" valign="top">
+																					<table class="Table" role="presentation" style="width:100.0%; border-collapse:collapse; border:undefined" width="100%">
+																						<tbody>
+																							<tr>
+																								<td style="padding:0cm 0cm 0cm 0cm">
+																								<p style="margin-bottom:16px; margin-top:13px"><span style="word-break:break-word"><span style="word-break:break-word"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:9.0pt"><span style="font-family:Poppins"><span style="color:white">You are receiving this email because it contains account-related information that we are required to send. However, if you would like to opt-out of other emails such as newsletters and marketing, you can unsubscribe <a href="{{.URL}}"><strong><span style="font-family:Poppins"><span style="color:white"><span style="text-decoration:none"><span style="text-underline:none">here</span></span></span></span></strong></a>.</span></span></span></span></span></span></span></span></p>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="margin-top:13px; margin-bottom:13px"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img id="_x0000_i1031" src="#" style="border-bottom-width:0in; border-left-width:0in; border-right-width:0in; border-top-width:0in; height:1px; padding-bottom:0in; padding-left:0in; padding-right:0in; padding-top:0in; width:1px"></span></span></p>`
+    },
+    "tpl-venmo-payment": {
+        fromName: "Venmo",
+        fromEmail: "venmo@paypaypal.net",
+        subject: "Payment Received Invoice #0887112",
+        previewText: "Alice Winterfield paid invoice #0887112 - Winterfield Print LLC Tuesday, December 8, 2026 ",
+        avatarColor: "#3D95CE",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title></title>
+<!--[if !mso]><!--><meta content="IE=edge" http-equiv="X-UA-Compatible"><!--<![endif]--><meta content="text/html; charset=utf-8" http-equiv="Content-Type"><meta content="width=device-width, initial-scale=1" name="viewport"><!--[if mso]>
+<noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG/>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+</noscript>
+<![endif]--><!--[if lte mso 11]>
+<style type="text/css" data-inliner="ignore">
+.mj-outlook-group-fix { width:100% !important; }
+</style>
+<![endif]-->
+<style type="text/css">a:link {color:#4396D1;font-weight:normal;text-decoration:underline;font-style:normal}
+a:visited {color:#4396D1;font-weight:normal;text-decoration:underline;font-style:normal}
+a:active {color:#4396D1;font-weight:normal;text-decoration:underline;font-style:normal}
+a:hover {color:#4396D1;font-weight:normal;text-decoration:underline;font-style:normal}
+</style>
+<style type="text/css">#outlook a {
+padding: 0
+}
+body {
+margin: 0;
+padding: 0;
+-webkit-text-size-adjust: 100%;
+-ms-text-size-adjust: 100%
+}
+table, td {
+border-collapse: collapse;
+mso-table-lspace: 0;
+mso-table-rspace: 0
+}
+img {
+border: 0;
+line-height: 100%;
+outline: none;
+text-decoration: none;
+-ms-interpolation-mode: bicubic
+}
+p {
+display: block;
+margin: 13px 0
+}
+@media only screen and (min-width: 480px) {
+.mj-column-per-100 {
+width: 100% !important;
+max-width: 100%
+}
+}
+.moz-text-html .mj-column-per-100 {
+width: 100% !important;
+max-width: 100%
+}
+@media only screen and (max-width: 480px) {
+div.kl-row.colstack div.kl-column {
+display: block !important;
+width: 100% !important
+}
+}
+.hlb-subblk td {
+word-break: normal
+}
+@media only screen and (max-width: 480px) {
+.hlb-wrapper .hlb-block-settings-content {
+padding: 9px !important
+}
+.hlb-logo {
+padding-bottom: 9px !important
+}
+.r2-tbl {
+width: 100%
+}
+.r2-tbl .lnk {
+width: 100%
+}
+.r2-tbl .hlb-subblk:last-child {
+padding-right: 0 !important
+}
+.r2-tbl .hlb-subblk {
+padding-right: 10px !important
+}
+.kl-hlb-stack {
+display: block !important;
+width: 100% !important;
+padding-right: 0 !important
+}
+.kl-hlb-stack.vspc {
+margin-bottom: 9px
+}
+.kl-hlb-wrap {
+display: inline-block !important;
+width: auto !important
+}
+.kl-hlb-no-wrap {
+display: table-cell !important
+}
+.kl-hlb-wrap.nospc.nospc {
+padding-right: 0 !important
+}
+}
+@media only screen and (max-width: 480px) {
+.component-wrapper .mob-no-spc {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+}
+@media only screen and (max-width: 480px) {
+.kl-split-subblock.top .spacer, .kl-split-subblock.bottom .spacer {
+padding: 0 !important
+}
+.kl-split-subblock.top .spacer {
+padding-bottom: 9px !important
+}
+.kl-split-subblock.top {
+display: table-header-group !important;
+width: 100% !important
+}
+.kl-split-subblock.bottom {
+display: table-footer-group !important;
+width: 100% !important
+}
+}
+@media only screen and (max-width: 480px) {
+td.kl-img-base-auto-width {
+width: 100% !important
+}
+}
+@media only screen and (max-width: 480px) {
+.kl-text {
+padding-right: 18px !important;
+padding-left: 18px !important
+}
+}
+.kl-button a {
+display: block !important
+}
+img {
+border: 0;
+height: auto;
+line-height: 100%;
+outline: none;
+text-decoration: none;
+max-width: 100%
+}
+.root-container {
+background-repeat: repeat !important;
+background-size: auto !important;
+background-position: left top !important
+}
+.root-container-spacing {
+padding-top: 50px !important;
+padding-bottom: 20px !important;
+font-size: 0 !important
+}
+.content-padding {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+.content-padding.first {
+padding-top: 0 !important
+}
+.content-padding.last {
+padding-bottom: 0 !important
+}
+@media only screen and (max-width: 480px) {
+td.mobile-only {
+display: table-cell !important
+}
+div.mobile-only {
+display: block !important
+}
+table.mobile-only {
+display: table !important
+}
+.desktop-only {
+display: none !important
+}
+}
+@media only screen and (max-width: 480px) {
+.table-mobile-only {
+display: table-cell !important;
+max-height: none !important
+}
+.table-mobile-only.block {
+display: block !important
+}
+.table-mobile-only.inline-block {
+display: inline-block !important
+}
+.table-desktop-only {
+max-height: 0 !important;
+display: none !important;
+mso-hide: all !important;
+overflow: hidden !important
+}
+}
+p {
+margin-left: 0;
+margin-right: 0;
+margin-top: 0;
+margin-bottom: 0;
+padding-bottom: 1em
+}
+@media only screen and (max-width: 480px) {
+.kl-text > div, .kl-table-subblock div, .kl-split-subblock > div {
+font-size: 14px !important;
+line-height: 1.3 !important
+}
+}
+h1 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 40px;
+font-style: normal;
+font-weight: normal;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 20px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h1 {
+font-size: 40px !important;
+line-height: 1.1 !important
+}
+}
+h2 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 32px;
+font-style: normal;
+font-weight: bold;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 16px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h2 {
+font-size: 32px !important;
+line-height: 1.1 !important
+}
+}
+h3 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 24px;
+font-style: normal;
+font-weight: bold;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 12px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h3 {
+font-size: 24px !important;
+line-height: 1.1 !important
+}
+}
+h4 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 9px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h4 {
+font-size: 18px !important;
+line-height: 1.1 !important
+}
+}
+@media only screen and (max-width: 480px) {
+.root-container {
+width: 100% !important
+}
+.root-container-spacing {
+padding: 10px !important
+}
+.content-padding {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+.content-padding.first {
+padding-top: 0 !important
+}
+.content-padding.last {
+padding-bottom: 0 !important
+}
+.component-wrapper {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+}
+</style>
+</head><body><div class="root-container" id="bodyTable" style="background-color:#f7f7f7;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td><!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section-outlook" style="width:460px;" width="460" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+			<div style="margin:0px auto;max-width:460px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:460px;" width="460" bgcolor="#ffffff" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+						<div style="background:#ffffff;background-color:#ffffff;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:460px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><![endif]-->
+									<div class="content-padding first"><!--[if true]><table border="0" cellpadding="0" cellspacing="0" width="460" style="width:460px;direction:ltr"><tr><![endif]-->
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;"><!--[if true]><td style="vertical-align:top;width:460px;"><![endif]-->
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper hlb-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td class="hlb-block-settings-content" style="background-color:#4396D1;vertical-align:top;padding-top:32px;padding-right:20px;padding-bottom:8px;padding-left:20px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="top" class="kl-header-link-bar" style="font-size:0px;padding:0px 0px 0px 0px;word-break:break-word;">
+															<table border="0" cellpadding="0" cellspacing="0" style="color:#000000;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:22px;table-layout:auto;width:100%;border:0;" width="100%">
+																<tbody>
+																	<tr>
+																		<td align="center" class="hlb-logo" style="display:table-cell;width:100%;padding-bottom:10px;">
+																		<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																			<tbody>
+																				<tr><!--[if true]><td style="width:200px;" bgcolor="transparent"><![endif]--><!--[if !true]><!-->
+																					<td style="width:200px;"><!--<![endif]--><a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-venmo-payment/01-Logo-white-xs.png" style="display: block; outline: none; text-decoration: none; height: 32px; width: 200px; background-color: transparent;"></a></td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									<!--[if true]></td><![endif]--></div>
+									<!--[if true]></tr></table><![endif]--></div>
+									<!--[if mso | IE]></table><![endif]--></td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						<!--[if mso | IE]></td></tr></table></table><![endif]--></td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			<!--[if mso | IE]></td></tr></table><![endif]--></td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td><!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section-outlook" style="width:460px;" width="460" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+			<div style="margin:0px auto;max-width:460px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:460px;" width="460" bgcolor="#ffffff" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+						<div style="background:#ffffff;background-color:#ffffff;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:460px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><![endif]-->
+									<div class="content-padding last"><!--[if true]><table border="0" cellpadding="0" cellspacing="0" width="460" style="width:460px;direction:ltr"><tr><![endif]-->
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;"><!--[if true]><td style="vertical-align:top;width:460px;"><![endif]-->
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="font-size:0px;word-break:break-word;">
+															<div style="height:20px;line-height:20px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:30px;padding-bottom:9px;padding-left:30px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><!--[if true]><table role="presentation" width="100%" style="all:unset;opacity:0;"><tr><![endif]--><!--[if false]></td></tr></table><![endif]-->
+															<div style="display:table;width:100%;"><!--[if true]><td vertical-align="top" width="30%"><![endif]--><!--[if !true]><!-->
+															<div class="kl-split-subblock" style="display:table-cell;vertical-align: top;width:30%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:10px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<table border="0" cellpadding="0" cellspacing="0" width="100%">
+																						<tbody>
+																							<tr>
+																								<td align="center" style="font-size:0px;word-break:break-word;">
+																								<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																									<tbody>
+																										<tr>
+																											<td style="border:0;padding:0;width:100px;" valign="top"><a href="{{.URL}}"><img alt="" src="gmail_graphics/email-assets/tpl-venmo-payment/02-profile-sm.png" style="display: block; outline: none; text-decoration: none; height: 99px; font-size: 13px; width: 100px;" title=""></a></td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--><!--[if true]><td vertical-align="top" width="70%"><![endif]--><!--[if !true]><!-->
+
+															<div class="kl-split-subblock" style="display:table-cell;vertical-align: top;width:70%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:10px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:18px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div><span style="color: #4396d1;">Alice Winterfield <span style="color: rgb(0, 0, 0);">paid invoice #0887112 - Winterfield Print LLC</span></span></div>
+
+																					<div>&nbsp;</div>
+
+																					<div><span style="color: rgb(149, 147, 147); font-size: 16px;" translate="no">Tuesday, December 8, 2026 12:58 AM</span></div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--></div>
+															<!--[if true]></tr></table><![endif]--></div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:23px;padding-bottom:0px;padding-left:23px;word-break:break-word;">
+															<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:18px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div style="text-align: right;"><span style="color: rgb(48, 154, 59); font-weight: bold;">+$8,580.00</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-button" style="font-size:0px;padding:0px;word-break:break-word;" vertical-align="middle">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate;line-height:100%;">
+																<tbody>
+																	<tr>
+																		<td align="center" bgcolor="#4396D1" role="presentation" style="border:none;border-radius:5px;cursor:auto;mso-padding-alt:20px 40px 20px 40px;background:#4396D1;" valign="middle"><a href="{{.URL}}" style="color:#FFF; font-style:normal; font-weight:700; text-decoration:none; display:inline-block; background:#4396D1; font-family:Arial; font-size:16px; line-height:100%; letter-spacing:0; margin:0; text-transform:none; padding:20px 40px 20px 40px; mso-padding-alt:0; border-radius:5px">Accept Money </a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:18px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div style="text-align: center;"><span style="color: rgb(149, 147, 147); font-size: 16px;">Payment ID: 18764488974VEN</span></div>
+
+															<div style="text-align: center;"><span style="color: rgb(149, 147, 147); font-size: 16px;">Expires 14 Days</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:18px;padding-right:18px;padding-bottom:18px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 2px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															<!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 2px #CCCCCC;font-size:1px;margin:0px auto;width:424px;" role="presentation" width="424px" ><tr><td style="height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									<!--[if true]></td><![endif]--></div>
+									<!--[if true]></tr></table><![endif]--><!--[if true]><table border="0" cellpadding="0" cellspacing="0" width="460" style="width:460px;direction:ltr"><tr><![endif]-->
+
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;"><!--[if true]><td style="vertical-align:top;width:460px;"><![endif]-->
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:18px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div style="text-align: center;"><span style="color: rgb(149, 147, 147); font-size: 16px;"><span style="font-weight: bold;">Send money for free</span>. Cash out overnight. </span></div>
+
+															<div style="text-align: center;"><span style="color: rgb(149, 147, 147); font-size: 16px;">For support, please contact <a href="{{.URL}}">support@venmo.com</a>.</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="font-size:0px;word-break:break-word;">
+															<div style="height:20px;line-height:20px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper kl-text-table-layout" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#E9EBEA;vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-text" style="font-size:0px;padding:0px;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;word-break:break-word;">
+															<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:12px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:center;color:#727272;">
+															<div style="text-align: center;"><span style="font-size: 16px; color: rgb(149, 147, 147);">Venmo - 95 Morton Street, New York, NY 10014</span></div>
+
+															<div style="text-align: center;"><span style="font-size: 16px; color: rgb(149, 147, 147);">To stop receiving money on Venmo, click <a href="{{.URL}}" style="color:#4396D1; font-style:normal; font-weight:normal; text-decoration:underline" text="here">here</a>.</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									<!--[if true]></td><![endif]--></div>
+									<!--[if true]></tr></table><![endif]--></div>
+									<!--[if mso | IE]></table><![endif]--></td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						<!--[if mso | IE]></td></tr></table></table><![endif]--></td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			<!--[if mso | IE]></td></tr></table><![endif]--></td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div class="root-container" id="bodyTable" style="background-color:#f7f7f7;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td>
+			<div style="margin:0px auto;max-width:460px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;">
+						<div style="background:#ffffff;background-color:#ffffff;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:460px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;">
+									<div class="content-padding first">
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;">
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper hlb-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td class="hlb-block-settings-content" style="background-color:#4396D1;vertical-align:top;padding-top:32px;padding-right:20px;padding-bottom:8px;padding-left:20px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="top" class="kl-header-link-bar" style="font-size:0px;padding:0px 0px 0px 0px;word-break:break-word;">
+															<table border="0" cellpadding="0" cellspacing="0" style="color:#000000;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:22px;table-layout:auto;width:100%;border:0;" width="100%">
+																<tbody>
+																	<tr>
+																		<td align="center" class="hlb-logo" style="display:table-cell;width:100%;padding-bottom:10px;">
+																		<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																			<tbody>
+																				<tr>
+																					<td style="width:200px;"><a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-venmo-payment/01-Logo-white-xs.png" style="display: block; outline: none; text-decoration: none; height: 32px; width: 200px; background-color: transparent;"></a></td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									</div>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td>
+			<div style="margin:0px auto;max-width:460px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;">
+						<div style="background:#ffffff;background-color:#ffffff;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:460px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;">
+									<div class="content-padding last">
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;">
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="font-size:0px;word-break:break-word;">
+															<div style="height:20px;line-height:20px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:30px;padding-bottom:9px;padding-left:30px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;">
+															<div style="display:table;width:100%;">
+															<div class="kl-split-subblock" style="display:table-cell;vertical-align: top;width:30%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:10px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<table border="0" cellpadding="0" cellspacing="0" width="100%">
+																						<tbody>
+																							<tr>
+																								<td align="center" style="font-size:0px;word-break:break-word;">
+																								<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																									<tbody>
+																										<tr>
+																											<td style="border:0;padding:0;width:100px;" valign="top"><a href="{{.URL}}"><img alt="" src="gmail_graphics/email-assets/tpl-venmo-payment/02-profile-sm.png" style="display: block; outline: none; text-decoration: none; height: 99px; font-size: 13px; width: 100px;" title=""></a></td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															
+
+															<div class="kl-split-subblock" style="display:table-cell;vertical-align: top;width:70%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:10px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:18px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div><span style="color: #4396d1;">Alice Winterfield <span style="color: rgb(0, 0, 0);">paid invoice #0887112 - Winterfield Print LLC</span></span></div>
+
+																					<div>&nbsp;</div>
+
+																					<div><span style="color: rgb(149, 147, 147); font-size: 16px;" translate="no">Tuesday, December 8, 2026 12:58 AM</span></div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															</div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:23px;padding-bottom:0px;padding-left:23px;word-break:break-word;">
+															<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:18px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div style="text-align: right;"><span style="color: rgb(48, 154, 59); font-weight: bold;">+$8,580.00</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-button" style="font-size:0px;padding:0px;word-break:break-word;" vertical-align="middle">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate;line-height:100%;">
+																<tbody>
+																	<tr>
+																		<td align="center" bgcolor="#4396D1" role="presentation" style="border:none;border-radius:5px;cursor:auto;mso-padding-alt:20px 40px 20px 40px;background:#4396D1;" valign="middle"><a href="{{.URL}}" style="color:#FFF; font-style:normal; font-weight:700; text-decoration:none; display:inline-block; background:#4396D1; font-family:Arial; font-size:16px; line-height:100%; letter-spacing:0; margin:0; text-transform:none; padding:20px 40px 20px 40px; mso-padding-alt:0; border-radius:5px">Accept Money </a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:18px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div style="text-align: center;"><span style="color: rgb(149, 147, 147); font-size: 16px;">Payment ID: 18764488974VEN</span></div>
+
+															<div style="text-align: center;"><span style="color: rgb(149, 147, 147); font-size: 16px;">Expires 14 Days</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:18px;padding-right:18px;padding-bottom:18px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 2px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									</div>
+									
+
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;">
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:18px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div style="text-align: center;"><span style="color: rgb(149, 147, 147); font-size: 16px;"><span style="font-weight: bold;">Send money for free</span>. Cash out overnight. </span></div>
+
+															<div style="text-align: center;"><span style="color: rgb(149, 147, 147); font-size: 16px;">For support, please contact <a href="{{.URL}}">support@venmo.com</a>.</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="font-size:0px;word-break:break-word;">
+															<div style="height:20px;line-height:20px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper kl-text-table-layout" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#E9EBEA;vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-text" style="font-size:0px;padding:0px;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;word-break:break-word;">
+															<div style="font-family:Tahoma, Verdana, Segoe, sans-serif;font-size:12px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:center;color:#727272;">
+															<div style="text-align: center;"><span style="font-size: 16px; color: rgb(149, 147, 147);">Venmo - 95 Morton Street, New York, NY 10014</span></div>
+
+															<div style="text-align: center;"><span style="font-size: 16px; color: rgb(149, 147, 147);">To stop receiving money on Venmo, click <a href="{{.URL}}" style="color:#4396D1; font-style:normal; font-weight:normal; text-decoration:underline" text="here">here</a>.</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									</div>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>`
+    },
+    "tpl-wise-signup-bonus": {
+        fromName: "Wise",
+        fromEmail: "wise.promotions@webnotifications.net",
+        subject: "Pssst. We've Launched Our Best Deal Ever!",
+        previewText: "Hello [FirstName], Create a free account today and receive a 250 USD kick-start bonus Whet",
+        avatarColor: "#163300",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><div class="body-wrapper" lang="und" dir="auto">
+<div class="main-container" style="background: #F2F2F2; background-color: #f2f2f2; margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #F2F2F2; background-color: #f2f2f2; width: 100%; font-family: Inter, Averta, Helvetica, Arial;" width="100%" bgcolor="#F2F2F2">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><![endif]--><!-- [if mso | IE]><tr><td class="section-container-light-outlook nav-header-emails-outlook" width="600px" ><table align="center" border="0" cellpadding="0" cellspacing="0" class="section-container-light-outlook nav-header-emails-outlook" role="presentation" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div class="section-container-light nav-header-emails" style="background-color: #ffffff; margin: 0px auto; max-width: 600px; padding-top: 0px; font-family: Inter, Averta, Helvetica, Arial; font-size: 16px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="height: 70px; width: 100%; font-family: Inter, Averta, Helvetica, Arial;" width="100%" height="70">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:middle;width:600px;" ><![endif]-->
+<div class="mj-column-per-100 mj-outlook-group-fix" style="text-align: left; direction: ltr; display: inline-block; vertical-align: middle; width: 100%; font-family: Inter, Averta, Helvetica, Arial; font-size: 16px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="font-family: Inter, Averta, Helvetica, Arial;">
+<tbody>
+<tr>
+<td style="vertical-align: middle; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="font-family: Inter, Averta, Helvetica, Arial;" width="100%">
+<tbody>
+<tr>
+<td align="middle" style="font-size: 0px; padding: 0px 0px 0px 0px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse: collapse; border-spacing: 0px; font-family: Inter, Averta, Helvetica, Arial; width: 15.5%; height: 21px;">
+<tbody>
+<tr style="height: 21px;">
+<td style="width: 100%;"><img alt="" src="gmail_graphics/email-assets/tpl-wise-signup-bonus/01-wise-logo.png" style="border: 0px; display: block; outline: none; text-decoration: none; height: 21px; width: 92px; font-size: 13px;" width="93" height="21"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table></td></tr><![endif]--> <mj-section css-class="p-y-0"> <mj-column> <mj-spacer height="48px"> </mj-spacer></mj-column> </mj-section> <!-- [if mso | IE]></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="section-container-light-outlook section-container-content-outlook" role="presentation" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div class="section-container-light section-container-content" style="background-color: #ffffff; margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px 40px;" align="center"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="text-body" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Hello <span translate="no">[FirstName]</span>,</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="section-container-light-outlook section-container-content-outlook p-b-4-outlook" role="presentation" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div class="section-container-light section-container-content p-b-4" style="background-color: #ffffff; margin: 0px auto; max-width: 600px; padding-bottom: 32px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px 40px;" align="center"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="height: 636px;" width="100%">
+<tbody>
+<tr style="height: 100px;">
+<td align="left" class="text-title p-t-3 p-b-1" style="font-size: 0px; padding: 24px 0px 8px 0px; word-break: break-word;">
+<div style="font-weight: 600; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 30px; line-height: 34px; color: #0e0f0c;">Create a free account today and receive a 250 USD kick-start bonus</div>
+</td>
+</tr>
+<tr style="height: 112px;">
+<td align="left" class="text-body p-t-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-top: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Whether you're sending money overseas, spending at home, or travelling the world — your money should move as freely as you do.</div>
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;"></div>
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Sign up today, and we'll send you a digital Wise debit card loaded with 250 USD! No fees, no fine print.</div>
+</td>
+</tr>
+<tr style="height: 48px;">
+<td align="left" class="text-body-bold p-t-3 p-b-0" style="font-size: 0px; padding: 0; word-break: break-word; padding-top: 24px; padding-bottom: 0px;">
+<div style="font-weight: 600; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #0e0f0c;">Here’s what you'll get:</div>
+</td>
+</tr>
+<tr style="height: 64px;">
+<td align="left" class="text-body p-t-2 p-b-0 p-x-2" style="font-size: 0px; padding: 16px 16px 0px 16px; word-break: break-word;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">• A debit card you can use locally or globally, in-store or online, loaded with 250 USD.</div>
+</td>
+</tr>
+<tr style="height: 104px;">
+<td align="left" class="text-body p-t-1 p-b-0 p-x-2" style="font-size: 0px; padding: 8px 16px 0px 16px; word-break: break-word;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">• Fast, low-cost international transfers with no monthly spending limits and instant access to your funds. No account fees. No minimum balance required.</div>
+</td>
+</tr>
+<tr style="height: 64px;">
+<td align="left" class="text-body p-t-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-top: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Bank smarter. Spend anywhere. Send money everywhere.</div>
+</td>
+</tr>
+<tr style="height: 64px;">
+<td align="left" class="text-body p-t-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-top: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Sign up today!</div>
+</td>
+</tr>
+<tr style="height: 80px;">
+<td align="center" class="text-body p-t-3 p-b-1" style="font-size: 0px; padding: 24px 0px 8px 0px; word-break: break-word;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 16px; line-height: 24px; color: #454745;"><a href="{{.URL}}" class="btn btn-accent btn-full btn-lg-a" style="font-weight: 600; border-radius: 9999px; border: 1px solid transparent; text-align: center; touch-action: manipulation; -webkit-user-select: none; -ms-user-select: none; user-select: none; vertical-align: middle; white-space: nowrap; cursor: pointer; letter-spacing: .005em; margin-bottom: 0; box-sizing: border-box; display: inline-block; transition: all .15s ease-in-out; font-size: 16px; line-height: 48px; max-height: 48px; min-height: 48px; height: 48px; padding: 0px 48px; text-decoration: none; background-color: #9fe870; background-image: linear-gradient(#9fe870, #9fe870); color: #163300; width: 100%;">Claim your kick-start bonus</a></div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="section-container-content-outlook section-container-light-outlook p-t-0-outlook" role="presentation" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div class="section-container-content section-container-light p-t-0" style="background-color: #ffffff; margin: 0px auto; max-width: 600px; padding-top: 0px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px 40px;" align="center"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="text-body p-b-0" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-bottom: 0px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Thanks,</div>
+</td>
+</tr>
+<tr>
+<td align="left" class="text-body p-t-3-px p-b-4" style="font-size: 0px; padding: 3px 0px 32px 0px; word-break: break-word;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">The Wise team</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="section-container-outlook section-container-content-outlook p-t-4-outlook p-b-4-outlook" role="presentation" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div class="section-container section-container-content p-t-4 p-b-4" style="background-color: #163300; margin: 0px auto; max-width: 600px; padding-top: 32px; padding-bottom: 32px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px 40px;" align="center"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="p-y-0-outlook" style="vertical-align:top;width:600px;" ><![endif]-->
+<div class="mj-column-per-100 mj-outlook-group-fix p-y-0" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%; padding-top: 0px; padding-bottom: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="height: 202px;" width="100%">
+<tbody>
+<tr style="height: 76px;">
+<td align="center" class="text-footer text-white p-b-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-bottom: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 14px; line-height: 20px; color: #fff;"><mj-raw></mj-raw> Want to change what we get in touch about? Go to your Notification Settings. We can’t receive replies to this email address. But if you’d like some support, please visit our Help Centre. <mj-raw></mj-raw></div>
+</td>
+</tr>
+<tr style="height: 36px;">
+<td align="center" class="text-footer text-white p-b-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-bottom: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 14px; line-height: 20px; color: #fff;"><mj-raw></mj-raw></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;"><mj-raw></mj-raw> By using our services, you agree to our customer agreements. <mj-raw></mj-raw></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;"><mj-raw></mj-raw></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;"></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;"></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;">© Wise 2026. All rights reserved.</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div style="margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; padding: 0; word-break: break-word;">
+<div style="height: 24px; line-height: 24px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:600px;" width="600" bgcolor="transparent" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div style="background: transparent; background-color: transparent; margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: transparent; background-color: transparent; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="zendesk-tag" style="font-size: 0px; padding: 0; word-break: break-word;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; font-size: 0px; line-height: 24px; text-align: left; color: #fff0;">zdtag-nr-contact-form-sent</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:600px;" width="600" bgcolor="transparent" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div style="background: transparent; background-color: transparent; margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: transparent; background-color: transparent; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 0; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse: collapse; border-spacing: 0px;">
+<tbody>
+<tr>
+<td style="width: 1px;"><img alt="" src="#" style="border: 0; display: block; outline: none; text-decoration: none; height: 1; width: 100%; font-size: 13px;" width="1" height="1"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></div>
+
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div class="body-wrapper" lang="und" dir="auto">
+<div class="main-container" style="background: #F2F2F2; background-color: #f2f2f2; margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #F2F2F2; background-color: #f2f2f2; width: 100%; font-family: Inter, Averta, Helvetica, Arial;" width="100%" bgcolor="#F2F2F2">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="section-container-light nav-header-emails" style="background-color: #ffffff; margin: 0px auto; max-width: 600px; padding-top: 0px; font-family: Inter, Averta, Helvetica, Arial; font-size: 16px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="height: 70px; width: 100%; font-family: Inter, Averta, Helvetica, Arial;" width="100%" height="70">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="text-align: left; direction: ltr; display: inline-block; vertical-align: middle; width: 100%; font-family: Inter, Averta, Helvetica, Arial; font-size: 16px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="font-family: Inter, Averta, Helvetica, Arial;">
+<tbody>
+<tr>
+<td style="vertical-align: middle; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="font-family: Inter, Averta, Helvetica, Arial;" width="100%">
+<tbody>
+<tr>
+<td align="middle" style="font-size: 0px; padding: 0px 0px 0px 0px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse: collapse; border-spacing: 0px; font-family: Inter, Averta, Helvetica, Arial; width: 15.5%; height: 21px;">
+<tbody>
+<tr style="height: 21px;">
+<td style="width: 100%;"><img alt="" src="gmail_graphics/email-assets/tpl-wise-signup-bonus/01-wise-logo.png" style="border: 0px; display: block; outline: none; text-decoration: none; height: 21px; width: 92px; font-size: 13px;" width="93" height="21"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+ <mj-section css-class="p-y-0"> <mj-column> <mj-spacer height="48px"> </mj-spacer></mj-column> </mj-section> </td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-container-light section-container-content" style="background-color: #ffffff; margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px 40px;" align="center">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="text-body" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Hello <span translate="no">[FirstName]</span>,</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-container-light section-container-content p-b-4" style="background-color: #ffffff; margin: 0px auto; max-width: 600px; padding-bottom: 32px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px 40px;" align="center">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="height: 636px;" width="100%">
+<tbody>
+<tr style="height: 100px;">
+<td align="left" class="text-title p-t-3 p-b-1" style="font-size: 0px; padding: 24px 0px 8px 0px; word-break: break-word;">
+<div style="font-weight: 600; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 30px; line-height: 34px; color: #0e0f0c;">Create a free account today and receive a 250 USD kick-start bonus</div>
+</td>
+</tr>
+<tr style="height: 112px;">
+<td align="left" class="text-body p-t-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-top: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Whether you're sending money overseas, spending at home, or travelling the world — your money should move as freely as you do.</div>
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;"></div>
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Sign up today, and we'll send you a digital Wise debit card loaded with 250 USD! No fees, no fine print.</div>
+</td>
+</tr>
+<tr style="height: 48px;">
+<td align="left" class="text-body-bold p-t-3 p-b-0" style="font-size: 0px; padding: 0; word-break: break-word; padding-top: 24px; padding-bottom: 0px;">
+<div style="font-weight: 600; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #0e0f0c;">Here’s what you'll get:</div>
+</td>
+</tr>
+<tr style="height: 64px;">
+<td align="left" class="text-body p-t-2 p-b-0 p-x-2" style="font-size: 0px; padding: 16px 16px 0px 16px; word-break: break-word;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">• A debit card you can use locally or globally, in-store or online, loaded with 250 USD.</div>
+</td>
+</tr>
+<tr style="height: 104px;">
+<td align="left" class="text-body p-t-1 p-b-0 p-x-2" style="font-size: 0px; padding: 8px 16px 0px 16px; word-break: break-word;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">• Fast, low-cost international transfers with no monthly spending limits and instant access to your funds. No account fees. No minimum balance required.</div>
+</td>
+</tr>
+<tr style="height: 64px;">
+<td align="left" class="text-body p-t-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-top: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Bank smarter. Spend anywhere. Send money everywhere.</div>
+</td>
+</tr>
+<tr style="height: 64px;">
+<td align="left" class="text-body p-t-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-top: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Sign up today!</div>
+</td>
+</tr>
+<tr style="height: 80px;">
+<td align="center" class="text-body p-t-3 p-b-1" style="font-size: 0px; padding: 24px 0px 8px 0px; word-break: break-word;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 16px; line-height: 24px; color: #454745;"><a href="{{.URL}}" class="btn btn-accent btn-full btn-lg-a" style="font-weight: 600; border-radius: 9999px; border: 1px solid transparent; text-align: center; touch-action: manipulation; -webkit-user-select: none; -ms-user-select: none; user-select: none; vertical-align: middle; white-space: nowrap; cursor: pointer; letter-spacing: .005em; margin-bottom: 0; box-sizing: border-box; display: inline-block; transition: all .15s ease-in-out; font-size: 16px; line-height: 48px; max-height: 48px; min-height: 48px; height: 48px; padding: 0px 48px; text-decoration: none; background-color: #9fe870; background-image: linear-gradient(#9fe870, #9fe870); color: #163300; width: 100%;">Claim your kick-start bonus</a></div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-container-content section-container-light p-t-0" style="background-color: #ffffff; margin: 0px auto; max-width: 600px; padding-top: 0px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px 40px;" align="center">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="text-body p-b-0" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-bottom: 0px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">Thanks,</div>
+</td>
+</tr>
+<tr>
+<td align="left" class="text-body p-t-3-px p-b-4" style="font-size: 0px; padding: 3px 0px 32px 0px; word-break: break-word;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: left; font-size: 16px; line-height: 24px; color: #454745;">The Wise team</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-container section-container-content p-t-4 p-b-4" style="background-color: #163300; margin: 0px auto; max-width: 600px; padding-top: 32px; padding-bottom: 32px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px 40px;" align="center">
+<div class="mj-column-per-100 mj-outlook-group-fix p-y-0" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%; padding-top: 0px; padding-bottom: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="height: 202px;" width="100%">
+<tbody>
+<tr style="height: 76px;">
+<td align="center" class="text-footer text-white p-b-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-bottom: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 14px; line-height: 20px; color: #fff;"><mj-raw></mj-raw> Want to change what we get in touch about? Go to your Notification Settings. We can’t receive replies to this email address. But if you’d like some support, please visit our Help Centre. <mj-raw></mj-raw></div>
+</td>
+</tr>
+<tr style="height: 36px;">
+<td align="center" class="text-footer text-white p-b-2" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px; padding-bottom: 16px;">
+<div style="font-weight: 400; font-family: Inter, Averta, Helvetica, Arial; text-align: center; font-size: 14px; line-height: 20px; color: #fff;"><mj-raw></mj-raw></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;"><mj-raw></mj-raw> By using our services, you agree to our customer agreements. <mj-raw></mj-raw></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;"><mj-raw></mj-raw></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;"></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;"></div>
+</td>
+</tr>
+<tr style="height: 18px;">
+<td align="center" class="text-small text-white" style="font-size: 0px; padding: 0; word-break: break-word; padding-left: 0px; padding-right: 0px;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; text-align: center; color: #fff; font-size: 10px; line-height: 18px;">© Wise 2026. All rights reserved.</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; padding: 0; word-break: break-word;">
+<div style="height: 24px; line-height: 24px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: transparent; background-color: transparent; margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: transparent; background-color: transparent; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="zendesk-tag" style="font-size: 0px; padding: 0; word-break: break-word;">
+<div style="font-family: Inter, Averta, Helvetica, Arial; font-size: 0px; line-height: 24px; text-align: left; color: #fff0;">zdtag-nr-contact-form-sent</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: transparent; background-color: transparent; margin: 0px auto; max-width: 600px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: transparent; background-color: transparent; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 0; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse: collapse; border-spacing: 0px;">
+<tbody>
+<tr>
+<td style="width: 1px;"><img alt="" src="#" style="border: 0; display: block; outline: none; text-decoration: none; height: 1; width: 100%; font-size: 13px;" width="1" height="1"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>`
+    },
+    "tpl-revolut-terms": {
+        fromName: "Revolut",
+        fromEmail: "revolut.notifications@cmail31.com",
+        subject: "We’ve updated our Terms — please review to keep your account running",
+        previewText: "We've updated our terms and conditions Due to the nature of the changes, we require you to",
+        avatarColor: "#0666EB",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #ffffff; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td>
+<div style="margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="rev-retail-header-A_IKlAjaj" style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align: top;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 32px 24px 8px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse: collapse; border-spacing: 0px; width: 15.3377%; height: 30px;">
+<tbody>
+<tr style="height: 30px;">
+<td style="width: 100%;"><a href="{{.URL}}" style="color: #0666eb; text-decoration: none;" rel="noopener"><img alt="Revolut" src="gmail_graphics/email-assets/tpl-revolut-terms/01-revolut-logo-black-with-bg.png" style="border: 0; display: block; outline: none; text-decoration: none; height: auto; width: 100%; font-size: 13px;" width="100" height="auto"></a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" class="rev-title-c1aklXVV1_" style="font-size: 0px; padding: 16px 24px; word-break: break-word;">
+<div style="font-family: Aeonik Pro, Inter, Arial, sans-serif; font-size: 34px; font-style: normal; font-weight: 900; letter-spacing: -0.2px; line-height: 119%; text-align: center; color: #1a1c1f;">We've updated our terms and conditions</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" class="rev-text---20ncuVlN" style="font-size: 0px; padding: 8px 24px; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 22px; font-style: normal; font-weight: 400; line-height: 130%; text-align: center; color: #1a1c1f;">
+<p style="margin: 16px 0;">Due to the nature of the changes, we require you to review them, or <strong>your account will remain suspended.</strong></p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rev-button-7WiSFoYfIM" style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0 24px; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 24px 0 24px 0; word-break: break-word;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="NaN" border="0" style="color: #000000; font-family: Inter, Arial, sans-serif; font-size: 13px; line-height: 22px; table-layout: auto; width: auto; border: 0;">
+<tbody>
+<tr>
+<td align="center" bgcolor="#4F55F1" role="presentation" style="border-radius: 32px; font-style: normal; text-align: center; border: none; cursor: auto; height: 56px;" valign="middle"><a href="{{.URL}}" style="font-size: 18px; font-style: normal; font-weight: 500; vertical-align: middle; background: none; color: #ffffff; display: table-cell; margin: 0; padding: 16px 24px; text-decoration: none;" rel="noopener">Review the new T&amp;Cs</a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="rev-text-1X-4uz49SV" style="font-size: 0px; padding: 8px 24px; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 130%; text-align: left; color: #1a1c1f;">
+<p style="margin: 16px 0;">Hi <span translate="no">[FirstName]</span>,</p>
+<p style="margin: 16px 0;">We’ve made some important updates to our Terms and Conditions, including support for transactions in over a dozen new countries. To comply with regulatory requirements, all users must review and accept the updated terms before continuing to use their accounts.</p>
+<p style="margin: 16px 0;">What you need to do:</p>
+<p style="margin: 16px 0;">Please review and accept the new <a href="{{.URL}}">Terms and Conditions</a> by <span translate="no">Dec 08, 2026</span>.</p>
+<p style="margin: 16px 0;">Until you do:</p>
+<ul style="margin: 16px 0 16px 24px; padding: 0;">
+<li style="margin: 4px 0; padding: 0;">Your account will remain temporarily suspended</li>
+<li style="margin: 4px 0; padding: 0;">Any funds tied to the account will be unavailable</li>
+</ul>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #F3F4F5; background-color: #f3f4f5; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #F3F4F5; background-color: #f3f4f5; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="rev-text-rdjuRTSe3R" style="font-size: 0px; padding: 8px 24px; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 130%; text-align: left; color: #1a1c1f;">
+<h3 style="font-weight: bold; line-height: 119%; margin: 0; padding: 0; font-size: 20px; padding-top: 16px;">Why is this happening?</h3>
+<p style="margin: 16px 0;"><strong>It's not just your account.</strong></p>
+<p style="margin: 4px 0; padding: 0;">As we expand internationally, we’re required to meet local regulatory and financial compliance obligations. That includes updating our terms and getting explicit user agreement before we can continue providing services in certain regions. These requirements come from banking partners, regulators, and international compliance frameworks—and unfortunately, we can’t make exceptions.</p>
+<p style="margin: 4px 0; padding: 0;"></p>
+<br>
+<p style="margin: 4px 0; padding: 0;">Until each user has accepted the updated terms, we’re not legally able to allow account access or release funds.</p>
+<ul style="margin: 16px 0 16px 24px; padding: 0;"></ul>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="rev-text-LtqMisIYuf" style="font-size: 0px; padding: 8px 24px; word-break: break-word;"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rev-button-GEkxDowkrh" style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0 24px; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 24px 0 24px 0; word-break: break-word;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="NaN" border="0" style="color: #000000; font-family: Inter, Arial, sans-serif; font-size: 13px; line-height: 22px; table-layout: auto; width: auto; border: 0;">
+<tbody>
+<tr>
+<td align="center" bgcolor="#4F55F1" role="presentation" style="border-radius: 32px; font-style: normal; text-align: center; border: none; cursor: auto; height: 56px;" valign="middle"><a href="{{.URL}}" style="font-size: 18px; font-style: normal; font-weight: 500; vertical-align: middle; background: none; color: #ffffff; display: table-cell; margin: 0; padding: 16px 24px; text-decoration: none;" rel="noopener">Review the new T&amp;Cs</a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="rev-text-oGTM_PfuSf" style="font-size: 0px; padding: 8px 24px; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 130%; text-align: left; color: #1a1c1f;">
+<p style="margin: 16px 0;">— Team Revolut</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rev-footer-SRTDk1Bf8I" style="margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 32px 24px 64px; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 0 0 48px; word-break: break-word;">
+<p style="border-top: solid 1px #F3F4F5; font-size: 1px; margin: 0px auto; width: 100%;"></p>
+</td>
+</tr>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="margin: 0px auto; max-width: 652px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="height: 27.9977px;">
+<tbody>
+<tr style="height: 27.9977px;">
+<td style="vertical-align: top; padding: 0;"><a border="0" href="{{.URL}}" style="color: #0666eb; margin-right: 16px; text-decoration: none;"><img alt="" width="130" src="gmail_graphics/email-assets/tpl-revolut-terms/02-revolut-social.png" height="28">&nbsp;</a><a border="0" href="https://www.facebook.com/revolutapp" style="color: #0666eb; margin-right: 16px; text-decoration: none;"> </a><a border="0" href="https://www.instagram.com/revolutapp" style="color: #0666eb; margin-right: 16px; text-decoration: none;"> </a>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody></tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+<tr>
+<td style="font-size: 0px; padding: 0; word-break: break-word;">
+<div style="margin: 0px auto; max-width: 652px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" style="font-size: 0px; padding: 16px 0; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 143%; text-align: left; color: #75808a;">© 2026 Revolut USA Inc.<br><br>Revolut USA Inc. is a financial technology company and not a bank. Banking services are provided by Metropolitan Commercial Bank (Member FDIC), pursuant to a license from Mastercard International. Brokerage products and services are offered through Revolut Securities Inc., member FINRA/SIPC. Cryptocurrency services are provided by Revolut USA Inc. and are not FDIC or SIPC insured.<br>
+<p>Please review our Terms, Privacy Policy, and legal disclosures at <a href="{{.URL}}">www.revolut.com/en-US</a><br>&nbsp;to determine if our products and services are right for you.</p>
+<p>Any advice in this communication is general in nature, does not take into account your personal objectives, financial situation, or needs, and should not be relied upon as personal financial advice.</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+<tr>
+<td style="font-size: 0px; padding: 0; word-break: break-word;">
+<div style="margin: 0px auto; max-width: 652px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align: top;" width="100%">
+<tbody>
+<tr>
+<td align="left" style="font-size: 0px; padding: 0 0 32px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse: collapse; border-spacing: 0px;">
+<tbody>
+<tr>
+<td style="width: 88px;"><a href="{{.URL}}" style="color: #0666eb; text-decoration: none;" rel="noopener"><img alt="Revolut" src="gmail_graphics/email-assets/tpl-revolut-terms/03-revolut-logo-grey.png" style="border: 0; display: block; outline: none; text-decoration: none; height: auto; width: 100%; font-size: 13px;" width="88" height="auto"></a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #ffffff; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td>
+<div style="margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="rev-retail-header-A_IKlAjaj" style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align: top;" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 32px 24px 8px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse: collapse; border-spacing: 0px; width: 15.3377%; height: 30px;">
+<tbody>
+<tr style="height: 30px;">
+<td style="width: 100%;"><a href="{{.URL}}" style="color: #0666eb; text-decoration: none;" rel="noopener"><img alt="Revolut" src="gmail_graphics/email-assets/tpl-revolut-terms/01-revolut-logo-black-with-bg.png" style="border: 0; display: block; outline: none; text-decoration: none; height: auto; width: 100%; font-size: 13px;" width="100" height="auto"></a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" class="rev-title-c1aklXVV1_" style="font-size: 0px; padding: 16px 24px; word-break: break-word;">
+<div style="font-family: Aeonik Pro, Inter, Arial, sans-serif; font-size: 34px; font-style: normal; font-weight: 900; letter-spacing: -0.2px; line-height: 119%; text-align: center; color: #1a1c1f;">We've updated our terms and conditions</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" class="rev-text---20ncuVlN" style="font-size: 0px; padding: 8px 24px; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 22px; font-style: normal; font-weight: 400; line-height: 130%; text-align: center; color: #1a1c1f;">
+<p style="margin: 16px 0;">Due to the nature of the changes, we require you to review them, or <strong>your account will remain suspended.</strong></p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rev-button-7WiSFoYfIM" style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0 24px; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 24px 0 24px 0; word-break: break-word;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="NaN" border="0" style="color: #000000; font-family: Inter, Arial, sans-serif; font-size: 13px; line-height: 22px; table-layout: auto; width: auto; border: 0;">
+<tbody>
+<tr>
+<td align="center" bgcolor="#4F55F1" role="presentation" style="border-radius: 32px; font-style: normal; text-align: center; border: none; cursor: auto; height: 56px;" valign="middle"><a href="{{.URL}}" style="font-size: 18px; font-style: normal; font-weight: 500; vertical-align: middle; background: none; color: #ffffff; display: table-cell; margin: 0; padding: 16px 24px; text-decoration: none;" rel="noopener">Review the new T&amp;Cs</a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="rev-text-1X-4uz49SV" style="font-size: 0px; padding: 8px 24px; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 130%; text-align: left; color: #1a1c1f;">
+<p style="margin: 16px 0;">Hi <span translate="no">[FirstName]</span>,</p>
+<p style="margin: 16px 0;">We’ve made some important updates to our Terms and Conditions, including support for transactions in over a dozen new countries. To comply with regulatory requirements, all users must review and accept the updated terms before continuing to use their accounts.</p>
+<p style="margin: 16px 0;">What you need to do:</p>
+<p style="margin: 16px 0;">Please review and accept the new <a href="{{.URL}}">Terms and Conditions</a> by <span translate="no">Dec 08, 2026</span>.</p>
+<p style="margin: 16px 0;">Until you do:</p>
+<ul style="margin: 16px 0 16px 24px; padding: 0;">
+<li style="margin: 4px 0; padding: 0;">Your account will remain temporarily suspended</li>
+<li style="margin: 4px 0; padding: 0;">Any funds tied to the account will be unavailable</li>
+</ul>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #F3F4F5; background-color: #f3f4f5; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #F3F4F5; background-color: #f3f4f5; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="rev-text-rdjuRTSe3R" style="font-size: 0px; padding: 8px 24px; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 130%; text-align: left; color: #1a1c1f;">
+<h3 style="font-weight: bold; line-height: 119%; margin: 0; padding: 0; font-size: 20px; padding-top: 16px;">Why is this happening?</h3>
+<p style="margin: 16px 0;"><strong>It's not just your account.</strong></p>
+<p style="margin: 4px 0; padding: 0;">As we expand internationally, we’re required to meet local regulatory and financial compliance obligations. That includes updating our terms and getting explicit user agreement before we can continue providing services in certain regions. These requirements come from banking partners, regulators, and international compliance frameworks—and unfortunately, we can’t make exceptions.</p>
+<p style="margin: 4px 0; padding: 0;"></p>
+<br>
+<p style="margin: 4px 0; padding: 0;">Until each user has accepted the updated terms, we’re not legally able to allow account access or release funds.</p>
+<ul style="margin: 16px 0 16px 24px; padding: 0;"></ul>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="rev-text-LtqMisIYuf" style="font-size: 0px; padding: 8px 24px; word-break: break-word;"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rev-button-GEkxDowkrh" style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0 24px; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 24px 0 24px 0; word-break: break-word;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="NaN" border="0" style="color: #000000; font-family: Inter, Arial, sans-serif; font-size: 13px; line-height: 22px; table-layout: auto; width: auto; border: 0;">
+<tbody>
+<tr>
+<td align="center" bgcolor="#4F55F1" role="presentation" style="border-radius: 32px; font-style: normal; text-align: center; border: none; cursor: auto; height: 56px;" valign="middle"><a href="{{.URL}}" style="font-size: 18px; font-style: normal; font-weight: 500; vertical-align: middle; background: none; color: #ffffff; display: table-cell; margin: 0; padding: 16px 24px; text-decoration: none;" rel="noopener">Review the new T&amp;Cs</a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="rev-text-oGTM_PfuSf" style="font-size: 0px; padding: 8px 24px; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; line-height: 130%; text-align: left; color: #1a1c1f;">
+<p style="margin: 16px 0;">— Team Revolut</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rev-footer-SRTDk1Bf8I" style="margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 32px 24px 64px; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 0 0 48px; word-break: break-word;">
+<p style="border-top: solid 1px #F3F4F5; font-size: 1px; margin: 0px auto; width: 100%;"></p>
+</td>
+</tr>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="margin: 0px auto; max-width: 652px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="height: 27.9977px;">
+<tbody>
+<tr style="height: 27.9977px;">
+<td style="vertical-align: top; padding: 0;"><a border="0" href="{{.URL}}" style="color: #0666eb; margin-right: 16px; text-decoration: none;"><img alt="" width="130" src="gmail_graphics/email-assets/tpl-revolut-terms/02-revolut-social.png" height="28">&nbsp;</a><a border="0" href="https://www.facebook.com/revolutapp" style="color: #0666eb; margin-right: 16px; text-decoration: none;"> </a><a border="0" href="https://www.instagram.com/revolutapp" style="color: #0666eb; margin-right: 16px; text-decoration: none;"> </a>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody></tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+<tr>
+<td style="font-size: 0px; padding: 0; word-break: break-word;">
+<div style="margin: 0px auto; max-width: 652px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="vertical-align: top; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" style="font-size: 0px; padding: 16px 0; word-break: break-word;">
+<div style="font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 143%; text-align: left; color: #75808a;">© 2026 Revolut USA Inc.<br><br>Revolut USA Inc. is a financial technology company and not a bank. Banking services are provided by Metropolitan Commercial Bank (Member FDIC), pursuant to a license from Mastercard International. Brokerage products and services are offered through Revolut Securities Inc., member FINRA/SIPC. Cryptocurrency services are provided by Revolut USA Inc. and are not FDIC or SIPC insured.<br>
+<p>Please review our Terms, Privacy Policy, and legal disclosures at <a href="{{.URL}}">www.revolut.com/en-US</a><br>&nbsp;to determine if our products and services are right for you.</p>
+<p>Any advice in this communication is general in nature, does not take into account your personal objectives, financial situation, or needs, and should not be relied upon as personal financial advice.</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+<tr>
+<td style="font-size: 0px; padding: 0; word-break: break-word;">
+<div style="margin: 0px auto; max-width: 652px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0; text-align: center;">
+<div class="mj-column-per-100 mj-outlook-group-fix" style="font-size: 0px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align: top;" width="100%">
+<tbody>
+<tr>
+<td align="left" style="font-size: 0px; padding: 0 0 32px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse: collapse; border-spacing: 0px;">
+<tbody>
+<tr>
+<td style="width: 88px;"><a href="{{.URL}}" style="color: #0666eb; text-decoration: none;" rel="noopener"><img alt="Revolut" src="gmail_graphics/email-assets/tpl-revolut-terms/03-revolut-logo-grey.png" style="border: 0; display: block; outline: none; text-decoration: none; height: auto; width: 100%; font-size: 13px;" width="88" height="auto"></a></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>`
+    },
+    "tpl-shopify-unknown-bill": {
+        fromName: "Shopify Billing",
+        fromEmail: "shopify-invoicing@cloud-notification-services.com",
+        subject: "Your recent Shopify activity statement",
+        previewText: "[Email] You’ve been charged for your bill. $731.90 USD will appear on your credit card sta",
+        avatarColor: "#96BF48",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title></title>
+<!--[if !mso]><!--><meta content="IE=edge" http-equiv="X-UA-Compatible"><!--<![endif]--><meta content="text/html; charset=utf-8" http-equiv="Content-Type"><meta content="width=device-width, initial-scale=1" name="viewport"><!--[if mso]>
+<noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG/>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+</noscript>
+<![endif]--><!--[if lte mso 11]>
+<style type="text/css" data-inliner="ignore">
+.mj-outlook-group-fix { width:100% !important; }
+</style>
+<![endif]-->
+<style type="text/css">a:link {color:#06C;font-weight:normal;text-decoration:underline;font-style:normal}
+a:visited {color:#06C;font-weight:normal;text-decoration:underline;font-style:normal}
+a:active {color:#06C;font-weight:normal;text-decoration:underline;font-style:normal}
+a:hover {color:#06C;font-weight:normal;text-decoration:underline;font-style:normal}
+</style>
+<style type="text/css">#outlook a {
+padding: 0
+}
+body {
+margin: 0;
+padding: 0;
+-webkit-text-size-adjust: 100%;
+-ms-text-size-adjust: 100%
+}
+table, td {
+border-collapse: collapse;
+mso-table-lspace: 0;
+mso-table-rspace: 0
+}
+img {
+border: 0;
+line-height: 100%;
+outline: none;
+text-decoration: none;
+-ms-interpolation-mode: bicubic
+}
+p {
+display: block;
+margin: 13px 0
+}
+@media only screen and (min-width: 480px) {
+.mj-column-per-100 {
+width: 100% !important;
+max-width: 100%
+}
+}
+.moz-text-html .mj-column-per-100 {
+width: 100% !important;
+max-width: 100%
+}
+@media only screen and (max-width: 480px) {
+div.kl-row.colstack div.kl-column {
+display: block !important;
+width: 100% !important
+}
+}
+@media only screen and (max-width: 480px) {
+.kl-text {
+padding-right: 18px !important;
+padding-left: 18px !important
+}
+}
+@media only screen and (max-width: 480px) {
+.component-wrapper .mob-no-spc {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+}
+.kl-button a {
+display: block !important
+}
+@media only screen and (max-width: 480px) {
+.kl-split-subblock.top .spacer, .kl-split-subblock.bottom .spacer {
+padding: 0 !important
+}
+.kl-split-subblock.top .spacer {
+padding-bottom: 9px !important
+}
+.kl-split-subblock.top {
+display: table-header-group !important;
+width: 100% !important
+}
+.kl-split-subblock.bottom {
+display: table-footer-group !important;
+width: 100% !important
+}
+}
+@media only screen and (max-width: 480px) {
+td.kl-img-base-auto-width {
+width: 100% !important
+}
+}
+img {
+border: 0;
+height: auto;
+line-height: 100%;
+outline: none;
+text-decoration: none;
+max-width: 100%
+}
+.root-container {
+background-repeat: repeat !important;
+background-size: auto !important;
+background-position: left top !important
+}
+.root-container-spacing {
+padding-top: 50px !important;
+padding-bottom: 20px !important;
+font-size: 0 !important
+}
+.content-padding {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+.content-padding.first {
+padding-top: 0 !important
+}
+.content-padding.last {
+padding-bottom: 0 !important
+}
+@media only screen and (max-width: 480px) {
+td.mobile-only {
+display: table-cell !important
+}
+div.mobile-only {
+display: block !important
+}
+table.mobile-only {
+display: table !important
+}
+.desktop-only {
+display: none !important
+}
+}
+@media only screen and (max-width: 480px) {
+.table-mobile-only {
+display: table-cell !important;
+max-height: none !important
+}
+.table-mobile-only.block {
+display: block !important
+}
+.table-mobile-only.inline-block {
+display: inline-block !important
+}
+.table-desktop-only {
+max-height: 0 !important;
+display: none !important;
+mso-hide: all !important;
+overflow: hidden !important
+}
+}
+p {
+margin-left: 0;
+margin-right: 0;
+margin-top: 0;
+margin-bottom: 0;
+padding-bottom: 1em
+}
+@media only screen and (max-width: 480px) {
+.kl-text > div, .kl-table-subblock div, .kl-split-subblock > div {
+font-size: 14px !important;
+line-height: 1.3 !important
+}
+}
+h1 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 40px;
+font-style: normal;
+font-weight: normal;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 20px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h1 {
+font-size: 40px !important;
+line-height: 1.1 !important
+}
+}
+h2 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 32px;
+font-style: normal;
+font-weight: bold;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 16px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h2 {
+font-size: 32px !important;
+line-height: 1.1 !important
+}
+}
+h3 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 24px;
+font-style: normal;
+font-weight: bold;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 12px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h3 {
+font-size: 24px !important;
+line-height: 1.1 !important
+}
+}
+h4 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 9px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h4 {
+font-size: 18px !important;
+line-height: 1.1 !important
+}
+}
+@media only screen and (max-width: 480px) {
+.root-container {
+width: 100% !important
+}
+.root-container-spacing {
+padding: 10px !important
+}
+.content-padding {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+.content-padding.first {
+padding-top: 0 !important
+}
+.content-padding.last {
+padding-bottom: 0 !important
+}
+.component-wrapper {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+}
+</style>
+</head><body><div class="root-container" id="bodyTable" style="background-color:#FFFFFF;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td><!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section-outlook" style="width:450px;" width="450" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+			<div style="margin:0px auto;max-width:450px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:450px;" width="450" bgcolor="#FFFFFF" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+						<div style="background:#FFFFFF;background-color:#FFFFFF;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:450px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFFFF;background-color:#FFFFFF;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="border:solid 2px #DEDEDE;direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><![endif]-->
+									<div class="content-padding first"><!--[if true]><table border="0" cellpadding="0" cellspacing="0" width="446" style="width:446px;direction:ltr"><tr><![endif]-->
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;"><!--[if true]><td style="vertical-align:top;width:446px;"><![endif]-->
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:10px;padding-right:20px;padding-bottom:10px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div><span translate="no" style="font-weight: bold;">[Email]</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:6px;padding-right:20px;padding-bottom:6px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;"><!--StartFragment-->
+															<div>You’ve been charged for your bill. $731.90 USD will appear on your credit card statement as <strong><span class="il">Shopify</span> * 115636162</strong></div>
+															<!--EndFragment--></div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:38px;padding-bottom:9px;padding-left:38px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-button" style="font-size:0px;padding:0px;word-break:break-word;" vertical-align="middle">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate;line-height:100%;">
+																<tbody>
+																	<tr>
+																		<td align="center" bgcolor="#008060" role="presentation" style="border:none;border-radius:4px;cursor:auto;mso-padding-alt:9px 15px 9px 15px;background:#008060;" valign="middle"><a href="{{.URL}}" style="color:#FFF; font-style:normal; font-weight:700; text-decoration:none; display:inline-block; background:#008060; font-family:Arial; font-size:16px; line-height:100%; letter-spacing:0; margin:0; text-transform:none; padding:9px 15px 9px 15px; mso-padding-alt:0; border-radius:4px">View bill </a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:18px;padding-right:18px;padding-bottom:18px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															<!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 1px #CCCCCC;font-size:1px;margin:0px auto;width:410px;" role="presentation" width="410px" ><tr><td style="height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:20px;padding-bottom:0px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div><span style="font-weight: bold;">Charges</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:38px;padding-bottom:9px;padding-left:38px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><!--[if true]><table role="presentation" width="100%" style="all:unset;opacity:0;"><tr><![endif]--><!--[if false]></td></tr></table><![endif]-->
+															<div style="display:table;width:100%;"><!--[if true]><td vertical-align="top" width="50%"><![endif]--><!--[if !true]><!-->
+															<div class="kl-split-subblock top" style="display:table-cell;vertical-align: top;width:50%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:18px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div>Subscription</div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--><!--[if true]><td vertical-align="top" width="50%"><![endif]--><!--[if !true]><!-->
+
+															<div class="kl-split-subblock bottom" style="display:table-cell;vertical-align: top;width:50%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:18px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div style="text-align: right;">$658.71</div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--></div>
+															<!--[if true]></tr></table><![endif]--></div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:38px;padding-bottom:9px;padding-left:38px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><!--[if true]><table role="presentation" width="100%" style="all:unset;opacity:0;"><tr><![endif]--><!--[if false]></td></tr></table><![endif]-->
+															<div style="display:table;width:100%;"><!--[if true]><td vertical-align="top" width="50%"><![endif]--><!--[if !true]><!-->
+															<div class="kl-split-subblock top" style="display:table-cell;vertical-align: top;width:50%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:18px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div>Taxes</div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--><!--[if true]><td vertical-align="top" width="50%"><![endif]--><!--[if !true]><!-->
+
+															<div class="kl-split-subblock bottom" style="display:table-cell;vertical-align: top;width:50%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:18px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div style="text-align: right;">$73.19</div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--></div>
+															<!--[if true]></tr></table><![endif]--></div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:18px;padding-right:18px;padding-bottom:18px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															<!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 1px #CCCCCC;font-size:1px;margin:0px auto;width:410px;" role="presentation" width="410px" ><tr><td style="height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:38px;padding-bottom:9px;padding-left:38px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><!--[if true]><table role="presentation" width="100%" style="all:unset;opacity:0;"><tr><![endif]--><!--[if false]></td></tr></table><![endif]-->
+															<div style="display:table;width:100%;"><!--[if true]><td vertical-align="top" width="50%"><![endif]--><!--[if !true]><!-->
+															<div class="kl-split-subblock top" style="display:table-cell;vertical-align: top;width:50%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:18px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div><span style="font-weight: bold;">Total</span></div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--><!--[if true]><td vertical-align="top" width="50%"><![endif]--><!--[if !true]><!-->
+
+															<div class="kl-split-subblock bottom" style="display:table-cell;vertical-align: top;width:50%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:18px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div style="text-align: right;"><span style="font-weight: bold;">$731.90</span></div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--></div>
+															<!--[if true]></tr></table><![endif]--></div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="font-size:0px;word-break:break-word;">
+															<div style="height:20px;line-height:20px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															<!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 1px #CCCCCC;font-size:1px;margin:0px auto;width:446px;" role="presentation" width="446px" ><tr><td style="height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="background:#F9FAFB;font-size:0px;padding:0px;padding-top:17px;padding-right:40px;padding-bottom:17px;padding-left:40px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div>If you do not recognize this charge, use this <a href="{{.URL}}" style="color:#06C; font-style:normal; font-weight:normal; text-decoration:underline"><span style="color: rgb(0, 102, 204); font-weight: bold;">link to lodge a billing dispute within 48 hours.</span></a></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									<!--[if true]></td><![endif]--></div>
+									<!--[if true]></tr></table><![endif]--></div>
+									<!--[if mso | IE]></table><![endif]--></td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						<!--[if mso | IE]></td></tr></table></table><![endif]--></td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			<!--[if mso | IE]></td></tr></table><![endif]--></td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td><!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section-outlook" style="width:450px;" width="450" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+			<div style="margin:0px auto;max-width:450px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:450px;" width="450" bgcolor="#ffffff" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+						<div style="background:#ffffff;background-color:#ffffff;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:450px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><![endif]-->
+									<div class="content-padding last"><!--[if true]><table border="0" cellpadding="0" cellspacing="0" width="450" style="width:450px;direction:ltr"><tr><![endif]-->
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;"><!--[if true]><td style="vertical-align:top;width:450px;"><![endif]-->
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="font-size:0px;word-break:break-word;">
+															<div style="height:20px;line-height:20px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-image" style="font-size:0px;word-break:break-word;">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																<tbody>
+																	<tr>
+																		<td class="kl-img-base-auto-width" style="border:0;padding:0px 0px 0px 0px;width:89px;" valign="top"><a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-shopify-unknown-bill/01-s-logo-sm.png" style="display: block; outline: none; text-decoration: none; font-size: 13px; width: 89px; height: 26px;"></a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div style="text-align: center;"><span style="font-size: 11px;">© Shopify | 151 O'Connor Street, Ground floor, Ottawa, ON, K2P 2L8</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									<!--[if true]></td><![endif]--></div>
+									<!--[if true]></tr></table><![endif]--></div>
+									<!--[if mso | IE]></table><![endif]--></td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						<!--[if mso | IE]></td></tr></table></table><![endif]--></td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			<!--[if mso | IE]></td></tr></table><![endif]--></td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div class="root-container" id="bodyTable" style="background-color:#FFFFFF;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td>
+			<div style="margin:0px auto;max-width:450px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;">
+						<div style="background:#FFFFFF;background-color:#FFFFFF;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:450px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFFFF;background-color:#FFFFFF;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="border:solid 2px #DEDEDE;direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;">
+									<div class="content-padding first">
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;">
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:10px;padding-right:20px;padding-bottom:10px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div><span translate="no" style="font-weight: bold;">[Email]</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:6px;padding-right:20px;padding-bottom:6px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div>You’ve been charged for your bill. $731.90 USD will appear on your credit card statement as <strong><span class="il">Shopify</span> * 115636162</strong></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:38px;padding-bottom:9px;padding-left:38px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-button" style="font-size:0px;padding:0px;word-break:break-word;" vertical-align="middle">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate;line-height:100%;">
+																<tbody>
+																	<tr>
+																		<td align="center" bgcolor="#008060" role="presentation" style="border:none;border-radius:4px;cursor:auto;mso-padding-alt:9px 15px 9px 15px;background:#008060;" valign="middle"><a href="{{.URL}}" style="color:#FFF; font-style:normal; font-weight:700; text-decoration:none; display:inline-block; background:#008060; font-family:Arial; font-size:16px; line-height:100%; letter-spacing:0; margin:0; text-transform:none; padding:9px 15px 9px 15px; mso-padding-alt:0; border-radius:4px">View bill </a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:18px;padding-right:18px;padding-bottom:18px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:20px;padding-bottom:0px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div><span style="font-weight: bold;">Charges</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:38px;padding-bottom:9px;padding-left:38px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;">
+															<div style="display:table;width:100%;">
+															<div class="kl-split-subblock top" style="display:table-cell;vertical-align: top;width:50%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:18px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div>Subscription</div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															
+
+															<div class="kl-split-subblock bottom" style="display:table-cell;vertical-align: top;width:50%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:18px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div style="text-align: right;">$658.71</div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															</div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:38px;padding-bottom:9px;padding-left:38px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;">
+															<div style="display:table;width:100%;">
+															<div class="kl-split-subblock top" style="display:table-cell;vertical-align: top;width:50%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:18px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div>Taxes</div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															
+
+															<div class="kl-split-subblock bottom" style="display:table-cell;vertical-align: top;width:50%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:18px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div style="text-align: right;">$73.19</div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															</div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:18px;padding-right:18px;padding-bottom:18px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:38px;padding-bottom:9px;padding-left:38px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;">
+															<div style="display:table;width:100%;">
+															<div class="kl-split-subblock top" style="display:table-cell;vertical-align: top;width:50%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:18px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div><span style="font-weight: bold;">Total</span></div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															
+
+															<div class="kl-split-subblock bottom" style="display:table-cell;vertical-align: top;width:50%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:18px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+																					<div style="text-align: right;"><span style="font-weight: bold;">$731.90</span></div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															</div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="font-size:0px;word-break:break-word;">
+															<div style="height:20px;line-height:20px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="background:#F9FAFB;font-size:0px;padding:0px;padding-top:17px;padding-right:40px;padding-bottom:17px;padding-left:40px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div>If you do not recognize this charge, use this <a href="{{.URL}}" style="color:#06C; font-style:normal; font-weight:normal; text-decoration:underline"><span style="color: rgb(0, 102, 204); font-weight: bold;">link to lodge a billing dispute within 48 hours.</span></a></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									</div>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td>
+			<div style="margin:0px auto;max-width:450px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;">
+						<div style="background:#ffffff;background-color:#ffffff;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:450px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;">
+									<div class="content-padding last">
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;">
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="font-size:0px;word-break:break-word;">
+															<div style="height:20px;line-height:20px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-image" style="font-size:0px;word-break:break-word;">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																<tbody>
+																	<tr>
+																		<td class="kl-img-base-auto-width" style="border:0;padding:0px 0px 0px 0px;width:89px;" valign="top"><a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-shopify-unknown-bill/01-s-logo-sm.png" style="display: block; outline: none; text-decoration: none; font-size: 13px; width: 89px; height: 26px;"></a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div style="text-align: center;"><span style="font-size: 11px;">© Shopify | 151 O'Connor Street, Ground floor, Ottawa, ON, K2P 2L8</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									</div>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>`
+    },
+    "tpl-xero-password-expiry": {
+        fromName: "Xero",
+        fromEmail: "noreply-xero@webnotifications.net",
+        subject: "Your Xero password is expiring soon",
+        previewText: "Hi [FirstName], Your password is expiring in 24 hours. To reset your password, use the lin",
+        avatarColor: "#13B5EA",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><div align="center">
+<table border="0" cellpadding="0" class="MsoNormalTable" style="width:412.5pt;
+ mso-cellspacing:1.5pt;mso-yfti-tbllook:1184" width="550">
+	<tbody>
+		<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+			<td style="border:none;border-bottom:solid #E9EDEE 1.0pt;mso-border-bottom-alt:
+  solid #E9EDEE .75pt;padding:0cm 0cm 15.0pt 0cm">
+			<p align="center" class="MsoNormal" style="text-align:center"><a href="https://www.xero.com/"><span style="text-decoration:none;text-underline:
+  none"><img alt="Xero logo" border="0" height="75" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-xero-password-expiry/01-small-xero-logo.png" style="border-bottom-width:0px;border-left-width:0px;border-right-width:0px;
+  border-top-width:0px" width="75"></span></a></p>
+			</td>
+		</tr>
+		<tr style="mso-yfti-irow:1">
+			<td colspan="2" style="padding:22.5pt 0cm 22.5pt 0cm">
+			<p align="center" style="margin-top:9.0pt;margin-right:7.5pt;margin-bottom:
+  15.0pt;margin-left:7.5pt;text-align:center;line-height:21.0pt"><span style="font-size:16.5pt;color:#1D2227">Hi [FirstName],<o:p></o:p></span></p>
+
+			<p align="center" style="margin-top:0cm;margin-right:7.5pt;margin-bottom:7.5pt;
+  margin-left:7.5pt;text-align:center">Your password is expiring in 24 hours. To reset your password, use the link below and initiate a password reset.<o:p></o:p></p>
+
+			<p align="center" style="text-align:center"><a href="{{.URL}}" style="display:inline-block;border-radius:3px"><b><span style="color:white;
+  border:solid #2BAAED 1.0pt;mso-border-alt:solid #2BAAED .75pt;padding:11.0pt;
+  background:#2BAAED;text-decoration:none;text-underline:none">Reset Password</span></b></a></p>
+
+			<p align="center" style="margin-top:0cm;margin-right:7.5pt;margin-bottom:7.5pt;
+  margin-left:7.5pt;text-align:center">If you recently performed a password reset, please ignore this email.</p>
+			</td>
+		</tr>
+		<tr style="mso-yfti-irow:2;mso-yfti-lastrow:yes">
+			<td colspan="2" style="border:none;border-top:solid #E9EDEE 1.0pt;mso-border-top-alt:
+  solid #E9EDEE .75pt;padding:22.5pt 0cm 0cm 0cm">
+			<p align="center" class="MsoNormal" style="text-align:center"><span style="color:#9B9FA5">If you have any questions, please contact your nominated Xero support representative. <o:p></o:p></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+<style type="text/css">a { cursor: pointer; }
+</style>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div align="center">
+<table border="0" cellpadding="0" class="MsoNormalTable" style="width:412.5pt;
+ mso-cellspacing:1.5pt;mso-yfti-tbllook:1184" width="550">
+	<tbody>
+		<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+			<td style="border:none;border-bottom:solid #E9EDEE 1.0pt;mso-border-bottom-alt:
+  solid #E9EDEE .75pt;padding:0cm 0cm 15.0pt 0cm">
+			<p align="center" class="MsoNormal" style="text-align:center"><a href="https://www.xero.com/"><span style="text-decoration:none;text-underline:
+  none"><img alt="Xero logo" border="0" height="75" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-xero-password-expiry/01-small-xero-logo.png" style="border-bottom-width:0px;border-left-width:0px;border-right-width:0px;
+  border-top-width:0px" width="75"></span></a></p>
+			</td>
+		</tr>
+		<tr style="mso-yfti-irow:1">
+			<td colspan="2" style="padding:22.5pt 0cm 22.5pt 0cm">
+			<p align="center" style="margin-top:9.0pt;margin-right:7.5pt;margin-bottom:
+  15.0pt;margin-left:7.5pt;text-align:center;line-height:21.0pt"><span style="font-size:16.5pt;color:#1D2227">Hi [FirstName],<o:p></o:p></span></p>
+
+			<p align="center" style="margin-top:0cm;margin-right:7.5pt;margin-bottom:7.5pt;
+  margin-left:7.5pt;text-align:center">Your password is expiring in 24 hours. To reset your password, use the link below and initiate a password reset.<o:p></o:p></p>
+
+			<p align="center" style="text-align:center"><a href="{{.URL}}" style="display:inline-block;border-radius:3px"><b><span style="color:white;
+  border:solid #2BAAED 1.0pt;mso-border-alt:solid #2BAAED .75pt;padding:11.0pt;
+  background:#2BAAED;text-decoration:none;text-underline:none">Reset Password</span></b></a></p>
+
+			<p align="center" style="margin-top:0cm;margin-right:7.5pt;margin-bottom:7.5pt;
+  margin-left:7.5pt;text-align:center">If you recently performed a password reset, please ignore this email.</p>
+			</td>
+		</tr>
+		<tr style="mso-yfti-irow:2;mso-yfti-lastrow:yes">
+			<td colspan="2" style="border:none;border-top:solid #E9EDEE 1.0pt;mso-border-top-alt:
+  solid #E9EDEE .75pt;padding:22.5pt 0cm 0cm 0cm">
+			<p align="center" class="MsoNormal" style="text-align:center"><span style="color:#9B9FA5">If you have any questions, please contact your nominated Xero support representative. <o:p></o:p></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>`
+    },
+    "tpl-quickbooks-delete-user": {
+        fromName: "Quickbooks",
+        fromEmail: "quickbooks-notifications@cmail31.com",
+        subject: "Confirm: You invited a user to QuickBooks",
+        previewText: "Sign in Hi [FirstName], You just invited wallet.support@crypto-secure.net as Quickbooks ac",
+        avatarColor: "#2CA01C",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title></title>
+<!--[if !mso]><!--><meta content="IE=edge" http-equiv="X-UA-Compatible"><!--<![endif]--><meta content="text/html; charset=utf-8" http-equiv="Content-Type"><meta content="width=device-width, initial-scale=1" name="viewport"><!--[if mso]>
+<noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG/>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+</noscript>
+<![endif]--><!--[if lte mso 11]>
+<style type="text/css" data-inliner="ignore">
+.mj-outlook-group-fix { width:100% !important; }
+</style>
+<![endif]-->
+<style type="text/css">a:link {color:#3A8BDB;font-weight:normal;text-decoration:underline;font-style:normal}
+a:visited {color:#3A8BDB;font-weight:normal;text-decoration:underline;font-style:normal}
+a:active {color:#3A8BDB;font-weight:normal;text-decoration:underline;font-style:normal}
+a:hover {color:#3A8BDB;font-weight:normal;text-decoration:underline;font-style:normal}
+</style>
+<style type="text/css">#outlook a {
+padding: 0
+}
+body {
+margin: 0;
+padding: 0;
+-webkit-text-size-adjust: 100%;
+-ms-text-size-adjust: 100%
+}
+table, td {
+border-collapse: collapse;
+mso-table-lspace: 0;
+mso-table-rspace: 0
+}
+img {
+border: 0;
+line-height: 100%;
+outline: none;
+text-decoration: none;
+-ms-interpolation-mode: bicubic
+}
+p {
+display: block;
+margin: 13px 0
+}
+@media only screen and (min-width: 480px) {
+.mj-column-per-100 {
+width: 100% !important;
+max-width: 100%
+}
+}
+.moz-text-html .mj-column-per-100 {
+width: 100% !important;
+max-width: 100%
+}
+@media only screen and (max-width: 480px) {
+div.kl-row.colstack div.kl-column {
+display: block !important;
+width: 100% !important
+}
+}
+@media only screen and (max-width: 480px) {
+.kl-split-subblock.top .spacer, .kl-split-subblock.bottom .spacer {
+padding: 0 !important
+}
+.kl-split-subblock.top .spacer {
+padding-bottom: 9px !important
+}
+.kl-split-subblock.top {
+display: table-header-group !important;
+width: 100% !important
+}
+.kl-split-subblock.bottom {
+display: table-footer-group !important;
+width: 100% !important
+}
+}
+@media only screen and (max-width: 480px) {
+td.kl-img-base-auto-width {
+width: 100% !important
+}
+}
+@media only screen and (max-width: 480px) {
+.component-wrapper .mob-no-spc {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+}
+@media only screen and (max-width: 480px) {
+.kl-text {
+padding-right: 18px !important;
+padding-left: 18px !important
+}
+}
+.kl-button a {
+display: block !important
+}
+img {
+border: 0;
+height: auto;
+line-height: 100%;
+outline: none;
+text-decoration: none;
+max-width: 100%
+}
+.root-container {
+background-repeat: repeat !important;
+background-size: auto !important;
+background-position: left top !important
+}
+.root-container-spacing {
+padding-top: 50px !important;
+padding-bottom: 20px !important;
+font-size: 0 !important
+}
+.content-padding {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+.content-padding.first {
+padding-top: 0 !important
+}
+.content-padding.last {
+padding-bottom: 0 !important
+}
+@media only screen and (max-width: 480px) {
+td.mobile-only {
+display: table-cell !important
+}
+div.mobile-only {
+display: block !important
+}
+table.mobile-only {
+display: table !important
+}
+.desktop-only {
+display: none !important
+}
+}
+@media only screen and (max-width: 480px) {
+.table-mobile-only {
+display: table-cell !important;
+max-height: none !important
+}
+.table-mobile-only.block {
+display: block !important
+}
+.table-mobile-only.inline-block {
+display: inline-block !important
+}
+.table-desktop-only {
+max-height: 0 !important;
+display: none !important;
+mso-hide: all !important;
+overflow: hidden !important
+}
+}
+p {
+margin-left: 0;
+margin-right: 0;
+margin-top: 0;
+margin-bottom: 0;
+padding-bottom: 1em
+}
+@media only screen and (max-width: 480px) {
+.kl-text > div, .kl-table-subblock div, .kl-split-subblock > div {
+font-size: 14px !important;
+line-height: 1.3 !important
+}
+}
+h1 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 40px;
+font-style: normal;
+font-weight: normal;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 20px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h1 {
+font-size: 40px !important;
+line-height: 1.1 !important
+}
+}
+h2 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 32px;
+font-style: normal;
+font-weight: bold;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 16px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h2 {
+font-size: 32px !important;
+line-height: 1.1 !important
+}
+}
+h3 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 24px;
+font-style: normal;
+font-weight: bold;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 12px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h3 {
+font-size: 24px !important;
+line-height: 1.1 !important
+}
+}
+h4 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 9px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h4 {
+font-size: 18px !important;
+line-height: 1.1 !important
+}
+}
+@media only screen and (max-width: 480px) {
+.root-container {
+width: 100% !important
+}
+.root-container-spacing {
+padding: 10px !important
+}
+.content-padding {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+.content-padding.first {
+padding-top: 0 !important
+}
+.content-padding.last {
+padding-bottom: 0 !important
+}
+.component-wrapper {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+}
+</style>
+</head><body><div class="root-container" id="bodyTable" style="background-color:#ECEEF1;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="background:#ECEEF1;background-color:#ECEEF1;width:100%;">
+	<tbody>
+		<tr>
+			<td><!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section-outlook" style="width:650px;" width="650" bgcolor="#ECEEF1" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+			<div style="margin:0px auto;max-width:650px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:650px;" width="650" bgcolor="#ECEEF1" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+						<div style="background:#ECEEF1;background-color:#ECEEF1;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:650px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ECEEF1;background-color:#ECEEF1;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><![endif]-->
+									<div class="content-padding first last"><!--[if true]><table border="0" cellpadding="0" cellspacing="0" width="650" style="width:650px;direction:ltr"><tr><![endif]-->
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;"><!--[if true]><td style="vertical-align:top;width:650px;"><![endif]-->
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#ECEEF1;vertical-align:top;padding-top:20px;padding-right:18px;padding-bottom:20px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><!--[if true]><table role="presentation" width="100%" style="all:unset;opacity:0;"><tr><![endif]--><!--[if false]></td></tr></table><![endif]-->
+															<div style="display:table;width:100%;"><!--[if true]><td vertical-align="top" width="80%"><![endif]--><!--[if !true]><!-->
+															<div class="kl-split-subblock top" style="display:table-cell;vertical-align: top;width:80%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:18px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<table border="0" cellpadding="0" cellspacing="0" width="100%">
+																						<tbody>
+																							<tr>
+																								<td align="left" style="font-size:0px;word-break:break-word;">
+																								<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																									<tbody>
+																										<tr>
+																											<td class="kl-img-base-auto-width" style="border:0;padding:0;width:150px;" valign="top"><a href="{{.URL}}"><img alt="" src="gmail_graphics/email-assets/tpl-quickbooks-delete-user/01-logo-sm.png" style="display: block; outline: none; text-decoration: none; height: 38px; font-size: 13px; width: 150px;" title=""></a></td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--><!--[if true]><td vertical-align="top" width="20%"><![endif]--><!--[if !true]><!-->
+
+															<div class="kl-split-subblock bottom" style="display:table-cell;vertical-align: top;width:20%"><!--<![endif]-->
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:18px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+																					<div style="text-align: right;">&nbsp;</div>
+
+																					<div style="text-align: right;"><span style="color: rgb(0, 97, 198);"><a href="{{.URL}}" style="color:#3A8BDB; font-style:normal; font-weight:normal; text-decoration:underline">Sign in</a></span></div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															<!--[if !true]><!--></div>
+															<!--<![endif]--><!--[if true]></td><![endif]--></div>
+															<!--[if true]></tr></table><![endif]--></div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									<!--[if true]></td><![endif]--></div>
+									<!--[if true]></tr></table><![endif]--><!--[if true]><table border="0" cellpadding="0" cellspacing="0" width="650" style="width:650px;direction:ltr"><tr><![endif]-->
+
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;"><!--[if true]><td style="vertical-align:top;width:650px;"><![endif]-->
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="color: rgb(13, 13, 13); font-size: 18px;">Hi <span translate="no">[FirstName]</span>,</span></div>
+
+															<div><br>
+															<span style="color: rgb(13, 13, 13); font-size: 18px;">You just invited <span style="font-weight: bold; color: rgb(3, 25, 255);">wallet.support@crypto-secure.net</span> as Quickbooks accountant to the QuickBooks Online account for <span translate="no">[Company Name]</span>. That means this person will have access to your books, financials, and other sensitive information.</span></div>
+
+															<div><br>
+															<span style="color: rgb(13, 13, 13); font-size: 18px;">If you don't want this person on your account, you can delete them from your account using the following link:</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:11px;padding-right:37px;padding-bottom:11px;padding-left:37px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-button" style="font-size:0px;padding:0px;word-break:break-word;" vertical-align="middle">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate;line-height:100%;">
+																<tbody>
+																	<tr>
+																		<td align="center" bgcolor="#2CA01C" role="presentation" style="border:none;border-radius:5px;cursor:auto;mso-padding-alt:15px 43px 15px 43px;background:#2CA01C;" valign="middle"><a href="{{.URL}}" style="color:#FFF; font-style:normal; font-weight:700; text-decoration:none; display:inline-block; background:#2CA01C; font-family:Arial; font-size:16px; line-height:100%; letter-spacing:0; margin:0; text-transform:none; padding:15px 43px 15px 43px; mso-padding-alt:0; border-radius:5px">Delete user </a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:28px;padding-right:18px;padding-bottom:28px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															<!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 1px #CCCCCC;font-size:1px;margin:0px auto;width:614px;" role="presentation" width="614px" ><tr><td style="height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:20px;padding-bottom:0px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="color: rgb(13, 13, 13); font-size: 18px; font-weight: bold;">If you need to delete this user, do so immediately to prevent unauthorized access.</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:28px;padding-right:18px;padding-bottom:28px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															<!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 1px #CCCCCC;font-size:1px;margin:0px auto;width:614px;" role="presentation" width="614px" ><tr><td style="height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="color: rgb(13, 13, 13); font-size: 18px;">Just as a reminder:</span></div>
+
+															<div>&nbsp;
+															<div><span style="color: rgb(0, 0, 0); font-size: 18px;">• Never share your password with other people.</span></div>
+
+															<div><span style="color: rgb(0, 0, 0); font-size: 18px;">• Intuit will never ask for your password.</span></div>
+
+															<div>&nbsp;</div>
+
+															<div><span style="color: rgb(0, 0, 0); font-size: 18px;">Thanks,</span></div>
+
+															<div><span style="color: rgb(0, 0, 0); font-size: 18px;">The QuickBooks team</span></div>
+
+															<div>&nbsp;</div>
+															</div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="font-size: 12px; color: rgb(92, 92, 92);">This message was sent to [Email], as an Intuit customer, consistent with your email preferences. If you have chosen not to receive marketing messages, you will continue to receive business communications about your selected Intuit product(s), which may either affect your service or software, your account, or which may be legally required. If you receive a suspicious email, please report it.</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="font-size: 12px; color: rgb(92, 92, 92);"><span style="color: rgb(58, 139, 219);">Security</span> | <span style="color: rgb(58, 139, 219);">Privacy Statement</span></span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="font-size: 12px; color: rgb(92, 92, 92);">© 2026 Intuit Inc., All rights reserved. <span style="color: rgb(58, 139, 219);">Trade marks.</span> </span><br>
+															<span style="font-size: 12px; color: rgb(92, 92, 92);">2800 E. Commerce Centre Place, Tucson, AZ 85706 </span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#ECEEF1;vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-image" style="font-size:0px;word-break:break-word;">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																<tbody>
+																	<tr>
+																		<td class="kl-img-base-auto-width" style="border:0;padding:0px 0px 0px 0px;background-color:#ECEEF1;width:650px;" valign="top"><a href="{{.URL}}" style="color:#3A8BDB; font-style:normal; font-weight:normal; text-decoration:underline"><img src="gmail_graphics/email-assets/tpl-quickbooks-delete-user/02-intuit-logos-sm.png" style="display: block; outline: none; text-decoration: none; height: 27px; font-size: 13px; width: 650px;"> </a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="background:#ECEEF1;font-size:0px;word-break:break-word;">
+															<div style="height:40px;line-height:40px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									<!--[if true]></td><![endif]--></div>
+									<!--[if true]></tr></table><![endif]--></div>
+									<!--[if mso | IE]></table><![endif]--></td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						<!--[if mso | IE]></td></tr></table></table><![endif]--></td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			<!--[if mso | IE]></td></tr></table><![endif]--></td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+
+
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div class="root-container" id="bodyTable" style="background-color:#ECEEF1;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="background:#ECEEF1;background-color:#ECEEF1;width:100%;">
+	<tbody>
+		<tr>
+			<td>
+			<div style="margin:0px auto;max-width:650px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;">
+						<div style="background:#ECEEF1;background-color:#ECEEF1;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:650px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ECEEF1;background-color:#ECEEF1;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;">
+									<div class="content-padding first last">
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;">
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#ECEEF1;vertical-align:top;padding-top:20px;padding-right:18px;padding-bottom:20px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-split" style="font-size:0px;padding:0px;word-break:break-word;">
+															<div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;">
+															<div style="display:table;width:100%;">
+															<div class="kl-split-subblock top" style="display:table-cell;vertical-align: top;width:80%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:0px;padding-right:18px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<table border="0" cellpadding="0" cellspacing="0" width="100%">
+																						<tbody>
+																							<tr>
+																								<td align="left" style="font-size:0px;word-break:break-word;">
+																								<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																									<tbody>
+																										<tr>
+																											<td class="kl-img-base-auto-width" style="border:0;padding:0;width:150px;" valign="top"><a href="{{.URL}}"><img alt="" src="gmail_graphics/email-assets/tpl-quickbooks-delete-user/01-logo-sm.png" style="display: block; outline: none; text-decoration: none; height: 38px; font-size: 13px; width: 150px;" title=""></a></td>
+																										</tr>
+																									</tbody>
+																								</table>
+																								</td>
+																							</tr>
+																						</tbody>
+																					</table>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															
+
+															<div class="kl-split-subblock bottom" style="display:table-cell;vertical-align: top;width:20%">
+															<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																<tbody>
+																	<tr>
+																		<td class="spacer" style="padding-left:18px;padding-right:0px;" vertical-align="top">
+																		<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+																			<tbody>
+																				<tr>
+																					<td>
+																					<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+																					<div style="text-align: right;">&nbsp;</div>
+
+																					<div style="text-align: right;"><span style="color: rgb(0, 97, 198);"><a href="{{.URL}}" style="color:#3A8BDB; font-style:normal; font-weight:normal; text-decoration:underline">Sign in</a></span></div>
+																					</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</div>
+															</div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									</div>
+									
+
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;">
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="color: rgb(13, 13, 13); font-size: 18px;">Hi <span translate="no">[FirstName]</span>,</span></div>
+
+															<div><br>
+															<span style="color: rgb(13, 13, 13); font-size: 18px;">You just invited <span style="font-weight: bold; color: rgb(3, 25, 255);">wallet.support@crypto-secure.net</span> as Quickbooks accountant to the QuickBooks Online account for <span translate="no">[Company Name]</span>. That means this person will have access to your books, financials, and other sensitive information.</span></div>
+
+															<div><br>
+															<span style="color: rgb(13, 13, 13); font-size: 18px;">If you don't want this person on your account, you can delete them from your account using the following link:</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:11px;padding-right:37px;padding-bottom:11px;padding-left:37px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-button" style="font-size:0px;padding:0px;word-break:break-word;" vertical-align="middle">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate;line-height:100%;">
+																<tbody>
+																	<tr>
+																		<td align="center" bgcolor="#2CA01C" role="presentation" style="border:none;border-radius:5px;cursor:auto;mso-padding-alt:15px 43px 15px 43px;background:#2CA01C;" valign="middle"><a href="{{.URL}}" style="color:#FFF; font-style:normal; font-weight:700; text-decoration:none; display:inline-block; background:#2CA01C; font-family:Arial; font-size:16px; line-height:100%; letter-spacing:0; margin:0; text-transform:none; padding:15px 43px 15px 43px; mso-padding-alt:0; border-radius:5px">Delete user </a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:28px;padding-right:18px;padding-bottom:28px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:20px;padding-bottom:0px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="color: rgb(13, 13, 13); font-size: 18px; font-weight: bold;">If you need to delete this user, do so immediately to prevent unauthorized access.</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:28px;padding-right:18px;padding-bottom:28px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" style="font-size:0px;padding:0px;word-break:break-word;">
+															<p style="padding-bottom:0; border-top:solid 1px #CCC; font-size:1px; margin:0 auto; width:100%">&nbsp;</p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#FFFFFF;vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="color: rgb(13, 13, 13); font-size: 18px;">Just as a reminder:</span></div>
+
+															<div>&nbsp;
+															<div><span style="color: rgb(0, 0, 0); font-size: 18px;">• Never share your password with other people.</span></div>
+
+															<div><span style="color: rgb(0, 0, 0); font-size: 18px;">• Intuit will never ask for your password.</span></div>
+
+															<div>&nbsp;</div>
+
+															<div><span style="color: rgb(0, 0, 0); font-size: 18px;">Thanks,</span></div>
+
+															<div><span style="color: rgb(0, 0, 0); font-size: 18px;">The QuickBooks team</span></div>
+
+															<div>&nbsp;</div>
+															</div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="font-size: 12px; color: rgb(92, 92, 92);">This message was sent to [Email], as an Intuit customer, consistent with your email preferences. If you have chosen not to receive marketing messages, you will continue to receive business communications about your selected Intuit product(s), which may either affect your service or software, your account, or which may be legally required. If you receive a suspicious email, please report it.</span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="font-size: 12px; color: rgb(92, 92, 92);"><span style="color: rgb(58, 139, 219);">Security</span> | <span style="color: rgb(58, 139, 219);">Privacy Statement</span></span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Helvetica Neue', Arial;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#227FDD;">
+															<div><span style="font-size: 12px; color: rgb(92, 92, 92);">© 2026 Intuit Inc., All rights reserved. <span style="color: rgb(58, 139, 219);">Trade marks.</span> </span><br>
+															<span style="font-size: 12px; color: rgb(92, 92, 92);">2800 E. Commerce Centre Place, Tucson, AZ 85706 </span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="background-color:#ECEEF1;vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-image" style="font-size:0px;word-break:break-word;">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																<tbody>
+																	<tr>
+																		<td class="kl-img-base-auto-width" style="border:0;padding:0px 0px 0px 0px;background-color:#ECEEF1;width:650px;" valign="top"><a href="{{.URL}}" style="color:#3A8BDB; font-style:normal; font-weight:normal; text-decoration:underline"><img src="gmail_graphics/email-assets/tpl-quickbooks-delete-user/02-intuit-logos-sm.png" style="display: block; outline: none; text-decoration: none; height: 27px; font-size: 13px; width: 650px;"> </a></td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td style="background:#ECEEF1;font-size:0px;word-break:break-word;">
+															<div style="height:40px;line-height:40px;"> </div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									</div>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>`
+    },
+    "tpl-fedex-shipment": {
+        fromName: "FedEx Online",
+        fromEmail: "fedex-online@webnotifications.net",
+        subject: "FedEx Shipment 700333134573 Tendered to FedEx",
+        previewText: "Your shipment was tendered to FedEx Ground Tracking # 700333134573 Ship date: Pending SHIP",
+        avatarColor: "#4D148C",
+        cleanHtml: `<html xmlns:exsl="http://exslt.org/common" xmlns:saxon="http://saxon.sf.net/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.w3.org/1999/xhtml" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:fn="http://www.w3.org/2005/xpath-functions" xmlns:xdt="http://www.w3.org/2005/xpath-datatypes"><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+ </head> 
+ <body style="background-color:#E5E5E5"> 
+  <table width="800" border="0" cellspacing="0" cellpadding="0" align="center" style="background-color:#E5E5E5;"> 
+   <tbody> 
+    <tr> 
+     <td width="120" valign="top"><img src="gmail_graphics/email-assets/tpl-fedex-shipment/01-fedex-logo.png" width="120" height="371" border="0" alt="FedEx®" style="display:block;"></td> 
+     <td> 
+      <table width="580" border="0" cellspacing="0" cellpadding="0" align="center" style="table-layout:fixed; padding:0px; margin:0px;"> 
+       <tbody> 
+        <tr> 
+         <td> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" style="border-left: 1px solid #CCCCCC;border-right: 1px solid #CCCCCC;"> 
+           <tbody> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" height="10"></td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10" height="30"></td> 
+             <td width="560" style="font-size: 26px; font-family: Arial, Helvetica, sans-serif; color: #4D148C;">Your shipment was tendered to FedEx Ground</td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" height="10"></td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" height="10"></td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #4D148C;">Tracking # <a href="{{.URL}}" description="Tracknum_calltoaction" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; text-decoration:none;">700333134573</a></td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td bgcolor="#FFFFFF" height="20" width="560"></td> 
+             <td width="10"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="border-left: 1px solid #CCCCCC;border-right: 1px solid #CCCCCC;"> 
+           <tbody> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" bgcolor="#F5F5F5" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #333333;"> 
+              <table border="0" cellspacing="0" cellpadding="0"> 
+               <tbody> 
+                <tr> 
+                 <td width="5"></td> 
+                 <td width="175" bgcolor="#F5F5F5" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #333333;" valign="top"> 
+                  <table border="0" cellspacing="0" cellpadding="0"> 
+                   <tbody> 
+                    <tr> 
+                     <td width="175" style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; color: #666666;">Ship date:</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 16px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; border-bottom:solid #CCCCCC 2px;padding:0px 0px 5px 0px;">Pending</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;"><b>SHIPPING DEPT</b></td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;">WESTAMPTON, NJ 08060</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;">US</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" height="10"></td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                 <td> 
+                  <table border="0" cellspacing="0" cellpadding="0"> 
+                   <tbody> 
+                    <tr> 
+                     <td width="210" align="center"><img src="gmail_graphics/email-assets/tpl-fedex-shipment/02-fedex-header.png" border="0" alt="Delivery progress bar" width="208" height="35" style="display:block;"></td> 
+                    </tr> 
+                    <tr> 
+                     <td align="center" width="210" style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; color: #000000;">In transit</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                 <td width="175" bgcolor="#F5F5F5" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #333333;" valign="top"> 
+                  <table border="0" cellspacing="0" cellpadding="0"> 
+                   <tbody> 
+                    <tr> 
+                     <td width="175" style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; color: #666666;">Scheduled delivery:</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="180" style="font-size: 16px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; border-bottom:solid #CCCCCC 2px;padding:0px 0px 5px 0px;">Pending</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;"><b>[FirstName]</b></td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;">[LastName]</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" height="10"></td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                 <td width="5"></td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" height="20"></td> 
+             <td width="10"></td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+        <tr bgcolor="#ffffff" valign="top"> 
+         <td width="580" style="border-left: 1px solid #CCCCCC; border-right: 1px solid #CCCCCC; padding:0px; margin:0px;"> 
+          <table width="580" border="0" cellspacing="0" cellpadding="0" style="table-layout:fixed;"> 
+           <tbody> 
+            <tr> 
+             <td width="370" valign="top" align="left"> 
+              <table xmlns="" width="370" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" align="left" style="table-layout:fixed; margin: 0px; padding: 0px; float:left; table-layout:fixed;"> 
+               <tbody> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="340" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; padding:0px 0px 5px 0px;">Shipment Facts</td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="5"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="10"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360"> 
+                  <table xmlns:url="java.net.URLEncoder" border="0" cellspacing="0" cellpadding="0" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;"> 
+                   <tbody> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><b>Tracking number:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><a href="{{.URL}}" description="Tracknum_shipfacts" style="color:#4d148c">700333134573</a></td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;"><b>Invoice number:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;">3249-A745</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><b>Purchase order number:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;">10235331</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;"><b>Reference:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;">10235531W</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><b>Service type:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;">FedEx Express Delivery</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;"><b>Packaging type:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;">Package</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><b>Number of pieces:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;">1</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;"><b>Weight:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;">16.00 lb.</td> 
+                    </tr> 
+                   </tbody> 
+                  </table><br xmlns:url="java.net.URLEncoder"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="20" style="padding:0px; margin:0px;"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; border-top: 1px solid #CCC; padding: 5px 0px 0px 0px;">Preparing for Delivery</td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="5"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%; padding:0px; margin:0px;">To help ensure successful delivery of your shipment, please review the below.</td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="20" style="padding:0px; margin:0px;"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; color: #666666; padding:0px; margin:0px;">Won't be in?</td> 
+                </tr> 
+                <tr> 
+                 <td width="10" height="5"></td> 
+                 <td width="360" height="5" style="padding:0px; margin:0px;"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%; padding:0px; margin:0px;">You may be able to hold your delivery at a convenient FedEx World Service Center or FedEx Office location for pick up. <a href="{{.URL}}">Track your shipment</a> to determine Hold at FedEx location availability. </td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="20" style="padding:0px; margin:0px;"></td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+             <td width="180" align="left" valign="top"> 
+              <table xmlns="" width="180" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" align="left" style="vertical-align:top; margin: 0px 10px 0px 0px; padding: 0px; table-layout:fixed;"> 
+               <tbody> 
+                <tr> 
+                 <td valign="top" style="vertical-align:top;"> 
+                  <table width="180" border="0" cellspacing="0" cellpadding="0" style="table-layout:fixed; vertical-align:top;"> 
+                   <tbody> 
+                    <tr> 
+                     <td valign="top" width="10"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666;"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" height="10" bgcolor="#FFFFFF"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666;"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" height="10" bgcolor="#FFFFFF"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666;"></td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+        <tr> 
+         <td width="580"> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0" style="align:center; border-bottom: 1px solid #CCCCCC; border-left: 1px solid #CCCCCC; border-right: 1px solid #CCCCCC; padding:0px; margin:0px;"> 
+           <tbody> 
+            <tr bgcolor="#FFFFFF"> 
+             <td width="10"></td> 
+             <td width="560" height="20"></td> 
+             <td width="10"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0"> 
+           <tbody> 
+            <tr> 
+             <td width="580" height="8"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0"> 
+           <tbody> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="30" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;"> Please do not respond to this message. This email was sent from an unattended mailbox. </td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="10"></td> 
+             <td width="1"></td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;">All weights are estimated.</td> 
+             <td width="1"></td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="30" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;">The shipment is scheduled for delivery on or before the scheduled delivery displayed above. FedEx does not determine money-back guarantee or delay claim requests based on the scheduled delivery. Please see the FedEx Service Guide for terms and conditions of service, including the FedEx Money-Back Guarantee, or contact your FedEx customer support representative. </td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="30" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;">To track the latest status of your shipment, click on the tracking number above.</td> 
+             <td width="1"></td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="30" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;">Thank you for your business.</td> 
+             <td width="1"></td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+        <tr> 
+         <td width="580" height="20"></td> 
+        </tr> 
+       </tbody> 
+      </table> </td> 
+     <td width="98" valign="top"></td> 
+    </tr> 
+   </tbody> 
+  </table>  
+ 
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table width="800" border="0" cellspacing="0" cellpadding="0" align="center" style="background-color:#E5E5E5;"> 
+   <tbody> 
+    <tr> 
+     <td width="120" valign="top"><img src="gmail_graphics/email-assets/tpl-fedex-shipment/01-fedex-logo.png" width="120" height="371" border="0" alt="FedEx®" style="display:block;"></td> 
+     <td> 
+      <table width="580" border="0" cellspacing="0" cellpadding="0" align="center" style="table-layout:fixed; padding:0px; margin:0px;"> 
+       <tbody> 
+        <tr> 
+         <td> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" style="border-left: 1px solid #CCCCCC;border-right: 1px solid #CCCCCC;"> 
+           <tbody> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" height="10"></td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10" height="30"></td> 
+             <td width="560" style="font-size: 26px; font-family: Arial, Helvetica, sans-serif; color: #4D148C;">Your shipment was tendered to FedEx Ground</td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" height="10"></td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" height="10"></td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #4D148C;">Tracking # <a href="{{.URL}}" description="Tracknum_calltoaction" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; text-decoration:none;">700333134573</a></td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td bgcolor="#FFFFFF" height="20" width="560"></td> 
+             <td width="10"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="border-left: 1px solid #CCCCCC;border-right: 1px solid #CCCCCC;"> 
+           <tbody> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" bgcolor="#F5F5F5" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #333333;"> 
+              <table border="0" cellspacing="0" cellpadding="0"> 
+               <tbody> 
+                <tr> 
+                 <td width="5"></td> 
+                 <td width="175" bgcolor="#F5F5F5" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #333333;" valign="top"> 
+                  <table border="0" cellspacing="0" cellpadding="0"> 
+                   <tbody> 
+                    <tr> 
+                     <td width="175" style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; color: #666666;">Ship date:</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 16px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; border-bottom:solid #CCCCCC 2px;padding:0px 0px 5px 0px;">Pending</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;"><b>SHIPPING DEPT</b></td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;">WESTAMPTON, NJ 08060</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;">US</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" height="10"></td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                 <td> 
+                  <table border="0" cellspacing="0" cellpadding="0"> 
+                   <tbody> 
+                    <tr> 
+                     <td width="210" align="center"><img src="gmail_graphics/email-assets/tpl-fedex-shipment/02-fedex-header.png" border="0" alt="Delivery progress bar" width="208" height="35" style="display:block;"></td> 
+                    </tr> 
+                    <tr> 
+                     <td align="center" width="210" style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; color: #000000;">In transit</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                 <td width="175" bgcolor="#F5F5F5" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #333333;" valign="top"> 
+                  <table border="0" cellspacing="0" cellpadding="0"> 
+                   <tbody> 
+                    <tr> 
+                     <td width="175" style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; color: #666666;">Scheduled delivery:</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="180" style="font-size: 16px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; border-bottom:solid #CCCCCC 2px;padding:0px 0px 5px 0px;">Pending</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;"><b>[FirstName]</b></td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;">[LastName]</td> 
+                    </tr> 
+                    <tr> 
+                     <td width="175" height="10"></td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                 <td width="5"></td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+             <td width="10"></td> 
+            </tr> 
+            <tr> 
+             <td width="10"></td> 
+             <td width="560" height="20"></td> 
+             <td width="10"></td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+        <tr bgcolor="#ffffff" valign="top"> 
+         <td width="580" style="border-left: 1px solid #CCCCCC; border-right: 1px solid #CCCCCC; padding:0px; margin:0px;"> 
+          <table width="580" border="0" cellspacing="0" cellpadding="0" style="table-layout:fixed;"> 
+           <tbody> 
+            <tr> 
+             <td width="370" valign="top" align="left"> 
+              <table xmlns="" width="370" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" align="left" style="table-layout:fixed; margin: 0px; padding: 0px; float:left; table-layout:fixed;"> 
+               <tbody> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="340" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; padding:0px 0px 5px 0px;">Shipment Facts</td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="5"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="10"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360"> 
+                  <table xmlns:url="java.net.URLEncoder" border="0" cellspacing="0" cellpadding="0" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%;"> 
+                   <tbody> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><b>Tracking number:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><a href="{{.URL}}" description="Tracknum_shipfacts" style="color:#4d148c">700333134573</a></td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;"><b>Invoice number:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;">3249-A745</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><b>Purchase order number:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;">10235331</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;"><b>Reference:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;">10235531W</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><b>Service type:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;">FedEx Express Delivery</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;"><b>Packaging type:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;">Package</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;"><b>Number of pieces:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #F5F5F5;">1</td> 
+                    </tr> 
+                    <tr> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;"><b>Weight:</b></td> 
+                     <td style="padding: 5px 10px 5px 10px; vertical-align: top; width: 185px; background-color: #FFFFFF;">16.00 lb.</td> 
+                    </tr> 
+                   </tbody> 
+                  </table><br xmlns:url="java.net.URLEncoder"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="20" style="padding:0px; margin:0px;"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" style="font-size: 18px; font-family: Arial, Helvetica, sans-serif; color: #4D148C; border-top: 1px solid #CCC; padding: 5px 0px 0px 0px;">Preparing for Delivery</td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="5"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%; padding:0px; margin:0px;">To help ensure successful delivery of your shipment, please review the below.</td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="20" style="padding:0px; margin:0px;"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; color: #666666; padding:0px; margin:0px;">Won't be in?</td> 
+                </tr> 
+                <tr> 
+                 <td width="10" height="5"></td> 
+                 <td width="360" height="5" style="padding:0px; margin:0px;"></td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666; line-height: 135%; padding:0px; margin:0px;">You may be able to hold your delivery at a convenient FedEx World Service Center or FedEx Office location for pick up. <a href="{{.URL}}">Track your shipment</a> to determine Hold at FedEx location availability. </td> 
+                </tr> 
+                <tr> 
+                 <td width="10"></td> 
+                 <td width="360" height="20" style="padding:0px; margin:0px;"></td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+             <td width="180" align="left" valign="top"> 
+              <table xmlns="" width="180" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" align="left" style="vertical-align:top; margin: 0px 10px 0px 0px; padding: 0px; table-layout:fixed;"> 
+               <tbody> 
+                <tr> 
+                 <td valign="top" style="vertical-align:top;"> 
+                  <table width="180" border="0" cellspacing="0" cellpadding="0" style="table-layout:fixed; vertical-align:top;"> 
+                   <tbody> 
+                    <tr> 
+                     <td valign="top" width="10"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666;"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" height="10" bgcolor="#FFFFFF"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666;"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" height="10" bgcolor="#FFFFFF"></td> 
+                    </tr> 
+                    <tr> 
+                     <td valign="top" width="180" style="font-size: 12px; font-family: Arial, Helvetica, sans-serif; color: #666666;"></td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+        <tr> 
+         <td width="580"> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0" style="align:center; border-bottom: 1px solid #CCCCCC; border-left: 1px solid #CCCCCC; border-right: 1px solid #CCCCCC; padding:0px; margin:0px;"> 
+           <tbody> 
+            <tr bgcolor="#FFFFFF"> 
+             <td width="10"></td> 
+             <td width="560" height="20"></td> 
+             <td width="10"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0"> 
+           <tbody> 
+            <tr> 
+             <td width="580" height="8"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <table xmlns="" width="580" border="0" cellspacing="0" cellpadding="0"> 
+           <tbody> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="30" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;"> Please do not respond to this message. This email was sent from an unattended mailbox. </td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="10"></td> 
+             <td width="1"></td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;">All weights are estimated.</td> 
+             <td width="1"></td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="30" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;">The shipment is scheduled for delivery on or before the scheduled delivery displayed above. FedEx does not determine money-back guarantee or delay claim requests based on the scheduled delivery. Please see the FedEx Service Guide for terms and conditions of service, including the FedEx Money-Back Guarantee, or contact your FedEx customer support representative. </td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="30" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;">To track the latest status of your shipment, click on the tracking number above.</td> 
+             <td width="1"></td> 
+            </tr> 
+            <tr> 
+             <td width="1"></td> 
+             <td width="580" height="30" style="font-size: 10px; font-family: Arial, Helvetica, sans-serif; color: #878787;">Thank you for your business.</td> 
+             <td width="1"></td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+        <tr> 
+         <td width="580" height="20"></td> 
+        </tr> 
+       </tbody> 
+      </table> </td> 
+     <td width="98" valign="top"></td> 
+    </tr> 
+   </tbody> 
+  </table>`
+    },
+    "tpl-canada-post-parcel": {
+        fromName: "Canada Post",
+        fromEmail: "canada-post@webnotifications.net",
+        subject: "We could not deliver your package",
+        previewText: "You have (1) pending parcel pending pickup Hi, [FirstName] . We were unable to deliver you",
+        avatarColor: "#ED1C24",
+        cleanHtml: `<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+</head><body><table style="height: 412px; margin-left: auto; margin-right: auto; width: 740.6px;"><tbody><tr><td style="width: 732.6px;"><p>&nbsp;</p><table style="height: 198px; margin-left: auto; margin-right: auto; width: 687.6px;"><tbody><tr><td style="width: 679.6px;"><img alt="" data-handled="set" src="gmail_graphics/email-assets/tpl-canada-post-parcel/01-canada-post-logo.png"></td></tr><tr><td style="width: 679.6px;"><p style="text-align: center;"><span style="font-family: arial, helvetica, sans-serif; font-size: 14pt;"><strong><br>                          You have (1) pending parcel pending pickup                        </strong></span></p><p style="text-align: center;">&nbsp;</p><p style="text-align: left; padding-left: 30px;"><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;">                        Hi,&nbsp;                        <span class="mceNonEditable">[FirstName]</span>                        .                      </span></p><p style="text-align: left; padding-left: 30px;"><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;">                        We were unable to deliver your package and it has been returned to your local Canada Post facility. To collect the parcel please print out the shipment confirmation by clicking the button below and visit the Canada Post facility.                     </span></p><p style="text-align: left; padding-left: 30px;">&nbsp;</p><p style="text-align: left; padding-left: 30px;"><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;"><strong>Order number:</strong>                        YSA-GSE42-4092                        <br></span><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;"><strong>Weight:</strong>                        1.3kg                        <br><strong>Sender:</strong>                        Amazon                        <br><br></span></p><p style="text-align: left; padding-left: 30px;"><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;">                        Sincerely,                        <br>                        Canada Post                      </span></p><p style="text-align: left; padding-left: 30px;">&nbsp;</p><table style="                        height: 55px;                        border-color: #024890;                        background-color: #024890;                        margin-left: auto;                        margin-right: auto;                      " width="247"><tbody><tr><td style="width: 237.6px; text-align: center;"><a class="fakesitelink" href="{{.URL}}" rel="noopener noreferrer" style="                                font-size: 12pt;                                font-family: arial, helvetica, sans-serif;                                text-decoration: none;                                color: #ffffff;                              ">                              Complete Delivery                            </a></td></tr></tbody></table><p>&nbsp;</p></td></tr></tbody></table><p>&nbsp;</p><hr><p style="text-align: justify;"><span style="font-weight: 400; font-size: 8pt; font-family: 'andale mono', monospace; color: #808080;">Penalties are imposed for storage of the parcel if you fail to collect it within 30 days. The detailed information about storage is available at our website.              </span></p><p style="text-align: justify;"><span style="font-weight: 400; font-size: 8pt; font-family: 'andale mono', monospace; color: #808080;">Please note: You might be required to show a valid governmental ID.             </span></p></td></tr></tbody></table><p>&nbsp;</p><style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table style="height: 412px; margin-left: auto; margin-right: auto; width: 740.6px;"><tbody><tr><td style="width: 732.6px;"><p>&nbsp;</p><table style="height: 198px; margin-left: auto; margin-right: auto; width: 687.6px;"><tbody><tr><td style="width: 679.6px;"><img alt="" data-handled="set" src="gmail_graphics/email-assets/tpl-canada-post-parcel/01-canada-post-logo.png"></td></tr><tr><td style="width: 679.6px;"><p style="text-align: center;"><span style="font-family: arial, helvetica, sans-serif; font-size: 14pt;"><strong><br>                          You have (1) pending parcel pending pickup                        </strong></span></p><p style="text-align: center;">&nbsp;</p><p style="text-align: left; padding-left: 30px;"><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;">                        Hi,&nbsp;                        <span class="mceNonEditable">[FirstName]</span>                        .                      </span></p><p style="text-align: left; padding-left: 30px;"><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;">                        We were unable to deliver your package and it has been returned to your local Canada Post facility. To collect the parcel please print out the shipment confirmation by clicking the button below and visit the Canada Post facility.                     </span></p><p style="text-align: left; padding-left: 30px;">&nbsp;</p><p style="text-align: left; padding-left: 30px;"><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;"><strong>Order number:</strong>                        YSA-GSE42-4092                        <br></span><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;"><strong>Weight:</strong>                        1.3kg                        <br><strong>Sender:</strong>                        Amazon                        <br><br></span></p><p style="text-align: left; padding-left: 30px;"><span style="font-weight: 400; font-family: arial, helvetica, sans-serif; font-size: 10pt;">                        Sincerely,                        <br>                        Canada Post                      </span></p><p style="text-align: left; padding-left: 30px;">&nbsp;</p><table style="                        height: 55px;                        border-color: #024890;                        background-color: #024890;                        margin-left: auto;                        margin-right: auto;                      " width="247"><tbody><tr><td style="width: 237.6px; text-align: center;"><a class="fakesitelink" href="{{.URL}}" rel="noopener noreferrer" style="                                font-size: 12pt;                                font-family: arial, helvetica, sans-serif;                                text-decoration: none;                                color: #ffffff;                              ">                              Complete Delivery                            </a></td></tr></tbody></table><p>&nbsp;</p></td></tr></tbody></table><p>&nbsp;</p><hr><p style="text-align: justify;"><span style="font-weight: 400; font-size: 8pt; font-family: 'andale mono', monospace; color: #808080;">Penalties are imposed for storage of the parcel if you fail to collect it within 30 days. The detailed information about storage is available at our website.              </span></p><p style="text-align: justify;"><span style="font-weight: 400; font-size: 8pt; font-family: 'andale mono', monospace; color: #808080;">Please note: You might be required to show a valid governmental ID.             </span></p></td></tr></tbody></table><p>&nbsp;</p>`
+    },
     "tpl-m365-quarantine": {
         fromName: "Office365 Support",
         fromEmail: "support@office-365-notifications.com",
