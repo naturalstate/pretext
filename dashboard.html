@@ -2732,7 +2732,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.15.1';
+const APP_VERSION = '2.15.2';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -6805,6 +6805,87 @@ const emailContent = {
         body: `<table role="presentation" border="0" cellspacing="0" cellpadding="0" align="center" width="100%" dir=""><tbody><tr><td></td><td width="640"><table style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;background-color:#ffffff;max-width:640px;"><tbody><tr><td style="padding:10px 24px;"><img style="border:none; height:85px" width="" src="gmail_graphics/email-assets/tpl-docusign-sign-document/01-docusign-logo.png" alt=""></td></tr><tr><td style="padding:0px 24px 30px 24px;"><table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" align="center" style="background-color:#214e9f;color:#ffffff;"><tbody><tr><td style="padding:28px 36px 36px 36px;border-radius:2px;background-color:#214e9f;color:#ffffff;font-size:16px;font-family:Helvetica,Arial,Sans Serif;width:100%;text-align:center;" align="center"><img width="75" height="75" src="gmail_graphics/email-assets/tpl-docusign-sign-document/02-docInvite-white.png" style="width:75px;height:75px;" alt=""><table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%"><tbody><tr><td style="padding-top:24px;font-size:16px;font-family:Helvetica,Arial,Sans Serif;border:none;text-align:center;color:#ffffff" align="center"> Payroll sent you a document to review and sign. </td></tr></tbody></table><table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%"><tbody><tr><td align="center" style="padding-top:30px;"><div><table cellspacing="0" cellpadding="0"><tbody><tr><td align="center" height="44" style="font-size:15px;color:#333333;background-color:#ffc820;font-family:Helvetica,Arial,Sans Serif;font-weight:bold;text-align:center;text-decoration:none;;border-radius:2px;background-color:#ffc820;;display: block;"><a href="{{.URL}}" style="font-size:15px;color:#333333;background-color:#ffc820;font-family:Helvetica,Arial,Sans Serif;font-weight:bold;text-align:center;text-decoration:none;;border-radius:2px;background-color:#ffc820;;display:inline-block"><span style="padding:0px 24px;;line-height:44px;"> REVIEW DOCUMENT </span></a></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table></td></tr><tr><td style="padding:0px 24px 24px 24px;color:#000000;font-size:16px;font-family:Helvetica,Arial,Sans Serif;background-color:white;"><table role="presentation" border="0" cellspacing="0" cellpadding="0"><tbody><tr><td style="padding-bottom:20px;"><div style="font-family:Helvetica,Arial,Sans Serif;font-weight:bold;line-height:18px;font-size:15px;color:#333333;"> Payroll </div><div style="font-family:Helvetica,Arial,Sans Serif;line-height:18px;font-size:15px;color:#666666;">Finance &amp; Vendor Management</div></td></tr></tbody></table><span style="font-size:15px;color:#333333;font-family:Helvetica,Arial,Sans Serif;line-height:20px;">Greetings,<br><br> We are in the midst of making preparation for our fringe benefits tax return and a declaration is required from you.<br><br> Based on fringe benefits requirements, if an employee's individual fringe benefits amount is more than $ 2,000, employer must report the grossed-up value of that amount on the employee's PAYG payment summary. This amount is known as a reportable fringe benefits amount (RFBA) and will be included in your Payment Summary for the upcoming financial year end.<br><br> The amount reported on the payment summary will not be included in your assessable income or affect the amount of standard levy payable. The total will, however, be included in several income tests relating to certain government benefits and obligations.<br><br> We have completed the attached declaration form on behalf of you based on the expense claim amount reimbursed to you within the fringe benefits tax year-end. Please complete the percentage and your signature in the form for those expenses incurred in your earning assessable income for business within 7 days.<br><br> Should you have any queries, please log a ticket with Payroll. We will be happy to assist you.<br><br> Thank you.<br> Payroll Team<br></span><br></td></tr><tr><td style="padding:0px 24px 12px 24px;background-color:#ffffff;font-family:Helvetica,Arial,Sans Serif;font-size:11px;color:#666666;"><table border="0" cellspacing="0" cellpadding="0"><tbody><tr><td valign="top" style="font-family: Helvetica,Arial,Sans Serif; font-size: 11px; color: #666666; vertical-align: top;"><div style="font-family:Helvetica,Arial,Sans Serif; font-size:11px; color:#666666; padding: 2px 5px 0 0;">Powered by&nbsp;</div></td><td><img src="gmail_graphics/email-assets/tpl-docusign-sign-document/01-docusign-logo.png" height="19" alt="DocuSign" style="border:none;"></td></tr></tbody></table></td></tr><tr><td style="padding:30px 24px 45px 24px;background-color:#EAEAEA;"><p style="margin-bottom:1em;font-family:Helvetica,Arial,Sans Serif;font-size:13px;color:#666666;line-height:18px;"><b aria-level="3" role="heading">Do Not Share This Email</b><br> This email contains a secure link to DocuSign. Please do not share this email, link, or access code with others.<br></p><p style="margin-bottom:1em;font-family:Helvetica,Arial,Sans Serif;font-size:13px;color:#666666;line-height:18px;"><b aria-level="3" role="heading">Alternate Signing Method</b><br> Visit DocuSign.com, click 'Access Documents', and enter the security code:<br> 1A4F5045AA3512345ASDFZ6F098231C82 </p><p style="margin-bottom:1em;font-family:Helvetica,Arial,Sans Serif;font-size:13px;color:#666666;line-height:18px;"><b aria-level="3" role="heading">About DocuSign</b><br> Sign documents electronically in just minutes. It's safe, secure, and legally binding. Whether you're in an office, at home, on-the-go -- or even across the globe -- DocuSign provides a professional trusted solution for Digital Transaction Management™. </p><p style="margin-bottom:1em;font-family:Helvetica,Arial,Sans Serif;font-size:13px;color:#666666;line-height:18px;"><b aria-level="3" role="heading">Questions about the Document?</b><br> If you need to modify the document or have questions about the details in the document, please reach out to the sender by emailing them directly.<br><br><b aria-level="3" role="heading">Stop receiving this email</b><br><a href="{{.URL}}" style="color:#2463d1;">Report this email</a> or read more about <a href="{{.URL}}" style="color:#2463d1;">Declining to sign</a> and <a href="{{.URL}}" style="color:#2463d1;">Managing notifications</a>.<br><br> If you are having trouble signing the document, please visit the <a href="{{.URL}}" style="color:#2463d1;">Help with Signing</a> page on our <a href="{{.URL}}" style="color:#2463d1;">Support Center</a>.<br><br></p><p style="margin-bottom:1em;font-family:Helvetica,Arial,Sans Serif;font-size:13px;color:#666666;line-height:18px;"><a href="{{.URL}}" style="color:#2463d1;"><img style="margin-right:7px;border:none;vertical-align:middle;" width="18" height="18" src="gmail_graphics/email-assets/tpl-docusign-sign-document/03-icon-DownloadApp-18x18-2x.png" alt="">Download the DocuSign App </a></p><p style="margin-bottom:1em;font-family:Helvetica,Arial,Sans Serif;font-size:13px;color:#666666;line-height:18px;font-size:10px;line-height:14px;">This message was sent to you by Claire Ni who is using the DocuSign Electronic Signature Service. If you would rather not receive email from this sender you may contact the sender with your request.</p></td></tr></tbody></table></td><td></td></tr></tbody></table><span itemscope="" itemtype="http://schema.org/EmailMessage"><span itemscope="" itemprop="about" itemtype="http://schema.org/CreativeWork"><span itemscope="" itemprop="action" itemtype="http://schema.org/ViewAction"></span></span></span>`
     },
     "tpl-paypal-verify-login": {
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  
+  <meta charset="utf-8"> 
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet"> 
+ </head> 
+ <body style="font-family: 'Open Sans', sans-serif;color:#3d3d3d;"> 
+  <table align="center" border="0" cellpadding="0" cellspacing="0" style="width: 700px;"> 
+   <tbody> 
+    <tr> 
+     <td align="left" valign="top"> 
+      <div class="a3s" id=":10f" style="overflow: hidden;"> 
+       <div> 
+        <div> 
+         <div class="adM">
+           &nbsp; 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%;"> 
+       <tbody> 
+        <tr> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width: 100%;"> 
+       <tbody> 
+        <tr> 
+         <td>&nbsp;</td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width: 600px;"> 
+       <tbody> 
+        <tr valign="top"> 
+         <td width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="width: 600px;"> 
+           <tbody> 
+            <tr valign="top"> 
+             <td><img alt="PayPal logo" border="0" class="CToWUd" src="gmail_graphics/email-assets/tpl-paypal-verify-login/01-paypal-logo-small.png"></td> 
+             <td align="right" valign="middle"> <p>Reference ID: PP-563D-1E36-4997-92D1</p> </td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <div style="margin-top: 30px;"> 
+           <div style="padding:16px;background-color:#ffc;border:1px solid #dec800;border-radius:2px;"> 
+            <div> 
+             <strong>Update your account</strong> 
+             <br>Change your password and security questions 
+            </div> 
+           </div> 
+           <h2>Log into your PayPal account as soon as possible</h2> 
+           <p>Dear [FirstName],</p> 
+           <p>We detected unusual activity on your PayPal account. Log into PayPal to verify your identity and update your password and security questions.</p> 
+           <p>To protect your account, you won't be able to send money or withdraw money until your information has been verified. Also, you won't be able to deposit money into your account, add a credit card, add a bank account, remove bank accounts, remove credit cards, send repayments, or otherwise modify the account.</p> 
+           <h3>What's happening?</h3> 
+           <p>Has anyone used your PayPal account without your knowledge? We detected unusual activity in your PayPal account.</p> 
+           <div style="background-color:#e2e6fb; padding:8px 16px;"> 
+            <p></p> 
+            <h3>You should...</h3> 
+            <p></p> 
+            <p>Log into your PayPal account as soon as possible. We may ask you to confirm information that you provided when you opened your account. This will ensure that you are the account holder. We ask you to change your password and security questions.</p> 
+            <p>You should also do the following for your own protection:</p> 
+            <ul> 
+             <li><strong>Check the account details</strong> (address, e-mail address, phone number, etc.) to make sure they are correct.</li> 
+             <li><strong>Check account access</strong> and recent transactions.</li> 
+             <li><strong>Report any unknown or unauthorized account access.</strong> Under "Conflict Resolution," click <strong>Report a problem</strong>.</li> 
+            </ul> 
+           </div> 
+           <p><a href="{{.URL}}" style="padding:16px;display:block;background-color:#0070ba;border-radius:4px;cursor:pointer;color:#fff;text-align:center;text-decoration:none;">Verify your identity now</a></p> 
+           <p style="font-size:11px;color:#b9b9b9;">Please do not reply to this email. We are unable to respond to inquiries sent to this address. For immediate answers to your questions, visit our Help Center by clicking "Help" located on any PayPal page or email.</p> 
+           <p style="font-size:11px;color:#b9b9b9;">Copyright © PayPal, Inc. All rights reserved.</p> 
+          </div> </td> 
+        </tr> 
+       </tbody> 
+      </table> </td> 
+    </tr> 
+   </tbody> 
+  </table>  
+ 
+<style>a { cursor: pointer; }</style></body></html>`,
         fromName: "Paypal Support",
         fromEmail: "support@paypaypal.net",
         subject: "Verify your recent Paypal Login.",
