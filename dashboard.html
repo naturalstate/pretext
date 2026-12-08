@@ -1269,17 +1269,11 @@
         .ep-gmail-reading-card *, .ep-outlook-reading-card *, .ep-clean-body, .ep-clean-body * { box-sizing: content-box; }
         /* Wide fixed-layout imported emails (e.g. 600px marketing templates) scroll instead of clipping */
         .ep-gmail-body, .ep-outlook-body { overflow-x: auto; }
-        /* Clean template view — the email with no Gmail/Outlook chrome (default review view) */
-        .ep-clean-wrap { height: 100%; overflow: auto; background: #e9ecef; }
-        .ep-clean-topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; background: var(--panel, #1b1b1d); border-bottom: 1px solid var(--border, #333); }
-        .ep-clean-label { font-size: 12px; color: var(--text2, #9aa0a6); }
-        .ep-clean-sim-btn { font-size: 12px; font-weight: 600; color: #fff; background: #1f6feb; border: none; border-radius: 6px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
-        .ep-clean-sim-btn:hover { background: #1a60d0; }
-        .ep-clean-card { max-width: 640px; margin: 24px auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 18px rgba(0,0,0,.22); overflow: hidden; }
-        .ep-clean-meta { padding: 13px 20px; border-bottom: 1px solid #e8eaed; background: #fafafa; }
-        .ep-clean-subject { font-size: 15px; font-weight: 700; color: #202124; line-height: 1.35; }
-        .ep-clean-from { font-size: 12px; color: #5f6368; margin-top: 3px; }
-        .ep-clean-body { color: #202124; font-family: Roboto, Arial, sans-serif; font-size: 14px; line-height: 1.5; overflow-x: auto; }
+        /* Clean template view — the email alone, in an isolated iframe so the app's
+           global CSS reset can't leak in and strip the email's default margins.
+           Renders like opening the raw .html file in a browser. */
+        .ep-clean-wrap { height: 100%; overflow: auto; background: #fff; }
+        .ep-clean-frame { width: 100%; border: none; display: block; background: #fff; }
         .ep-sim-controls { display: flex; align-items: center; }
         .ep-gmail.dark .ep-gmail-body { color: #e8eaed; }
         .ep-gmail-body a { color: #1155CC; }
@@ -2738,7 +2732,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.15.0';
+const APP_VERSION = '2.15.1';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -9932,23 +9926,13 @@ function renderEmailPreview() {
     const now  = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     const initial = (data.fromName || 'S').charAt(0).toUpperCase();
 
-    // ── CLEAN TEMPLATE VIEW (no Gmail/Outlook chrome; default review view) ──
+    // ── CLEAN TEMPLATE VIEW (the email alone, isolated in an iframe) ──
     if (epState.view === 'clean') {
-        area.innerHTML = `
-        <div class="ep-clean-wrap">
-            <div class="ep-clean-topbar">
-                <span class="ep-clean-label">Clean template &mdash; inline styles only, as email clients render it</span>
-                <button class="ep-clean-sim-btn" onclick="setEmailView('reading')">Show in Gmail / Outlook &#9656;</button>
-            </div>
-            <div class="ep-clean-card">
-                <div class="ep-clean-meta">
-                    <div class="ep-clean-subject">${escHtml(data.subject || '')}</div>
-                    <div class="ep-clean-from">${escHtml(data.fromName || '')} &lt;${escHtml(data.fromEmail || '')}&gt;</div>
-                </div>
-                <div class="ep-clean-body">${data.body}</div>
-            </div>
-        </div>`;
-        area.querySelectorAll('.ep-clean-body a').forEach(a => { a.style.cursor = 'default'; a.addEventListener('click', e => e.preventDefault()); });
+        area.innerHTML = `<div class="ep-clean-wrap"><iframe class="ep-clean-frame" id="ep-clean-frame" sandbox="allow-same-origin"></iframe></div>`;
+        const f = document.getElementById('ep-clean-frame');
+        const fullHtml = data.cleanHtml || (`<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#fff;}body{font-family:Arial,Helvetica,sans-serif;color:#3d3d3d;}img{max-width:100%;height:auto;}</style></head><body>${data.body}</body></html>`);
+        f.onload = () => { try { f.style.height = Math.max(f.contentDocument.documentElement.scrollHeight, 200) + 'px'; } catch(e){} };
+        f.srcdoc = fullHtml;
         return;
     }
 
