@@ -1,6 +1,6 @@
 {
   "name": "pretext",
-  "version": "2.15.2",
+  "version": "2.16.0",
   "description": "Social Engineering Simulation Toolkit",
   "main": "electron/main.js",
   "scripts": {
