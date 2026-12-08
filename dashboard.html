@@ -2747,7 +2747,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.22.0';
+const APP_VERSION = '2.23.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3350,6 +3350,21 @@ const emailTemplates = [
     { id: "tpl-zendesk-offline-chat", title: "Zendesk — Offline Chat", category: "Document / Lure", desc: "Zendesk offline-chat message; reply-via-link lure.", ref: 'email-samples' },
     { id: "tpl-conference-attendance", title: "Conference — Attendance Confirmation", category: "Document / Lure", desc: "Fake email chain confirming conference attendance; reply/link lure.", ref: 'email-samples' },
     { id: "tpl-business-opportunity", title: "Business Opportunity [Urgent]", category: "Document / Lure", desc: "Lucrative business-opportunity lure via a fake reply chain.", ref: 'email-samples' },
+    { id: "tpl-supervisor-password-share", title: "Supervisor — Password Share", category: "Authority-Based", desc: "Supervisor-impersonation file share with a tempting link; credential lure.", ref: 'email-samples' },
+    { id: "tpl-shared-file-supervisor", title: "Supervisor — Shared File", category: "Document / Lure", desc: "Supervisor file share; open-document credential lure.", ref: 'email-samples' },
+    { id: "tpl-remote-work-policy", title: "HR — Remote Work Policy", category: "Authority-Based", desc: "Remote-work policy update from a manager; view-policy credential lure.", ref: 'email-samples' },
+    { id: "tpl-cctv-footage-review", title: "Security — CCTV Footage Review", category: "Authority-Based", desc: "CCTV incident at your desk; review-footage attachment/link lure.", ref: 'email-samples' },
+    { id: "tpl-voice-to-text", title: "Voicemail — Message Preview", category: "Document / Lure", desc: "Voice-to-text service with an enticing message; listen-link lure.", ref: 'email-samples' },
+    { id: "tpl-tfl-lost-item", title: "TfL — Lost Item Found", category: "Document / Lure", desc: "Transport for London found-bag notice; claim-item credential lure.", ref: 'email-samples' },
+    { id: "tpl-bnz-profile-update", title: "BNZ — Profile Changed", category: "Account Security", desc: "BNZ profile-change notice; review-changes credential lure.", ref: 'email-samples' },
+    { id: "tpl-inappropriate-attachment", title: "HR — Review Email Attachment", category: "Authority-Based", desc: "HR asks you to review an email attachment; open-document lure.", ref: 'email-samples' },
+    { id: "tpl-linkt-password-update", title: "Linkt — Password Update", category: "Account Security", desc: "Linkt cyber-safety password-reset notice; credential-harvest lure.", ref: 'email-samples' },
+    { id: "tpl-request-for-quote", title: "RFQ — Urgent Quote Needed", category: "Document / Lure", desc: "Urgent request-for-quote from a buyer; open-attachment/link lure.", ref: 'email-samples' },
+    { id: "tpl-hr-device-violation", title: "HR — Device Policy Violation", category: "Authority-Based", desc: "HR device-policy-violation warning; review-now credential lure.", ref: 'email-samples' },
+    { id: "tpl-stc-suspended", title: "STC — Account Suspended", category: "Account Security", desc: "STC account-suspension notice; reactivate-account credential lure.", ref: 'email-samples' },
+    { id: "tpl-african-bank-unread", title: "African Bank — Unread Message", category: "Financial", desc: "African Bank unread-message notification; log-in credential lure.", ref: 'email-samples' },
+    { id: "tpl-concur-wfh-payment", title: "Concur — WFH Set-Up Payment", category: "Financial", desc: "Concur work-from-home set-up payment; claim-payment credential lure.", ref: 'email-samples' },
+    { id: "tpl-job-opportunity", title: "Job Opportunity — $300k Package", category: "Document / Lure", desc: "Lucrative sales job offer with an attachment; open-document lure.", ref: 'email-samples' },
 ];
 
 const sets = [
@@ -3395,6 +3410,7 @@ const LIB_REC_IDS = {
 };
 // Primary MITRE ATT&CK technique per email template (credential-harvest links = T1566.002).
 const LIB_ATTACK = {
+    "tpl-supervisor-password-share":'T1566.002',"tpl-shared-file-supervisor":'T1566.002',"tpl-remote-work-policy":'T1566.002',"tpl-cctv-footage-review":'T1566.002',"tpl-voice-to-text":'T1566.002',"tpl-tfl-lost-item":'T1566.002',"tpl-bnz-profile-update":'T1566.002',"tpl-inappropriate-attachment":'T1566.002',"tpl-linkt-password-update":'T1566.002',"tpl-request-for-quote":'T1566.002',"tpl-hr-device-violation":'T1566.002',"tpl-stc-suspended":'T1566.002',"tpl-african-bank-unread":'T1566.002',"tpl-concur-wfh-payment":'T1566.002',"tpl-job-opportunity":'T1566.002',
     "tpl-airwallex-mfa":'T1566.002',"tpl-bell-canada-lock":'T1566.002',"tpl-auspost-delivery":'T1566.002',"tpl-airnz-password-reset":'T1566.002',"tpl-commbank-unread":'T1566.002',"tpl-google-meeting-invite":'T1566.002',"tpl-xero-profit-loss":'T1566.002',"tpl-cra-payment-form":'T1566.002',"tpl-hr-expense-fraud":'T1566.002',"tpl-hr-peer-feedback":'T1566.002',"tpl-uber-eats-qr":'T1566.002',"tpl-x-copyright":'T1566.002',"tpl-zendesk-offline-chat":'T1566.002',"tpl-conference-attendance":'T1566.002',"tpl-business-opportunity":'T1566.002',
     "tpl-ai-deepfake-alert":'T1566.002',"tpl-payoneer-verification":'T1566.002',"tpl-teams-message":'T1566.002',"tpl-onedrive-word-share":'T1566.002',"tpl-ebay-item-purchase":'T1566.002',"tpl-deliveroo-new-address":'T1566.002',"tpl-british-airways-voucher":'T1566.002',"tpl-concur-expense-report":'T1566.002',"tpl-pento-password-expiry":'T1566.002',"tpl-jenkins-unauthorized":'T1566.002',"tpl-hr-time-off-denied":'T1566.002',"tpl-wire-transfer-confirm":'T1566.002',"tpl-lyft-company-rides":'T1566.002',"tpl-qr-office365-mfa":'T1566.002',"tpl-remitly-payment-sent":'T1566.002',
     "tpl-spam-filter-quarantine":'T1566.002',"tpl-email-deactivation":'T1566.002',"tpl-urgent-software-update":'T1566.002',"tpl-password-change":'T1566.002',"tpl-confluence-calendar":'T1566.002',"tpl-monday-policy-violation":'T1566.002',"tpl-zoho-group-invite":'T1566.002',"tpl-clickup-suspicious-login":'T1566.002',"tpl-mailchimp-policy-violation":'T1566.002',"tpl-ziprecruiter-job-offer":'T1566.002',"tpl-vanta-outstanding-task":'T1566.002',"tpl-drata-inactivity":'T1566.002',"tpl-bamboohr-benefits":'T1566.002',"tpl-udemy-credits":'T1566.002',"tpl-teams-task-assignment":'T1566.002',
