@@ -2733,7 +2733,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.18.1';
+const APP_VERSION = '2.19.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3276,6 +3276,21 @@ const emailTemplates = [
     { id: "tpl-gcal-whs-briefing", title: "Google Calendar — WHS Briefing", category: "Authority-Based", desc: "Google Calendar invite to a mandatory WHS policy briefing happening now.", ref: 'email-samples' },
     { id: "tpl-zoom-whs-confirmed", title: "Zoom — WHS Registration Confirmed", category: "Authority-Based", desc: "Zoom registration confirmation for a WHS briefing you never registered for.", ref: 'email-samples' },
     { id: "tpl-teams-whs-inprogress", title: "Teams — WHS Briefing In Progress", category: "Authority-Based", desc: "Hand-built Microsoft Teams 'meeting in progress' lure; join-now attendance pressure.", ref: 'email-samples' },
+    { id: "tpl-hsbc-account-locked", title: "HSBC — Account Locked", category: "Account Security", desc: "HSBC account-locked urgent notice; credential-harvest lure.", ref: 'email-samples' },
+    { id: "tpl-capitalone-card", title: "Capital One — Card Request", category: "Financial", desc: "Capital One new-card request confirmation lure.", ref: 'email-samples' },
+    { id: "tpl-facebook-verify-login", title: "Facebook — Verify Login", category: "Account Security", desc: "Facebook login-verification prompt; credential-harvest lure.", ref: 'email-samples' },
+    { id: "tpl-trello-workspace-invite", title: "Trello — Workspace Invitation", category: "Document / Lure", desc: "Trello workspace invitation; join-workspace credential lure.", ref: 'email-samples' },
+    { id: "tpl-jira-notification", title: "Jira — Task Assigned", category: "Document / Lure", desc: "Jira task-assigned notification; view-task credential lure.", ref: 'email-samples' },
+    { id: "tpl-zendesk-password-reset", title: "Zendesk — Password Reset", category: "Account Security", desc: "Zendesk password-reset notice; credential-harvest lure.", ref: 'email-samples' },
+    { id: "tpl-godaddy-domain-suspended", title: "GoDaddy — Domain Suspended", category: "Account Security", desc: "GoDaddy domain-suspended alert; validate-domain credential lure.", ref: 'email-samples' },
+    { id: "tpl-square-gift-card", title: "Square — Gift Card Delivery", category: "Billing / Payment", desc: "Square gift-card delivery notification; redeem-card lure.", ref: 'email-samples' },
+    { id: "tpl-starbucks-app", title: "Starbucks — Get the App", category: "Financial", desc: "Starbucks app promotion; sign-in/offer lure.", ref: 'email-samples' },
+    { id: "tpl-adp-direct-deposit", title: "ADP — Direct Deposit Change", category: "Financial", desc: "ADP direct-deposit change alert; payroll-diversion lure.", ref: 'email-samples' },
+    { id: "tpl-sharepoint-access-request", title: "SharePoint — Access Request", category: "Document / Lure", desc: "SharePoint access-request; grant-access credential harvest.", ref: 'email-samples' },
+    { id: "tpl-gdrive-shared-file", title: "Google Drive — Shared File", category: "Document / Lure", desc: "Google Drive file-share; open-document credential lure.", ref: 'email-samples' },
+    { id: "tpl-onedrive-excel-share", title: "OneDrive — Excel Share", category: "Document / Lure", desc: "OneDrive Excel file-share; open-document credential lure.", ref: 'email-samples' },
+    { id: "tpl-ceo-payment-auth", title: "CEO — Payment Authorization", category: "Financial", desc: "CEO-impersonation BEC; urgent end-of-day payment approval.", ref: 'email-samples' },
+    { id: "tpl-qantas-unusual-login", title: "Qantas — Unusual Login", category: "Account Security", desc: "Qantas Frequent Flyer unusual-login alert; credential lure.", ref: 'email-samples' },
 ];
 
 const sets = [
@@ -3321,6 +3336,7 @@ const LIB_REC_IDS = {
 };
 // Primary MITRE ATT&CK technique per email template (credential-harvest links = T1566.002).
 const LIB_ATTACK = {
+    "tpl-hsbc-account-locked":'T1566.002',"tpl-capitalone-card":'T1566.002',"tpl-facebook-verify-login":'T1566.002',"tpl-trello-workspace-invite":'T1566.002',"tpl-jira-notification":'T1566.002',"tpl-zendesk-password-reset":'T1566.002',"tpl-godaddy-domain-suspended":'T1566.002',"tpl-square-gift-card":'T1566.002',"tpl-starbucks-app":'T1566.002',"tpl-adp-direct-deposit":'T1566.002',"tpl-sharepoint-access-request":'T1566.002',"tpl-gdrive-shared-file":'T1566.002',"tpl-onedrive-excel-share":'T1566.002',"tpl-ceo-payment-auth":'T1566.002',"tpl-qantas-unusual-login":'T1566.002',
     "tpl-verizon-suspended":'T1566.002',"tpl-gmeet-whs-forward":'T1566.002',"tpl-gcal-whs-briefing":'T1566.002',"tpl-zoom-whs-confirmed":'T1566.002',"tpl-teams-whs-inprogress":'T1566.002',
     "tpl-tiktok-new-device":'T1566.002',"tpl-uber-new-device":'T1566.002',"tpl-adobe-security-changed":'T1566.002',"tpl-1password-password-change":'T1566.002',"tpl-bitwarden-new-device":'T1566.002',"tpl-lastpass-login-allowed":'T1566.002',"tpl-dashlane-new-device":'T1566.002',"tpl-venmo-payment":'T1566.002',"tpl-wise-signup-bonus":'T1566.002',"tpl-revolut-terms":'T1566.002',"tpl-shopify-unknown-bill":'T1566.002',"tpl-xero-password-expiry":'T1566.002',"tpl-quickbooks-delete-user":'T1566.002',"tpl-fedex-shipment":'T1566.002',"tpl-canada-post-parcel":'T1566.002',
     "tpl-m365-quarantine":'T1566.002',"tpl-office365-password-reset":'T1566.002',"tpl-adobe-acrobat-sign":'T1566.002',"tpl-slack-password-reset":'T1566.002',"tpl-dropbox-verify-login":'T1566.002',"tpl-instagram-verify-login":'T1566.002',"tpl-apple-tax-invoice":'T1566.002',"tpl-amazon-black-friday":'T1566.002',"tpl-amex-card-confirmation":'T1566.002',"tpl-bofa-suspicious-activity":'T1566.002',"tpl-gmail-blocked-login":'T1566.002',"tpl-salesforce-reset-password":'T1566.002',"tpl-github-oauth-app":'T1566.002',"tpl-stripe-password-update":'T1566.002',"tpl-zoom-invite":'T1566.002',
