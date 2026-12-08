@@ -2747,7 +2747,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.23.0';
+const APP_VERSION = '2.24.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3365,6 +3365,18 @@ const emailTemplates = [
     { id: "tpl-african-bank-unread", title: "African Bank — Unread Message", category: "Financial", desc: "African Bank unread-message notification; log-in credential lure.", ref: 'email-samples' },
     { id: "tpl-concur-wfh-payment", title: "Concur — WFH Set-Up Payment", category: "Financial", desc: "Concur work-from-home set-up payment; claim-payment credential lure.", ref: 'email-samples' },
     { id: "tpl-job-opportunity", title: "Job Opportunity — $300k Package", category: "Document / Lure", desc: "Lucrative sales job offer with an attachment; open-document lure.", ref: 'email-samples' },
+    { id: "tpl-irctc-qr-refund", title: "IRCTC — Refund QR Verify", category: "Financial", desc: "IRCTC refund notice; scan-QR / verify-number lure to 'process' a fake rail refund.", ref: 'email-samples' },
+    { id: "tpl-qr-enter-to-win", title: "Remote Policy — Scan & Win", category: "Document / Lure", desc: "HR remote-work-policy review with a prize draw; QR-code scan engagement lure.", ref: 'email-samples' },
+    { id: "tpl-qr-gworkspace-mfa", title: "Google Workspace — MFA QR", category: "Account Security", desc: "Google Workspace mandatory-MFA notice; QR-code enrollment credential lure.", ref: 'email-samples' },
+    { id: "tpl-covid-work-survey", title: "COVID-19 — Work Survey", category: "Document / Lure", desc: "Workplace COVID-19 return-to-work survey; action-required completion lure.", ref: 'email-samples' },
+    { id: "tpl-afp-subpoena", title: "AFP — Subpoena Notice", category: "Authority-Based", desc: "Australian Federal Police subpoena notice; urgent legal-authority intimidation lure.", ref: 'email-samples' },
+    { id: "tpl-office-holiday-party", title: "Office — Holiday Party Folder", category: "Company Events", desc: "Office holiday-party shared folder; Google file-share invite lure.", ref: 'email-samples' },
+    { id: "tpl-women-equality-day", title: "Google — Women's Equality Day", category: "Company Events", desc: "Google Women's Equality Day celebration; themed engagement lure link.", ref: 'email-samples' },
+    { id: "tpl-btc-deposit", title: "Crypto — BTC Purchase Receipt", category: "Billing / Payment", desc: "Fake Bitcoin purchase receipt; dispute-the-charge callback / credential lure.", ref: 'email-samples' },
+    { id: "tpl-update-badge", title: "eHealth — ID Badge Update", category: "Document / Lure", desc: "Urgent ID-badge update request; photo / credential submission lure.", ref: 'email-samples' },
+    { id: "tpl-booking-partnership", title: "HR — Booking.com Partnership", category: "Document / Lure", desc: "HR org-wide Booking.com partnership perk; enrollment-agreement credential lure.", ref: 'email-samples' },
+    { id: "tpl-groupon-deals", title: "Groupon — Free Coupons", category: "Financial", desc: "Groupon New Year bonus; free-coupons / promo-code link lure.", ref: 'email-samples' },
+    { id: "tpl-govia-tax-invoice", title: "Govia — Tax Invoice", category: "Billing / Payment", desc: "Govia tax-invoice statement; download-invoice document lure.", ref: 'email-samples' },
 ];
 
 const sets = [
@@ -3410,6 +3422,7 @@ const LIB_REC_IDS = {
 };
 // Primary MITRE ATT&CK technique per email template (credential-harvest links = T1566.002).
 const LIB_ATTACK = {
+    "tpl-irctc-qr-refund":'T1566.002',"tpl-qr-enter-to-win":'T1566.002',"tpl-qr-gworkspace-mfa":'T1566.002',"tpl-covid-work-survey":'T1566.002',"tpl-afp-subpoena":'T1566.002',"tpl-office-holiday-party":'T1566.002',"tpl-women-equality-day":'T1566.002',"tpl-btc-deposit":'T1566.002',"tpl-update-badge":'T1566.002',"tpl-booking-partnership":'T1566.002',"tpl-groupon-deals":'T1566.002',"tpl-govia-tax-invoice":'T1566.002',
     "tpl-supervisor-password-share":'T1566.002',"tpl-shared-file-supervisor":'T1566.002',"tpl-remote-work-policy":'T1566.002',"tpl-cctv-footage-review":'T1566.002',"tpl-voice-to-text":'T1566.002',"tpl-tfl-lost-item":'T1566.002',"tpl-bnz-profile-update":'T1566.002',"tpl-inappropriate-attachment":'T1566.002',"tpl-linkt-password-update":'T1566.002',"tpl-request-for-quote":'T1566.002',"tpl-hr-device-violation":'T1566.002',"tpl-stc-suspended":'T1566.002',"tpl-african-bank-unread":'T1566.002',"tpl-concur-wfh-payment":'T1566.002',"tpl-job-opportunity":'T1566.002',
     "tpl-airwallex-mfa":'T1566.002',"tpl-bell-canada-lock":'T1566.002',"tpl-auspost-delivery":'T1566.002',"tpl-airnz-password-reset":'T1566.002',"tpl-commbank-unread":'T1566.002',"tpl-google-meeting-invite":'T1566.002',"tpl-xero-profit-loss":'T1566.002',"tpl-cra-payment-form":'T1566.002',"tpl-hr-expense-fraud":'T1566.002',"tpl-hr-peer-feedback":'T1566.002',"tpl-uber-eats-qr":'T1566.002',"tpl-x-copyright":'T1566.002',"tpl-zendesk-offline-chat":'T1566.002',"tpl-conference-attendance":'T1566.002',"tpl-business-opportunity":'T1566.002',
     "tpl-ai-deepfake-alert":'T1566.002',"tpl-payoneer-verification":'T1566.002',"tpl-teams-message":'T1566.002',"tpl-onedrive-word-share":'T1566.002',"tpl-ebay-item-purchase":'T1566.002',"tpl-deliveroo-new-address":'T1566.002',"tpl-british-airways-voucher":'T1566.002',"tpl-concur-expense-report":'T1566.002',"tpl-pento-password-expiry":'T1566.002',"tpl-jenkins-unauthorized":'T1566.002',"tpl-hr-time-off-denied":'T1566.002',"tpl-wire-transfer-confirm":'T1566.002',"tpl-lyft-company-rides":'T1566.002',"tpl-qr-office365-mfa":'T1566.002',"tpl-remitly-payment-sent":'T1566.002',
