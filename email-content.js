@@ -2,6 +2,4315 @@
    Split out of dashboard.html so the page stays light. Loaded from <head> BEFORE
    the main inline script, which references the global `emailContent`. */
 var emailContent = {
+    "tpl-ai-deepfake-alert": {
+        fromName: "MirrorMind AI",
+        fromEmail: "mirrormind-ai@alerting-services.com",
+        subject: "Your Deepfake AI Clone Preview Is Ready",
+        previewText: "Dear [FirstName], We’re reaching out from MirrorMind AI, an AI identity modelling and synt",
+        avatarColor: "#7C3AED",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+</head><body><div style="display: none!important; max-height: 0; max-width: 0; overflow: hidden; opacity: 0; color: transparent; font-size: 1px; line-height: 1px; mso-hide: all;">We generated a deepfake of you</div>
+<div style="display: none!important; max-height: 0; max-width: 0; overflow: hidden; opacity: 0; color: transparent; font-size: 1px; line-height: 1px; mso-hide: all;">&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
+<p data-start="43" data-end="57" class="PDq2pG_selectionAnchorContainer">Dear <span translate="no">[FirstName]</span>,</p>
+<p data-start="187" data-end="283" class="PDq2pG_selectionAnchorContainer">We’re reaching out from MirrorMind AI, an AI identity modelling and synthetic media company. <span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
+<p data-start="285" data-end="538">As part of a recent public demonstration, our platform generated a deepfake AI clone using publicly available information linked to your online social media profiles.</p>
+<p data-start="540" data-end="666">The result is a short digital preview that recreates your appearance, expressions, voice, and communication style.</p>
+<p data-start="668" data-end="914">For privacy reasons, we do not send synthetic media directly by email. To view the video, open the secure preview page and verify your identity with your mobile number.</p>
+<p data-start="916" data-end="941" class="PDq2pG_selectionAnchorContainer"><a href="{{.URL}}">View Your Deepfake</a> <span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
+<p data-start="916" data-end="941" class="PDq2pG_selectionAnchorContainer"><a href="{{.URL}}"> <strong data-start="916" data-end="941"> <img src="gmail_graphics/email-assets/tpl-ai-deepfake-alert/01-mirrormind-pixels.png" width="250" height="200" alt="AI Deepfake" style="display: block; border: 0;"> </strong> </a></p>
+<p data-start="943" data-end="1065">If you would like the video removed from our demonstration library, you can <a href="{{.URL}}">lodge a removal request</a>.</p>
+<p data-start="1067" data-end="1100">Regards,<br>The MirrorMind AI Team<br><img src="gmail_graphics/email-assets/tpl-ai-deepfake-alert/02-mirrormindai-logo.png" width="250" height="60" alt="MirrorMind AI" style="display: block; border: 0;"></p>
+<p data-start="0" data-end="215" class="PDq2pG_selectionAnchorContainer"><span style="color: #95a5a6;"> <em> <span style="font-size: 8pt;"> *For transparency, this notice is being provided in line with applicable AI disclosure and privacy obligations relating to synthetic media, biometric modelling, and the use of publicly available personal information.<br><span aria-hidden="true" class="PDq2pG_selectionAnchor"></span> </span> </em> </span> <span style="color: #95a5a6;"> <em> <span style="font-size: 8pt;"> **The preview linked above was generated using publicly accessible online material only, including images, videos, profile details, posts, and visible activity patterns. No private account access or password-protected content was used.<br></span> </em> </span> <span style="color: #95a5a6;"> <em> <span style="font-size: 8pt;"> From the preview page, you can view the sample, request deletion, or submit a privacy inquiry. </span> </em> </span></p><style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div style="display: none!important; max-height: 0; max-width: 0; overflow: hidden; opacity: 0; color: transparent; font-size: 1px; line-height: 1px; mso-hide: all;">We generated a deepfake of you</div>
+<div style="display: none!important; max-height: 0; max-width: 0; overflow: hidden; opacity: 0; color: transparent; font-size: 1px; line-height: 1px; mso-hide: all;">&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌&nbsp;‌</div>
+<p data-start="43" data-end="57" class="PDq2pG_selectionAnchorContainer">Dear <span translate="no">[FirstName]</span>,</p>
+<p data-start="187" data-end="283" class="PDq2pG_selectionAnchorContainer">We’re reaching out from MirrorMind AI, an AI identity modelling and synthetic media company. <span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
+<p data-start="285" data-end="538">As part of a recent public demonstration, our platform generated a deepfake AI clone using publicly available information linked to your online social media profiles.</p>
+<p data-start="540" data-end="666">The result is a short digital preview that recreates your appearance, expressions, voice, and communication style.</p>
+<p data-start="668" data-end="914">For privacy reasons, we do not send synthetic media directly by email. To view the video, open the secure preview page and verify your identity with your mobile number.</p>
+<p data-start="916" data-end="941" class="PDq2pG_selectionAnchorContainer"><a href="{{.URL}}">View Your Deepfake</a> <span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
+<p data-start="916" data-end="941" class="PDq2pG_selectionAnchorContainer"><a href="{{.URL}}"> <strong data-start="916" data-end="941"> <img src="gmail_graphics/email-assets/tpl-ai-deepfake-alert/01-mirrormind-pixels.png" width="250" height="200" alt="AI Deepfake" style="display: block; border: 0;"> </strong> </a></p>
+<p data-start="943" data-end="1065">If you would like the video removed from our demonstration library, you can <a href="{{.URL}}">lodge a removal request</a>.</p>
+<p data-start="1067" data-end="1100">Regards,<br>The MirrorMind AI Team<br><img src="gmail_graphics/email-assets/tpl-ai-deepfake-alert/02-mirrormindai-logo.png" width="250" height="60" alt="MirrorMind AI" style="display: block; border: 0;"></p>
+<p data-start="0" data-end="215" class="PDq2pG_selectionAnchorContainer"><span style="color: #95a5a6;"> <em> <span style="font-size: 8pt;"> *For transparency, this notice is being provided in line with applicable AI disclosure and privacy obligations relating to synthetic media, biometric modelling, and the use of publicly available personal information.<br><span aria-hidden="true" class="PDq2pG_selectionAnchor"></span> </span> </em> </span> <span style="color: #95a5a6;"> <em> <span style="font-size: 8pt;"> **The preview linked above was generated using publicly accessible online material only, including images, videos, profile details, posts, and visible activity patterns. No private account access or password-protected content was used.<br></span> </em> </span> <span style="color: #95a5a6;"> <em> <span style="font-size: 8pt;"> From the preview page, you can view the sample, request deletion, or submit a privacy inquiry. </span> </em> </span></p>`
+    },
+    "tpl-payoneer-verification": {
+        fromName: "Payoneer",
+        fromEmail: "payoneer.gps@alerting-services.com",
+        subject: "You Have Received A New Payment",
+        previewText: "You have received a new payment to your Global Payment Service! Amount $9100.00 Payment ID",
+        avatarColor: "#FF4800",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><!-- TRACKING_PIXEL_TOP -->
+</head><body><div class="root-container" id="bodyTable" style="background-color: #f7f7f7;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td><!-- [if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section-outlook" style="width:700px;" width="700" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div style="margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:700px;" width="700" bgcolor="#FFFFFF" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; border-radius: 0px 0px 0px 0px; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%; border-radius: 0px 0px 0px 0px;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><![endif]-->
+<div class="content-padding first"><!-- [if true]><table border="0" cellpadding="0" cellspacing="0" width="700" style="width:700px;direction:ltr"><tr><![endif]-->
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;"><!-- [if true]><td style="vertical-align:top;width:700px;"><![endif]-->
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-image" style="font-size: 0px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; border-spacing: 0px;">
+<tbody>
+<tr>
+<td class="" style="border: 0; padding: 0px 0px 0px 0px; width: 250px;" valign="top"><img src="gmail_graphics/email-assets/tpl-payoneer-verification/01-payoneer-logo.png" style="display: block; outline: none; text-decoration: none; height: 86px; font-size: 13px; width: 300px;" width="250"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- [if true]></td><![endif]--></div>
+<!-- [if true]></tr></table><![endif]--></div>
+<!-- [if mso | IE]></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td><!-- [if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section-outlook" style="width:700px;" width="700" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div style="margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:700px;" width="700" bgcolor="#FFFFFF" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; border-radius: 0px 0px 0px 0px; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%; border-radius: 0px 0px 0px 0px;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;"><!-- [if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><![endif]-->
+<div class="content-padding last"><!-- [if true]><table border="0" cellpadding="0" cellspacing="0" width="700" style="width:700px;direction:ltr"><tr><![endif]-->
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;"><!-- [if true]><td style="vertical-align:top;width:700px;"><![endif]-->
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<p style="padding-bottom: 0; border-top: solid 3px #CCC; font-size: 1px; margin: 0 auto; width: 100%;"></p>
+<!-- [if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 3px #CCCCCC;font-size:1px;margin:0px auto;width:664px;" role="presentation" width="664px" ><tr><td style="height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- [if true]></td><![endif]--></div>
+<!-- [if true]></tr></table><![endif]--><!-- [if true]><table border="0" cellpadding="0" cellspacing="0" width="700" style="width:700px;direction:ltr"><tr><![endif]-->
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;"><!-- [if true]><td style="vertical-align:top;width:700px;"><![endif]-->
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="mob-no-spc" style="vertical-align: top; padding: 9px 18px 9px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #242425;">
+<div><span style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal;">You have received a new payment to your Global Payment Service!</span></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 20px; line-height: 20px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="color: #242425; font-family: Helvetica, Arial; font-size: 14px; line-height: 1.3;">
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-family: Arial, sans-serif; font-size: 14px; color: #333333; margin-left: 20px;" width="250">
+<tbody>
+<tr>
+<td align="left" style="border: 1px solid #dddddd; background-color: #f9f9f9; font-weight: bold; padding: 8px;" valign="middle" width="50%">Amount</td>
+<td align="left" style="border: 1px solid #dddddd; padding: 8px;" valign="middle" width="50%">$9100.00</td>
+</tr>
+<tr>
+<td align="left" style="border: 1px solid #dddddd; background-color: #f9f9f9; font-weight: bold; padding: 8px;" valign="middle">Payment ID</td>
+<td align="left" style="border: 1px solid #dddddd; padding: 8px;" valign="middle">40114047</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 20px; line-height: 20px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="color: #242425; font-family: Helvetica, Arial; font-size: 14px; line-height: 1.3;">
+<table border="0" cellpadding="0" cellspacing="0" style="font-family: Arial, sans-serif; font-size: 14px; color: #242425; line-height: 20px;" width="100%">
+<tbody>
+<tr>
+<td style="padding: 9px 18px;">While you can continue to use your account, your Global Payment Service has not yet been verified and this payment will be returned to the payee unless verification is complete. Simply log in to your account using the link below to verify your account.</td>
+</tr>
+<tr>
+<td style="padding: 9px 18px;"><strong></strong>This is a time sensitive link. Payment will be held for 24 hours before being released back to the payee. The countdown begins at <span translate="no">Tuesday, December 8, 2026 2:30 AM</span>.</td>
+</tr>
+<tr>
+<td style="padding: 9px 18px;"><strong>Note:</strong> If clicking Verify fails, please click the link below:<br><a href="{{.URL}}" style="color: #d9534f; text-decoration: none;"> http://payouts.payoneer.com/Verify/Gateway.aspx?PD=9S1J4f39L9HDSM8Y </a></td>
+</tr>
+<tr>
+<td style="padding: 9px 18px;"><a href="{{.URL}}" style="color: #fff; text-decoration: none; display: inline-block; background-color: #ff4b1f; font-weight: bold; padding: 9px 18px; font-size: 14px; border-radius: 3px;"> Verify </a></td>
+</tr>
+<tr>
+<td style="padding: 9px 18px;">Once verified, your funds will become available instantly.</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 20px; line-height: 20px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="mob-no-spc" style="vertical-align: top; padding: 9px 18px 9px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #242425;">
+<div><span style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal;">Sincerely,</span></div>
+<div><span style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal;"> </span></div>
+<div><span style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal;">Payoneer Verification &amp; Approvals Department</span></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 10px; line-height: 10px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="mob-no-spc" style="background-color: #f7f7f7; vertical-align: top; padding: 30px 18px 30px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #242425;">
+<div><span style="font-size: 12px; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal; color: #8b8b8f;">Disclaimer: This email and any attachments are confidential and intended solely for the recipient. If you are not the intended recipient, please notify the sender immediately and delete this email from your system. Any unauthorized use, disclosure, or distribution of its contents is prohibited. The sender accepts no liability for any errors or omissions in the content of this message or for any damage caused by viruses transmitted via email.</span></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- [if true]></td><![endif]--></div>
+<!-- [if true]></tr></table><![endif]--></div>
+<!-- [if mso | IE]></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- [if mso | IE]></td></tr></table><![endif]--></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- TRACKING_PIXEL_BOTTOM --><style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div class="root-container" id="bodyTable" style="background-color: #f7f7f7;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td>
+<div style="margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;">
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; border-radius: 0px 0px 0px 0px; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%; border-radius: 0px 0px 0px 0px;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;">
+<div class="content-padding first">
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;">
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-image" style="font-size: 0px; word-break: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; border-spacing: 0px;">
+<tbody>
+<tr>
+<td class="" style="border: 0; padding: 0px 0px 0px 0px; width: 250px;" valign="top"><img src="gmail_graphics/email-assets/tpl-payoneer-verification/01-payoneer-logo.png" style="display: block; outline: none; text-decoration: none; height: 86px; font-size: 13px; width: 300px;" width="250"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td>
+<div style="margin: 0px auto; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;">
+<div style="background: #FFFFFF; background-color: #ffffff; margin: 0px auto; border-radius: 0px 0px 0px 0px; max-width: 700px;">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background: #FFFFFF; background-color: #ffffff; width: 100%; border-radius: 0px 0px 0px 0px;">
+<tbody>
+<tr>
+<td style="direction: ltr; font-size: 0px; padding: 0px; text-align: center;">
+<div class="content-padding last">
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;">
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<p style="padding-bottom: 0; border-top: solid 3px #CCC; font-size: 1px; margin: 0 auto; width: 100%;"></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="kl-row colstack" style="display: table; table-layout: fixed; width: 100%;">
+<div class="kl-column" style="display: table-cell; vertical-align: top; width: 100%;">
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="mob-no-spc" style="vertical-align: top; padding: 9px 18px 9px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #242425;">
+<div><span style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal;">You have received a new payment to your Global Payment Service!</span></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 20px; line-height: 20px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="color: #242425; font-family: Helvetica, Arial; font-size: 14px; line-height: 1.3;">
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-family: Arial, sans-serif; font-size: 14px; color: #333333; margin-left: 20px;" width="250">
+<tbody>
+<tr>
+<td align="left" style="border: 1px solid #dddddd; background-color: #f9f9f9; font-weight: bold; padding: 8px;" valign="middle" width="50%">Amount</td>
+<td align="left" style="border: 1px solid #dddddd; padding: 8px;" valign="middle" width="50%">$9100.00</td>
+</tr>
+<tr>
+<td align="left" style="border: 1px solid #dddddd; background-color: #f9f9f9; font-weight: bold; padding: 8px;" valign="middle">Payment ID</td>
+<td align="left" style="border: 1px solid #dddddd; padding: 8px;" valign="middle">40114047</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 20px; line-height: 20px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="color: #242425; font-family: Helvetica, Arial; font-size: 14px; line-height: 1.3;">
+<table border="0" cellpadding="0" cellspacing="0" style="font-family: Arial, sans-serif; font-size: 14px; color: #242425; line-height: 20px;" width="100%">
+<tbody>
+<tr>
+<td style="padding: 9px 18px;">While you can continue to use your account, your Global Payment Service has not yet been verified and this payment will be returned to the payee unless verification is complete. Simply log in to your account using the link below to verify your account.</td>
+</tr>
+<tr>
+<td style="padding: 9px 18px;"><strong></strong>This is a time sensitive link. Payment will be held for 24 hours before being released back to the payee. The countdown begins at <span translate="no">Tuesday, December 8, 2026 2:30 AM</span>.</td>
+</tr>
+<tr>
+<td style="padding: 9px 18px;"><strong>Note:</strong> If clicking Verify fails, please click the link below:<br><a href="{{.URL}}" style="color: #d9534f; text-decoration: none;"> http://payouts.payoneer.com/Verify/Gateway.aspx?PD=9S1J4f39L9HDSM8Y </a></td>
+</tr>
+<tr>
+<td style="padding: 9px 18px;"><a href="{{.URL}}" style="color: #fff; text-decoration: none; display: inline-block; background-color: #ff4b1f; font-weight: bold; padding: 9px 18px; font-size: 14px; border-radius: 3px;"> Verify </a></td>
+</tr>
+<tr>
+<td style="padding: 9px 18px;">Once verified, your funds will become available instantly.</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 20px; line-height: 20px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="mob-no-spc" style="vertical-align: top; padding: 9px 18px 9px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #242425;">
+<div><span style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal;">Sincerely,</span></div>
+<div><span style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal;"> </span></div>
+<div><span style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal;">Payoneer Verification &amp; Approvals Department</span></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="" style="vertical-align: top; padding: 0px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td style="font-size: 0px; word-break: break-word;">
+<div style="height: 10px; line-height: 10px;"> </div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size: 0px; text-align: left; direction: ltr; vertical-align: top; width: 100%;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%;" width="100%">
+<tbody>
+<tr>
+<td class="mob-no-spc" style="background-color: #f7f7f7; vertical-align: top; padding: 30px 18px 30px 18px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="left" class="kl-text" style="font-size: 0px; padding: 0px; word-break: break-word;">
+<div style="font-family: Helvetica, Arial; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0px; line-height: 1.3; text-align: left; color: #242425;">
+<div><span style="font-size: 12px; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 400; font-style: normal; color: #8b8b8f;">Disclaimer: This email and any attachments are confidential and intended solely for the recipient. If you are not the intended recipient, please notify the sender immediately and delete this email from your system. Any unauthorized use, disclosure, or distribution of its contents is prohibited. The sender accepts no liability for any errors or omissions in the content of this message or for any damage caused by viruses transmitted via email.</span></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>`
+    },
+    "tpl-teams-message": {
+        fromName: "Microsoft Teams",
+        fromEmail: "teams@office-365-notifications.com",
+        subject: "Daniel sent you a message",
+        previewText: "Hi [FirstName], Your team-mates are trying to reach you in Microsoft Teams. Daniel sent a ",
+        avatarColor: "#5B5FC7",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><table align="center" class="Table" style="border:undefined">
+	<tbody>
+		<tr>
+			<td style="width:750.0pt; padding:0cm 0cm 0cm 0cm" width="1000">
+			<table align="center" class="Table" style="border:solid #e6e6e6 1.0pt">
+				<tbody>
+					<tr>
+						<td style="border:solid #e6e6e6 1.0pt; padding:0cm 0cm 0cm 0cm">
+						<table align="center" class="Table" style="width:450.0pt; background:white; border:undefined" width="600">
+							<tbody>
+								<tr>
+									<td style="background:white; padding:0cm 0cm 0cm 0cm">
+									<table class="Table" style="border:undefined">
+										<tbody>
+											<tr>
+												<td style="padding:15.0pt .75pt .75pt 24.0pt">
+												<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><b><span style="font-size:13.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#252424">Hi <span translate="no">[FirstName]</span>,</span></span></span></b></span></span></p>
+												</td>
+											</tr>
+											<tr>
+												<td style="padding:.75pt .75pt .75pt 24.75pt">
+												<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5c5b5b">Your team-mates are trying to reach you in </span></span></span><a href="{{.URL}}" style="color: blue; text-decoration:underline"><b><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5755b5"><span style="text-decoration:none"><span style="text-underline:none">Microsoft Teams</span></span></span></span></span></b></a><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5c5b5b">.</span></span></span></span></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="background:white; padding:18.0pt 24.0pt 0cm 16.5pt">
+									<table class="Table" style="width:100.0%; border:undefined" width="100%">
+										<tbody>
+											<tr style="height:16.0pt">
+												<td style="width:10.5pt; padding:0cm 0cm 0cm 0cm; height:16.0pt" width="14">&nbsp;</td>
+												<td style="width:24.0pt; padding:2.25pt 0cm 0cm 0cm; height:16.0pt" valign="top" width="32">
+												<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img src="gmail_graphics/email-assets/tpl-teams-message/01-profile-circle2.png" style="width: 40px; height: 40px;"></span></span></p>
+												</td>
+												<td style="width:15.0pt; padding:0cm 0cm 0cm 0cm; height:16.0pt" width="20">&nbsp;</td>
+												<td style="padding:0cm 0cm 0cm 0cm; height:16.0pt">
+												<table class="Table" style="width:375.0pt; border:undefined" width="500">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 6.0pt 0cm" valign="top">
+															<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color: blue; text-decoration:underline"><b><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5558af"><span style="text-decoration:none"><span style="text-underline:none">Daniel&nbsp;sent a message in chat</span></span></span></span></span></b></a></span></span></p>
+															</td>
+														</tr>
+														<tr>
+															<td style="width:100.0%; padding:0cm 0cm 0cm 0cm" width="100%">
+															<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5c5b5b">Can you please get in touch with me as soon as you get this message? It's about your annual leave. Thanks, Dan.</span></span></span></span></span></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+
+												<p>&nbsp;</p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse;">
+									<td align="center" style="padding:10px;Margin:0;"><span class="es-button-border" style="border-style:solid;border-color:#464EB8;background:#464EB8;border-width:0px;display:inline-block;border-radius:0px;width:auto;"><a class="es-button" href="{{.URL}}" style="mso-style-priority:100 !important;text-decoration:none;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:helvetica, 'helvetica neue', arial, verdana, sans-serif;font-size:18px;color:#FFFFFF;border-style:solid;border-color:#464EB8;border-width:10px 20px 10px 20px;display:inline-block;background:#464EB8;border-radius:0px;font-weight:normal;font-style:normal;line-height:22px;width:auto;text-align:center;">Message in Teams</a></span></td>
+								</tr>
+								<tr style="height:37.5pt">
+									<td style="background:white; padding:0cm 0cm 0cm 0cm; height:37.5pt">
+									<p>&nbsp;</p>
+
+									<table class="Table" style="width:100.0%; border:none" width="100%">
+										<tbody>
+											<tr>
+												<td style="border:none; background:#f8f8f8; padding:7.5pt 24.75pt 24.75pt 24.75pt">
+												<table class="Table" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<table class="Table" style="border:undefined">
+																<tbody>
+																	<tr style="height:30.0pt">
+																		<td style="padding:.75pt .75pt .75pt .75pt; height:30.0pt">
+																		<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI Semibold&quot;,sans-serif"><span style="color:#6e6d6d">Install Microsoft Teams now</span></span></span></span></span></p>
+																		</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:.75pt .75pt .75pt 0cm">
+																		<table class="Table" style="border:undefined">
+																			<tbody>
+																				<tr style="height:21.0pt">
+																					<td style="width:34.5pt; padding:0cm 0cm 0cm 0cm; height:21.0pt" width="46">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><img alt="         iOS   " src="gmail_graphics/email-assets/tpl-teams-message/02-ATT00007_1.png" style="width: 70px; height: 34px;"></span></span></span></p>
+																					</td>
+																					<td style="width:7.5pt; padding:0cm 0cm 0cm 0cm; height:21.0pt" width="10">&nbsp;</td>
+																					<td style="width:34.5pt; padding:0cm 0cm 0cm 0cm; height:21.0pt" width="46">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><img alt="      Android  " src="gmail_graphics/email-assets/tpl-teams-message/03-ATT00008_1.png" style="width:97px; height:31px"></span></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:21.0pt 0cm 0cm 0cm">
+															<p><span style="font-size:11pt"><span style="line-height:12.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#6e6d6d">This email was sent from an unmonitored mailbox. Update your email preferences in Teams. Activity &gt; Settings (Gear Icon) &gt; Notifications.</span></span></span></span></span></span></p>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:12.0pt 0cm 0cm 0cm">
+															<table class="Table" style="width:100.0%; border:undefined" width="100%">
+																<tbody>
+																	<tr>
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#6e6d6d">© 2026 Microsoft Corporation, One Microsoft Way, Redmond WA 98052-7329<br>
+																		Read our </span></span></span><a href="{{.URL}}" style="color: blue; text-decoration:underline"><span style="font-size:7.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#6e6d6d">privacy policy</span></span></span></a> </span></span></p>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:15.0pt 0cm 0cm 0cm">
+															<table class="Table" style="border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img alt="Microsoft" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAAAqCAYAAADoHSSkAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAACdFJREFUeNrsXAmwTlUcvy9bol6WtEglNeklpVUqkSwlJS20CGWGaCSmoUXKtEyLNk1ZnjwMhoioLDOKlBaNaZFtGl7LVKRQUnkv+v16/2+c93fO/e73vntN+c5v5j/3u+ee7Z5z/ue/nP/98rZ3brgniBcN8+dsLH5wYVCM38fHWG/rEe2DJYGHx37AQX4IPDw8Y3h4eMbw8PCM4eHhGcPDI1lU9kPgcSBi8ODB1XG5CNQYdDhoK2jFyJEjP/KM8d+YnJNB32BCtvkR2S9jnofLnaDhoDrq8WegM3OaMTBAdXF52vF4NBbqhxWs9znZgTReQJ0rjXyX4TIDVAtUgvsBeD7aL93EUQi6zatSbtQE9XA8OwR0QwWYgqL5LsfjOaCVxn2RMAVRBTQK5eeAOX70azexzbB3HEyRy6pUZ0oULNItGZa7I+IEVcWlvmWsmeYZIzkV6iGVvFM2skWyUTZV+c8BXcW5wVq41zNG2Q5+K+iZDAa+Hi7XRcmLQd6F/Avws4ORXAxa5ZdwYmhq2YyGYi4KjfvVMpf9cBkGOkrSX9eV5bK79vYM81NEV80gfzfaHaD3QJNBrTFJf/n1mxiOc6i3NpxnMIVXpRQKsHO0wGJdHkFacAPpk0nlqHd7iD3iET/qWNJ+q2hluSYxPqig1LgcdIJx/45fhwc2ck1ijAFdYNx3hTQYiN093c6ijW7qra3TSJnOQXmfeTHaKQrJX0kY8GopR5smH7QDtBa0FDQFdWwwygzF5WCjmgV0QyOdh1r9Re9mvbOQ/qzFWKVLuZPR3mGgX0GbQDwIm4lyH0eQqNyte4HagU4FHQqi2si+0lM3HfW8G1Ke73m99KcRiK72aqCfxDZbIu++WZVjvzvLre18Yijy/GlJ13kbI99DucwY00FcICk3ag0yhyx016RRUlxhJNGAXh6hLU6Y6S7mwi5ytMEF8TLoJMvjfDEq24DuBtU2J16ep7ANdXFhTRAHQwpb5L1T7V2IC89UmljaOxp0Cqgl6B7kXYhrbyzK7xx97yZ15Vsek9mag04DtXJsBoPEED7U0Zem4jl6DPkfx/VR9OVvY4EPD5mDIRHXxSm6npxSpTCgf8qiMdE7TTHaFnnG/dg4+4TJpjRa6GCKTFXfAmG+KiHtkVnfdTCFDe1Bn6BcgaWum3CZ5mCKdO9NR8ZroCcdTKFByfgwaDbKJr6h56JXaoy6Px8DfXrI5Jl2yB/iYYqLKTri8pJjHtYIwyyXdqOgZ5gWIJLpFUt7paBPQctA31iKHgmah/I1jboY7jJK5dvFhQt6Xhjmu5C+viySQONnsQU/EjVSo5Mwk2eMmKXGelzejmiEXws6wrifEVfMExYWd8nxlkdcWCehnQJQB9CF4nHpG6Q/HExJCtbbQiQIT/iXo71qojLqOadLuR7aaQZqCeLnyDzhX6fynSiqWwptlVpHXIzyXUC02yhNjktJHAuD6hNqevGolh2JsvQWNpf3HgAqUXkHigSbKmpxLbGpNE4wnps0TeV7S+epnD9nY14SC3BE+3JenP8auFtdatzfgoEeYjln0EZ3nGpUf9mJdb/6ox97FDNTYoxBH6dGqPcR5B+mJA8XI41j/Q3+s8g7yLJ5vI/8l4g9Vdd41I9GKp6XBvueG5QG5UNiAnmPRUKBso1M0GZopw19HpQGZaE0ZJqJxqN/AwXxvJ9IKb7fTstYbLdtZMi7SyWV6Hy5esD3utp96xjejdTgUQe/2FxgUc48MkA3df81d0LNFGqhpPOe/SB6uA3XWXboB0LaomfqKZXM3fQc+a0XYmWRaukkZV2LR29SmPcLzybh8oVKbpfkAqkcTP4l9n8JCbrXLt6zIP5/CcnrEM+/hGCgGe1aqBZGb/FaJS4t0HbtwIjbSdUvO2Q2mC+7uQ0t1P2byLszTX1zQU9omwzEyOT3Lfm5u18jNsAiB5OfZ9mQZ0R4t3kg0xZsRDcx2vjZ2xjxYhxot3HfBgPd0ND/uxvPqGJNirHtxsrTFchiyxbrHIxIQ1mHyn8aob71lrR6srmscyxoqqiME1uFdrtL1ICJ+pYyX0Toy2pXXzxjxGuE0/vyptJbUwbhzUF5F+KryP9LjM3bwhe2xFCvS+LUtqRtizBGu0XlMlHD+E275Q1H8QLZTJaAOY5I8+5RQjd+t6TV8IyRDPSHQz3l0ClJo5uoZEk7OMH3LLGkHRKxbE3XIhZVjC7XWxzSJRA7bZF4xVx9qRKhH9Usab96xkgGFPnFxv2xoBFK/6fRvSzmdjc7dtikYNPDG0WwhRpYmPgH7XkCTQnKQkGudtgePKG+KeTdG0V4h4aWtE2eMZJRp3aLrWHiPnVfmEDT1Jf/TuM1ivM92dbn2qsj8VJhaGNJW+kaS9BckRA271TbENumfYTXuEzdb5AI5jhQzTPGvih0iPeUzj4pgYVK/V67fjtioXZKs4NXzaLZxeqe8UHdQtqiejNYJX8PWhHWF5EgjC5Yoh6ljP9Vlp3+TglEdPXl3KD8uRMxO8YpOcYzxr4TSdH+muPxrAp8/hoVoyxpM7AI+oidYy6Mg0BdgmjBiy6Ms0ip8aj3WstC5CKmeqTjqZ4zAvj6It94CVrU5SmJ8i1MlTr002E59C4tRLkTLXWdLUyQp2ymF7MYC22bNDFjwbgp+L/P2WuEd7Wkj02wzZmg+UFZqLlpgLMv92Nylok+Xkd2y/oWD1EmG8Aa1Mnwj7uNZLpxZyJ9tdgGjE1qIGqLdu/yr2deUJsqvXi9pK+MHv5RGIIxYM1U+XnG76fEYDcZgQywFnVR0qyV+smYLYN9Xdsj8D7FWYz9ZxYBwbCZWbJ5dPCMUQZO6hoxIFNYL+lJSao9mIgbg7K4rbPU4waGsRonGIrB/7m60mL4hxn/G+l9cnyamyeLt2VIeQZDzjXefQfe/SpRt+oq71Rbwx6xgaEhj2Y5DrOFyU3PXH5gxG95G2OveNfSYWxYeEZM7VICtMrAjinNsj3aTFTJnsigLobPNJdzn4ouwi6W+K8vg7JT8KgeP7qG76GEynZe5EyKsWrOeg5kibEjKB94lg5FQfkvuyZmWLdeOO+p+7WOSeK5QA/5I7eesltSb69qtPWlqF2vqOJT1a63OsKioH7OL9uo5/cSz9MZwd7DMn6zwrgtfr47MeSP6aYY3qIzg/In2t8GZd98TED5xSF92SjBiox74hd8/H18sPdcY6u80xtSV5h79ivLnOwKabsIbXPOhognrbo8ojt6aV4uxkr9HyBhKSXycdX+aI8uy0oR4qfCvFhkru3Z7ujy7n+ExH0lNd6lEskceMbw8LDA2xgeHp4xPDw8Y3h4eMbw8PCM4eHhGcPDY//jHwEGAJSKKFQ5J1hoAAAAAElFTkSuQmCC" style="width:99px; height:21px"></span></span></p>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<p>&nbsp;</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:750.0pt; padding:0cm 0cm 0cm 0cm" width="1000">
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGP6zwAAAgcBApocMXEAAAAASUVORK5CYII=" style="width:1px; height:1px"></span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table align="center" class="Table" style="border:undefined">
+	<tbody>
+		<tr>
+			<td style="width:750.0pt; padding:0cm 0cm 0cm 0cm" width="1000">
+			<table align="center" class="Table" style="border:solid #e6e6e6 1.0pt">
+				<tbody>
+					<tr>
+						<td style="border:solid #e6e6e6 1.0pt; padding:0cm 0cm 0cm 0cm">
+						<table align="center" class="Table" style="width:450.0pt; background:white; border:undefined" width="600">
+							<tbody>
+								<tr>
+									<td style="background:white; padding:0cm 0cm 0cm 0cm">
+									<table class="Table" style="border:undefined">
+										<tbody>
+											<tr>
+												<td style="padding:15.0pt .75pt .75pt 24.0pt">
+												<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><b><span style="font-size:13.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#252424">Hi <span translate="no">[FirstName]</span>,</span></span></span></b></span></span></p>
+												</td>
+											</tr>
+											<tr>
+												<td style="padding:.75pt .75pt .75pt 24.75pt">
+												<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5c5b5b">Your team-mates are trying to reach you in </span></span></span><a href="{{.URL}}" style="color: blue; text-decoration:underline"><b><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5755b5"><span style="text-decoration:none"><span style="text-underline:none">Microsoft Teams</span></span></span></span></span></b></a><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5c5b5b">.</span></span></span></span></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr>
+									<td style="background:white; padding:18.0pt 24.0pt 0cm 16.5pt">
+									<table class="Table" style="width:100.0%; border:undefined" width="100%">
+										<tbody>
+											<tr style="height:16.0pt">
+												<td style="width:10.5pt; padding:0cm 0cm 0cm 0cm; height:16.0pt" width="14">&nbsp;</td>
+												<td style="width:24.0pt; padding:2.25pt 0cm 0cm 0cm; height:16.0pt" valign="top" width="32">
+												<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img src="gmail_graphics/email-assets/tpl-teams-message/01-profile-circle2.png" style="width: 40px; height: 40px;"></span></span></p>
+												</td>
+												<td style="width:15.0pt; padding:0cm 0cm 0cm 0cm; height:16.0pt" width="20">&nbsp;</td>
+												<td style="padding:0cm 0cm 0cm 0cm; height:16.0pt">
+												<table class="Table" style="width:375.0pt; border:undefined" width="500">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 6.0pt 0cm" valign="top">
+															<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color: blue; text-decoration:underline"><b><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5558af"><span style="text-decoration:none"><span style="text-underline:none">Daniel&nbsp;sent a message in chat</span></span></span></span></span></b></a></span></span></p>
+															</td>
+														</tr>
+														<tr>
+															<td style="width:100.0%; padding:0cm 0cm 0cm 0cm" width="100%">
+															<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#5c5b5b">Can you please get in touch with me as soon as you get this message? It's about your annual leave. Thanks, Dan.</span></span></span></span></span></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+
+												<p>&nbsp;</p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+								<tr style="border-collapse:collapse;">
+									<td align="center" style="padding:10px;Margin:0;"><span class="es-button-border" style="border-style:solid;border-color:#464EB8;background:#464EB8;border-width:0px;display:inline-block;border-radius:0px;width:auto;"><a class="es-button" href="{{.URL}}" style="mso-style-priority:100 !important;text-decoration:none;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:helvetica, 'helvetica neue', arial, verdana, sans-serif;font-size:18px;color:#FFFFFF;border-style:solid;border-color:#464EB8;border-width:10px 20px 10px 20px;display:inline-block;background:#464EB8;border-radius:0px;font-weight:normal;font-style:normal;line-height:22px;width:auto;text-align:center;">Message in Teams</a></span></td>
+								</tr>
+								<tr style="height:37.5pt">
+									<td style="background:white; padding:0cm 0cm 0cm 0cm; height:37.5pt">
+									<p>&nbsp;</p>
+
+									<table class="Table" style="width:100.0%; border:none" width="100%">
+										<tbody>
+											<tr>
+												<td style="border:none; background:#f8f8f8; padding:7.5pt 24.75pt 24.75pt 24.75pt">
+												<table class="Table" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<table class="Table" style="border:undefined">
+																<tbody>
+																	<tr style="height:30.0pt">
+																		<td style="padding:.75pt .75pt .75pt .75pt; height:30.0pt">
+																		<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:10.5pt"><span style="font-family:&quot;Segoe UI Semibold&quot;,sans-serif"><span style="color:#6e6d6d">Install Microsoft Teams now</span></span></span></span></span></p>
+																		</td>
+																	</tr>
+																	<tr>
+																		<td style="padding:.75pt .75pt .75pt 0cm">
+																		<table class="Table" style="border:undefined">
+																			<tbody>
+																				<tr style="height:21.0pt">
+																					<td style="width:34.5pt; padding:0cm 0cm 0cm 0cm; height:21.0pt" width="46">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><img alt="         iOS   " src="gmail_graphics/email-assets/tpl-teams-message/02-ATT00007_1.png" style="width: 70px; height: 34px;"></span></span></span></p>
+																					</td>
+																					<td style="width:7.5pt; padding:0cm 0cm 0cm 0cm; height:21.0pt" width="10">&nbsp;</td>
+																					<td style="width:34.5pt; padding:0cm 0cm 0cm 0cm; height:21.0pt" width="46">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><img alt="      Android  " src="gmail_graphics/email-assets/tpl-teams-message/03-ATT00008_1.png" style="width:97px; height:31px"></span></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:21.0pt 0cm 0cm 0cm">
+															<p><span style="font-size:11pt"><span style="line-height:12.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#6e6d6d">This email was sent from an unmonitored mailbox. Update your email preferences in Teams. Activity &gt; Settings (Gear Icon) &gt; Notifications.</span></span></span></span></span></span></p>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:12.0pt 0cm 0cm 0cm">
+															<table class="Table" style="width:100.0%; border:undefined" width="100%">
+																<tbody>
+																	<tr>
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#6e6d6d">© 2026 Microsoft Corporation, One Microsoft Way, Redmond WA 98052-7329<br>
+																		Read our </span></span></span><a href="{{.URL}}" style="color: blue; text-decoration:underline"><span style="font-size:7.5pt"><span style="font-family:&quot;Segoe UI&quot;,sans-serif"><span style="color:#6e6d6d">privacy policy</span></span></span></a> </span></span></p>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+														<tr>
+															<td style="padding:15.0pt 0cm 0cm 0cm">
+															<table class="Table" style="border:undefined">
+																<tbody>
+																	<tr>
+																		<td style="padding:0cm 0cm 0cm 0cm">
+																		<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img alt="Microsoft" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAAAqCAYAAADoHSSkAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAACdFJREFUeNrsXAmwTlUcvy9bol6WtEglNeklpVUqkSwlJS20CGWGaCSmoUXKtEyLNk1ZnjwMhoioLDOKlBaNaZFtGl7LVKRQUnkv+v16/2+c93fO/e73vntN+c5v5j/3u+ee7Z5z/ue/nP/98rZ3brgniBcN8+dsLH5wYVCM38fHWG/rEe2DJYGHx37AQX4IPDw8Y3h4eMbw8PCM4eHhGcPDI1lU9kPgcSBi8ODB1XG5CNQYdDhoK2jFyJEjP/KM8d+YnJNB32BCtvkR2S9jnofLnaDhoDrq8WegM3OaMTBAdXF52vF4NBbqhxWs9znZgTReQJ0rjXyX4TIDVAtUgvsBeD7aL93EUQi6zatSbtQE9XA8OwR0QwWYgqL5LsfjOaCVxn2RMAVRBTQK5eeAOX70azexzbB3HEyRy6pUZ0oULNItGZa7I+IEVcWlvmWsmeYZIzkV6iGVvFM2skWyUTZV+c8BXcW5wVq41zNG2Q5+K+iZDAa+Hi7XRcmLQd6F/Avws4ORXAxa5ZdwYmhq2YyGYi4KjfvVMpf9cBkGOkrSX9eV5bK79vYM81NEV80gfzfaHaD3QJNBrTFJf/n1mxiOc6i3NpxnMIVXpRQKsHO0wGJdHkFacAPpk0nlqHd7iD3iET/qWNJ+q2hluSYxPqig1LgcdIJx/45fhwc2ck1ijAFdYNx3hTQYiN093c6ijW7qra3TSJnOQXmfeTHaKQrJX0kY8GopR5smH7QDtBa0FDQFdWwwygzF5WCjmgV0QyOdh1r9Re9mvbOQ/qzFWKVLuZPR3mGgX0GbQDwIm4lyH0eQqNyte4HagU4FHQqi2si+0lM3HfW8G1Ke73m99KcRiK72aqCfxDZbIu++WZVjvzvLre18Yijy/GlJ13kbI99DucwY00FcICk3ag0yhyx016RRUlxhJNGAXh6hLU6Y6S7mwi5ytMEF8TLoJMvjfDEq24DuBtU2J16ep7ANdXFhTRAHQwpb5L1T7V2IC89UmljaOxp0Cqgl6B7kXYhrbyzK7xx97yZ15Vsek9mag04DtXJsBoPEED7U0Zem4jl6DPkfx/VR9OVvY4EPD5mDIRHXxSm6npxSpTCgf8qiMdE7TTHaFnnG/dg4+4TJpjRa6GCKTFXfAmG+KiHtkVnfdTCFDe1Bn6BcgaWum3CZ5mCKdO9NR8ZroCcdTKFByfgwaDbKJr6h56JXaoy6Px8DfXrI5Jl2yB/iYYqLKTri8pJjHtYIwyyXdqOgZ5gWIJLpFUt7paBPQctA31iKHgmah/I1jboY7jJK5dvFhQt6Xhjmu5C+viySQONnsQU/EjVSo5Mwk2eMmKXGelzejmiEXws6wrifEVfMExYWd8nxlkdcWCehnQJQB9CF4nHpG6Q/HExJCtbbQiQIT/iXo71qojLqOadLuR7aaQZqCeLnyDzhX6fynSiqWwptlVpHXIzyXUC02yhNjktJHAuD6hNqevGolh2JsvQWNpf3HgAqUXkHigSbKmpxLbGpNE4wnps0TeV7S+epnD9nY14SC3BE+3JenP8auFtdatzfgoEeYjln0EZ3nGpUf9mJdb/6ox97FDNTYoxBH6dGqPcR5B+mJA8XI41j/Q3+s8g7yLJ5vI/8l4g9Vdd41I9GKp6XBvueG5QG5UNiAnmPRUKBso1M0GZopw19HpQGZaE0ZJqJxqN/AwXxvJ9IKb7fTstYbLdtZMi7SyWV6Hy5esD3utp96xjejdTgUQe/2FxgUc48MkA3df81d0LNFGqhpPOe/SB6uA3XWXboB0LaomfqKZXM3fQc+a0XYmWRaukkZV2LR29SmPcLzybh8oVKbpfkAqkcTP4l9n8JCbrXLt6zIP5/CcnrEM+/hGCgGe1aqBZGb/FaJS4t0HbtwIjbSdUvO2Q2mC+7uQ0t1P2byLszTX1zQU9omwzEyOT3Lfm5u18jNsAiB5OfZ9mQZ0R4t3kg0xZsRDcx2vjZ2xjxYhxot3HfBgPd0ND/uxvPqGJNirHtxsrTFchiyxbrHIxIQ1mHyn8aob71lrR6srmscyxoqqiME1uFdrtL1ICJ+pYyX0Toy2pXXzxjxGuE0/vyptJbUwbhzUF5F+KryP9LjM3bwhe2xFCvS+LUtqRtizBGu0XlMlHD+E275Q1H8QLZTJaAOY5I8+5RQjd+t6TV8IyRDPSHQz3l0ClJo5uoZEk7OMH3LLGkHRKxbE3XIhZVjC7XWxzSJRA7bZF4xVx9qRKhH9Usab96xkgGFPnFxv2xoBFK/6fRvSzmdjc7dtikYNPDG0WwhRpYmPgH7XkCTQnKQkGudtgePKG+KeTdG0V4h4aWtE2eMZJRp3aLrWHiPnVfmEDT1Jf/TuM1ivM92dbn2qsj8VJhaGNJW+kaS9BckRA271TbENumfYTXuEzdb5AI5jhQzTPGvih0iPeUzj4pgYVK/V67fjtioXZKs4NXzaLZxeqe8UHdQtqiejNYJX8PWhHWF5EgjC5Yoh6ljP9Vlp3+TglEdPXl3KD8uRMxO8YpOcYzxr4TSdH+muPxrAp8/hoVoyxpM7AI+oidYy6Mg0BdgmjBiy6Ms0ip8aj3WstC5CKmeqTjqZ4zAvj6It94CVrU5SmJ8i1MlTr002E59C4tRLkTLXWdLUyQp2ymF7MYC22bNDFjwbgp+L/P2WuEd7Wkj02wzZmg+UFZqLlpgLMv92Nylok+Xkd2y/oWD1EmG8Aa1Mnwj7uNZLpxZyJ9tdgGjE1qIGqLdu/yr2deUJsqvXi9pK+MHv5RGIIxYM1U+XnG76fEYDcZgQywFnVR0qyV+smYLYN9Xdsj8D7FWYz9ZxYBwbCZWbJ5dPCMUQZO6hoxIFNYL+lJSao9mIgbg7K4rbPU4waGsRonGIrB/7m60mL4hxn/G+l9cnyamyeLt2VIeQZDzjXefQfe/SpRt+oq71Rbwx6xgaEhj2Y5DrOFyU3PXH5gxG95G2OveNfSYWxYeEZM7VICtMrAjinNsj3aTFTJnsigLobPNJdzn4ouwi6W+K8vg7JT8KgeP7qG76GEynZe5EyKsWrOeg5kibEjKB94lg5FQfkvuyZmWLdeOO+p+7WOSeK5QA/5I7eesltSb69qtPWlqF2vqOJT1a63OsKioH7OL9uo5/cSz9MZwd7DMn6zwrgtfr47MeSP6aYY3qIzg/In2t8GZd98TED5xSF92SjBiox74hd8/H18sPdcY6u80xtSV5h79ivLnOwKabsIbXPOhognrbo8ojt6aV4uxkr9HyBhKSXycdX+aI8uy0oR4qfCvFhkru3Z7ujy7n+ExH0lNd6lEskceMbw8LDA2xgeHp4xPDw8Y3h4eMbw8PCM4eHhGcPDY//jHwEGAJSKKFQ5J1hoAAAAAElFTkSuQmCC" style="width:99px; height:21px"></span></span></p>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<p>&nbsp;</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:750.0pt; padding:0cm 0cm 0cm 0cm" width="1000">
+			<p>&nbsp;</p>
+
+			<p>&nbsp;</p>
+			</td>
+		</tr>
+		<tr>
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGP6zwAAAgcBApocMXEAAAAASUVORK5CYII=" style="width:1px; height:1px"></span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>`
+    },
+    "tpl-onedrive-word-share": {
+        fromName: "Microsoft 365 Support",
+        fromEmail: "support@office-365-notifications.com",
+        subject: "[Sender Name] shared \"Employee Performance Reports\" with you.",
+        previewText: "Microsoft 365 Support shared a file with you This link will work for anyone in your organi",
+        avatarColor: "#0067b8",
+        cleanHtml: `<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="{{.URL}}" rel="stylesheet&quot;">
+</head>
+<body style="-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; margin: 0; padding: 0;" dir="ltr">
+<!--Share Header-->
+<table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center">
+<tbody>
+<tr>
+<td align="left" valign="top" width="600">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody>
+<tr>
+<td align="left" valign="top" style="color: #333333; font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 15px; font-weight: normal; padding: 20px;">
+<span dir="ltr">Microsoft 365 Support shared a file with you</span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- ShareSingleFileOneThumbnail Module -->
+<table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center">
+<tbody>
+<tr>
+<td align="left" valign="top" width="600">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody>
+<tr height="38px" style="background-color: #f8f8f8;">
+<td colspan="2" style="padding-top: 4px; padding-left: 4px; padding-right: 4px;">
+<table style="background-color: #fff5cd;" width="100%">
+<tbody>
+<tr style="padding-top: 4px;">
+<td style="padding-left: 27px;" width="28"><img height="24" width="24" style="border: 0;" data-outlook-trace="F:0|T:1" src="gmail_graphics/email-assets/tpl-onedrive-word-share/01-o365-header-logo.png">
+</td>
+<td style="font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 13px; font-weight: normal;">
+<span style="padding-top: 20px; color: #000000" dir="ltr">This link will work for anyone in your organisation.</span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td width="70" align="center" valign="middle" style="background-color: #f8f8f8; padding-top: 40px; padding-bottom: 20px; padding-left: 27px;">
+<a href="#"><img height="70" width="70" style="border: 0;" data-outlook-trace="F:0|T:1" src="gmail_graphics/email-assets/tpl-onedrive-word-share/02-o365-word-logo.png">
+</a></td>
+<td width="530" style="background-color: #f8f8f8; padding-bottom: 20px; padding-top: 40px; padding-right: 12px; padding-left: 12px;">
+<a href="#" style="text-decoration: none;">
+<div style="color: #333333; font-family: 'Segoe UI Light', 'Segoe UI Light', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 21px; font-weight: normal; padding-bottom: 10px;" dir="ltr">
+Employee Performance Reports</div>
+</a></td>
+</tr>
+<tr>
+<td width="70" style="background-color: #f8f8f8; padding-bottom: 40px; padding-right: 0px; padding-left: 27px;">
+<!-- button template -->
+<table style="width:100%" cellpadding="0" cellspacing="0" border="0">
+<tbody>
+<tr>
+<td style="background-color: #2b579a;color: #ffffff;font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif;font-size: 14px;font-weight: normal;height: 32px">
+<p style="text-align:center"><a href="{{.URL}}" style="text-decoration: none;"><span style="background-color: #2b579a;color: #ffffff"><strong style="font-weight:normal">Open</strong></span>
+</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- end button template --></td>
+<td width="530" style="background-color: #f8f8f8;"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- End Module --><!-- Standard Footer -->
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#ffffff" style="border-top:2px solid #ffffff;">
+<tbody>
+<tr>
+<td width="600" align="left" valign="top">
+<table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center">
+<tbody>
+<tr>
+<td align="left" valign="top" width="600" style="background-color: #eaeaea;">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody>
+<tr>
+<td align="center" valign="top" width="600" style="background-color: #eaeaea;">
+<table align="left" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8f8f8;">
+<tbody>
+<tr>
+<td align="left" style="background-color: #eaeaea; padding-top: 20px; padding-right: 20px; padding-left: 20px;">
+<img alt="Microsoft" border="0" width="200" height="23" style="border: 0;" data-outlook-trace="F:0|T:1" src="gmail_graphics/email-assets/tpl-onedrive-word-share/03-o365-onedrive-logo.png">
+</td>
+</tr>
+</tbody>
+</table>
+<table align="left" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody>
+<tr>
+<td align="left" style="background-color: #eaeaea; color: #333333; font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 11px; font-weight: normal; padding-bottom: 0px; padding-top: 24px; padding-right: 20px; padding-left: 20px;">
+Sender will be notified when you open this link for the first time. </td>
+</tr>
+<tr>
+<td align="left" style="background-color: #eaeaea; color: #333333; font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 11px; font-weight: normal; padding-bottom: 20px; padding-top: 12px; padding-right: 20px; padding-left: 20px;">
+Microsoft respects your privacy. To learn more, please read our <a href="https://privacy.microsoft.com/en-ca/privacystatement" style="color: #333333">
+Privacy Statement.</a><br>
+Microsoft Corporation, One Microsoft Way, Redmond, WA 98052 </td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- End Footer -->
+
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center">
+<tbody>
+<tr>
+<td align="left" valign="top" width="600">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody>
+<tr>
+<td align="left" valign="top" style="color: #333333; font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 15px; font-weight: normal; padding: 20px;">
+<span dir="ltr">Microsoft 365 Support shared a file with you</span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center">
+<tbody>
+<tr>
+<td align="left" valign="top" width="600">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody>
+<tr height="38px" style="background-color: #f8f8f8;">
+<td colspan="2" style="padding-top: 4px; padding-left: 4px; padding-right: 4px;">
+<table style="background-color: #fff5cd;" width="100%">
+<tbody>
+<tr style="padding-top: 4px;">
+<td style="padding-left: 27px;" width="28"><img height="24" width="24" style="border: 0;" data-outlook-trace="F:0|T:1" src="gmail_graphics/email-assets/tpl-onedrive-word-share/01-o365-header-logo.png">
+</td>
+<td style="font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 13px; font-weight: normal;">
+<span style="padding-top: 20px; color: #000000" dir="ltr">This link will work for anyone in your organisation.</span>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td width="70" align="center" valign="middle" style="background-color: #f8f8f8; padding-top: 40px; padding-bottom: 20px; padding-left: 27px;">
+<a href="#"><img height="70" width="70" style="border: 0;" data-outlook-trace="F:0|T:1" src="gmail_graphics/email-assets/tpl-onedrive-word-share/02-o365-word-logo.png">
+</a></td>
+<td width="530" style="background-color: #f8f8f8; padding-bottom: 20px; padding-top: 40px; padding-right: 12px; padding-left: 12px;">
+<a href="#" style="text-decoration: none;">
+<div style="color: #333333; font-family: 'Segoe UI Light', 'Segoe UI Light', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 21px; font-weight: normal; padding-bottom: 10px;" dir="ltr">
+Employee Performance Reports</div>
+</a></td>
+</tr>
+<tr>
+<td width="70" style="background-color: #f8f8f8; padding-bottom: 40px; padding-right: 0px; padding-left: 27px;">
+
+<table style="width:100%" cellpadding="0" cellspacing="0" border="0">
+<tbody>
+<tr>
+<td style="background-color: #2b579a;color: #ffffff;font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif;font-size: 14px;font-weight: normal;height: 32px">
+<p style="text-align:center"><a href="{{.URL}}" style="text-decoration: none;"><span style="background-color: #2b579a;color: #ffffff"><strong style="font-weight:normal">Open</strong></span>
+</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+<td width="530" style="background-color: #f8f8f8;"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#ffffff" style="border-top:2px solid #ffffff;">
+<tbody>
+<tr>
+<td width="600" align="left" valign="top">
+<table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center">
+<tbody>
+<tr>
+<td align="left" valign="top" width="600" style="background-color: #eaeaea;">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody>
+<tr>
+<td align="center" valign="top" width="600" style="background-color: #eaeaea;">
+<table align="left" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8f8f8;">
+<tbody>
+<tr>
+<td align="left" style="background-color: #eaeaea; padding-top: 20px; padding-right: 20px; padding-left: 20px;">
+<img alt="Microsoft" border="0" width="200" height="23" style="border: 0;" data-outlook-trace="F:0|T:1" src="gmail_graphics/email-assets/tpl-onedrive-word-share/03-o365-onedrive-logo.png">
+</td>
+</tr>
+</tbody>
+</table>
+<table align="left" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody>
+<tr>
+<td align="left" style="background-color: #eaeaea; color: #333333; font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 11px; font-weight: normal; padding-bottom: 0px; padding-top: 24px; padding-right: 20px; padding-left: 20px;">
+Sender will be notified when you open this link for the first time. </td>
+</tr>
+<tr>
+<td align="left" style="background-color: #eaeaea; color: #333333; font-family: 'Segoe UI', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 11px; font-weight: normal; padding-bottom: 20px; padding-top: 12px; padding-right: 20px; padding-left: 20px;">
+Microsoft respects your privacy. To learn more, please read our <a href="https://privacy.microsoft.com/en-ca/privacystatement" style="color: #333333">
+Privacy Statement.</a><br>
+Microsoft Corporation, One Microsoft Way, Redmond, WA 98052 </td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>`
+    },
+    "tpl-ebay-item-purchase": {
+        fromName: "Paypal Support",
+        fromEmail: "support@paypaypal.net",
+        subject: "[Receipt] Vizio M322i-B1 32-inch LED HDTV",
+        previewText: "Confirmed. eBay will update the estimate when it ships. Hi [FirstName] - Order confirmed. ",
+        avatarColor: "#E53238",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  
+  <meta charset="utf-8"> 
+ </head> 
+ <body> 
+  <table align="center" border="0" cellpadding="0" cellspacing="0" style="font-family: courier new; width: 700px;"> 
+   <tbody> 
+    <tr> 
+     <td align="left" valign="top"> 
+      <div class="a3s" id=":1id" style="overflow: hidden;">
+        &nbsp; 
+      </div> 
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%;"> 
+       <tbody> 
+        <tr> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;" bgcolor="#F9F9F9"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 0; border: none;" valign="top"> <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 5px 0 10px;" align="left">Confirmed. <span class="il">eBay</span> will update the estimate when it ships.</p> </td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#F9F9F9"> 
+           <tbody> 
+            <tr> 
+             <td align="center" height="7" style="border-collapse: collapse !important; border-spacing: 0 !important; background-image: 'images/SiteEmail_Preheader_Shadow.png'; border: none;" valign="top" width="100%">&nbsp;</td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 15px 0 20px; border: none;" valign="top"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;"><img align="left" alt="eBay" border="0" class="CToWUd" height="46" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/01-ebay-item-logo.png" style="display: inline block; outline: none; text-decoration: none; border: none;" width="132"></a></td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;" bgcolor="#F9F9F9"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 16px; font-weight: normal; line-height: 19px; margin: 0 0 10px;" align="left">Hi [FirstName] - Order confirmed. <span class="il">eBay</span> will update you when your order ships.</h3> </td> 
+            </tr> 
+            <tr> 
+             <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 20px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">PAID : $359.99 with Paypal 
+              <div style="color: #2f9a5d; font-size: 15px;"> 
+               <br> You can use the access code 
+               <strong>DTFJ51WI</strong> to track this order. $36.00 shipping discount applied. 
+              </div> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%">&nbsp;</td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 15px; border: none;" valign="top"> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td align="center" style="border-collapse: collapse !important; border-spacing: 0 !important; font-size: 14px; line-height: normal; font-weight: bold; background-image: linear-gradient(to bottom,#0079bc 0%,#00519e 100%); padding: 10px 17px; border: 1px solid #00519e;" valign="top" bgcolor="#0079bc"><a href="{{.URL}}" style="text-decoration: none; color: #ffffff; font-size: 14px; line-height: normal; font-weight: bold; font-family: Helvetica,Arial,sans-serif;">Track your order</a></td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;" bgcolor="#F9F9F9"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 25px 0 50px; border: none;" valign="top"> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; float: left !important; width: 200px; padding: 0; border: 1px solid #dddddd;" bgcolor="#ffffff"> 
+               <tbody> 
+                <tr> 
+                 <td align="center" height="200" style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="center" width="200" bgcolor="#ffffff"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;"><img alt="Vizio 32-inch" border="0" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/02-ebay-big-screen.png" style="display: block; outline: none; text-decoration: none; border-radius: 3px; margin: 0; border: 0;"></a></td> 
+                </tr> 
+               </tbody> 
+              </table> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; display: block; width: 376px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="padding-left: 20px; border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top"> <h2 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 16px; font-weight: normal; line-height: 20px; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">Vizio M322i-B1 32-inch class 1080p 120Hz Smart LED HDTV with Built-in Wi-Fi</a></h2> </td> 
+                </tr> 
+                <tr> 
+                 <td align="left" style="padding-left: 20px; border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 15px; padding-top: 2px; border: none;">Estimated delivery: Mon.</td> 
+                </tr> 
+                <tr> 
+                 <td align="left" style="padding-left: 20px; border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 14px; color: #666666; border: none;"> <br> Item Id: 131328854534<br> Transaction Id 1069432213003</td> 
+                </tr> 
+                <tr> 
+                 <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 12px; padding-top: 2px; border: none;">&nbsp;</td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; border-top-width: 1px; border: none; border-top-color: #dddddd; width: 100%;" bgcolor="#ffffff"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td>&nbsp;</td> 
+            </tr> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; border-bottom-color: #dddddd; border-bottom-width: 1px; padding: 40px 0 5px; border-style: none none solid;" valign="top"> <h1 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 24px; font-weight: normal; line-height: 28px; margin: 0 0 14px;" align="left">To complement your purchase</h1> </td> 
+            </tr> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top"> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 150px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 16px; border: none;" valign="top"> 
+                  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;"> 
+                   <tbody> 
+                    <tr> 
+                     <td> 
+                      <table cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 115px; padding: 0; border: none;"> 
+                       <tbody> 
+                        <tr> 
+                         <td align="center" height="115" style="border: 1px solid #dddddd;" valign="center" width="115"><a href="{{.URL}}"><span style="border-radius: 3px; display: block; outline: none; text-decoration: none; margin: 0;"><img border="”0&quot;" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/03-ebay-small-1.png"></span></a></td> 
+                        </tr> 
+                       </tbody> 
+                      </table> </td> 
+                    </tr> 
+                    <tr> 
+                     <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 0; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 13px; font-weight: normal; line-height: normal; word-break: break-all; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">VIZIO P502ui-B1E 50" 4K Ultra HD 120Hz Full Array...</a></h3> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 16px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">$329.99 <img alt="" class="CToWUd" height="18" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/04-ebay-small-5.png" style="display: inline !important; outline: none; text-decoration: none; vertical-align: middle;" width="19"> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; color: #666666; border: none;">Buy it now</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; padding-top: 2px; border: none;">Free Shipping</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 150px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 16px; border: none;" valign="top"> 
+                  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;"> 
+                   <tbody> 
+                    <tr> 
+                     <td> 
+                      <table cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 115px; padding: 0; border: none;"> 
+                       <tbody> 
+                        <tr> 
+                         <td align="center" height="115" style="border: 1px solid #dddddd;" valign="center" width="115"><a href="{{.URL}}"><span style="border-radius: 3px; display: block; outline: none; text-decoration: none; margin: 0;"><img alt="" border="”0&quot;" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/05-ebay-small-2.png"></span></a></td> 
+                        </tr> 
+                       </tbody> 
+                      </table> </td> 
+                    </tr> 
+                    <tr> 
+                     <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 0; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 13px; font-weight: normal; line-height: normal; word-break: break-all; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">LG 47LB5800 47" Class Full HD 1080p LED...</a></h3> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 16px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">$239.99</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; color: #666666; border: none;">Buy it now</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; padding-top: 2px; border: none;">Free Shipping</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 150px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 16px; border: none;" valign="top"> 
+                  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;"> 
+                   <tbody> 
+                    <tr> 
+                     <td> 
+                      <table cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 115px; padding: 0; border: none;"> 
+                       <tbody> 
+                        <tr> 
+                         <td align="center" height="115" style="border: 1px solid #dddddd;" valign="center" width="115"><a href="{{.URL}}"><span style="border-radius: 3px; display: block; outline: none; text-decoration: none; margin: 0;"><img alt="" border="”0&quot;" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/06-ebay-small-3.png"></span></a></td> 
+                        </tr> 
+                       </tbody> 
+                      </table> </td> 
+                    </tr> 
+                    <tr> 
+                     <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 0; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 13px; font-weight: normal; line-height: normal; word-break: break-all; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">LG 32LB560B 32" Class (31.5") LED HDTV 720p...</a></h3> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 16px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">$389.99 <img alt="" class="CToWUd" height="18" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/04-ebay-small-5.png" style="display: inline !important; outline: none; text-decoration: none; vertical-align: middle;" width="19"> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; color: #666666; border: none;">Buy it now</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; padding-top: 2px; border: none;">Free Shipping</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 150px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 16px; border: none;" valign="top"> 
+                  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;"> 
+                   <tbody> 
+                    <tr> 
+                     <td> 
+                      <table cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 115px; padding: 0; border: none;"> 
+                       <tbody> 
+                        <tr> 
+                         <td align="center" height="115" style="border: 1px solid #dddddd;" valign="center" width="115"><a href="{{.URL}}"><span style="border-radius: 3px; display: block; outline: none; text-decoration: none; margin: 0;"><img alt="" border="”0&quot;" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/07-ebay-small-4.png"></span></a></td> 
+                        </tr> 
+                       </tbody> 
+                      </table> </td> 
+                    </tr> 
+                    <tr> 
+                     <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 0; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 13px; font-weight: normal; line-height: normal; word-break: break-all; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">Vizio M Series M322I-B1 32" Full Array ...</a></h3> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 16px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">$229.99</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; color: #666666; border: none;">Buy it now</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#ffffff"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td height="5">&nbsp;</td> 
+            </tr> 
+            <tr> 
+             <td>&nbsp;</td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#ffffff"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 40px 0 60px; border: none;" valign="top"> 
+              <div> 
+               <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 0 0 10px;" align="left"><strong>Email reference id: [#<wbr>fdc85ece522644a9879c90867d6<wbr>3b#]</strong></p> 
+              </div> <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 0 0 10px;" align="left">We don't check this mailbox, so please don't reply to this message. If you have a question, go to <a href="{{.URL}}" style="text-decoration: none; color: #555555;">Help &amp; Contact</a>.</p> <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 0 0 10px;" align="left"><span class="il">eBay</span> sent this message to [FirstName] [LastName] . Learn more about <a href="{{.URL}}" style="text-decoration: none; color: #555555;">account protection</a>. <span class="il">eBay</span> is committed to your privacy. Learn more about our <a href="{{.URL}}" style="text-decoration: none; color: #555555;">privacy policy</a> and <a href="{{.URL}}" style="text-decoration: none; color: #555555;">user agreement</a>.</p> <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 0 0 10px;" align="left">© <span class="il">eBay</span> Inc., San Jose, CA 95125</p> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <div class="yj6qo">
+        &nbsp; 
+      </div> 
+      <div class="adL">
+        &nbsp; 
+      </div> 
+      <div class="adL">
+        &nbsp; 
+      </div> </td> 
+    </tr> 
+   </tbody> 
+  </table> 
+  <br> 
+  <br>  
+ 
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table align="center" border="0" cellpadding="0" cellspacing="0" style="font-family: courier new; width: 700px;"> 
+   <tbody> 
+    <tr> 
+     <td align="left" valign="top"> 
+      <div class="a3s" id=":1id" style="overflow: hidden;">
+        &nbsp; 
+      </div> 
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%;"> 
+       <tbody> 
+        <tr> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;" bgcolor="#F9F9F9"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 0; border: none;" valign="top"> <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 5px 0 10px;" align="left">Confirmed. <span class="il">eBay</span> will update the estimate when it ships.</p> </td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#F9F9F9"> 
+           <tbody> 
+            <tr> 
+             <td align="center" height="7" style="border-collapse: collapse !important; border-spacing: 0 !important; background-image: 'images/SiteEmail_Preheader_Shadow.png'; border: none;" valign="top" width="100%">&nbsp;</td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 15px 0 20px; border: none;" valign="top"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;"><img align="left" alt="eBay" border="0" class="CToWUd" height="46" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/01-ebay-item-logo.png" style="display: inline block; outline: none; text-decoration: none; border: none;" width="132"></a></td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;" bgcolor="#F9F9F9"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 16px; font-weight: normal; line-height: 19px; margin: 0 0 10px;" align="left">Hi [FirstName] - Order confirmed. <span class="il">eBay</span> will update you when your order ships.</h3> </td> 
+            </tr> 
+            <tr> 
+             <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 20px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">PAID : $359.99 with Paypal 
+              <div style="color: #2f9a5d; font-size: 15px;"> 
+               <br> You can use the access code 
+               <strong>DTFJ51WI</strong> to track this order. $36.00 shipping discount applied. 
+              </div> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%">&nbsp;</td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 15px; border: none;" valign="top"> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td align="center" style="border-collapse: collapse !important; border-spacing: 0 !important; font-size: 14px; line-height: normal; font-weight: bold; background-image: linear-gradient(to bottom,#0079bc 0%,#00519e 100%); padding: 10px 17px; border: 1px solid #00519e;" valign="top" bgcolor="#0079bc"><a href="{{.URL}}" style="text-decoration: none; color: #ffffff; font-size: 14px; line-height: normal; font-weight: bold; font-family: Helvetica,Arial,sans-serif;">Track your order</a></td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#f9f9f9"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;" bgcolor="#F9F9F9"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 25px 0 50px; border: none;" valign="top"> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; float: left !important; width: 200px; padding: 0; border: 1px solid #dddddd;" bgcolor="#ffffff"> 
+               <tbody> 
+                <tr> 
+                 <td align="center" height="200" style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="center" width="200" bgcolor="#ffffff"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;"><img alt="Vizio 32-inch" border="0" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/02-ebay-big-screen.png" style="display: block; outline: none; text-decoration: none; border-radius: 3px; margin: 0; border: 0;"></a></td> 
+                </tr> 
+               </tbody> 
+              </table> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; display: block; width: 376px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="padding-left: 20px; border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top"> <h2 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 16px; font-weight: normal; line-height: 20px; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">Vizio M322i-B1 32-inch class 1080p 120Hz Smart LED HDTV with Built-in Wi-Fi</a></h2> </td> 
+                </tr> 
+                <tr> 
+                 <td align="left" style="padding-left: 20px; border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 15px; padding-top: 2px; border: none;">Estimated delivery: Mon.</td> 
+                </tr> 
+                <tr> 
+                 <td align="left" style="padding-left: 20px; border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 14px; color: #666666; border: none;"> <br> Item Id: 131328854534<br> Transaction Id 1069432213003</td> 
+                </tr> 
+                <tr> 
+                 <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 12px; padding-top: 2px; border: none;">&nbsp;</td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; border-top-width: 1px; border: none; border-top-color: #dddddd; width: 100%;" bgcolor="#ffffff"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td>&nbsp;</td> 
+            </tr> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; border-bottom-color: #dddddd; border-bottom-width: 1px; padding: 40px 0 5px; border-style: none none solid;" valign="top"> <h1 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 24px; font-weight: normal; line-height: 28px; margin: 0 0 14px;" align="left">To complement your purchase</h1> </td> 
+            </tr> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top"> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 150px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 16px; border: none;" valign="top"> 
+                  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;"> 
+                   <tbody> 
+                    <tr> 
+                     <td> 
+                      <table cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 115px; padding: 0; border: none;"> 
+                       <tbody> 
+                        <tr> 
+                         <td align="center" height="115" style="border: 1px solid #dddddd;" valign="center" width="115"><a href="{{.URL}}"><span style="border-radius: 3px; display: block; outline: none; text-decoration: none; margin: 0;"><img border="”0&quot;" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/03-ebay-small-1.png"></span></a></td> 
+                        </tr> 
+                       </tbody> 
+                      </table> </td> 
+                    </tr> 
+                    <tr> 
+                     <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 0; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 13px; font-weight: normal; line-height: normal; word-break: break-all; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">VIZIO P502ui-B1E 50" 4K Ultra HD 120Hz Full Array...</a></h3> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 16px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">$329.99 <img alt="" class="CToWUd" height="18" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/04-ebay-small-5.png" style="display: inline !important; outline: none; text-decoration: none; vertical-align: middle;" width="19"> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; color: #666666; border: none;">Buy it now</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; padding-top: 2px; border: none;">Free Shipping</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 150px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 16px; border: none;" valign="top"> 
+                  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;"> 
+                   <tbody> 
+                    <tr> 
+                     <td> 
+                      <table cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 115px; padding: 0; border: none;"> 
+                       <tbody> 
+                        <tr> 
+                         <td align="center" height="115" style="border: 1px solid #dddddd;" valign="center" width="115"><a href="{{.URL}}"><span style="border-radius: 3px; display: block; outline: none; text-decoration: none; margin: 0;"><img alt="" border="”0&quot;" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/05-ebay-small-2.png"></span></a></td> 
+                        </tr> 
+                       </tbody> 
+                      </table> </td> 
+                    </tr> 
+                    <tr> 
+                     <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 0; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 13px; font-weight: normal; line-height: normal; word-break: break-all; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">LG 47LB5800 47" Class Full HD 1080p LED...</a></h3> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 16px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">$239.99</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; color: #666666; border: none;">Buy it now</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; padding-top: 2px; border: none;">Free Shipping</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 150px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 16px; border: none;" valign="top"> 
+                  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;"> 
+                   <tbody> 
+                    <tr> 
+                     <td> 
+                      <table cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 115px; padding: 0; border: none;"> 
+                       <tbody> 
+                        <tr> 
+                         <td align="center" height="115" style="border: 1px solid #dddddd;" valign="center" width="115"><a href="{{.URL}}"><span style="border-radius: 3px; display: block; outline: none; text-decoration: none; margin: 0;"><img alt="" border="”0&quot;" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/06-ebay-small-3.png"></span></a></td> 
+                        </tr> 
+                       </tbody> 
+                      </table> </td> 
+                    </tr> 
+                    <tr> 
+                     <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 0; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 13px; font-weight: normal; line-height: normal; word-break: break-all; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">LG 32LB560B 32" Class (31.5") LED HDTV 720p...</a></h3> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 16px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">$389.99 <img alt="" class="CToWUd" height="18" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/04-ebay-small-5.png" style="display: inline !important; outline: none; text-decoration: none; vertical-align: middle;" width="19"> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; color: #666666; border: none;">Buy it now</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; padding-top: 2px; border: none;">Free Shipping</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> 
+              <table align="left" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 150px; border: none;"> 
+               <tbody> 
+                <tr> 
+                 <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 16px; border: none;" valign="top"> 
+                  <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;"> 
+                   <tbody> 
+                    <tr> 
+                     <td> 
+                      <table cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 115px; padding: 0; border: none;"> 
+                       <tbody> 
+                        <tr> 
+                         <td align="center" height="115" style="border: 1px solid #dddddd;" valign="center" width="115"><a href="{{.URL}}"><span style="border-radius: 3px; display: block; outline: none; text-decoration: none; margin: 0;"><img alt="" border="”0&quot;" class="CToWUd" src="gmail_graphics/email-assets/tpl-ebay-item-purchase/07-ebay-small-4.png"></span></a></td> 
+                        </tr> 
+                       </tbody> 
+                      </table> </td> 
+                    </tr> 
+                    <tr> 
+                     <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 10px 0 0; border: none;" valign="top"> <h3 style="color: #333333; font-family: Helvetica,Arial,sans-serif; font-size: 13px; font-weight: normal; line-height: normal; word-break: break-all; margin: 0 0 10px;" align="left"><a href="{{.URL}}" style="text-decoration: none; color: #0654ba;">Vizio M Series M322I-B1 32" Full Array ...</a></h3> </td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 16px; line-height: 16px; font-weight: bold; padding-bottom: 10px; border: none;">$229.99</td> 
+                    </tr> 
+                    <tr> 
+                     <td align="left" style="border-collapse: collapse !important; border-spacing: 0 !important; font-family: Helvetica,Arial,sans-serif; font-size: 11px; color: #666666; border: none;">Buy it now</td> 
+                    </tr> 
+                   </tbody> 
+                  </table> </td> 
+                </tr> 
+               </tbody> 
+              </table> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#ffffff"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td height="5">&nbsp;</td> 
+            </tr> 
+            <tr> 
+             <td>&nbsp;</td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 100%; border: none;" bgcolor="#ffffff"> 
+       <tbody> 
+        <tr> 
+         <td style="border-collapse: collapse !important; border-spacing: 0 !important; border: none;" valign="top" width="100%"> 
+          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse !important; border-spacing: 0 !important; width: 600px; border: none;"> 
+           <tbody> 
+            <tr> 
+             <td style="border-collapse: collapse !important; border-spacing: 0 !important; padding: 40px 0 60px; border: none;" valign="top"> 
+              <div> 
+               <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 0 0 10px;" align="left"><strong>Email reference id: [#<wbr>fdc85ece522644a9879c90867d6<wbr>3b#]</strong></p> 
+              </div> <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 0 0 10px;" align="left">We don't check this mailbox, so please don't reply to this message. If you have a question, go to <a href="{{.URL}}" style="text-decoration: none; color: #555555;">Help &amp; Contact</a>.</p> <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 0 0 10px;" align="left"><span class="il">eBay</span> sent this message to [FirstName] [LastName] . Learn more about <a href="{{.URL}}" style="text-decoration: none; color: #555555;">account protection</a>. <span class="il">eBay</span> is committed to your privacy. Learn more about our <a href="{{.URL}}" style="text-decoration: none; color: #555555;">privacy policy</a> and <a href="{{.URL}}" style="text-decoration: none; color: #555555;">user agreement</a>.</p> <p style="color: #888888; font-family: Helvetica,Arial,sans-serif; font-size: 11px; font-weight: normal; line-height: normal; margin: 0 0 10px;" align="left">© <span class="il">eBay</span> Inc., San Jose, CA 95125</p> </td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <div class="yj6qo">
+        &nbsp; 
+      </div> 
+      <div class="adL">
+        &nbsp; 
+      </div> 
+      <div class="adL">
+        &nbsp; 
+      </div> </td> 
+    </tr> 
+   </tbody> 
+  </table> 
+  <br> 
+  <br>`
+    },
+    "tpl-deliveroo-new-address": {
+        fromName: "Deliveroo Notifications",
+        fromEmail: "deliveroo@webnotifications.net",
+        subject: "A new address was added to your account",
+        previewText: "A new address was added to your account | No images? View it in your browser Hi [FirstName",
+        avatarColor: "#00CCBC",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><table class="Table" style="width:100.0%; background:#f7f7f7; border:undefined" width="100%">
+	<tbody>
+		<tr>
+			<td style="background:#f7f7f7; padding:0cm 0cm 0cm 0cm" valign="top">
+			<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+						<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+									<table align="center" class="Table" style="width:450.0pt; border:undefined" width="600">
+										<tbody>
+											<tr>
+												<td style="padding:18.0pt 36.0pt 18.0pt 36.0pt">
+												<p align="center" style="margin-bottom:16px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c">A new address was added to your account |&nbsp; <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">No images? View it in your browser </span></a></span></span></span></span></span></span></p>
+
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<p align="center" style="text-align:center"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="border:none windowtext 1.0pt; padding:0cm; text-decoration:none"><span style="text-underline:none"><img alt="deliveroo" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-deliveroo-new-address/01-deliveroo-logo.png" style="border-bottom-style:none; border-left-style:none; border-right-style:none; border-top-style:none; color:#00ccbc; display:block; font-family:arial, helvetica, sans-serif; font-size:20px; font-weight:bold; line-height:1.3em; text-align:center; text-decoration:none; width:96px; height:18px"></span></span></a></span></span></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table align="center" class="Table" style="border:undefined">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table class="Table" style="border:undefined">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table class="Table" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm" valign="bottom">
+															<table align="center" class="Table" style="width:450.0pt; background:#00ccbc; border:undefined" width="600">
+																<tbody>
+																	<tr>
+																		<td style="background:#00ccbc; padding:0cm 0cm 0cm 0cm" valign="bottom">
+																		<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:24.0pt 36.0pt 0cm 36.0pt">
+																					<p align="center" style="margin-bottom:24px; text-align:center"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:white">Hi <span translate="no">[FirstName]</span>,</span></span></span></span></span></span></p>
+
+																					<h2 align="center" style="margin-bottom:16px; text-align:center"><span style="font-size:18pt"><span style="font-family:Calibri,sans-serif"><span style="font-weight:bold"><span style="font-size:30.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:white">A new address was added to your account</span></span></span></span></span></span></h2>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+
+																		<p align="center" style="text-align:center">&nbsp;</p>
+
+																		<table align="center" class="Table" role="presentation" style="width:100.0%; background:white; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="background:white; padding:0cm 0cm 0cm 0cm">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="color:black"><img class="resize" id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-deliveroo-new-address/02-teal-slice.png" style="border-bottom-style:none; border-left-style:none; border-right-style:none; border-top-style:none; display:block; width:600px"></span></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+
+												<p>&nbsp;</p>
+
+												<table class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+															<table align="center" class="Table" role="presentation" style="width:450.0pt; background:white; min-width:600px; border:undefined" width="600">
+																<tbody>
+																	<tr>
+																		<td style="background:white; padding:12.0pt 36.0pt 36.0pt 36.0pt">
+																		<table align="center" class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 0cm 0cm 0cm">
+																					<p style="margin-bottom:24px"><span style="font-size:11pt"><span style="line-height:16.8pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:11.5pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#2e3333">Just a quick confirmation that a new delivery address was added to your account. The new address is: 10 Marina Boulevard Marina Bay; Singapore, 018983 </span></span></span></span></span></span></p>
+
+																					<p style="margin-bottom:24px"><span style="font-size:11pt"><span style="line-height:16.8pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:11.5pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#2e3333">If you did not make this request, notify us on the <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#00ccbc"><span style="text-decoration:none"><span style="text-underline:none">deliveroo website</span></span></span></a>.</span></span></span></span></span></span></p>
+
+																					<p style="margin-top:24px"><span style="font-size:11pt"><span style="line-height:16.8pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:11.5pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#2e3333">Thanks,<br>
+																					Team Deliveroo</span></span></span></span></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+
+												<p>&nbsp;</p>
+
+												<table class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+															<table align="center" class="Table" role="presentation" style="width:450.0pt; min-width:600px; border:undefined" width="600">
+																<tbody>
+																	<tr>
+																		<td style="padding:24.0pt 36.0pt 18.0pt 36.0pt">
+																		<table align="center" class="Table" role="presentation" style="border:undefined">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 9.0pt 0cm 0cm">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="border:none windowtext 1.0pt; padding:0cm; text-decoration:none"><span style="text-underline:none"><img alt="Download on the App Store" class="app" id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-deliveroo-new-address/03-download-app-store.png" style="border-bottom-style:none; border-left-style:none; border-right-style:none; border-top-style:none; color:#2e3333; display:block; font-family:HelveticaNeue, helvetica, arial, sans-serif; font-size:14px; font-weight:normal; line-height:1.1em; text-align:left; text-decoration:none; width:135px; height:40px"></span></span></a></span></span></p>
+																					</td>
+																					<td style="padding:0cm 0cm 0cm 0cm">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="border:none windowtext 1.0pt; padding:0cm; text-decoration:none"><span style="text-underline:none"><img alt="Get it on Google Play" class="app" id="_x0000_i1028" src="gmail_graphics/email-assets/tpl-deliveroo-new-address/04-google-play-download.png" style="border-bottom-style:none; border-left-style:none; border-right-style:none; border-top-style:none; color:#2e3333; display:block; font-family:HelveticaNeue, helvetica, arial, sans-serif; font-size:14px; font-weight:normal; line-height:1.1em; text-align:left; text-decoration:none; width:128px; height:40px"></span></span></a></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+
+												<p>&nbsp;</p>
+
+												<table class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+															<table align="center" class="Table" role="presentation" style="width:450.0pt; min-width:600px; border:undefined" width="600">
+																<tbody>
+																	<tr>
+																		<td style="padding:0cm 36.0pt 0cm 36.0pt">
+																		<table align="center" class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 0cm 24.0pt 0cm">
+
+																					<p align="center" style="margin-top:12px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c">For delivery and billing questions, chat with us, email us at <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#00ccbc"><span style="text-decoration:none"><span style="text-underline:none">support@deliveroo.com.au</span></span></span></a> or call us on <a href="tel:?#&amp;lbrace;%E2%80%8B@company_info.support_phone_number%7D" style="color:blue; text-decoration:underline"><span style="color:#00ccbc"><span style="text-decoration:none"><span style="text-underline:none">+61 283 208 541</span></span></span></a> </span></span></span></span></span></span></p>
+
+																					<p align="center" style="margin-top:12px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c">Deliveroo Pty Ltd</span></span></span></span></span></span></p>
+
+																					<p align="center" style="margin-top:12px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c">©&nbsp;2026 Deliveroo</span></span></span></span></span></span></p>
+
+																					<p align="center" role="list" style="margin-top:24px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">Terms</span></a>&nbsp;&nbsp; <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">Privacy</span></a>&nbsp;&nbsp; <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">About Deliveroo</span></a> &nbsp;&nbsp; <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">Careers</span></a></span></span></span></span></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table class="Table" style="width:100.0%; background:#f7f7f7; border:undefined" width="100%">
+	<tbody>
+		<tr>
+			<td style="background:#f7f7f7; padding:0cm 0cm 0cm 0cm" valign="top">
+			<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+				<tbody>
+					<tr>
+						<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+						<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+									<table align="center" class="Table" style="width:450.0pt; border:undefined" width="600">
+										<tbody>
+											<tr>
+												<td style="padding:18.0pt 36.0pt 18.0pt 36.0pt">
+												<p align="center" style="margin-bottom:16px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c">A new address was added to your account |&nbsp; <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">No images? View it in your browser </span></a></span></span></span></span></span></span></p>
+
+												<table align="center" class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm">
+															<p align="center" style="text-align:center"><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="border:none windowtext 1.0pt; padding:0cm; text-decoration:none"><span style="text-underline:none"><img alt="deliveroo" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-deliveroo-new-address/01-deliveroo-logo.png" style="border-bottom-style:none; border-left-style:none; border-right-style:none; border-top-style:none; color:#00ccbc; display:block; font-family:arial, helvetica, sans-serif; font-size:20px; font-weight:bold; line-height:1.3em; text-align:center; text-decoration:none; width:96px; height:18px"></span></span></a></span></span></p>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table align="center" class="Table" style="border:undefined">
+							<tbody>
+								<tr>
+									<td style="padding:0cm 0cm 0cm 0cm">
+									<table class="Table" style="border:undefined">
+										<tbody>
+											<tr>
+												<td style="padding:0cm 0cm 0cm 0cm">
+												<table class="Table" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm" valign="bottom">
+															<table align="center" class="Table" style="width:450.0pt; background:#00ccbc; border:undefined" width="600">
+																<tbody>
+																	<tr>
+																		<td style="background:#00ccbc; padding:0cm 0cm 0cm 0cm" valign="bottom">
+																		<table align="center" class="Table" style="width:100.0%; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:24.0pt 36.0pt 0cm 36.0pt">
+																					<p align="center" style="margin-bottom:24px; text-align:center"><span style="font-size:11pt"><span style="line-height:18.0pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:12.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:white">Hi <span translate="no">[FirstName]</span>,</span></span></span></span></span></span></p>
+
+																					<h2 align="center" style="margin-bottom:16px; text-align:center"><span style="font-size:18pt"><span style="font-family:Calibri,sans-serif"><span style="font-weight:bold"><span style="font-size:30.0pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:white">A new address was added to your account</span></span></span></span></span></span></h2>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+
+																		<p align="center" style="text-align:center">&nbsp;</p>
+
+																		<table align="center" class="Table" role="presentation" style="width:100.0%; background:white; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="background:white; padding:0cm 0cm 0cm 0cm">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="color:black"><img class="resize" id="_x0000_i1026" src="gmail_graphics/email-assets/tpl-deliveroo-new-address/02-teal-slice.png" style="border-bottom-style:none; border-left-style:none; border-right-style:none; border-top-style:none; display:block; width:600px"></span></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+
+												<p>&nbsp;</p>
+
+												<table class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+															<table align="center" class="Table" role="presentation" style="width:450.0pt; background:white; min-width:600px; border:undefined" width="600">
+																<tbody>
+																	<tr>
+																		<td style="background:white; padding:12.0pt 36.0pt 36.0pt 36.0pt">
+																		<table align="center" class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 0cm 0cm 0cm">
+																					<p style="margin-bottom:24px"><span style="font-size:11pt"><span style="line-height:16.8pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:11.5pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#2e3333">Just a quick confirmation that a new delivery address was added to your account. The new address is: 10 Marina Boulevard Marina Bay; Singapore, 018983 </span></span></span></span></span></span></p>
+
+																					<p style="margin-bottom:24px"><span style="font-size:11pt"><span style="line-height:16.8pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:11.5pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#2e3333">If you did not make this request, notify us on the <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#00ccbc"><span style="text-decoration:none"><span style="text-underline:none">deliveroo website</span></span></span></a>.</span></span></span></span></span></span></p>
+
+																					<p style="margin-top:24px"><span style="font-size:11pt"><span style="line-height:16.8pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:11.5pt"><span style="font-family:&quot;Helvetica&quot;,sans-serif"><span style="color:#2e3333">Thanks,<br>
+																					Team Deliveroo</span></span></span></span></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+
+												<p>&nbsp;</p>
+
+												<table class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+															<table align="center" class="Table" role="presentation" style="width:450.0pt; min-width:600px; border:undefined" width="600">
+																<tbody>
+																	<tr>
+																		<td style="padding:24.0pt 36.0pt 18.0pt 36.0pt">
+																		<table align="center" class="Table" role="presentation" style="border:undefined">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 9.0pt 0cm 0cm">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="border:none windowtext 1.0pt; padding:0cm; text-decoration:none"><span style="text-underline:none"><img alt="Download on the App Store" class="app" id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-deliveroo-new-address/03-download-app-store.png" style="border-bottom-style:none; border-left-style:none; border-right-style:none; border-top-style:none; color:#2e3333; display:block; font-family:HelveticaNeue, helvetica, arial, sans-serif; font-size:14px; font-weight:normal; line-height:1.1em; text-align:left; text-decoration:none; width:135px; height:40px"></span></span></a></span></span></p>
+																					</td>
+																					<td style="padding:0cm 0cm 0cm 0cm">
+																					<p><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="border:none windowtext 1.0pt; padding:0cm; text-decoration:none"><span style="text-underline:none"><img alt="Get it on Google Play" class="app" id="_x0000_i1028" src="gmail_graphics/email-assets/tpl-deliveroo-new-address/04-google-play-download.png" style="border-bottom-style:none; border-left-style:none; border-right-style:none; border-top-style:none; color:#2e3333; display:block; font-family:HelveticaNeue, helvetica, arial, sans-serif; font-size:14px; font-weight:normal; line-height:1.1em; text-align:left; text-decoration:none; width:128px; height:40px"></span></span></a></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+
+												<p>&nbsp;</p>
+
+												<table class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+													<tbody>
+														<tr>
+															<td style="padding:0cm 0cm 0cm 0cm" valign="top">
+															<table align="center" class="Table" role="presentation" style="width:450.0pt; min-width:600px; border:undefined" width="600">
+																<tbody>
+																	<tr>
+																		<td style="padding:0cm 36.0pt 0cm 36.0pt">
+																		<table align="center" class="Table" role="presentation" style="width:100.0%; border:undefined" width="100%">
+																			<tbody>
+																				<tr>
+																					<td style="padding:0cm 0cm 24.0pt 0cm">
+
+																					<p align="center" style="margin-top:12px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c">For delivery and billing questions, chat with us, email us at <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#00ccbc"><span style="text-decoration:none"><span style="text-underline:none">support@deliveroo.com.au</span></span></span></a> or call us on <a href="tel:?#&amp;lbrace;%E2%80%8B@company_info.support_phone_number%7D" style="color:blue; text-decoration:underline"><span style="color:#00ccbc"><span style="text-decoration:none"><span style="text-underline:none">+61 283 208 541</span></span></span></a> </span></span></span></span></span></span></p>
+
+																					<p align="center" style="margin-top:12px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c">Deliveroo Pty Ltd</span></span></span></span></span></span></p>
+
+																					<p align="center" style="margin-top:12px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c">©&nbsp;2026 Deliveroo</span></span></span></span></span></span></p>
+
+																					<p align="center" role="list" style="margin-top:24px; text-align:center"><span style="font-size:11pt"><span style="line-height:10.5pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:7.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif"><span style="color:#585c5c"><a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">Terms</span></a>&nbsp;&nbsp; <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">Privacy</span></a>&nbsp;&nbsp; <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">About Deliveroo</span></a> &nbsp;&nbsp; <a href="{{.URL}}" style="color:blue; text-decoration:underline"><span style="color:#585c5c">Careers</span></a></span></span></span></span></span></span></p>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>`
+    },
+    "tpl-british-airways-voucher": {
+        fromName: "British Airways",
+        fromEmail: "british-airways@alerting-services.com",
+        subject: "£300 Voucher for Your Next British Airways Flight",
+        previewText: "Hi [FirstName], We hope this message finds you well. We are pleased to inform you that a £",
+        avatarColor: "#2E5C99",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title></title>
+<!--[if !mso]><!--><meta content="IE=edge" http-equiv="X-UA-Compatible"><!--<![endif]--><meta content="text/html; charset=utf-8" http-equiv="Content-Type"><meta content="width=device-width, initial-scale=1" name="viewport"><!--[if mso]>
+<noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG/>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+</noscript>
+<![endif]--><!--[if lte mso 11]>
+<style type="text/css" data-inliner="ignore">
+.mj-outlook-group-fix { width:100% !important; }
+</style>
+<![endif]-->
+<style type="text/css">a:not([name]) {color:#2670BD;font-weight:700;text-decoration:underline;font-style:normal}
+a:link {color:#2670BD;font-weight:700;text-decoration:underline;font-style:normal}
+a:visited {color:#2670BD;font-weight:700;text-decoration:underline;font-style:normal}
+a:active {color:#2670BD;font-weight:700;text-decoration:underline;font-style:normal}
+a:hover {color:#2670BD;font-weight:700;text-decoration:underline;font-style:normal}
+</style>
+<style type="text/css">#outlook a {
+padding: 0
+}
+body {
+margin: 0;
+padding: 0;
+-webkit-text-size-adjust: 100%;
+-ms-text-size-adjust: 100%
+}
+table, td {
+border-collapse: collapse;
+mso-table-lspace: 0;
+mso-table-rspace: 0
+}
+img {
+border: 0;
+line-height: 100%;
+outline: none;
+text-decoration: none;
+-ms-interpolation-mode: bicubic
+}
+p {
+display: block;
+margin: 13px 0
+}
+@media only screen and (min-width: 480px) {
+.mj-column-per-100 {
+width: 100% !important;
+max-width: 100%
+}
+}
+.moz-text-html .mj-column-per-100 {
+width: 100% !important;
+max-width: 100%
+}
+@media only screen and (max-width: 480px) {
+div.kl-row.colstack div.kl-column {
+display: block !important;
+width: 100% !important
+}
+}
+@media only screen and (max-width: 480px) {
+.component-wrapper .mob-no-spc {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+}
+@media only screen and (max-width: 480px) {
+td.kl-img-base-auto-width {
+width: 100% !important
+}
+}
+@media only screen and (max-width: 480px) {
+.kl-text {
+padding-right: 18px !important;
+padding-left: 18px !important
+}
+}
+img {
+border: 0;
+height: auto;
+line-height: 100%;
+outline: none;
+text-decoration: none;
+max-width: 100%
+}
+.root-container {
+background-repeat: repeat !important;
+background-size: auto !important;
+background-position: left top !important
+}
+.root-container-spacing {
+padding-top: 50px !important;
+padding-bottom: 20px !important;
+font-size: 0 !important
+}
+.content-padding {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+.content-padding.first {
+padding-top: 0 !important
+}
+.content-padding.last {
+padding-bottom: 0 !important
+}
+@media only screen and (max-width: 480px) {
+td.mobile-only {
+display: table-cell !important
+}
+div.mobile-only {
+display: block !important
+}
+table.mobile-only {
+display: table !important
+}
+.desktop-only {
+display: none !important
+}
+}
+@media only screen and (max-width: 480px) {
+.table-mobile-only {
+display: table-cell !important;
+max-height: none !important
+}
+.table-mobile-only.block {
+display: block !important
+}
+.table-mobile-only.inline-block {
+display: inline-block !important
+}
+.table-desktop-only {
+max-height: 0 !important;
+display: none !important;
+mso-hide: all !important;
+overflow: hidden !important
+}
+}
+p {
+margin-left: 0;
+margin-right: 0;
+margin-top: 0;
+margin-bottom: 0;
+padding-bottom: 1em
+}
+@media only screen and (max-width: 480px) {
+body.mce-content-body, /* NOTE: needed for internal tinymce styles */.kl-text > div, .kl-table-subblock div, .kl-split-subblock > div {
+font-size: 14px !important;
+line-height: 1.3 !important
+}
+}
+h1 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 40px;
+font-style: normal;
+font-weight: normal;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 20px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h1 {
+font-size: 40px !important;
+line-height: 1.1 !important
+}
+}
+h2 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 32px;
+font-style: normal;
+font-weight: bold;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 16px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h2 {
+font-size: 32px !important;
+line-height: 1.1 !important
+}
+}
+h3 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 24px;
+font-style: normal;
+font-weight: bold;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 12px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h3 {
+font-size: 24px !important;
+line-height: 1.1 !important
+}
+}
+h4 {
+color: #00c9a7;
+font-family: "Helvetica Neue", Arial;
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: 1.1;
+letter-spacing: 0;
+margin: 0;
+margin-bottom: 9px;
+text-align: left
+}
+@media only screen and (max-width: 480px) {
+h4 {
+font-size: 18px !important;
+line-height: 1.1 !important
+}
+}
+@media only screen and (max-width: 480px) {
+.root-container {
+width: 100% !important
+}
+.root-container-spacing {
+padding: 10px !important
+}
+.content-padding {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+.content-padding.first {
+padding-top: 0 !important
+}
+.content-padding.last {
+padding-bottom: 0 !important
+}
+.component-wrapper {
+padding-left: 0 !important;
+padding-right: 0 !important
+}
+}
+</style>
+</head><body><div class="root-container" id="bodyTable" style="background-color:#FFFFFF;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td><!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section-outlook" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+			<div style="margin:0px auto;max-width:600px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:600px;" width="600" bgcolor="#ffffff" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+						<div style="background:#ffffff;background-color:#ffffff;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:600px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;"><!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><![endif]-->
+									<div class="content-padding first last"><!--[if true]><table border="0" cellpadding="0" cellspacing="0" width="600" style="width:600px;direction:ltr"><tr><![endif]-->
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;"><!--[if true]><td style="vertical-align:top;width:600px;"><![endif]-->
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-image" style="font-size:0px;word-break:break-word;">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																<tbody>
+																	<tr>
+																		<td class="kl-img-base-auto-width" style="border:0;padding:40px 18px 40px 18px;width:320px;" valign="top">
+																		<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																			<tbody>
+																				<tr>
+																					<td valign="top"><a class="kl-img-link" href="{{.URL}}" style="color:#2670BD; font-style:normal; font-weight:700; text-decoration:underline"><img src="gmail_graphics/email-assets/tpl-british-airways-voucher/01-british-airways-logo.png" style="display: block; outline: none; text-decoration: none; font-size: 13px; width: 100%;"> </a></td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Lucida Sans', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div>Hi <span translate="no">[FirstName]</span>,</div>
+
+															<div>&nbsp;</div>
+
+															<div>We hope this message finds you well.</div>
+
+															<div>&nbsp;</div>
+
+															<div>We are pleased to inform you that a <strong>£300 British Airways travel voucher</strong> has been issued to you, which can be used on any of our future flights. This voucher has been provided following a recent flight change that did not meet our usual high standards. After a review by the Civil Aviation Authority (CAA), it was determined that the notice provided fell short of the expected minimum level.</div>
+
+															<div>&nbsp;</div>
+
+															<div>To make things right, we’ve issued this voucher, which you can use for your next British Airways booking. <strong>You will find the voucher attached to this email.</strong> Alternatively, you can download it directly from your British Airways account by logging in here: <a href="{{.URL}}" style="color:#2670BD; font-style:normal; font-weight:700; text-decoration:underline">https://accounts.britishairways.com/flight-credit/login</a></div>
+
+															<div>&nbsp;</div>
+
+															<div>The voucher can be redeemed easily online or through our customer service team.</div>
+
+															<div>&nbsp;</div>
+
+															<div>Thank you for your understanding, and we look forward to welcoming you on board again soon.</div>
+
+															<div>&nbsp;</div>
+
+															<div>Warm regards,<br>
+															The British Airways Team<br>
+															&nbsp;</div>
+
+															<div><span style="color: rgb(105, 105, 105); font-size: 11px;"><em>Disclaimer:</em></span></div>
+
+															<div><span style="color: rgb(105, 105, 105); font-size: 11px;"><em>The £300 voucher is transferable to another British Airways Executive Club member but is not redeemable for cash. The voucher must be used within the validity period stated and can only be applied toward British Airways flights. Any unused balance will not be refunded. Terms and conditions apply.</em></span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									<!--[if true]></td><![endif]--></div>
+									<!--[if true]></tr></table><![endif]--></div>
+									<!--[if mso | IE]></table><![endif]--></td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						<!--[if mso | IE]></td></tr></table></table><![endif]--></td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			<!--[if mso | IE]></td></tr></table><![endif]--></td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div class="root-container" id="bodyTable" style="background-color:#FFFFFF;">
+<div class="root-container-spacing">
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="kl-section" role="presentation" style="width:100%;">
+	<tbody>
+		<tr>
+			<td>
+			<div style="margin:0px auto;max-width:600px;">
+			<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+				<tbody>
+					<tr>
+						<td style="direction:ltr;font-size:0px;padding:0px;text-align:center;">
+						<div style="background:#ffffff;background-color:#ffffff;margin:0px auto;border-radius:0px 0px 0px 0px;max-width:600px;">
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;border-radius:0px 0px 0px 0px;">
+							<tbody>
+								<tr>
+									<td style="direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;">
+									<div class="content-padding first last">
+									<div class="kl-row colstack" style="display:table;table-layout:fixed;width:100%;">
+									<div class="kl-column" style="display:table-cell;vertical-align:top;width:100%;">
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="center" class="kl-image" style="font-size:0px;word-break:break-word;">
+															<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																<tbody>
+																	<tr>
+																		<td class="kl-img-base-auto-width" style="border:0;padding:40px 18px 40px 18px;width:320px;" valign="top">
+																		<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-spacing:0px;">
+																			<tbody>
+																				<tr>
+																					<td valign="top"><a class="kl-img-link" href="{{.URL}}" style="color:#2670BD; font-style:normal; font-weight:700; text-decoration:underline"><img src="gmail_graphics/email-assets/tpl-british-airways-voucher/01-british-airways-logo.png" style="display: block; outline: none; text-decoration: none; font-size: 13px; width: 100%;"> </a></td>
+																				</tr>
+																			</tbody>
+																		</table>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+
+									<div class="mj-column-per-100 mj-outlook-group-fix component-wrapper" style="font-size:0px;text-align:left;direction:ltr;vertical-align:top;width:100%;">
+									<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;" width="100%">
+										<tbody>
+											<tr>
+												<td style="vertical-align:top;padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+												<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="" width="100%">
+													<tbody>
+														<tr>
+															<td align="left" class="kl-text" style="font-size:0px;padding:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+															<div style="font-family:'Lucida Sans', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;font-size:14px;font-style:normal;font-weight:400;letter-spacing:0px;line-height:1.3;text-align:left;color:#000000;">
+															<div>Hi <span translate="no">[FirstName]</span>,</div>
+
+															<div>&nbsp;</div>
+
+															<div>We hope this message finds you well.</div>
+
+															<div>&nbsp;</div>
+
+															<div>We are pleased to inform you that a <strong>£300 British Airways travel voucher</strong> has been issued to you, which can be used on any of our future flights. This voucher has been provided following a recent flight change that did not meet our usual high standards. After a review by the Civil Aviation Authority (CAA), it was determined that the notice provided fell short of the expected minimum level.</div>
+
+															<div>&nbsp;</div>
+
+															<div>To make things right, we’ve issued this voucher, which you can use for your next British Airways booking. <strong>You will find the voucher attached to this email.</strong> Alternatively, you can download it directly from your British Airways account by logging in here: <a href="{{.URL}}" style="color:#2670BD; font-style:normal; font-weight:700; text-decoration:underline">https://accounts.britishairways.com/flight-credit/login</a></div>
+
+															<div>&nbsp;</div>
+
+															<div>The voucher can be redeemed easily online or through our customer service team.</div>
+
+															<div>&nbsp;</div>
+
+															<div>Thank you for your understanding, and we look forward to welcoming you on board again soon.</div>
+
+															<div>&nbsp;</div>
+
+															<div>Warm regards,<br>
+															The British Airways Team<br>
+															&nbsp;</div>
+
+															<div><span style="color: rgb(105, 105, 105); font-size: 11px;"><em>Disclaimer:</em></span></div>
+
+															<div><span style="color: rgb(105, 105, 105); font-size: 11px;"><em>The £300 voucher is transferable to another British Airways Executive Club member but is not redeemable for cash. The voucher must be used within the validity period stated and can only be applied toward British Airways flights. Any unused balance will not be refunded. Terms and conditions apply.</em></span></div>
+															</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</div>
+									</div>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>`
+    },
+    "tpl-concur-expense-report": {
+        fromName: "Concur Expenses",
+        fromEmail: "concur@webnotifications.net",
+        subject: "Expense Report Has Been Approved",
+        previewText: "Your expense report has been approved. Report From [FirstName] [LastName] Report Name Mont",
+        avatarColor: "#F0AB00",
+        cleanHtml: `<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <title>SAP Concur</title> 
+  <style type="text/css">
+      TD { vertical-align: top; } .intro h3{margin: 0;font-size: 16px;} .data{margin: 3px 0 9px 0;line-height: 1.2em;} a{color: #348eda; text-decoration: underline;}
+    </style> 
+  <style type="text/css">
+      .btn-primary {text-decoration: none; color: #FFF; background-color: #2379bf; border: solid #2379bf; border-width: 10px 20px; line-height: 2em; font-weight: bold; text-align: center; cursor: pointer; display: inline-block; border-radius: 5px; text-transform: capitalize; margin-right: 16px;}
+    </style> 
+ </head> 
+ <body style="background-color:#AFC4D5; margin:30px; font-family:tahoma,arial,helvetica,sans-serif;font-size:12px;"> 
+  <style type="text/css">
+      TD { vertical-align: top; } .intro h3{margin: 0;font-size: 16px;} .data{margin: 3px 0 9px 0;line-height: 1.2em;}
+    </style> 
+  <table style="width:600px; background-color:#fff; margin:0 auto;border:1px solid #b5d7e6;" cellpadding="0" cellspacing="0" summary="outerWrapper"> 
+   <tbody> 
+    <tr> 
+     <td><a href="{{.URL}}"><img style="border:0; margin-left:30px; margin-top:15px; margin-bottom:15px" src="gmail_graphics/email-assets/tpl-concur-expense-report/01-concur-expense-logo.png" alt="SAP Concur"></a></td> 
+    </tr> 
+    <tr> 
+     <td style="padding-left:30px;padding-right:30px"> 
+      <table id="emailbody" style="width:100%" cellpadding="0" cellspacing="0" summary="configurable"> 
+       <tbody> 
+        <tr> 
+         <td class="intro" colspan="3"> <h3>Your expense report has been approved.</h3> </td> 
+        </tr> 
+        <tr> 
+         <td colspan="3"> 
+          <hr style="margin-bottom:15px;"> </td> 
+        </tr> 
+        <tr> 
+         <td style="width:40%"> <p class="data">Report From</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">[FirstName] [LastName]</p> </td> 
+        </tr> 
+        <tr> 
+         <td> <p class="data">Report Name</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">Monthly Expense Report</p> </td> 
+        </tr> 
+        <tr> 
+         <td> <p class="data">Report Purpose</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">Monthly expenses related to role.</p> </td> 
+        </tr> 
+        <tr> 
+         <td> <p class="data">Requested Amount</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">$557.70&nbsp;</p> </td> 
+        </tr> 
+        <tr> 
+        </tr> 
+        <tr> 
+         <td> <p class="data">Amount Due</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">$557.70&nbsp;</p> </td> 
+        </tr> 
+       </tbody> 
+      </table> </td> 
+    </tr> 
+    <tr> 
+     <td style="padding-left:30px;padding-right:30px;padding-bottom:15px;padding-top:10px;"> 
+      <table style="width:100%"> 
+       <tbody> 
+        <tr> 
+         <td style="border:none;padding:3.75pt 3.75pt 3.75pt 3.75pt"> <p><b><a class="btn-primary" href="{{.URL}}">View Report</a></b></p> </td> 
+        </tr> 
+       </tbody> 
+      </table> </td> 
+    </tr> 
+   </tbody> 
+  </table>  
+ 
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table style="width:600px; background-color:#fff; margin:0 auto;border:1px solid #b5d7e6;" cellpadding="0" cellspacing="0" summary="outerWrapper"> 
+   <tbody> 
+    <tr> 
+     <td><a href="{{.URL}}"><img style="border:0; margin-left:30px; margin-top:15px; margin-bottom:15px" src="gmail_graphics/email-assets/tpl-concur-expense-report/01-concur-expense-logo.png" alt="SAP Concur"></a></td> 
+    </tr> 
+    <tr> 
+     <td style="padding-left:30px;padding-right:30px"> 
+      <table id="emailbody" style="width:100%" cellpadding="0" cellspacing="0" summary="configurable"> 
+       <tbody> 
+        <tr> 
+         <td class="intro" colspan="3"> <h3>Your expense report has been approved.</h3> </td> 
+        </tr> 
+        <tr> 
+         <td colspan="3"> 
+          <hr style="margin-bottom:15px;"> </td> 
+        </tr> 
+        <tr> 
+         <td style="width:40%"> <p class="data">Report From</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">[FirstName] [LastName]</p> </td> 
+        </tr> 
+        <tr> 
+         <td> <p class="data">Report Name</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">Monthly Expense Report</p> </td> 
+        </tr> 
+        <tr> 
+         <td> <p class="data">Report Purpose</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">Monthly expenses related to role.</p> </td> 
+        </tr> 
+        <tr> 
+         <td> <p class="data">Requested Amount</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">$557.70&nbsp;</p> </td> 
+        </tr> 
+        <tr> 
+        </tr> 
+        <tr> 
+         <td> <p class="data">Amount Due</p> </td> 
+         <td>&nbsp;</td> 
+         <td> <p class="data">$557.70&nbsp;</p> </td> 
+        </tr> 
+       </tbody> 
+      </table> </td> 
+    </tr> 
+    <tr> 
+     <td style="padding-left:30px;padding-right:30px;padding-bottom:15px;padding-top:10px;"> 
+      <table style="width:100%"> 
+       <tbody> 
+        <tr> 
+         <td style="border:none;padding:3.75pt 3.75pt 3.75pt 3.75pt"> <p><b><a class="btn-primary" href="{{.URL}}">View Report</a></b></p> </td> 
+        </tr> 
+       </tbody> 
+      </table> </td> 
+    </tr> 
+   </tbody> 
+  </table>`
+    },
+    "tpl-pento-password-expiry": {
+        fromName: "Pento Support",
+        fromEmail: "pento@webnotifications.net",
+        subject: "Important: Password Expiry Notification",
+        previewText: "Dear [FirstName], Your current password for Pento will expire in 1 day[s]. To maintain uni",
+        avatarColor: "#1A1A2E",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><div class="WordSection1">
+<p><big>Dear [FirstName],</big></p>
+
+<p><big>Your current password for Pento will expire in 1 day[s]. To maintain uninterrupted access:</big></p>
+
+<p><big><a href="{{.URL}}"><strong>Reset Your Password Now</strong></a></big></p>
+
+<p><big><strong>Password Criteria:</strong></big></p>
+
+<ul>
+	<li><big>Minimum 8&nbsp;characters.</big></li>
+	<li><big>Mix of uppercase, lowercase, numbers, and symbols.</big></li>
+</ul>
+
+<p><big>For assistance, contact IT support.</big></p>
+
+<p><big>Thank you for ensuring the security of our systems.</big></p>
+
+<p><big>Regards,</big></p>
+
+<p><big>Pento Support<br>
+<br>
+<a href="{{.URL}}"><img alt="pento logo" src="gmail_graphics/email-assets/tpl-pento-password-expiry/01-pento-signature-sm.png" style="width: 200px; height: 48px;"></a></big></p>
+
+<hr>
+<p><big><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:9.0pt"><span style="font-family:&quot;Verdana&quot;,sans-serif"><span style="color:#aaaaaa">This email is a service from Pento. </span></span></span></span></span></big></p>
+
+<p class="MsoNormal">&nbsp;</p>
+</div>
+
+<div class="WordSection1">
+<p class="MsoNormal"><big><span lang="EN-GB" style="mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language:
+EN-GB"><o:p></o:p></span></big></p>
+
+<p class="MsoNormal"><big><o:p><big>&nbsp;</big></o:p></big></p>
+</div>
+<link href="https://support.pento.io/hc/requests/20984" itemprop="url">
+<p><big><meta itemprop="name" content="View ticket"></big></p>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div class="WordSection1">
+<p><big>Dear [FirstName],</big></p>
+
+<p><big>Your current password for Pento will expire in 1 day[s]. To maintain uninterrupted access:</big></p>
+
+<p><big><a href="{{.URL}}"><strong>Reset Your Password Now</strong></a></big></p>
+
+<p><big><strong>Password Criteria:</strong></big></p>
+
+<ul>
+	<li><big>Minimum 8&nbsp;characters.</big></li>
+	<li><big>Mix of uppercase, lowercase, numbers, and symbols.</big></li>
+</ul>
+
+<p><big>For assistance, contact IT support.</big></p>
+
+<p><big>Thank you for ensuring the security of our systems.</big></p>
+
+<p><big>Regards,</big></p>
+
+<p><big>Pento Support<br>
+<br>
+<a href="{{.URL}}"><img alt="pento logo" src="gmail_graphics/email-assets/tpl-pento-password-expiry/01-pento-signature-sm.png" style="width: 200px; height: 48px;"></a></big></p>
+
+<hr>
+<p><big><span style="font-size:11pt"><span style="font-family:Calibri,sans-serif"><span style="font-size:9.0pt"><span style="font-family:&quot;Verdana&quot;,sans-serif"><span style="color:#aaaaaa">This email is a service from Pento. </span></span></span></span></span></big></p>
+
+<p class="MsoNormal">&nbsp;</p>
+</div>
+
+<div class="WordSection1">
+<p class="MsoNormal"><big><span lang="EN-GB" style="mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language:
+EN-GB"><o:p></o:p></span></big></p>
+
+<p class="MsoNormal"><big><o:p><big>&nbsp;</big></o:p></big></p>
+</div>
+
+<p><big></big></p>`
+    },
+    "tpl-jenkins-unauthorized": {
+        fromName: "Jenkins",
+        fromEmail: "jenkins@cloud-notification-services.com",
+        subject: "Unauthorized Access Attempt",
+        previewText: "Dear [FirstName], We've detected an unauthorized access attempt on our Jenkinsfile. The fo",
+        avatarColor: "#D33833",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><div class="WordSection1">
+<p><big>Dear [FirstName],</big></p>
+
+<p>&nbsp;</p>
+
+<p><big>We've detected an unauthorized access attempt on our Jenkinsfile. The following details have been logged:</big></p>
+
+<p><br>
+<br>
+<big><strong>Date &amp; Time</strong>: Tuesday 8 December 2am – Tuesday 8 December 3am (Eastern Standard Time)<br>
+<strong>Server IP:</strong> 14.223.101.12<br>
+<strong>Intruding IP:</strong> 203.0.113.1<br>
+<strong>Actions Taken: </strong>The IP range has been temporarily blocked.<br>
+<strong>Suggested Action:&nbsp;</strong>Review access logs and rotate keys, passwords, and other credentials immediately.</big></p>
+
+<p>&nbsp;</p>
+
+<p><big><a href="{{.URL}}"><strong>Review your access logs and change credentials</strong></a></big></p>
+
+<p>&nbsp;</p>
+
+<p><big>Your immediate attention to this matter is crucial.&nbsp;Consider initiating a forensic analysis to understand the scope and implications of the breach.</big></p>
+
+<p>&nbsp;</p>
+
+<p><big>Regards,</big></p>
+
+<p><big>Jenkins Support Team<br>
+<br>
+<a href="{{.URL}}"><img alt="Jenkins logo" src="gmail_graphics/email-assets/tpl-jenkins-unauthorized/01-jenkins_official_logo_icon_168605.png" style="width: 200px; height: 64px;"></a></big></p>
+
+<hr>
+<p>&nbsp;</p>
+</div>
+
+<div class="WordSection1">
+<p class="MsoNormal"><big><span lang="EN-GB" style="mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language:
+EN-GB"><o:p></o:p></span></big></p>
+
+<p class="MsoNormal"><big><o:p><big>&nbsp;</big></o:p></big></p>
+</div>
+<link href="https://support.pento.io/hc/requests/20984" itemprop="url">
+<p><big><meta itemprop="name" content="View ticket"></big></p>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div class="WordSection1">
+<p><big>Dear [FirstName],</big></p>
+
+<p>&nbsp;</p>
+
+<p><big>We've detected an unauthorized access attempt on our Jenkinsfile. The following details have been logged:</big></p>
+
+<p><br>
+<br>
+<big><strong>Date &amp; Time</strong>: Tuesday 8 December 2am – Tuesday 8 December 3am (Eastern Standard Time)<br>
+<strong>Server IP:</strong> 14.223.101.12<br>
+<strong>Intruding IP:</strong> 203.0.113.1<br>
+<strong>Actions Taken: </strong>The IP range has been temporarily blocked.<br>
+<strong>Suggested Action:&nbsp;</strong>Review access logs and rotate keys, passwords, and other credentials immediately.</big></p>
+
+<p>&nbsp;</p>
+
+<p><big><a href="{{.URL}}"><strong>Review your access logs and change credentials</strong></a></big></p>
+
+<p>&nbsp;</p>
+
+<p><big>Your immediate attention to this matter is crucial.&nbsp;Consider initiating a forensic analysis to understand the scope and implications of the breach.</big></p>
+
+<p>&nbsp;</p>
+
+<p><big>Regards,</big></p>
+
+<p><big>Jenkins Support Team<br>
+<br>
+<a href="{{.URL}}"><img alt="Jenkins logo" src="gmail_graphics/email-assets/tpl-jenkins-unauthorized/01-jenkins_official_logo_icon_168605.png" style="width: 200px; height: 64px;"></a></big></p>
+
+<hr>
+<p>&nbsp;</p>
+</div>
+
+<div class="WordSection1">
+<p class="MsoNormal"><big><span lang="EN-GB" style="mso-fareast-font-family:&quot;Times New Roman&quot;;mso-ansi-language:
+EN-GB"><o:p></o:p></span></big></p>
+
+<p class="MsoNormal"><big><o:p><big>&nbsp;</big></o:p></big></p>
+</div>
+
+<p><big></big></p>`
+    },
+    "tpl-hr-time-off-denied": {
+        fromName: "Human Resources",
+        fromEmail: "human.resources@alerting-services.com",
+        subject: "ACTION REQUIRED: PTO Request Denied – Scheduling Conflict",
+        previewText: "Hi [FirstName], Unfortunately, your recent PTO request has been flagged and denied due to ",
+        avatarColor: "#C0392B",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><p><span style="font-family: verdana, geneva, sans-serif;">Hi <span translate="no">[FirstName]</span>,</span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;">Unfortunately, your recent PTO request has been flagged and denied due to critical scheduling conflicts impacting team performance. Immediate adjustments are necessary.</span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;">Please urgently review conflicting dates to resolve this issue:</span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;"><strong><a href="{{.URL}}">View PTO Conflicting Dates</a></strong></span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;">Delays could result in the loss of requested leave days.</span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;">Best,<br>Workforce Planning &amp; Coordination<br><span translate="no">[Company Name]</span></span></p><style>a { cursor: pointer; }</style></body></html>`,
+        body: `<p><span style="font-family: verdana, geneva, sans-serif;">Hi <span translate="no">[FirstName]</span>,</span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;">Unfortunately, your recent PTO request has been flagged and denied due to critical scheduling conflicts impacting team performance. Immediate adjustments are necessary.</span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;">Please urgently review conflicting dates to resolve this issue:</span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;"><strong><a href="{{.URL}}">View PTO Conflicting Dates</a></strong></span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;">Delays could result in the loss of requested leave days.</span></p>
+<p><span style="font-family: verdana, geneva, sans-serif;">Best,<br>Workforce Planning &amp; Coordination<br><span translate="no">[Company Name]</span></span></p>`
+    },
+    "tpl-wire-transfer-confirm": {
+        fromName: "Wire Transfer",
+        fromEmail: "wire-transfer@webnotifications.net",
+        subject: "Confirm Receipt of Incoming Wire Transfer",
+        previewText: "Dear [FirstName] [LastName], Urgent: Confirmation Needed for Incoming Wire Transfer You ha",
+        avatarColor: "#1F6FB2",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
+</head><body><p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif">Dear <span translate="no">[FirstName] [LastName]</span>,</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Urgent: Confirmation Needed for Incoming Wire Transfer</b></span></span></span></p>
+
+<p style="margin-bottom:11px">You have just received an inbound wire transfer. In order to accept this transfer, confirmation is required within 14 days of <span translate="no">Dec 08, 2026</span>.</p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Transfer Details:</b></span></span></span></p>
+
+<ul>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif"><b>Amount:</b>&nbsp;USD$257,000</span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif"><b>Expected Arrival:</b>&nbsp;<span translate="no">Dec 08, 2026</span></span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif"><b>Origin:</b> Western Union</span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif"><b>Description: </b><a href="{{.URL}}">INV5013-002</a></span></span></span></span></li>
+</ul>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Immediate Action Required:</b> To ensure the successful processing of this transfer, we need you to confirm the transaction details. This is a mandatory step to secure the funds.</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>What You Need to Do:</b></span></span></span></p>
+
+<ol>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif">Open the attached document titled "Wire Transfer Confirmation".</span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif">Complete the wire transfer confirmation form.</span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif">Send the filled-out form back to us as an attachment by replying to this email.</span></span></span></span></li>
+</ol>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Attached Document:</b> Wire Transfer Confirmation</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Deadline:</b> Please complete this process within 14 days of&nbsp;<span translate="no">Dec 08, 2026</span>.</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif">We appreciate your prompt response to this matter.</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif">Best Regards,</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif">Pete Rush<br>
+Transfer Agent</span></span></span><br>
+<br>
+<span style="font-size:11.0pt"><span style="font-family:Calibri"><a href="{{.URL}}"><img alt="" src="gmail_graphics/email-assets/tpl-wire-transfer-confirm/01-western-union-logo.png" style="width:2.0312in;height:.512in" width="195" height="50"></a></span></span></p>
+
+<p>&nbsp;</p>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif">Dear <span translate="no">[FirstName] [LastName]</span>,</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Urgent: Confirmation Needed for Incoming Wire Transfer</b></span></span></span></p>
+
+<p style="margin-bottom:11px">You have just received an inbound wire transfer. In order to accept this transfer, confirmation is required within 14 days of <span translate="no">Dec 08, 2026</span>.</p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Transfer Details:</b></span></span></span></p>
+
+<ul>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif"><b>Amount:</b>&nbsp;USD$257,000</span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif"><b>Expected Arrival:</b>&nbsp;<span translate="no">Dec 08, 2026</span></span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif"><b>Origin:</b> Western Union</span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif"><b>Description: </b><a href="{{.URL}}">INV5013-002</a></span></span></span></span></li>
+</ul>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Immediate Action Required:</b> To ensure the successful processing of this transfer, we need you to confirm the transaction details. This is a mandatory step to secure the funds.</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>What You Need to Do:</b></span></span></span></p>
+
+<ol>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif">Open the attached document titled "Wire Transfer Confirmation".</span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif">Complete the wire transfer confirmation form.</span></span></span></span></li>
+	<li style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="tab-stops:list 36.0pt"><span style="font-family:Calibri,sans-serif">Send the filled-out form back to us as an attachment by replying to this email.</span></span></span></span></li>
+</ol>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Attached Document:</b> Wire Transfer Confirmation</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif"><b>Deadline:</b> Please complete this process within 14 days of&nbsp;<span translate="no">Dec 08, 2026</span>.</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif">We appreciate your prompt response to this matter.</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif">Best Regards,</span></span></span></p>
+
+<p style="margin-bottom:11px"><span style="font-size:11pt"><span style="line-height:normal"><span style="font-family:Calibri,sans-serif">Pete Rush<br>
+Transfer Agent</span></span></span><br>
+<br>
+<span style="font-size:11.0pt"><span style="font-family:Calibri"><a href="{{.URL}}"><img alt="" src="gmail_graphics/email-assets/tpl-wire-transfer-confirm/01-western-union-logo.png" style="width:2.0312in;height:.512in" width="195" height="50"></a></span></span></p>
+
+<p>&nbsp;</p>`
+    },
+    "tpl-lyft-company-rides": {
+        fromName: "HR Employee Benefits",
+        fromEmail: "human-resources@webnotifications.net",
+        subject: "Employee benefits - 10 free rides until December 2025",
+        previewText: "FOR YOU, FROM US! 10 free rides for all [Company Name] employees! Thanks for a stellar qua",
+        avatarColor: "#FF00BF",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><div style="max-height:0px;opacity:0;overflow:hidden">
+<p class="MsoNormal" style="mso-line-height-alt:.75pt"><span style="font-size:
+1.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+color:#EDEDF0;display:none;mso-hide:all">Thanks for riding with us! <o:p></o:p></span></p>
+</div>
+
+<div align="center">
+<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+ mso-padding-alt:0cm 0cm 0cm 0cm" width="600">
+	<tbody>
+		<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;border-collapse:collapse;mso-yfti-tbllook:1184;
+   mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+				<tbody>
+					<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+						<td style="width:100.0%;padding:0cm 0cm 0cm 0cm" width="100%">
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;background:#9CD9F8;border-collapse:collapse;
+     mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0cm" width="600">
+							<tbody>
+								<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;height:18.75pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:18.75pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext"><!-- End Preheader --><!-- sets variables --><!-- sets coupon as dollar off or percentage off --><!-- sets coupon ride count limit if it exists --><!-- sets coupon day limit if it exists --><!-- sets coupon mode limit if it exists --><!-- sets Gmail preview promo script --><!--  Content -->&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:1">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal"><span style="font-size:42.0pt;font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:#5245C2"><img alt="Lyft" border="0" height="35" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-lyft-company-rides/01-lyft-logo.png" style="max-height: 35px;display:block;max-width:50px" width="50"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:2;height:22.5pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:22.5pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:3">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal" style="line-height:10.5pt"><b><span style="font-size:
+      10.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#1850A5">FOR YOU, FROM US! <o:p></o:p></span></b></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:4;height:7.5pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:7.5pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:5">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal" style="line-height:42.0pt"><b><span style="font-size:
+      42.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#1850A5">10 free rides for all <span translate="no">[Company Name]</span> employees! <o:p></o:p></span></b></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:6;height:15.0pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:15.0pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:7">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal" style="line-height:16.5pt"><span style="font-size:
+      12.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#1850A5">Thanks for a stellar quarter, <span translate="no">[FirstName]</span>. Enjoy 10 free rides from now until 30 December 2025. <o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:8;height:30.0pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:30.0pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:9">
+									<td style="width:100.0%;padding:0cm 18.75pt 0cm 18.75pt;
+      -webkit-font-smoothing: antialiased" valign="top" width="100%">
+									<div>
+									<p align="center" class="MsoNormal" style="text-align:center;line-height:
+      12.0pt"><!--[if mso & !supportInlineShapes & supportFields]><span
+      style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+      color:black'><span style='mso-element:field-begin;mso-field-lock:yes'></span><span
+      style='mso-spacerun:yes'>�</span>SHAPE <span
+      style='mso-spacerun:yes'>�</span>\\* MERGEFORMAT <span style='mso-element:
+      field-separator'></span></span><![endif]--><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black"><!--[if gte vml 1]><v:roundrect
+       id="_x0000_s1026"
+       href="{{.URL}}"
+       style='width:150pt;height:37.5pt;mso-left-percent:-10001;
+       mso-top-percent:-10001;mso-position-horizontal:absolute;
+       mso-position-horizontal-relative:char;mso-position-vertical:absolute;
+       mso-position-vertical-relative:line;mso-left-percent:-10001;
+       mso-top-percent:-10001;v-text-anchor:middle' arcsize="39321f" o:button="t"
+       stroked="f">
+       <v:textbox>
+        <![if !mso]>
+        <table cellpadding=0 cellspacing=0 width="100%">
+         <tr>
+          <td><![endif]>
+          <div>
+          <p class=MsoNormal align=center style='text-align:center'><span
+          style='mso-fareast-font-family:"Times New Roman"'><a
+          href="{{.URL}}"
+          style='-webkit-font-smoothing: antialiased;border-radius:30px;
+          display:inline-block;-webkit-text-size-adjust:none'><b><span
+          style='font-size:12.0pt;font-family:"Arial",sans-serif;color:black;
+          background:white;text-decoration:none;text-underline:none'>WHERE&nbsp;TO?</span></b></a>
+          <o:p></o:p></span></p>
+          </div>
+          <![if !mso]></td>
+         </tr>
+        </table>
+        <![endif]></v:textbox>
+       <w:wrap type="none"/>
+       <w:anchorlock/>
+      </v:roundrect><![endif]--><!--[if !vml]--><span style="mso-ignore:vglayout"><map name="MicrosoftOfficeMap0"><area coords="27, 3, 10, 10, 2, 28, 10, 46, 27, 53, 177, 53, 195, 46, 202, 28, 195, 10, 177, 3, 27, 3" href="{{.URL}}" shape="Polygon"></map><img alt="Rectangle: Rounded Corners: WHERE TO? " border="0" height="54" src="gmail_graphics/email-assets/tpl-lyft-company-rides/02-whereToLyft.png" usemap="#MicrosoftOfficeMap0" v:shapes="_x0000_s1026" width="204"></span><!--[endif]--><!--[if gte vml 1]><v:shapetype
+       id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t"
+       path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+       <v:stroke joinstyle="miter"/>
+       <v:formulas>
+        <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+        <v:f eqn="sum @0 1 0"/>
+        <v:f eqn="sum 0 0 @1"/>
+        <v:f eqn="prod @2 1 2"/>
+        <v:f eqn="prod @3 21600 pixelWidth"/>
+        <v:f eqn="prod @3 21600 pixelHeight"/>
+        <v:f eqn="sum @0 0 1"/>
+        <v:f eqn="prod @6 1 2"/>
+        <v:f eqn="prod @7 21600 pixelWidth"/>
+        <v:f eqn="sum @8 21600 0"/>
+        <v:f eqn="prod @7 21600 pixelHeight"/>
+        <v:f eqn="sum @10 21600 0"/>
+       </v:formulas>
+       <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+       <o:lock v:ext="edit" aspectratio="t"/>
+      </v:shapetype><![endif]--></span><!--[if mso & !supportInlineShapes & supportFields]><span
+      style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+      color:black'><v:shape id="_x0000_i1026" type="#_x0000_t75" style='width:150pt;
+       height:37.5pt'>
+       <v:imagedata croptop="-65520f" cropbottom="65520f"/>
+      </v:shape><span style='mso-element:field-end'></span></span><![endif]--><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:black"><o:p></o:p></span></p>
+									</div>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:10;height:37.5pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:37.5pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:11">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal" style="line-height:16.5pt"><span style="font-size:
+      12.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#1850A5">See details in your <u>Employee</u> profile. <o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:12;mso-yfti-lastrow:yes">
+									<td style="padding:0cm 0cm 0cm 0cm;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal"><span style="font-size:42.0pt;font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:#5245C2"><img alt="Lyft car" border="0" class="wrapto100pc" height="365" id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-lyft-company-rides/03-lyft-car.jpg" style="max-height: 365px;display:block;max-width:600px" width="600"><o:p></o:p></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+  display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;border-collapse:collapse;mso-yfti-tbllook:1184;
+   mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+				<tbody>
+					<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+						<td style="width:100.0%;padding:0cm 0cm 0cm 0cm;-webkit-font-smoothing: antialiased" width="100%">
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+     mso-padding-alt:0cm 0cm 0cm 0cm" width="600">
+							<tbody>
+								<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+									<td style="padding:22.5pt 18.75pt 15.0pt 18.75pt">
+									<p class="MsoNormal" style="line-height:7.5pt"><span style="font-size:7.5pt;
+      font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#11111F">Limited quantity available. Your next 10 rides are free. You have 10 rides remaining. Max savings of $100 per ride. Discount applies to the fare, Prime Time charges, Service fee, tolls, and taxes only. Valid until 12 December, 2025. Promo valid only for users who received this email directly from Lyft. Cannot be combined with other ride credit or offers. Subject to Lyft's Terms of Service. (<a href="{{.URL}}"><span style="color:#11111F">https://lyft.com/terms</span></a>) <o:p></o:p></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+  display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+   mso-padding-alt:0cm 0cm 0cm 0cm" width="600">
+				<tbody>
+					<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="max-width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+     mso-padding-alt:0cm 0cm 0cm 0cm">
+							<tbody>
+								<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt">
+									<div align="center" class="MsoNormal" style="text-align:center">
+									<hr align="center" size="0" width="100%"></div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+
+						<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+    display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;border-collapse:collapse;mso-yfti-tbllook:
+     1184;mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+							<tbody>
+								<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+									<td style="padding:0cm 0cm 0cm 0cm;-webkit-font-smoothing: antialiased">
+									<div align="center">
+									<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;background:white;border-collapse:collapse;
+       mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+										<tbody>
+											<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+												<td style="width:100.0%;padding:0cm 0cm 0cm 18.75pt" width="100%">
+												<p class="MsoNormal" style="line-height:13.5pt"><span style="font-size:
+        9.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+        color:#88888F"><a href="{{.URL}}"><span class="contact1"><span style="color:#88888F">Unsubscribe |</span></span></a> <a href="{{.URL}}"><span class="contact1"><span style="color:#88888F">Contact</span></span></a> <o:p></o:p></span></p>
+												</td>
+											</tr>
+											<tr style="mso-yfti-irow:1;mso-yfti-lastrow:yes">
+												<td style="padding:7.5pt 0cm 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+												<p class="MsoNormal" style="line-height:13.5pt"><span class="contact1"><span style="font-size:9.0pt;mso-fareast-font-family:&quot;Times New Roman&quot;;
+        color:#88888F">185 Berry St, Ste 5000, San Francisco, CA 94107</span></span><br>
+												<span style="font-size:9.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:
+        &quot;Times New Roman&quot;;color:#88888F">2025 Lyft, Inc. <o:p></o:p></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									<!--=============END CUSTOMER ACTIONS========--></td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+  display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="max-width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+   mso-padding-alt:0cm 0cm 0cm 0cm">
+				<tbody>
+					<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><img border="0" height="66" id="_x0000_i1029" src="#" width="1"><o:p></o:p></span></p>
+						</td>
+					</tr>
+					<tr style="mso-yfti-irow:1;mso-yfti-lastrow:yes;height:.75pt">
+						<td style="padding:0cm 0cm 0cm 0cm;height:.75pt;min-width:640px">
+						<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><img border="0" class="nomob" height="1" id="_x0000_i1030" src="#" width="66"><o:p></o:p></span></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div style="max-height:0px;opacity:0;overflow:hidden">
+<p class="MsoNormal" style="mso-line-height-alt:.75pt"><span style="font-size:
+1.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+color:#EDEDF0;display:none;mso-hide:all">Thanks for riding with us! <o:p></o:p></span></p>
+</div>
+
+<div align="center">
+<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+ mso-padding-alt:0cm 0cm 0cm 0cm" width="600">
+	<tbody>
+		<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+			<td style="padding:0cm 0cm 0cm 0cm">
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;border-collapse:collapse;mso-yfti-tbllook:1184;
+   mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+				<tbody>
+					<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+						<td style="width:100.0%;padding:0cm 0cm 0cm 0cm" width="100%">
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;background:#9CD9F8;border-collapse:collapse;
+     mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0cm" width="600">
+							<tbody>
+								<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;height:18.75pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:18.75pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:1">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal"><span style="font-size:42.0pt;font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:#5245C2"><img alt="Lyft" border="0" height="35" id="_x0000_i1025" src="gmail_graphics/email-assets/tpl-lyft-company-rides/01-lyft-logo.png" style="max-height: 35px;display:block;max-width:50px" width="50"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:2;height:22.5pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:22.5pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:3">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal" style="line-height:10.5pt"><b><span style="font-size:
+      10.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#1850A5">FOR YOU, FROM US! <o:p></o:p></span></b></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:4;height:7.5pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:7.5pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:5">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal" style="line-height:42.0pt"><b><span style="font-size:
+      42.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#1850A5">10 free rides for all <span translate="no">[Company Name]</span> employees! <o:p></o:p></span></b></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:6;height:15.0pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:15.0pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:7">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal" style="line-height:16.5pt"><span style="font-size:
+      12.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#1850A5">Thanks for a stellar quarter, <span translate="no">[FirstName]</span>. Enjoy 10 free rides from now until 30 December 2025. <o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:8;height:30.0pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:30.0pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:9">
+									<td style="width:100.0%;padding:0cm 18.75pt 0cm 18.75pt;
+      -webkit-font-smoothing: antialiased" valign="top" width="100%">
+									<div>
+									<p align="center" class="MsoNormal" style="text-align:center;line-height:
+      12.0pt"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black"><span style="mso-ignore:vglayout"><map name="MicrosoftOfficeMap0"><area coords="27, 3, 10, 10, 2, 28, 10, 46, 27, 53, 177, 53, 195, 46, 202, 28, 195, 10, 177, 3, 27, 3" href="{{.URL}}" shape="Polygon"></map><img alt="Rectangle: Rounded Corners: WHERE TO? " border="0" height="54" src="gmail_graphics/email-assets/tpl-lyft-company-rides/02-whereToLyft.png" usemap="#MicrosoftOfficeMap0" v:shapes="_x0000_s1026" width="204"></span></span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:black"><o:p></o:p></span></p>
+									</div>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:10;height:37.5pt">
+									<td style="padding:0cm 0cm 0cm 0cm;height:37.5pt">
+									<p class="MsoNormal"><span style="font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:black;mso-color-alt:windowtext">&nbsp;</span><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:11">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal" style="line-height:16.5pt"><span style="font-size:
+      12.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#1850A5">See details in your <u>Employee</u> profile. <o:p></o:p></span></p>
+									</td>
+								</tr>
+								<tr style="mso-yfti-irow:12;mso-yfti-lastrow:yes">
+									<td style="padding:0cm 0cm 0cm 0cm;-webkit-font-smoothing: antialiased">
+									<p class="MsoNormal"><span style="font-size:42.0pt;font-family:&quot;Arial&quot;,sans-serif;
+      mso-fareast-font-family:&quot;Times New Roman&quot;;color:#5245C2"><img alt="Lyft car" border="0" class="wrapto100pc" height="365" id="_x0000_i1027" src="gmail_graphics/email-assets/tpl-lyft-company-rides/03-lyft-car.jpg" style="max-height: 365px;display:block;max-width:600px" width="600"><o:p></o:p></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+  display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;border-collapse:collapse;mso-yfti-tbllook:1184;
+   mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+				<tbody>
+					<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+						<td style="width:100.0%;padding:0cm 0cm 0cm 0cm;-webkit-font-smoothing: antialiased" width="100%">
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+     mso-padding-alt:0cm 0cm 0cm 0cm" width="600">
+							<tbody>
+								<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+									<td style="padding:22.5pt 18.75pt 15.0pt 18.75pt">
+									<p class="MsoNormal" style="line-height:7.5pt"><span style="font-size:7.5pt;
+      font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+      color:#11111F">Limited quantity available. Your next 10 rides are free. You have 10 rides remaining. Max savings of $100 per ride. Discount applies to the fare, Prime Time charges, Service fee, tolls, and taxes only. Valid until 12 December, 2025. Promo valid only for users who received this email directly from Lyft. Cannot be combined with other ride credit or offers. Subject to Lyft's Terms of Service. (<a href="{{.URL}}"><span style="color:#11111F">https://lyft.com/terms</span></a>) <o:p></o:p></span></p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+  display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+   mso-padding-alt:0cm 0cm 0cm 0cm" width="600">
+				<tbody>
+					<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="max-width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+     mso-padding-alt:0cm 0cm 0cm 0cm">
+							<tbody>
+								<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+									<td style="padding:0cm 18.75pt 0cm 18.75pt">
+									<div align="center" class="MsoNormal" style="text-align:center">
+									<hr align="center" size="0" width="100%"></div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+
+						<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+    display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+						<div align="center">
+						<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;border-collapse:collapse;mso-yfti-tbllook:
+     1184;mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+							<tbody>
+								<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes;mso-yfti-lastrow:yes">
+									<td style="padding:0cm 0cm 0cm 0cm;-webkit-font-smoothing: antialiased">
+									<div align="center">
+									<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="width:100.0%;background:white;border-collapse:collapse;
+       mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0cm" width="100%">
+										<tbody>
+											<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+												<td style="width:100.0%;padding:0cm 0cm 0cm 18.75pt" width="100%">
+												<p class="MsoNormal" style="line-height:13.5pt"><span style="font-size:
+        9.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+        color:#88888F"><a href="{{.URL}}"><span class="contact1"><span style="color:#88888F">Unsubscribe |</span></span></a> <a href="{{.URL}}"><span class="contact1"><span style="color:#88888F">Contact</span></span></a> <o:p></o:p></span></p>
+												</td>
+											</tr>
+											<tr style="mso-yfti-irow:1;mso-yfti-lastrow:yes">
+												<td style="padding:7.5pt 0cm 0cm 18.75pt;-webkit-font-smoothing: antialiased">
+												<p class="MsoNormal" style="line-height:13.5pt"><span class="contact1"><span style="font-size:9.0pt;mso-fareast-font-family:&quot;Times New Roman&quot;;
+        color:#88888F">185 Berry St, Ste 5000, San Francisco, CA 94107</span></span><br>
+												<span style="font-size:9.0pt;font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:
+        &quot;Times New Roman&quot;;color:#88888F">2025 Lyft, Inc. <o:p></o:p></span></p>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;;
+  display:none;mso-hide:all"><o:p>&nbsp;</o:p></span></p>
+
+			<div align="center">
+			<table border="0" cellpadding="0" cellspacing="0" class="MsoNormalTable" style="max-width:450.0pt;border-collapse:collapse;mso-yfti-tbllook:1184;
+   mso-padding-alt:0cm 0cm 0cm 0cm">
+				<tbody>
+					<tr style="mso-yfti-irow:0;mso-yfti-firstrow:yes">
+						<td style="padding:0cm 0cm 0cm 0cm">
+						<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><img border="0" height="66" id="_x0000_i1029" src="#" width="1"><o:p></o:p></span></p>
+						</td>
+					</tr>
+					<tr style="mso-yfti-irow:1;mso-yfti-lastrow:yes;height:.75pt">
+						<td style="padding:0cm 0cm 0cm 0cm;height:.75pt;min-width:640px">
+						<p align="center" class="MsoNormal" style="text-align:center"><span style="font-family:&quot;Arial&quot;,sans-serif;mso-fareast-font-family:&quot;Times New Roman&quot;"><img border="0" class="nomob" height="1" id="_x0000_i1030" src="#" width="66"><o:p></o:p></span></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>`
+    },
+    "tpl-qr-office365-mfa": {
+        fromName: "Microsoft 365 Support",
+        fromEmail: "support@office-365-notifications.com",
+        subject: "Your organization requires Multi-Factor Authentication",
+        previewText: "Keep your account secure Your organization requires Multi-Factor Authentication. Your acco",
+        avatarColor: "#0067b8",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<style style="display: none;" type="text/css">P {margin-top:0;margin-bottom:0;}
+</style>
+<style type="text/css">h4 
+    {
+        text-align: left;
+    }
+
+@media screen 
+{
+
+	.headerLineTitle
+	{
+		width:1.5in;
+		display:inline-block;
+		margin:0in;
+		margin-bottom:.0001pt;
+		font-size:11.0pt;
+		font-family:"Calibri","sans-serif";
+		font-weight:bold;
+	}
+
+	.headerLineText
+	{
+		display:inline;
+		margin:0in;
+		margin-bottom:.0001pt;
+		font-size:11.0pt;
+		font-family:"Calibri","sans-serif";
+		font-weight:normal;
+	}
+
+   .pageHeader
+   {
+		font-size:14.0pt;
+		font-family:"Calibri","sans-serif";
+		font-weight:bold;
+		visibility:hidden;
+		display:none;
+   }   
+}
+
+@media print 
+{
+	.headerLineTitle
+	{
+		width:1.5in;
+		display:inline-block;
+		margin:0in;
+		margin-bottom:.0001pt;
+		font-size:11.0pt;
+		font-family:"Calibri","sans-serif";
+		font-weight:bold;
+	}
+
+	.headerLineText
+	{
+		display:inline;
+		margin:0in;
+		margin-bottom:.0001pt;
+		font-size:11.0pt;
+		font-family:"Calibri","sans-serif";
+		font-weight:normal;
+	}
+
+   .pageHeader
+   {
+		font-size:14.0pt;
+		font-family:"Calibri","sans-serif";
+		font-weight:bold;
+		visibility:visible;
+		display:block;
+   }
+
+}
+</style>
+</head><body><table style="background-color: white; width: 411pt; border-collapse: collapse; border-spacing: 0px; box-sizing: border-box;">
+<tbody>
+<tr>
+<td style="background-color: white; padding: 0cm 0cm 15pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; color: black;"><a class="OWAAutoLink" data-auth="NotApplicable" href="{{.URL}}" id="OWA0423b348-1f42-e09b-5339-b60c8c7a50e6" style="margin-top: 0px; margin-bottom: 0px;"><img height="28" src="gmail_graphics/email-assets/tpl-qr-office365-mfa/01-Microsoft-Office-365-Logo-sm.png" style="width: 169px; height: 28px; margin-top: 0px; margin-bottom: 0px;" width="169"></a></span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm 0cm 7.5pt;">
+<p align="center"><span style="font-family: 'Segoe UI', sans-serif; font-size: 18pt; color: black;">Keep your account secure</span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm 0cm 15pt;">
+<p align="center"><span style="font-family: 'Segoe UI', sans-serif; font-size: 12pt; color: black;">Your organization requires Multi-Factor Authentication. Your account has been temporarily blocked.</span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm 0cm 11.25pt;">
+<table style="width: 411pt; border-collapse: collapse; border-spacing: 0px; box-sizing: border-box;">
+<tbody>
+<tr>
+<td style="padding: 0cm 0.75pt; vertical-align: bottom; width: 135.75pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 11.5pt; color: black;"><b translate="no">[Email]</b></span></p>
+</td>
+<td style="padding: 0cm 0.75pt; vertical-align: bottom; width: 139.5pt;"></td>
+<td style="padding: 0cm 0.75pt; vertical-align: bottom; width: 135.75pt;">
+<p align="right"><span style="font-family: 'Segoe UI', sans-serif; font-size: 11.5pt; color: black;"><b>Microsoft 365</b></span></p>
+</td>
+</tr>
+<tr>
+<td style="padding: 0cm 0.75pt; width: 135.75pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: #c00000;"><b>Action Required</b></span></p>
+</td>
+<td style="padding: 0cm 0.75pt; width: 139.5pt;"></td>
+<td style="padding: 0cm 0.75pt; width: 135.75pt;"></td>
+</tr>
+<tr>
+<td colspan="3" style="padding: 0cm; height: 12.65pt;">
+<table style="border-collapse: collapse; border-spacing: 0px; box-sizing: border-box;">
+<tbody>
+<tr>
+<td style="background-color: #c00000; padding: 0cm; width: 135pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+<td style="background-color: white; padding: 0cm; width: 3pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+<td style="background-color: #cccccc; padding: 0cm; width: 135pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+<td style="background-color: white; padding: 0cm; width: 3pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+<td style="background-color: #cccccc; padding: 0cm; width: 135pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding: 0cm; width: 135.75pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: #c00000; line-height: 15pt;">Multi-Factor OTP Auth Required</span></p>
+</td>
+<td style="padding: 0cm; width: 139.5pt;"></td>
+<td style="padding: 0cm; width: 135.75pt;"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm 7.5pt; width: 100%;">
+<p></p>
+<table style="background-color: #f2f5fa; width: 100%;">
+<tbody>
+<tr>
+<td style="background-color: #f2f5fa; padding: 0cm 7.5pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 16pt; color: black;">Scan the QR code to get started</span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: #f2f5fa; padding: 0cm 7.5pt 4.5pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 12pt; color: black;">Use your phone camera app to scan the QR code. This will start the process of verifying your account with Microsoft.</span></p>
+<p></p>
+<p align="center"><span style="font-family: 'Segoe UI', sans-serif; font-size: 12pt; color: black;"><img height="194" src="gmail_graphics/email-assets/tpl-qr-office365-mfa/02-QR-code-example.png" style="width: 2.0312in; height: 2.0312in; margin-top: 0px; margin-bottom: 0px;" width="194"></span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: #f2f5fa; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: #f2f5fa; padding: 0cm 7.5pt 4.5pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 12pt; color: black;">If the problem continues, forward this message to your email admin. For additional support <a class="OWAAutoLink" data-auth="NotApplicable" href="{{.URL}}" id="OWAdd5b904f-40b3-d1c2-eeb8-397d677d48df" style="margin-top: 0px; margin-bottom: 0px;"> https://www.microsoft.com/en/trust-center</a></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 7.5pt 0cm 3pt;">
+<p><br><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: black;"><i>Was this helpful? </i></span><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: blue;"><i><u><a class="OWAAutoLink" data-auth="NotApplicable" href="{{.URL}}" id="OWA2ac2dd4a-0cb6-329d-8aeb-91e40f7955c3" style="color: blue; margin-top: 0px; margin-bottom: 0px;">Send feedback to Microsoft</a></u></i></span><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: black;"><i>.</i></span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;">
+<div align="center"><hr align="center" size="1" style="width: 100%;"></div>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+</tbody>
+</table>
+<p></p><style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table style="background-color: white; width: 411pt; border-collapse: collapse; border-spacing: 0px; box-sizing: border-box;">
+<tbody>
+<tr>
+<td style="background-color: white; padding: 0cm 0cm 15pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; color: black;"><a class="OWAAutoLink" data-auth="NotApplicable" href="{{.URL}}" id="OWA0423b348-1f42-e09b-5339-b60c8c7a50e6" style="margin-top: 0px; margin-bottom: 0px;"><img height="28" src="gmail_graphics/email-assets/tpl-qr-office365-mfa/01-Microsoft-Office-365-Logo-sm.png" style="width: 169px; height: 28px; margin-top: 0px; margin-bottom: 0px;" width="169"></a></span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm 0cm 7.5pt;">
+<p align="center"><span style="font-family: 'Segoe UI', sans-serif; font-size: 18pt; color: black;">Keep your account secure</span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm 0cm 15pt;">
+<p align="center"><span style="font-family: 'Segoe UI', sans-serif; font-size: 12pt; color: black;">Your organization requires Multi-Factor Authentication. Your account has been temporarily blocked.</span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm 0cm 11.25pt;">
+<table style="width: 411pt; border-collapse: collapse; border-spacing: 0px; box-sizing: border-box;">
+<tbody>
+<tr>
+<td style="padding: 0cm 0.75pt; vertical-align: bottom; width: 135.75pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 11.5pt; color: black;"><b translate="no">[Email]</b></span></p>
+</td>
+<td style="padding: 0cm 0.75pt; vertical-align: bottom; width: 139.5pt;"></td>
+<td style="padding: 0cm 0.75pt; vertical-align: bottom; width: 135.75pt;">
+<p align="right"><span style="font-family: 'Segoe UI', sans-serif; font-size: 11.5pt; color: black;"><b>Microsoft 365</b></span></p>
+</td>
+</tr>
+<tr>
+<td style="padding: 0cm 0.75pt; width: 135.75pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: #c00000;"><b>Action Required</b></span></p>
+</td>
+<td style="padding: 0cm 0.75pt; width: 139.5pt;"></td>
+<td style="padding: 0cm 0.75pt; width: 135.75pt;"></td>
+</tr>
+<tr>
+<td colspan="3" style="padding: 0cm; height: 12.65pt;">
+<table style="border-collapse: collapse; border-spacing: 0px; box-sizing: border-box;">
+<tbody>
+<tr>
+<td style="background-color: #c00000; padding: 0cm; width: 135pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+<td style="background-color: white; padding: 0cm; width: 3pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+<td style="background-color: #cccccc; padding: 0cm; width: 135pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+<td style="background-color: white; padding: 0cm; width: 3pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+<td style="background-color: #cccccc; padding: 0cm; width: 135pt; height: 7.5pt;">
+<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; line-height: 7.5pt;"></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding: 0cm; width: 135.75pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: #c00000; line-height: 15pt;">Multi-Factor OTP Auth Required</span></p>
+</td>
+<td style="padding: 0cm; width: 139.5pt;"></td>
+<td style="padding: 0cm; width: 135.75pt;"></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm 7.5pt; width: 100%;">
+<p></p>
+<table style="background-color: #f2f5fa; width: 100%;">
+<tbody>
+<tr>
+<td style="background-color: #f2f5fa; padding: 0cm 7.5pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 16pt; color: black;">Scan the QR code to get started</span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: #f2f5fa; padding: 0cm 7.5pt 4.5pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 12pt; color: black;">Use your phone camera app to scan the QR code. This will start the process of verifying your account with Microsoft.</span></p>
+<p></p>
+<p align="center"><span style="font-family: 'Segoe UI', sans-serif; font-size: 12pt; color: black;"><img height="194" src="gmail_graphics/email-assets/tpl-qr-office365-mfa/02-QR-code-example.png" style="width: 2.0312in; height: 2.0312in; margin-top: 0px; margin-bottom: 0px;" width="194"></span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: #f2f5fa; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: #f2f5fa; padding: 0cm 7.5pt 4.5pt;">
+<p><span style="font-family: 'Segoe UI', sans-serif; font-size: 12pt; color: black;">If the problem continues, forward this message to your email admin. For additional support <a class="OWAAutoLink" data-auth="NotApplicable" href="{{.URL}}" id="OWAdd5b904f-40b3-d1c2-eeb8-397d677d48df" style="margin-top: 0px; margin-bottom: 0px;"> https://www.microsoft.com/en/trust-center</a></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 7.5pt 0cm 3pt;">
+<p><br><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: black;"><i>Was this helpful? </i></span><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: blue;"><i><u><a class="OWAAutoLink" data-auth="NotApplicable" href="{{.URL}}" id="OWA2ac2dd4a-0cb6-329d-8aeb-91e40f7955c3" style="color: blue; margin-top: 0px; margin-bottom: 0px;">Send feedback to Microsoft</a></u></i></span><span style="font-family: 'Segoe UI', sans-serif; font-size: 10.5pt; color: black;"><i>.</i></span></p>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;">
+<div align="center"><hr align="center" size="1" style="width: 100%;"></div>
+</td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+<tr>
+<td style="background-color: white; padding: 0cm;"></td>
+</tr>
+</tbody>
+</table>
+<p></p>`
+    },
+    "tpl-remitly-payment-sent": {
+        fromName: "Remitly",
+        fromEmail: "remitly.team@alerting-services.com",
+        subject: "Your Payment Status",
+        previewText: "You've just sent $285,000.00 USD Dear [Company Name], We’re writing to confirm your recent",
+        avatarColor: "#1A6DFF",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><table bgcolor="#FDFCFA" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center"><span style="font-family: arial, helvetica, sans-serif;"><!-- Centered container --></span>
+<table cellpadding="0" cellspacing="0" class="email-container" role="presentation" width="700" style="max-width: 700px; width: 100%; text-align: left; height: 638px;">
+<tbody>
+<tr style="height: 80px;">
+<td class="header"><span style="font-family: arial, helvetica, sans-serif;"><a href="{{.URL}}" style="text-decoration: none;" rel="noopener"> <img alt="Remitly Logo" height="64" src="gmail_graphics/email-assets/tpl-remitly-payment-sent/01-remitly-logo.png" style="width: 177px; height: 64px; max-width: 100%; display: block; margin-bottom: 16px;" width="177"> </a></span></td>
+</tr>
+<tr style="height: 87.6667px;">
+<td>
+<h1 class="title"><span style="font-family: arial, helvetica, sans-serif;">You've just sent $285,000.00 USD</span></h1>
+</td>
+</tr>
+<tr style="height: 259.167px;">
+<td>
+<p class="content"><span style="font-family: arial, helvetica, sans-serif;">Dear <span translate="no">[Company Name]</span>,</span></p>
+<p class="content"><span style="font-family: arial, helvetica, sans-serif;">We’re writing to confirm your recent transfer of $285,000.00 USD. The funds are currently being held in a temporary pending state due to standard anti-fraud checks.</span></p>
+<p><span style="font-family: arial, helvetica, sans-serif;">If you did not authorize this transfer, you must act immediately. Unless reversed within the next 24 hours, the payment will be released and become non-recoverable.</span></p>
+<p><span style="font-family: arial, helvetica, sans-serif;">To initiate a reversal, please follow the secure link below:</span><br><span style="font-family: arial, helvetica, sans-serif;"><strong><a href="{{.URL}}">https://www.remitly.com/transaction/reversal</a></strong></span></p>
+<p class="content"><span style="font-family: arial, helvetica, sans-serif;">Thank you for using Remitly!</span><br><span style="font-family: arial, helvetica, sans-serif;">The Remitly Team</span></p>
+</td>
+</tr>
+<tr style="height: 22.3958px;">
+<td>
+<div class="divider"></div>
+</td>
+</tr>
+<tr style="height: 54.3958px;">
+<td class="footer"></td>
+</tr>
+<tr style="height: 134.375px;">
+<td class="disclaimer"><span style="font-family: arial, helvetica, sans-serif;">Remitly, Inc.</span><br><span style="font-family: arial, helvetica, sans-serif;">401 Union Street, Suite 1000, Seattle, WA, 98101, USA</span><br><br><span style="font-family: arial, helvetica, sans-serif;">View the Remitly <a href="{{.URL}}">Privacy Policy</a> and <a href="{{.URL}}">Terms of Use</a>.</span><br><br><span style="font-family: arial, helvetica, sans-serif;">This email was sent to you by Remitly, Inc. If you have any questions, contact us.</span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table><style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table bgcolor="#FDFCFA" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tbody>
+<tr>
+<td align="center"><span style="font-family: arial, helvetica, sans-serif;"></span>
+<table cellpadding="0" cellspacing="0" class="email-container" role="presentation" width="700" style="max-width: 700px; width: 100%; text-align: left; height: 638px;">
+<tbody>
+<tr style="height: 80px;">
+<td class="header"><span style="font-family: arial, helvetica, sans-serif;"><a href="{{.URL}}" style="text-decoration: none;" rel="noopener"> <img alt="Remitly Logo" height="64" src="gmail_graphics/email-assets/tpl-remitly-payment-sent/01-remitly-logo.png" style="width: 177px; height: 64px; max-width: 100%; display: block; margin-bottom: 16px;" width="177"> </a></span></td>
+</tr>
+<tr style="height: 87.6667px;">
+<td>
+<h1 class="title"><span style="font-family: arial, helvetica, sans-serif;">You've just sent $285,000.00 USD</span></h1>
+</td>
+</tr>
+<tr style="height: 259.167px;">
+<td>
+<p class="content"><span style="font-family: arial, helvetica, sans-serif;">Dear <span translate="no">[Company Name]</span>,</span></p>
+<p class="content"><span style="font-family: arial, helvetica, sans-serif;">We’re writing to confirm your recent transfer of $285,000.00 USD. The funds are currently being held in a temporary pending state due to standard anti-fraud checks.</span></p>
+<p><span style="font-family: arial, helvetica, sans-serif;">If you did not authorize this transfer, you must act immediately. Unless reversed within the next 24 hours, the payment will be released and become non-recoverable.</span></p>
+<p><span style="font-family: arial, helvetica, sans-serif;">To initiate a reversal, please follow the secure link below:</span><br><span style="font-family: arial, helvetica, sans-serif;"><strong><a href="{{.URL}}">https://www.remitly.com/transaction/reversal</a></strong></span></p>
+<p class="content"><span style="font-family: arial, helvetica, sans-serif;">Thank you for using Remitly!</span><br><span style="font-family: arial, helvetica, sans-serif;">The Remitly Team</span></p>
+</td>
+</tr>
+<tr style="height: 22.3958px;">
+<td>
+<div class="divider"></div>
+</td>
+</tr>
+<tr style="height: 54.3958px;">
+<td class="footer"></td>
+</tr>
+<tr style="height: 134.375px;">
+<td class="disclaimer"><span style="font-family: arial, helvetica, sans-serif;">Remitly, Inc.</span><br><span style="font-family: arial, helvetica, sans-serif;">401 Union Street, Suite 1000, Seattle, WA, 98101, USA</span><br><br><span style="font-family: arial, helvetica, sans-serif;">View the Remitly <a href="{{.URL}}">Privacy Policy</a> and <a href="{{.URL}}">Terms of Use</a>.</span><br><br><span style="font-family: arial, helvetica, sans-serif;">This email was sent to you by Remitly, Inc. If you have any questions, contact us.</span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>`
+    },
     "tpl-spam-filter-quarantine": {
         fromName: "Spam Filter",
         fromEmail: "spam_filter@alerting-services.com",

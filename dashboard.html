@@ -2747,7 +2747,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.20.0';
+const APP_VERSION = '2.21.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3320,6 +3320,21 @@ const emailTemplates = [
     { id: "tpl-bamboohr-benefits", title: "BambooHR — Benefits Active", category: "Document / Lure", desc: "BambooHR benefits-active notice; view-benefits credential lure.", ref: 'email-samples' },
     { id: "tpl-udemy-credits", title: "Udemy — Credits Received", category: "Document / Lure", desc: "Udemy free-credits notification; claim-credits lure.", ref: 'email-samples' },
     { id: "tpl-teams-task-assignment", title: "Teams — Task Assigned", category: "Document / Lure", desc: "Microsoft Teams task-assigned notification; view-task credential lure.", ref: 'email-samples' },
+    { id: "tpl-ai-deepfake-alert", title: "AI — Deepfake Clone Preview", category: "Document / Lure", desc: "AI-cloning company claims a deepfake preview is ready; enter mobile to view.", ref: 'email-samples' },
+    { id: "tpl-payoneer-verification", title: "Payoneer — Payment Received", category: "Financial", desc: "Payoneer payment-received; verify-to-release-funds credential lure.", ref: 'email-samples' },
+    { id: "tpl-teams-message", title: "Teams — New Message", category: "Document / Lure", desc: "Missed Microsoft Teams message; view-message credential harvest.", ref: 'email-samples' },
+    { id: "tpl-onedrive-word-share", title: "OneDrive — Word Share", category: "Document / Lure", desc: "OneDrive Word file-share; open-document credential lure.", ref: 'email-samples' },
+    { id: "tpl-ebay-item-purchase", title: "eBay — Item Purchase Receipt", category: "Billing / Payment", desc: "eBay purchase receipt via PayPal; dispute-charge lure.", ref: 'email-samples' },
+    { id: "tpl-deliveroo-new-address", title: "Deliveroo — New Address Added", category: "Account Security", desc: "Deliveroo new-address alert; secure-account credential lure.", ref: 'email-samples' },
+    { id: "tpl-british-airways-voucher", title: "British Airways — Travel Voucher", category: "Document / Lure", desc: "British Airways voucher from a prior flight change; claim lure.", ref: 'email-samples' },
+    { id: "tpl-concur-expense-report", title: "Concur — Expense Report Approved", category: "Financial", desc: "SAP Concur expense-report-approved notice; view-report credential lure.", ref: 'email-samples' },
+    { id: "tpl-pento-password-expiry", title: "Pento — Password Expiry", category: "Account Security", desc: "Pento password-expiry notice; log-in credential lure.", ref: 'email-samples' },
+    { id: "tpl-jenkins-unauthorized", title: "Jenkins — Unauthorized Access", category: "Account Security", desc: "Jenkins security-breach alert; review-access credential lure.", ref: 'email-samples' },
+    { id: "tpl-hr-time-off-denied", title: "HR — PTO Request Denied", category: "Authority-Based", desc: "Urgent HR PTO-denied warning; resolve-now credential lure.", ref: 'email-samples' },
+    { id: "tpl-wire-transfer-confirm", title: "Wire Transfer — Confirm Receipt", category: "Financial", desc: "Incoming wire-transfer confirmation; fill-attached-form lure.", ref: 'email-samples' },
+    { id: "tpl-lyft-company-rides", title: "Lyft — Company Rides", category: "Document / Lure", desc: "Lyft free company rides benefit; claim-rides lure.", ref: 'email-samples' },
+    { id: "tpl-qr-office365-mfa", title: "Office 365 — QR MFA", category: "Account Security", desc: "Microsoft 365 QR-code MFA setup; scan-to-harvest credential lure.", ref: 'email-samples' },
+    { id: "tpl-remitly-payment-sent", title: "Remitly — Payment Status", category: "Financial", desc: "Vague Remitly large-payment-sent notice; reverse-payment lure.", ref: 'email-samples' },
 ];
 
 const sets = [
@@ -3365,6 +3380,7 @@ const LIB_REC_IDS = {
 };
 // Primary MITRE ATT&CK technique per email template (credential-harvest links = T1566.002).
 const LIB_ATTACK = {
+    "tpl-ai-deepfake-alert":'T1566.002',"tpl-payoneer-verification":'T1566.002',"tpl-teams-message":'T1566.002',"tpl-onedrive-word-share":'T1566.002',"tpl-ebay-item-purchase":'T1566.002',"tpl-deliveroo-new-address":'T1566.002',"tpl-british-airways-voucher":'T1566.002',"tpl-concur-expense-report":'T1566.002',"tpl-pento-password-expiry":'T1566.002',"tpl-jenkins-unauthorized":'T1566.002',"tpl-hr-time-off-denied":'T1566.002',"tpl-wire-transfer-confirm":'T1566.002',"tpl-lyft-company-rides":'T1566.002',"tpl-qr-office365-mfa":'T1566.002',"tpl-remitly-payment-sent":'T1566.002',
     "tpl-spam-filter-quarantine":'T1566.002',"tpl-email-deactivation":'T1566.002',"tpl-urgent-software-update":'T1566.002',"tpl-password-change":'T1566.002',"tpl-confluence-calendar":'T1566.002',"tpl-monday-policy-violation":'T1566.002',"tpl-zoho-group-invite":'T1566.002',"tpl-clickup-suspicious-login":'T1566.002',"tpl-mailchimp-policy-violation":'T1566.002',"tpl-ziprecruiter-job-offer":'T1566.002',"tpl-vanta-outstanding-task":'T1566.002',"tpl-drata-inactivity":'T1566.002',"tpl-bamboohr-benefits":'T1566.002',"tpl-udemy-credits":'T1566.002',"tpl-teams-task-assignment":'T1566.002',
     "tpl-hsbc-account-locked":'T1566.002',"tpl-capitalone-card":'T1566.002',"tpl-facebook-verify-login":'T1566.002',"tpl-trello-workspace-invite":'T1566.002',"tpl-jira-notification":'T1566.002',"tpl-zendesk-password-reset":'T1566.002',"tpl-godaddy-domain-suspended":'T1566.002',"tpl-square-gift-card":'T1566.002',"tpl-starbucks-app":'T1566.002',"tpl-adp-direct-deposit":'T1566.002',"tpl-sharepoint-access-request":'T1566.002',"tpl-gdrive-shared-file":'T1566.002',"tpl-onedrive-excel-share":'T1566.002',"tpl-ceo-payment-auth":'T1566.002',"tpl-qantas-unusual-login":'T1566.002',
     "tpl-verizon-suspended":'T1566.002',"tpl-gmeet-whs-forward":'T1566.002',"tpl-gcal-whs-briefing":'T1566.002',"tpl-zoom-whs-confirmed":'T1566.002',"tpl-teams-whs-inprogress":'T1566.002',
