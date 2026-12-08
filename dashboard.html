@@ -1258,8 +1258,15 @@
         .ep-gmail-date { font-size: 12px; color: #5f6368; margin-left: auto; white-space: nowrap; }
         .ep-gmail.dark .ep-gmail-date { color: #9aa0a6; }
         .ep-gmail-body { padding: 4px 20px 24px 68px; font-size: 13.5px; line-height: 1.65; color: #202124; font-family: Roboto, Arial, sans-serif; }
-        /* Keep imported email images within the preview pane (full-width banners, logos) */
-        .ep-gmail-body img, .ep-outlook-body img, .ep-gmail-reading-card img, .ep-outlook-reading-card img { max-width: 100%; height: auto; }
+        /* Keep imported email images within the preview pane (full-width banners, logos).
+           height:auto !important beats inline height attrs (e.g. height:243px) so a width
+           clamped by max-width stays proportional instead of squishing. */
+        .ep-gmail-body img, .ep-outlook-body img, .ep-gmail-reading-card img, .ep-outlook-reading-card img { max-width: 100%; height: auto !important; }
+        /* Imported email templates assume the email-client default box model (content-box).
+           The app's global `* { box-sizing: border-box }` reset leaks into the injected
+           body and shrinks padded boxes; restore content-box inside email bodies. */
+        .ep-gmail-body, .ep-gmail-body *, .ep-outlook-body, .ep-outlook-body *,
+        .ep-gmail-reading-card *, .ep-outlook-reading-card * { box-sizing: content-box; }
         /* Wide fixed-layout imported emails (e.g. 600px marketing templates) scroll instead of clipping */
         .ep-gmail-body, .ep-outlook-body { overflow-x: auto; }
         .ep-gmail.dark .ep-gmail-body { color: #e8eaed; }
@@ -2716,7 +2723,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.13.1';
+const APP_VERSION = '2.13.2';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
