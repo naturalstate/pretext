@@ -2,6 +2,1723 @@
    Split out of dashboard.html so the page stays light. Loaded from <head> BEFORE
    the main inline script, which references the global `emailContent`. */
 var emailContent = {
+    "tpl-verizon-suspended": {
+        fromName: "Verizon Online",
+        fromEmail: "verizon@authwebmail.com",
+        subject: "[FirstName], your account has been suspended",
+        previewText: "Your service is suspended. Dear [FirstName] Your service is temporarily suspended due to a",
+        avatarColor: "#CD040B",
+        cleanHtml: `<html xmlns="http://www.w3.org/1999/xhtml" style="-webkit-text-size-adjust: none; -ms-text-size-adjust: none;"><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <title>Verizon Wireless</title> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,"> 
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+  <style>
+    @media all and (max-width: 600px) {
+      *[class].hide {
+        display: none !important;
+      }
+      *[class].block {
+        display: block !important;
+      }
+      *[class].alignright {
+        text-align: right !important;
+      }
+      *[class].width17 {
+        width: 17px !important;
+      }
+      *[class].width19 {
+        width: 19px !important;
+      }
+      *[class].width156 {
+        width: 156px !important;
+      }
+      *[class].width162 {
+        width: 162px !important;
+      }
+      *[class].width298 {
+        width: 298px !important;
+      }
+      *[class].width318 {
+        width: 318px !important;
+      }
+      *[class].height10 {
+        height: 10px !important;
+      }
+      *[class].height20 {
+        height: 20px !important;
+      }
+      *[class].height40 {
+        height: 40px !important;
+      }
+      *[class].paddingb25 {
+        padding-bottom: 25px !important;
+      }
+      *[class].paddingl20 {
+        padding-left: 20px !important;
+      }
+      *[class].paddingresp2 {
+        padding-left: 20px !important;
+        padding-right: 15px !important;
+      }
+      *[class].paddingresp3 {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+      }
+    }
+
+    body {
+      width: 100% !important;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media screen and (max-width: 600px) {
+      *[class].paddingb25 {
+        padding-bottom: 25px !important;
+      }
+      *[class].width271 {
+        width: 271px !important;
+      }
+      *[class].width279 {
+        width: 279px !important;
+      }
+    }
+  </style> 
+ </head> 
+ <body width="100%" style="width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; margin: 0 auto; padding: 0;"> 
+  <!--VIEWPORT FOR RESPONSIVE EMAILS--> 
+  <!--WINDOWS PHONE - allow media queries to work --> 
+  <!-- Container --> 
+  <table width="100%" cellpadding="0" cellspacing="0" align="center"> 
+   <tbody> 
+    <tr> 
+     <td width="636" align="center" valign="top" bgcolor="#ffffff" class="width318"> 
+      <!-- Email Content --> 
+      <!-- navigation --> 
+      <div> 
+       <table width="636" cellpadding="0" cellspacing="0" class="width318"> 
+        <tbody> 
+         <tr> 
+          <td width="636" align="center" valign="top" class="width318"> 
+           <!-- Rescue Links B2C --> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="1" height="15" style="line-height: 1px;" class="height20"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+             </tr> 
+            </tbody> 
+           </table> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="172" align="left" valign="top" style="" class="width162"> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td height="30" class="hide"></td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td width="28" class="width19"></td> 
+                  <td width="123"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/01-verizon-logo.png" width="123" height="26" style="display: block; border: 0;" alt="verizon"></a> </td> 
+                 </tr> 
+                </tbody> 
+               </table> </td> 
+              <td width="464" align="left" class="width156 alignright"> 
+               <table cellpadding="0" cellspacing="0" class="hide"> 
+                <tbody> 
+                 <tr> 
+                  <td width="349"> 
+                   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; color: #959595; font-weight: normal;">
+                     Reconnect your service at any time. 
+                   </div> </td> 
+                  <td width="20"></td> 
+                  <td width="95"> 
+                   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; color: #959595; font-weight: normal;"> 
+                    <a style="line-height: 15px; color: #959595; text-decoration: none;" href="{{.URL}}">View online<img src="" width="13" height="8" style="display: inline; border: 0;"></a> 
+                   </div> </td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td width="1" height="25" style="line-height: 1px;" class="height10"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td width="38"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/02-verizon-shop.png" alt="Shop" width="38" height="15" style="display: block; border: 0;"></a> </td> 
+                  <td width="19"></td> 
+                  <td width="59" class="hide"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/03-verizon-support.png" alt="Support" width="59" height="15" style="display: block; border: 0;"></a> </td> 
+                  <td width="19" class="hide"></td> 
+                  <td width="78"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/04-verizon-my.png" alt="My Verizon" width="78" height="15" style="display: block; border: 0;"></a> </td> 
+                  <td width="20"></td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td width="1" height="15" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                 </tr> 
+                </tbody> 
+               </table> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+           <!-- /Rescue Links B2C --> 
+           <!-- Divider --> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="636" height="1" style="line-height: 1px;" bgcolor="#cccccc" class="width318"> <img src="" width="1" height="1" style="display: block; border: 0;"> </td> 
+             </tr> 
+            </tbody> 
+           </table> </td> 
+         </tr> 
+        </tbody> 
+       </table> 
+      </div> 
+      <!-- /navigation --> 
+      <!-- Headline --> 
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="29" class="hide"></td> 
+         <td width="607" class="width318"> 
+          <table cellpadding="0" cellspacing="0"> 
+           <tbody> 
+            <tr> 
+             <td width="1" height="34"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <div style="font-family: Arial, Helvetica, sans-serif; font-size: 30px; line-height: 32px; color: #000000; font-weight: bold;" class="paddingresp3">
+            Your service is suspended. 
+          </div> 
+          <!-- Account Info --> 
+          <table cellpadding="0" cellspacing="0"> 
+           <tbody> 
+            <tr> 
+             <td width="1" height="5" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #000000;" class="paddingresp3">
+            Dear [FirstName] 
+          </div> 
+          <!-- /Account Info --> 
+          <table cellpadding="0" cellspacing="0"> 
+           <tbody> 
+            <tr> 
+             <td width="1" height="30"></td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <!-- /Headline --> 
+      <!-- Body --> 
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="28" class="hide"></td> 
+         <td width="440" class="width279"> 
+          <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;"> 
+           <!--Body copy--> 
+           <div> 
+            <div>
+              Your service is temporarily suspended due to a lost or stolen device. If you have questions, please read our&nbsp; 
+             <a style="color: #0066cc; line-height: 17px; text-decoration: underline;" href="{{.URL}}">FAQs</a>. 
+             <table cellpadding="0" cellspacing="0"> 
+              <tbody> 
+               <tr> 
+                <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+               </tr> 
+              </tbody> 
+             </table> During your suspension, please keep in mind the following important&nbsp;details: 
+             <table cellpadding="0" cellspacing="0"> 
+              <tbody> 
+               <tr> 
+                <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+               </tr> 
+              </tbody> 
+             </table> 
+             <!--Bulletted list--> 
+             <table cellpadding="0" cellspacing="0" width="440" class="width279"> 
+              <tbody> 
+               <tr> 
+                <td width="8" align="left" valign="top"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   • 
+                 </div> </td> 
+                <td width="442" class="width271"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   Your device will be inoperable until it is&nbsp;reconnected. 
+                 </div> 
+                 <table cellpadding="0" cellspacing="0"> 
+                  <tbody> 
+                   <tr> 
+                    <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                   </tr> 
+                  </tbody> 
+                 </table> </td> 
+               </tr> 
+               <tr> 
+                <td width="8" align="left" valign="top"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   • 
+                 </div> </td> 
+                <td width="442" class="width271"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   Your device and service payments will continue at the normal monthly&nbsp;rate. 
+                 </div> 
+                 <table cellpadding="0" cellspacing="0"> 
+                  <tbody> 
+                   <tr> 
+                    <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                   </tr> 
+                  </tbody> 
+                 </table> </td> 
+               </tr> 
+               <tr> 
+                <td width="8" align="left" valign="top"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   • 
+                 </div> </td> 
+                <td width="442" class="width271"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   You can file an 
+                  <a style="color: #0066cc; line-height: 17px; text-decoration: underline;" href="{{.URL}}"> insurance&nbsp;claim</a>&nbsp;online. 
+                 </div> 
+                 <table cellpadding="0" cellspacing="0"> 
+                  <tbody> 
+                   <tr> 
+                    <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                   </tr> 
+                  </tbody> 
+                 </table> </td> 
+               </tr> 
+              </tbody> 
+             </table> 
+             <!--/Bulletted list--> 
+             <table cellpadding="0" cellspacing="0"> 
+              <tbody> 
+               <tr> 
+                <td width="1" height="20" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+               </tr> 
+              </tbody> 
+             </table> 
+            </div> 
+           </div> 
+           <!--/Body copy--> 
+           <!--Blue Grid--> 
+           <!--/Blue Grid--> 
+           <!-- CTA --> 
+           <div> 
+            <div> 
+             <table cellpadding="0" cellspacing="0" bgcolor="#CC1609"> 
+              <tbody> 
+               <tr> 
+                <td width="20"></td> 
+                <td height="40" align="center" valign="middle" style=""> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 16px; color: #ffffff; font-weight: bold;"> 
+                  <a style="line-height: 100%; text-decoration: none; color: #ffffff;" href="{{.URL}}">Reconnect your service</a> 
+                 </div> </td> 
+                <td> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/05-verizon-arrow-big.png" width="26" height="40" style="display: block; border: 0;"></a> </td> 
+                <td width="20"></td> 
+               </tr> 
+              </tbody> 
+             </table> 
+             <table cellpadding="0" cellspacing="0"> 
+              <tbody> 
+               <tr> 
+                <td width="1" height="20" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+               </tr> 
+              </tbody> 
+             </table> 
+            </div> 
+           </div> 
+           <!-- /CTA --> 
+           <!--Secondary Body--> 
+           <!--/Secondary Body--> 
+           <!-- Sign Off --> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="1" height="28" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+             </tr> 
+            </tbody> 
+           </table> Thanks for choosing Verizon Wireless. 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="1" height="45" class="height40"></td> 
+             </tr> 
+            </tbody> 
+           </table> 
+           <!-- /Sign Off --> 
+          </div> </td> 
+         <td width="168" class="hide"></td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <!-- /Body --> 
+      <!-- Cross-sell --> 
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="636" height="1" style="line-height: 1px;" bgcolor="#cccccc" class="width318"> <img src="" width="1" height="1" style="display: block; border: 0;"> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="1" height="32"></td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <th width="344" align="left" class="block width318" valign="top" style=""> 
+          <!-- Left Cross-Sell --> 
+          <div class="paddingb25"> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="27" class="width17"></td> 
+              <td align="left" valign="top" style=""> 
+               <div style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 19px; color: #000000; font-weight: bold;"> 
+                <a style="line-height: 100%; color: #000000; text-decoration: none;" href="{{.URL}}">Download My Verizon mobile app</a> 
+               </div> </td> 
+              <td> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/06-verizon-arrow.png" width="23" height="18" style="display: block; border: 0;"></a> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+          </div> 
+          <!-- /Left Cross-Sell --> </th> 
+         <th width="291" align="left" class="block width318"> 
+          <!-- Right Cross-Sell --> 
+          <div> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="27" class="width17"></td> 
+              <td align="left" valign="top" style=""> 
+               <div style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 19px; color: #000000; font-weight: bold;"> 
+                <a style="line-height: 100%; color: #000000; text-decoration: none;" href="{{.URL}}">View your Smart Rewards</a> 
+               </div> </td> 
+              <td> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/06-verizon-arrow.png" width="23" height="18" style="display: block; border: 0;"></a> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+          </div> 
+          <!-- /Right Cross-Sell --> </th> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="1" height="32"></td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <!-- /Cross-sell --> 
+      <!-- Footer --> 
+      <div> 
+       <table width="636" cellpadding="0" cellspacing="0" class="width318"> 
+        <tbody> 
+         <tr> 
+          <td width="636" align="center" valign="top" class="width318"> 
+           <!-- Divider --> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="636" height="1" style="line-height: 1px;" bgcolor="#cccccc" class="width318"> <img src="" width="1" height="1" style="display: block; border: 0;"> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+           <!-- Social --> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="28" class="hide"></td> 
+              <td width="608" align="left" class="width298 paddingl20"> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td height="36"></td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td height="23"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/07-verizon-facebook.png" width="23" height="23" style="display: block; border: 0;"></a> </td> 
+                  <td width="15"></td> 
+                  <td height="22"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/08-verizon-youtube.png" width="22" height="22" style="display: block; border: 0;"></a> </td> 
+                  <td width="15"></td> 
+                  <td height="22"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/09-verizon-instagram.png" width="22" height="22" style="display: block; border: 0;"></a> </td> 
+                  <td width="15"></td> 
+                  <td height="27"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/10-verizon-twitter.png" width="27" height="22" style="display: block; border: 0;"></a> </td> 
+                 </tr> 
+                </tbody> 
+               </table> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+           <!-- /Social --> 
+           <!-- Rescue Links B2C --> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="28" class="hide"></td> 
+              <td width="608" align="left" class="width318"> 
+               <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; color: #959595; font-weight: normal;" class="paddingl20"> 
+                <table cellpadding="0" cellspacing="0"> 
+                 <tbody> 
+                  <tr> 
+                   <td height="20"></td> 
+                  </tr> 
+                 </tbody> 
+                </table> 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Plans</a>&nbsp;&nbsp;|&nbsp;&nbsp; 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Phones</a>&nbsp;&nbsp;|&nbsp;&nbsp; 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Tablets</a>&nbsp;&nbsp;|&nbsp;&nbsp; 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Accessories</a>&nbsp;&nbsp;|&nbsp;&nbsp; 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Locations</a> 
+               </div> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+           <!-- /Rescue Links B2C --> 
+           <!-- Footer Copy --> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="28" class="hide"></td> 
+              <td width="582" align="left" class="width281"> 
+               <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; color: #959595; font-weight: normal;" class="paddingresp2"> 
+                <table cellpadding="0" cellspacing="0"> 
+                 <tbody> 
+                  <tr> 
+                   <td height="18" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                  </tr> 
+                 </tbody> 
+                </table> This email was sent to [Email]. 
+                <br style="line-height: 100%;"> 
+                <br style="line-height: 100%;"> We respect your privacy. Please review our 
+                <a style="line-height: 15px; color: #959595; text-decoration: underline;" href="{{.URL}}"> privacy&nbsp;policy</a> for more information about click activity with Verizon Wireless and links included in this email. 
+                <br style="line-height: 100%;"> 
+                <br style="line-height: 100%;"> Verizon Wireless 
+                <span class="flagship_address"> Basking Ridge, NJ 07920</span> 
+                <table cellpadding="0" cellspacing="0"> 
+                 <tbody> 
+                  <tr> 
+                   <td height="15" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                  </tr> 
+                 </tbody> 
+                </table> 
+               </div> </td> 
+              <td width="26" class="hide"></td> 
+             </tr> 
+            </tbody> 
+           </table> 
+           <!-- /Footer Copy --> </td> 
+         </tr> 
+        </tbody> 
+       </table> 
+      </div> 
+      <!-- /Footer --> 
+      <!--  End Email Content --> </td> 
+    </tr> 
+   </tbody> 
+  </table> 
+  <!-- End Container --> 
+  <!--Gmail App Scaling Fix--> 
+  <div style="display: none; white-space: nowrap; color: #ffffff; font: 15px courier;">
+    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+  </div>  
+ 
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table width="100%" cellpadding="0" cellspacing="0" align="center"> 
+   <tbody> 
+    <tr> 
+     <td width="636" align="center" valign="top" bgcolor="#ffffff" class="width318"> 
+       
+       
+      <div> 
+       <table width="636" cellpadding="0" cellspacing="0" class="width318"> 
+        <tbody> 
+         <tr> 
+          <td width="636" align="center" valign="top" class="width318"> 
+            
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="1" height="15" style="line-height: 1px;" class="height20"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+             </tr> 
+            </tbody> 
+           </table> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="172" align="left" valign="top" style="" class="width162"> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td height="30" class="hide"></td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td width="28" class="width19"></td> 
+                  <td width="123"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/01-verizon-logo.png" width="123" height="26" style="display: block; border: 0;" alt="verizon"></a> </td> 
+                 </tr> 
+                </tbody> 
+               </table> </td> 
+              <td width="464" align="left" class="width156 alignright"> 
+               <table cellpadding="0" cellspacing="0" class="hide"> 
+                <tbody> 
+                 <tr> 
+                  <td width="349"> 
+                   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; color: #959595; font-weight: normal;">
+                     Reconnect your service at any time. 
+                   </div> </td> 
+                  <td width="20"></td> 
+                  <td width="95"> 
+                   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; color: #959595; font-weight: normal;"> 
+                    <a style="line-height: 15px; color: #959595; text-decoration: none;" href="{{.URL}}">View online<img src="" width="13" height="8" style="display: inline; border: 0;"></a> 
+                   </div> </td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td width="1" height="25" style="line-height: 1px;" class="height10"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td width="38"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/02-verizon-shop.png" alt="Shop" width="38" height="15" style="display: block; border: 0;"></a> </td> 
+                  <td width="19"></td> 
+                  <td width="59" class="hide"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/03-verizon-support.png" alt="Support" width="59" height="15" style="display: block; border: 0;"></a> </td> 
+                  <td width="19" class="hide"></td> 
+                  <td width="78"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/04-verizon-my.png" alt="My Verizon" width="78" height="15" style="display: block; border: 0;"></a> </td> 
+                  <td width="20"></td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td width="1" height="15" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                 </tr> 
+                </tbody> 
+               </table> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+            
+            
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="636" height="1" style="line-height: 1px;" bgcolor="#cccccc" class="width318"> <img src="" width="1" height="1" style="display: block; border: 0;"> </td> 
+             </tr> 
+            </tbody> 
+           </table> </td> 
+         </tr> 
+        </tbody> 
+       </table> 
+      </div> 
+       
+       
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="29" class="hide"></td> 
+         <td width="607" class="width318"> 
+          <table cellpadding="0" cellspacing="0"> 
+           <tbody> 
+            <tr> 
+             <td width="1" height="34"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <div style="font-family: Arial, Helvetica, sans-serif; font-size: 30px; line-height: 32px; color: #000000; font-weight: bold;" class="paddingresp3">
+            Your service is suspended. 
+          </div> 
+           
+          <table cellpadding="0" cellspacing="0"> 
+           <tbody> 
+            <tr> 
+             <td width="1" height="5" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+            </tr> 
+           </tbody> 
+          </table> 
+          <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #000000;" class="paddingresp3">
+            Dear [FirstName] 
+          </div> 
+           
+          <table cellpadding="0" cellspacing="0"> 
+           <tbody> 
+            <tr> 
+             <td width="1" height="30"></td> 
+            </tr> 
+           </tbody> 
+          </table> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+       
+       
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="28" class="hide"></td> 
+         <td width="440" class="width279"> 
+          <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;"> 
+            
+           <div> 
+            <div>
+              Your service is temporarily suspended due to a lost or stolen device. If you have questions, please read our&nbsp; 
+             <a style="color: #0066cc; line-height: 17px; text-decoration: underline;" href="{{.URL}}">FAQs</a>. 
+             <table cellpadding="0" cellspacing="0"> 
+              <tbody> 
+               <tr> 
+                <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+               </tr> 
+              </tbody> 
+             </table> During your suspension, please keep in mind the following important&nbsp;details: 
+             <table cellpadding="0" cellspacing="0"> 
+              <tbody> 
+               <tr> 
+                <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+               </tr> 
+              </tbody> 
+             </table> 
+              
+             <table cellpadding="0" cellspacing="0" width="440" class="width279"> 
+              <tbody> 
+               <tr> 
+                <td width="8" align="left" valign="top"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   • 
+                 </div> </td> 
+                <td width="442" class="width271"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   Your device will be inoperable until it is&nbsp;reconnected. 
+                 </div> 
+                 <table cellpadding="0" cellspacing="0"> 
+                  <tbody> 
+                   <tr> 
+                    <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                   </tr> 
+                  </tbody> 
+                 </table> </td> 
+               </tr> 
+               <tr> 
+                <td width="8" align="left" valign="top"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   • 
+                 </div> </td> 
+                <td width="442" class="width271"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   Your device and service payments will continue at the normal monthly&nbsp;rate. 
+                 </div> 
+                 <table cellpadding="0" cellspacing="0"> 
+                  <tbody> 
+                   <tr> 
+                    <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                   </tr> 
+                  </tbody> 
+                 </table> </td> 
+               </tr> 
+               <tr> 
+                <td width="8" align="left" valign="top"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   • 
+                 </div> </td> 
+                <td width="442" class="width271"> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 17px; color: #333333; font-weight: normal;">
+                   You can file an 
+                  <a style="color: #0066cc; line-height: 17px; text-decoration: underline;" href="{{.URL}}"> insurance&nbsp;claim</a>&nbsp;online. 
+                 </div> 
+                 <table cellpadding="0" cellspacing="0"> 
+                  <tbody> 
+                   <tr> 
+                    <td width="1" height="10" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                   </tr> 
+                  </tbody> 
+                 </table> </td> 
+               </tr> 
+              </tbody> 
+             </table> 
+              
+             <table cellpadding="0" cellspacing="0"> 
+              <tbody> 
+               <tr> 
+                <td width="1" height="20" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+               </tr> 
+              </tbody> 
+             </table> 
+            </div> 
+           </div> 
+            
+            
+            
+            
+           <div> 
+            <div> 
+             <table cellpadding="0" cellspacing="0" bgcolor="#CC1609"> 
+              <tbody> 
+               <tr> 
+                <td width="20"></td> 
+                <td height="40" align="center" valign="middle" style=""> 
+                 <div style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 16px; color: #ffffff; font-weight: bold;"> 
+                  <a style="line-height: 100%; text-decoration: none; color: #ffffff;" href="{{.URL}}">Reconnect your service</a> 
+                 </div> </td> 
+                <td> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/05-verizon-arrow-big.png" width="26" height="40" style="display: block; border: 0;"></a> </td> 
+                <td width="20"></td> 
+               </tr> 
+              </tbody> 
+             </table> 
+             <table cellpadding="0" cellspacing="0"> 
+              <tbody> 
+               <tr> 
+                <td width="1" height="20" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+               </tr> 
+              </tbody> 
+             </table> 
+            </div> 
+           </div> 
+            
+            
+            
+            
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="1" height="28" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+             </tr> 
+            </tbody> 
+           </table> Thanks for choosing Verizon Wireless. 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="1" height="45" class="height40"></td> 
+             </tr> 
+            </tbody> 
+           </table> 
+            
+          </div> </td> 
+         <td width="168" class="hide"></td> 
+        </tr> 
+       </tbody> 
+      </table> 
+       
+       
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="636" height="1" style="line-height: 1px;" bgcolor="#cccccc" class="width318"> <img src="" width="1" height="1" style="display: block; border: 0;"> </td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="1" height="32"></td> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <th width="344" align="left" class="block width318" valign="top" style=""> 
+           
+          <div class="paddingb25"> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="27" class="width17"></td> 
+              <td align="left" valign="top" style=""> 
+               <div style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 19px; color: #000000; font-weight: bold;"> 
+                <a style="line-height: 100%; color: #000000; text-decoration: none;" href="{{.URL}}">Download My Verizon mobile app</a> 
+               </div> </td> 
+              <td> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/06-verizon-arrow.png" width="23" height="18" style="display: block; border: 0;"></a> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+          </div> 
+           </th> 
+         <th width="291" align="left" class="block width318"> 
+           
+          <div> 
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="27" class="width17"></td> 
+              <td align="left" valign="top" style=""> 
+               <div style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 19px; color: #000000; font-weight: bold;"> 
+                <a style="line-height: 100%; color: #000000; text-decoration: none;" href="{{.URL}}">View your Smart Rewards</a> 
+               </div> </td> 
+              <td> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/06-verizon-arrow.png" width="23" height="18" style="display: block; border: 0;"></a> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+          </div> 
+           </th> 
+        </tr> 
+       </tbody> 
+      </table> 
+      <table cellpadding="0" cellspacing="0"> 
+       <tbody> 
+        <tr> 
+         <td width="1" height="32"></td> 
+        </tr> 
+       </tbody> 
+      </table> 
+       
+       
+      <div> 
+       <table width="636" cellpadding="0" cellspacing="0" class="width318"> 
+        <tbody> 
+         <tr> 
+          <td width="636" align="center" valign="top" class="width318"> 
+            
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="636" height="1" style="line-height: 1px;" bgcolor="#cccccc" class="width318"> <img src="" width="1" height="1" style="display: block; border: 0;"> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+            
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="28" class="hide"></td> 
+              <td width="608" align="left" class="width298 paddingl20"> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td height="36"></td> 
+                 </tr> 
+                </tbody> 
+               </table> 
+               <table cellpadding="0" cellspacing="0"> 
+                <tbody> 
+                 <tr> 
+                  <td height="23"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/07-verizon-facebook.png" width="23" height="23" style="display: block; border: 0;"></a> </td> 
+                  <td width="15"></td> 
+                  <td height="22"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/08-verizon-youtube.png" width="22" height="22" style="display: block; border: 0;"></a> </td> 
+                  <td width="15"></td> 
+                  <td height="22"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/09-verizon-instagram.png" width="22" height="22" style="display: block; border: 0;"></a> </td> 
+                  <td width="15"></td> 
+                  <td height="27"> <a href="{{.URL}}"><img src="gmail_graphics/email-assets/tpl-verizon-suspended/10-verizon-twitter.png" width="27" height="22" style="display: block; border: 0;"></a> </td> 
+                 </tr> 
+                </tbody> 
+               </table> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+            
+            
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="28" class="hide"></td> 
+              <td width="608" align="left" class="width318"> 
+               <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; color: #959595; font-weight: normal;" class="paddingl20"> 
+                <table cellpadding="0" cellspacing="0"> 
+                 <tbody> 
+                  <tr> 
+                   <td height="20"></td> 
+                  </tr> 
+                 </tbody> 
+                </table> 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Plans</a>&nbsp;&nbsp;|&nbsp;&nbsp; 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Phones</a>&nbsp;&nbsp;|&nbsp;&nbsp; 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Tablets</a>&nbsp;&nbsp;|&nbsp;&nbsp; 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Accessories</a>&nbsp;&nbsp;|&nbsp;&nbsp; 
+                <a style="color: #0066cc; line-height: 15px; text-decoration: underline;" href="{{.URL}}">Locations</a> 
+               </div> </td> 
+             </tr> 
+            </tbody> 
+           </table> 
+            
+            
+           <table cellpadding="0" cellspacing="0"> 
+            <tbody> 
+             <tr> 
+              <td width="28" class="hide"></td> 
+              <td width="582" align="left" class="width281"> 
+               <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 15px; color: #959595; font-weight: normal;" class="paddingresp2"> 
+                <table cellpadding="0" cellspacing="0"> 
+                 <tbody> 
+                  <tr> 
+                   <td height="18" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                  </tr> 
+                 </tbody> 
+                </table> This email was sent to [Email]. 
+                <br style="line-height: 100%;"> 
+                <br style="line-height: 100%;"> We respect your privacy. Please review our 
+                <a style="line-height: 15px; color: #959595; text-decoration: underline;" href="{{.URL}}"> privacy&nbsp;policy</a> for more information about click activity with Verizon Wireless and links included in this email. 
+                <br style="line-height: 100%;"> 
+                <br style="line-height: 100%;"> Verizon Wireless 
+                <span class="flagship_address"> Basking Ridge, NJ 07920</span> 
+                <table cellpadding="0" cellspacing="0"> 
+                 <tbody> 
+                  <tr> 
+                   <td height="15" style="line-height: 1px;"><img src="" width="1" height="1" style="display: block; border: 0;"></td> 
+                  </tr> 
+                 </tbody> 
+                </table> 
+               </div> </td> 
+              <td width="26" class="hide"></td> 
+             </tr> 
+            </tbody> 
+           </table> 
+            </td> 
+         </tr> 
+        </tbody> 
+       </table> 
+      </div> 
+       
+       </td> 
+    </tr> 
+   </tbody> 
+  </table> 
+   
+   
+  <div style="display: none; white-space: nowrap; color: #ffffff; font: 15px courier;">
+    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+  </div>`
+    },
+    "tpl-gmeet-whs-forward": {
+        fromName: "Sarah Williams",
+        fromEmail: "sarah.williams@securesupportcloud.com",
+        subject: "Fwd: Mandatory: Workplace Health & Safety Policy Briefing",
+        previewText: "Hi [FirstName], Forwarding this from the WHS team. We've still got a few people at [Compan",
+        avatarColor: "#00832D",
+        cleanHtml: `<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+</head>
+<body style="margin:0; padding:0; background:#ffffff;">
+<div dir="ltr" style="font-family:Arial, Helvetica, sans-serif; font-size:small; color:#222222; padding:16px;">
+<div>Hi <span translate="no">[FirstName]</span>,</div><div><br></div>
+<div>Forwarding this from the WHS team. We've still got a few people at <span translate="no">[Company Name]</span> who haven't been marked off, and it closes today.</div><div><br></div>
+<div>It only takes 15 minutes. Just join the Meet below and download the policy when it's shared in the chat. That's what marks you as done.</div><div><br></div>
+<div>Thanks!<br>Sarah</div><div><br></div>
+<div><span style="color:#888888;">--<br>Sarah Williams<br>Office Coordinator</span></div>
+<br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">---------- Forwarded message ---------<br>From: <strong class="gmail_sendername" dir="auto">Workplace Health &amp; Safety</strong> <span dir="auto">&lt;whs-notices@securesupportcloud.com&gt;</span><br>Date: <span translate="no">Dec 08, 2026</span><br>Subject: Mandatory: Workplace Health &amp; Safety Policy Briefing<br>To: All Staff<br></div><br><br>
+<div dir="ltr">Hi everyone,<div><br></div><div>All staff must attend a short briefing on the updated Workplace Health and Safety Policy (version 3.2). Attendance is recorded, and you'll download your own copy of the policy during the session so we can mark you off.</div><div><br></div>
+<div><b>Workplace Health &amp; Safety Policy Briefing</b></div><div>Join with Google Meet: <a href="{{.URL}}" rel="noreferrer noopener" style="color:#1155cc;">meet.google.com/wkh-rqbn-yds</a></div><div><br></div>
+<div>Kind regards,</div><div>Workplace Health &amp; Safety</div></div>
+</div>
+</div>
+
+
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div dir="ltr" style="font-family:Arial, Helvetica, sans-serif; font-size:small; color:#222222; padding:16px;">
+<div>Hi <span translate="no">[FirstName]</span>,</div><div><br></div>
+<div>Forwarding this from the WHS team. We've still got a few people at <span translate="no">[Company Name]</span> who haven't been marked off, and it closes today.</div><div><br></div>
+<div>It only takes 15 minutes. Just join the Meet below and download the policy when it's shared in the chat. That's what marks you as done.</div><div><br></div>
+<div>Thanks!<br>Sarah</div><div><br></div>
+<div><span style="color:#888888;">--<br>Sarah Williams<br>Office Coordinator</span></div>
+<br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">---------- Forwarded message ---------<br>From: <strong class="gmail_sendername" dir="auto">Workplace Health &amp; Safety</strong> <span dir="auto">&lt;whs-notices@securesupportcloud.com&gt;</span><br>Date: <span translate="no">Dec 08, 2026</span><br>Subject: Mandatory: Workplace Health &amp; Safety Policy Briefing<br>To: All Staff<br></div><br><br>
+<div dir="ltr">Hi everyone,<div><br></div><div>All staff must attend a short briefing on the updated Workplace Health and Safety Policy (version 3.2). Attendance is recorded, and you'll download your own copy of the policy during the session so we can mark you off.</div><div><br></div>
+<div><b>Workplace Health &amp; Safety Policy Briefing</b></div><div>Join with Google Meet: <a href="{{.URL}}" rel="noreferrer noopener" style="color:#1155cc;">meet.google.com/wkh-rqbn-yds</a></div><div><br></div>
+<div>Kind regards,</div><div>Workplace Health &amp; Safety</div></div>
+</div>
+</div>`
+    },
+    "tpl-gcal-whs-briefing": {
+        fromName: "Google Calendar",
+        fromEmail: "google-calendar@webnotifications.net",
+        subject: "Invitation: Workplace Health & Safety Policy Briefing",
+        previewText: "Join with Google Meet Meeting link meet.google.com/wkh-rqbn-yds Workplace Health & Safety ",
+        avatarColor: "#1a73e8",
+        cleanHtml: `<html><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title></title>
+<!--[if !mso]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]--><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+<style type="text/css">body, html {
+        font-family: Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+
+      #outlook a {
+        padding: 0;
+      }
+
+      .ReadMsgBody {
+        width: 100%;
+      }
+
+      .ExternalClass {
+        width: 100%;
+      }
+
+      .ExternalClass * {
+        line-height: 100%;
+      }
+
+      table,
+      td {
+        mso-table-lspace: 0pt;
+        mso-table-rspace: 0pt;
+      }
+
+      img {
+        border: 0;
+        height: auto;
+        line-height: 100%;
+        outline: none;
+        text-decoration: none;
+        -ms-interpolation-mode: bicubic;
+      }
+
+      p {
+        display: block;
+        margin: 13px 0;
+      }
+</style>
+<!--[if !mso]><!-->
+<style type="text/css">@media only screen and (max-width:580px) {
+        @-ms-viewport {
+          width: 320px;
+        }
+
+        @viewport {
+          width: 320px;
+        }
+      }
+</style>
+<!--<![endif]--><!--[if mso]>
+          <xml>
+          <o:OfficeDocumentSettings>
+            <o:AllowPNG/>
+            <o:PixelsPerInch>96</o:PixelsPerInch>
+          </o:OfficeDocumentSettings>
+          </xml>
+          <![endif]--><!--[if lte mso 11]>
+          <style>
+            .outlook-group-fix { width:100% !important; }
+          </style>
+    <![endif]--><!--[if !mso]><!-- -->
+<style type="text/css">body, html {font-family:Roboto,Helvetica,Arial,sans-serif;}@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  src: url(//fonts.gstatic.com/s/roboto/v18/KFOmCnqEu92Fr1Mu4mxP.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  src: url(//fonts.gstatic.com/s/roboto/v18/KFOlCnqEu92Fr1MmEU9fBBc9.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  src: url(//fonts.gstatic.com/s/roboto/v18/KFOlCnqEu92Fr1MmWUlfBBc9.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Material Icons Extended';
+  font-style: normal;
+  font-weight: 400;
+  src: url(//fonts.gstatic.com/s/materialiconsextended/v149/kJEjBvgX7BgnkSrUwT8UnLVc38YydejYY-oE_LvM.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Google Material Icons';
+  font-style: normal;
+  font-weight: 400;
+  src: url(//fonts.gstatic.com/s/googlematerialicons/v129/Gw6kwdfw6UnXLJCcmafZyFRXb3BL9rvi0QZG3g.otf) format('opentype');
+}
+
+.google-material-icons {
+  font-family: 'Google Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+}
+@font-face {
+  font-family: 'Google Material Icons Filled';
+  font-style: normal;
+  font-weight: 400;
+  src: url(//fonts.gstatic.com/s/googlematerialiconsfilled/v96/WWXFlimHYg6HKI3TavMkbKdhBmDvgach8TVpeGsuueSZJH4.otf) format('opentype');
+}
+
+.google-material-icons-filled {
+  font-family: 'Google Material Icons Filled';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+}
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url(//fonts.gstatic.com/s/googlesans/v14/4UaGrENHsxJlGDuGo1OIlL3Owps.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: url(//fonts.gstatic.com/s/googlesans/v14/4UabrENHsxJlGDuGo1OIlLU94YtzCwM.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url(//fonts.gstatic.com/s/googlesans/v14/4UabrENHsxJlGDuGo1OIlLV154tzCwM.ttf) format('truetype');
+}
+</style>
+<!--<![endif]-->
+<style type="text/css">.body-container {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+</style>
+<style type="text/css">u+.body .body-container,
+        body[data-outlook-cycle] .body-container,
+        #MessageViewBody .body-container {
+          padding-left: 0;
+          padding-right: 0;
+        }
+</style>
+<style type="text/css">@media only screen and (min-width:580px) {
+        .column-per-37 {
+          width: 37% !important;
+          max-width: 37%;
+        }
+
+        .column-per-63 {
+          width: 63% !important;
+          max-width: 63%;
+        }
+      }
+</style>
+<style type="text/css">.appointment-buttons th {
+        display: block;
+        clear: both;
+        float: left;
+        margin-top: 12px;
+      }
+
+      .appointment-buttons th a {
+        float: left;
+      }
+
+      #MessageViewBody .appointment-buttons th {
+       margin-top: 24px;
+      }
+</style>
+<style type="text/css">@media only screen and (max-width:580px) {
+        table.full-width-mobile {
+          width: 100% !important;
+        }
+
+        td.full-width-mobile {
+          width: auto !important;
+        }
+      }
+</style>
+<style type="text/css">.main-container-inner,
+      .info-bar-inner {
+        padding: 12px 16px !important;
+      }
+
+      .main-column-table-ltr {
+        padding-right: 0 !important;
+      }
+
+      .main-column-table-rtl {
+        padding-left: 0 !important;
+      }
+
+      @media only screen and (min-width:580px) {
+        .main-container-inner {
+          padding: 24px 32px !important;
+        }
+
+        .info-bar-inner {
+          padding: 12px 32px !important;
+        }
+
+        .main-column-table-ltr {
+          padding-right: 32px !important;
+        }
+
+        .main-column-table-rtl {
+          padding-left: 32px !important;
+        }
+
+        .appointment-buttons th {
+          display: table-cell;
+          clear: none;
+        }
+      }
+
+      .primary-text {
+        color: #3c4043 !important;
+      }
+
+      .secondary-text,
+      .phone-number a {
+        color: #70757a !important;
+      }
+
+      .accent-text {
+        color: #1a73e8 !important;
+      }
+
+      .accent-text-dark {
+        color: #185abc !important;
+      }
+
+      .grey-button-text,
+      .attachment-chip a {
+        color: #5f6368 !important;
+      }
+
+      .primary-button {
+        background-color: #1a73e8 !important;
+      }
+
+      .primary-button-text {
+        color: #fff !important;
+      }
+
+      .underline-on-hover:hover {
+        text-decoration: underline !important;
+      }
+
+      .grey-infobar-text {
+        color: #202124 !important;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .primary-text:not([class^="x_"]) {
+          color: #e8eaed !important;
+        }
+
+        .secondary-text:not([class^="x_"]),
+        .phone-number:not([class^="x_"]) a {
+          color: #9aa0a6 !important;
+        }
+
+        .grey-button-text:not([class^="x_"]),
+        .attachment-chip:not([class^="x_"]) a {
+          color: #bdc1c6 !important;
+        }
+
+        .accent-text:not([class^="x_"]),
+        .hairline-button-text:not([class^="x_"]) {
+          color: #8ab4f8 !important;
+        }
+
+        .primary-button:not([class^="x_"]) {
+          background-color: #8ab4f8 !important;
+        }
+
+        .primary-button-text:not([class^="x_"]) {
+          color: #202124 !important;
+        }
+      }
+</style>
+<style type="text/css">@media (prefers-color-scheme: dark) {
+        .cse-banner:not([class^="x_"]) {
+          background-color: #3c4043 !important; /* Google Grey 800 */
+        }
+
+        .encryption-icon:not([class^="x_"]) {
+          /* WARNING: This causes the whole style tag to get stripped in Gmail. */
+          background-image: url('https://fonts.gstatic.com/s/i/googlematerialiconsfilled/encrypted/v3/gm_grey200-24dp/2x/gm_filled_encrypted_gm_grey200_24dp.png') !important;
+        }
+      }
+</style>
+<!--[if !mso]><!-->
+<style type="text/css">.prevent-link a {
+        color: inherit !important;
+        text-decoration: none !important;
+        font-size: inherit !important;
+        font-family: inherit !important;
+        font-weight: inherit !important;
+        line-height: inherit !important;
+      }
+</style>
+<!--<![endif]--><!--[if mso | IE]>
+      <style>
+        .main-container-inner {
+          padding: 24px 32px !important;
+        }
+
+        .info-bar-inner {
+          padding: 12px 32px !important;
+        }
+
+        .cse-banner .encryption-icon {
+          /* We use the IE workaround instead. */
+          background-image: none !important;
+        }
+
+        .cse-banner .encryption-icon .ms-fallback {
+          display: block !important;
+        }
+
+        /* NB: Some MS clients ignore dark-scheme styling and apply their own, so there's nothing we can do to help there. */
+        @media (prefers-color-scheme: dark) {
+          .cse-banner:not([class^="x_"]) .encryption-icon .ms-fallback {
+            display: none !important;
+          }
+
+          .cse-banner:not([class^="x_"]) .encryption-icon .ms-fallback-dark {
+            display: block !important;
+          }
+        }
+      </style>
+    <![endif]-->
+
+</head><body><div style="display: none; font-size: 1px; color: #fff; line-height: 1px; height: 0; max-height: 0; width: 0; max-width: 0; opacity: 0; overflow: hidden;">Join with Google Meet – You have been invited by Workplace Health &amp; Safety to attend an event named Workplace Health &amp; Safety Policy Briefing on <span translate="no">Tuesday 8 December · 1:10am – 1:40am</span>.</div>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="body-container" role="presentation" style="width:100%;">
+<tbody><tr><td align="left">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+<tbody><tr>
+<td class="main-container-inner" style="border: solid 1px #dadce0; border-radius: 8px; direction: rtl; font-size: 0; padding: 24px 32px; text-align: left; vertical-align: top;">
+
+<div class="column-per-37 outlook-group-fix" style="font-size: 13px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;overflow: hidden; word-wrap: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%"><tbody>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:28px;">
+  <table border="0" cellpadding="0" cellspacing="0" role="presentation"><tbody><tr>
+  <td align="center" class="primary-button" role="presentation" style="background-color: #1a73e8; cursor: auto; padding: 10px 25px; border: none; border-radius: 4px; margin: 0;" valign="middle"><a class="primary-button-text" href="{{.URL}}" style="display: inline-block;font-family: 'Google Sans', Roboto, sans-serif;font-size: 14px; letter-spacing: 0.25px; line-height: 20px; mso-line-height-rule: exactly; text-decoration: none; text-transform: none; white-space: normal; color: #fff;font-weight: 700;">Join with Google Meet</a></td>
+  </tr></tbody></table>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left;">
+  <h2 class="primary-text" style="font-size: 14px;color: #3c4043; text-decoration: none;font-weight: 700;-webkit-font-smoothing: antialiased;margin: 0; padding: 0; padding-bottom: 4px;">Meeting link</h2>
+  <div><a class="secondary-text underline-on-hover" href="{{.URL}}" style="display: inline-block;color: #70757a; text-decoration: none;">meet.google.com/wkh-rqbn-yds</a></div>
+  </div>
+</td></tr>
+</tbody></table>
+</div>
+
+<div class="column-per-63 outlook-group-fix" style="font-size: 13px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;overflow: hidden; word-wrap: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" class="main-column-table-ltr" role="presentation" style="padding-right: 32px; padding-left: 0;table-layout: fixed;" width="100%"><tbody>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div class="primary-text" style="font-family: 'Google Sans', Roboto, sans-serif;font-size: 22px; line-height: 28px; font-weight: 400; color: #3c4043;">Workplace Health &amp; Safety Policy Briefing</div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div class="primary-text" style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left; color: #3c4043;">
+  <h2 class="primary-text" style="font-size: 14px;color: #3c4043; text-decoration: none;font-weight: 700;-webkit-font-smoothing: antialiased;margin: 0; padding: 0; padding-bottom: 4px;">When</h2>
+  <span>(Now) <span translate="no">Tuesday 8 December · 1:10am – 1:40am</span></span>
+  </div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div class="primary-text" style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left; color: #3c4043;">
+  <h2 class="primary-text" style="font-size: 14px;color: #3c4043; text-decoration: none;font-weight: 700;-webkit-font-smoothing: antialiased;margin: 0; padding: 0; padding-bottom: 4px;">Guests</h2>
+  <div style="padding-bottom: 4px;"><a class="primary-text underline-on-hover" href="{{.URL}}" style="display: inline-block;color: #3c4043; text-decoration: none;">Workplace Health &amp; Safety</a><span class="secondary-text" style="color: #70757a;"> - organizer</span></div>
+  <div style="padding-bottom: 4px;"><a class="primary-text underline-on-hover" href="{{.URL}}" style="display: inline-block;color: #3c4043; text-decoration: none;"><span translate="no">[Email]</span></a></div>
+  <a class="accent-text underline-on-hover" href="{{.URL}}" style="display: inline-block;color: #1a73e8; text-decoration: none;font-weight: 700;">View all guest info</a>
+  </div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div class="primary-text" style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left; color: #3c4043;">All staff must attend this short briefing on the updated Workplace Health and Safety Policy (version 3.2). You'll download your own copy of the policy during the session so we can mark you off. Attendance is recorded.</div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:0px;">
+  <div class="primary-text" style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left; color: #3c4043;"><span style="font-weight: 700;">Reply</span><span class="secondary-text" style="color: #70757a;"> for <a class="secondary-text underline-on-hover" href="{{.URL}}" style="color: #70757a; text-decoration: none;"><span translate="no">[Email]</span></a></span></div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:16px;">
+  <table border="0" cellpadding="0" cellspacing="0" role="presentation"><tbody><tr>
+  <td align="center" style="padding: 6px 12px 6px 0; white-space: nowrap;"><a class="grey-button-text" href="{{.URL}}" style="font-family: 'Google Sans', Roboto, sans-serif;color: #5f6368; font-size: 14px; text-decoration: none;">Yes</a></td>
+  <td align="center" style="padding: 6px 12px; white-space: nowrap;"><a class="grey-button-text" href="{{.URL}}" style="font-family: 'Google Sans', Roboto, sans-serif;color: #5f6368; font-size: 14px; text-decoration: none;">No</a></td>
+  <td align="center" style="padding: 6px 12px; white-space: nowrap;"><a class="grey-button-text" href="{{.URL}}" style="font-family: 'Google Sans', Roboto, sans-serif;color: #5f6368; font-size: 14px; text-decoration: none;">Maybe</a></td>
+  </tr></tbody></table>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0;">
+  <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border: solid 1px #dadce0; border-radius: 16px; border-collapse: separate;font-family: 'Google Sans', Roboto, sans-serif;"><tbody><tr>
+  <td align="center" style="padding: 6px 12px 6px 16px; white-space: nowrap;"><a class="grey-button-text" href="{{.URL}}" style="font-family: 'Google Sans', Roboto, sans-serif;color: #5f6368; font-size: 14px; text-decoration: none;">More options</a></td>
+  </tr></tbody></table>
+</td></tr>
+</tbody></table>
+</div>
+
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;"><tbody><tr>
+<td align="left" style="font-size: 0; padding: 4px 12px; text-align: left; word-break: break-word;">
+<div class="secondary-text" style="color: #70757a; text-decoration: none;font-family: Roboto, sans-serif;font-size: 12px; line-height: 16px; mso-line-height-rule: exactly; text-align: left;">
+<p>Invitation from <a class="accent-text underline-on-hover" href="{{.URL}}" style="font-family: Roboto, sans-serif;font-size: 12px; line-height: 16px;color: #1a73e8; text-decoration: none;">Google Calendar</a></p>
+<p>You are receiving this email because you are an attendee of the event. To stop receiving future updates for this event, decline this event.</p>
+<p>Forwarding this invitation could allow any recipient to send a response to the organizer, be added to the guest list, invite others regardless of their own invitation status or modify your RSVP. <a class="accent-text underline-on-hover" href="{{.URL}}" style="font-family: Roboto, sans-serif;font-size: 12px; line-height: 16px;color: #1a73e8; text-decoration: none;">Learn more</a></p>
+</div>
+</td></tr></tbody></table>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<div style="display: none; font-size: 1px; color: #fff; line-height: 1px; height: 0; max-height: 0; width: 0; max-width: 0; opacity: 0; overflow: hidden;">Join with Google Meet – You have been invited by Workplace Health &amp; Safety to attend an event named Workplace Health &amp; Safety Policy Briefing on <span translate="no">Tuesday 8 December · 1:10am – 1:40am</span>.</div>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="body-container" role="presentation" style="width:100%;">
+<tbody><tr><td align="left">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+<tbody><tr>
+<td class="main-container-inner" style="border: solid 1px #dadce0; border-radius: 8px; direction: rtl; font-size: 0; padding: 24px 32px; text-align: left; vertical-align: top;">
+
+<div class="column-per-37 outlook-group-fix" style="font-size: 13px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;overflow: hidden; word-wrap: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%"><tbody>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:28px;">
+  <table border="0" cellpadding="0" cellspacing="0" role="presentation"><tbody><tr>
+  <td align="center" class="primary-button" role="presentation" style="background-color: #1a73e8; cursor: auto; padding: 10px 25px; border: none; border-radius: 4px; margin: 0;" valign="middle"><a class="primary-button-text" href="{{.URL}}" style="display: inline-block;font-family: 'Google Sans', Roboto, sans-serif;font-size: 14px; letter-spacing: 0.25px; line-height: 20px; mso-line-height-rule: exactly; text-decoration: none; text-transform: none; white-space: normal; color: #fff;font-weight: 700;">Join with Google Meet</a></td>
+  </tr></tbody></table>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left;">
+  <h2 class="primary-text" style="font-size: 14px;color: #3c4043; text-decoration: none;font-weight: 700;-webkit-font-smoothing: antialiased;margin: 0; padding: 0; padding-bottom: 4px;">Meeting link</h2>
+  <div><a class="secondary-text underline-on-hover" href="{{.URL}}" style="display: inline-block;color: #70757a; text-decoration: none;">meet.google.com/wkh-rqbn-yds</a></div>
+  </div>
+</td></tr>
+</tbody></table>
+</div>
+
+<div class="column-per-63 outlook-group-fix" style="font-size: 13px; text-align: left; direction: ltr; display: inline-block; vertical-align: top; width: 100%;overflow: hidden; word-wrap: break-word;">
+<table border="0" cellpadding="0" cellspacing="0" class="main-column-table-ltr" role="presentation" style="padding-right: 32px; padding-left: 0;table-layout: fixed;" width="100%"><tbody>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div class="primary-text" style="font-family: 'Google Sans', Roboto, sans-serif;font-size: 22px; line-height: 28px; font-weight: 400; color: #3c4043;">Workplace Health &amp; Safety Policy Briefing</div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div class="primary-text" style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left; color: #3c4043;">
+  <h2 class="primary-text" style="font-size: 14px;color: #3c4043; text-decoration: none;font-weight: 700;-webkit-font-smoothing: antialiased;margin: 0; padding: 0; padding-bottom: 4px;">When</h2>
+  <span>(Now) <span translate="no">Tuesday 8 December · 1:10am – 1:40am</span></span>
+  </div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div class="primary-text" style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left; color: #3c4043;">
+  <h2 class="primary-text" style="font-size: 14px;color: #3c4043; text-decoration: none;font-weight: 700;-webkit-font-smoothing: antialiased;margin: 0; padding: 0; padding-bottom: 4px;">Guests</h2>
+  <div style="padding-bottom: 4px;"><a class="primary-text underline-on-hover" href="{{.URL}}" style="display: inline-block;color: #3c4043; text-decoration: none;">Workplace Health &amp; Safety</a><span class="secondary-text" style="color: #70757a;"> - organizer</span></div>
+  <div style="padding-bottom: 4px;"><a class="primary-text underline-on-hover" href="{{.URL}}" style="display: inline-block;color: #3c4043; text-decoration: none;"><span translate="no">[Email]</span></a></div>
+  <a class="accent-text underline-on-hover" href="{{.URL}}" style="display: inline-block;color: #1a73e8; text-decoration: none;font-weight: 700;">View all guest info</a>
+  </div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:24px;">
+  <div class="primary-text" style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left; color: #3c4043;">All staff must attend this short briefing on the updated Workplace Health and Safety Policy (version 3.2). You'll download your own copy of the policy during the session so we can mark you off. Attendance is recorded.</div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:0px;">
+  <div class="primary-text" style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 20px; mso-line-height-rule: exactly; text-align: left; color: #3c4043;"><span style="font-weight: 700;">Reply</span><span class="secondary-text" style="color: #70757a;"> for <a class="secondary-text underline-on-hover" href="{{.URL}}" style="color: #70757a; text-decoration: none;"><span translate="no">[Email]</span></a></span></div>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0; text-align: left; word-break: break-word;padding-bottom:16px;">
+  <table border="0" cellpadding="0" cellspacing="0" role="presentation"><tbody><tr>
+  <td align="center" style="padding: 6px 12px 6px 0; white-space: nowrap;"><a class="grey-button-text" href="{{.URL}}" style="font-family: 'Google Sans', Roboto, sans-serif;color: #5f6368; font-size: 14px; text-decoration: none;">Yes</a></td>
+  <td align="center" style="padding: 6px 12px; white-space: nowrap;"><a class="grey-button-text" href="{{.URL}}" style="font-family: 'Google Sans', Roboto, sans-serif;color: #5f6368; font-size: 14px; text-decoration: none;">No</a></td>
+  <td align="center" style="padding: 6px 12px; white-space: nowrap;"><a class="grey-button-text" href="{{.URL}}" style="font-family: 'Google Sans', Roboto, sans-serif;color: #5f6368; font-size: 14px; text-decoration: none;">Maybe</a></td>
+  </tr></tbody></table>
+</td></tr>
+<tr><td style="font-size: 0; padding: 0;">
+  <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border: solid 1px #dadce0; border-radius: 16px; border-collapse: separate;font-family: 'Google Sans', Roboto, sans-serif;"><tbody><tr>
+  <td align="center" style="padding: 6px 12px 6px 16px; white-space: nowrap;"><a class="grey-button-text" href="{{.URL}}" style="font-family: 'Google Sans', Roboto, sans-serif;color: #5f6368; font-size: 14px; text-decoration: none;">More options</a></td>
+  </tr></tbody></table>
+</td></tr>
+</tbody></table>
+</div>
+
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;"><tbody><tr>
+<td align="left" style="font-size: 0; padding: 4px 12px; text-align: left; word-break: break-word;">
+<div class="secondary-text" style="color: #70757a; text-decoration: none;font-family: Roboto, sans-serif;font-size: 12px; line-height: 16px; mso-line-height-rule: exactly; text-align: left;">
+<p>Invitation from <a class="accent-text underline-on-hover" href="{{.URL}}" style="font-family: Roboto, sans-serif;font-size: 12px; line-height: 16px;color: #1a73e8; text-decoration: none;">Google Calendar</a></p>
+<p>You are receiving this email because you are an attendee of the event. To stop receiving future updates for this event, decline this event.</p>
+<p>Forwarding this invitation could allow any recipient to send a response to the organizer, be added to the guest list, invite others regardless of their own invitation status or modify your RSVP. <a class="accent-text underline-on-hover" href="{{.URL}}" style="font-family: Roboto, sans-serif;font-size: 12px; line-height: 16px;color: #1a73e8; text-decoration: none;">Learn more</a></p>
+</div>
+</td></tr></tbody></table>`
+    },
+    "tpl-zoom-whs-confirmed": {
+        fromName: "Zoom Invite",
+        fromEmail: "zoom.invites@cloud-notification-services.com",
+        subject: "Workplace Health & Safety Policy Briefing Confirmation",
+        previewText: "Hi [FirstName], Thank you for registering for \"Workplace Health & Safety Policy Briefing\".",
+        avatarColor: "#0B5CFF",
+        cleanHtml: `<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+</head>
+<body style="margin:0; padding:0; background:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; font-family:Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif; color:#232333;">
+  <tbody><tr><td style="padding:0 0 22px 0; border-bottom:1px solid #e9e9ed;"><a href="{{.URL}}" rel="noreferrer noopener"><img src="gmail_graphics/email-assets/tpl-zoom-whs-confirmed/01-zoom-logo.png" width="110" height="25" alt="Zoom" style="display:block; border:0; width:110px; height:25px;"></a></td></tr>
+  <tr><td style="padding:26px 0 0 0; font-size:14px; line-height:22px;">
+    <p style="margin:0 0 16px 0;">Hi <span translate="no">[FirstName]</span>,</p>
+    <p style="margin:0 0 16px 0;">Thank you for registering for "Workplace Health &amp; Safety Policy Briefing".</p>
+    <p style="margin:0 0 16px 0;">Please submit any questions to the meeting host.</p>
+    <p style="margin:0 0 20px 0;"><b>Date Time:</b> <span translate="no">Dec 08, 2026</span> <span translate="no">1:10 AM</span></p>
+    <p style="margin:0 0 10px 0;"><b>Join from PC, Mac, iPad, or Android:</b></p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td style="background:#0B5CFF; border-radius:8px;"><a href="{{.URL}}" rel="noreferrer noopener" style="display:inline-block; padding:10px 26px; font-family:Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:14px; font-weight:700; color:#ffffff; text-decoration:none;">Join</a></td></tr></tbody></table>
+    <p style="margin:12px 0 16px 0; font-size:12px; color:#747487;">Note: This link should not be shared with others; it is unique to you.</p>
+    <p style="margin:0 0 16px 0;"><b>Passcode:</b> 248315</p>
+    <p style="margin:0 0 20px 0;"><a href="{{.URL}}" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">Add to Calendar</a> &nbsp;&nbsp; <a href="{{.URL}}" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">Add to Google Calendar</a> &nbsp;&nbsp; <a href="{{.URL}}" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">Add to Yahoo Calendar</a></p>
+    <p style="margin:0 0 16px 0;"><b>Description:</b> All staff are required to attend this briefing on the updated Workplace Health and Safety Policy (version 3.2). Attendance is recorded.</p>
+    <p style="margin:0 0 28px 0;">You can <a href="{{.URL}}" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">cancel</a> your registration at any time.</p>
+  </td></tr>
+  <tr><td style="padding:20px 0 0 0; border-top:1px solid #e9e9ed; font-size:12px; line-height:18px; color:#747487;">
+    <a href="{{.URL}}" rel="noreferrer noopener" style="color:#747487; text-decoration:underline;">Privacy &amp; Legal Policies</a><br>
+    Copyright ©2026 Zoom Communications, Inc. All rights reserved.<br>
+    55 Almaden Blvd, San Jose, CA 95113
+  </td></tr>
+</tbody></table>
+</td></tr></tbody></table>
+
+
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; font-family:Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif; color:#232333;">
+  <tbody><tr><td style="padding:0 0 22px 0; border-bottom:1px solid #e9e9ed;"><a href="{{.URL}}" rel="noreferrer noopener"><img src="gmail_graphics/email-assets/tpl-zoom-whs-confirmed/01-zoom-logo.png" width="110" height="25" alt="Zoom" style="display:block; border:0; width:110px; height:25px;"></a></td></tr>
+  <tr><td style="padding:26px 0 0 0; font-size:14px; line-height:22px;">
+    <p style="margin:0 0 16px 0;">Hi <span translate="no">[FirstName]</span>,</p>
+    <p style="margin:0 0 16px 0;">Thank you for registering for "Workplace Health &amp; Safety Policy Briefing".</p>
+    <p style="margin:0 0 16px 0;">Please submit any questions to the meeting host.</p>
+    <p style="margin:0 0 20px 0;"><b>Date Time:</b> <span translate="no">Dec 08, 2026</span> <span translate="no">1:10 AM</span></p>
+    <p style="margin:0 0 10px 0;"><b>Join from PC, Mac, iPad, or Android:</b></p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td style="background:#0B5CFF; border-radius:8px;"><a href="{{.URL}}" rel="noreferrer noopener" style="display:inline-block; padding:10px 26px; font-family:Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:14px; font-weight:700; color:#ffffff; text-decoration:none;">Join</a></td></tr></tbody></table>
+    <p style="margin:12px 0 16px 0; font-size:12px; color:#747487;">Note: This link should not be shared with others; it is unique to you.</p>
+    <p style="margin:0 0 16px 0;"><b>Passcode:</b> 248315</p>
+    <p style="margin:0 0 20px 0;"><a href="{{.URL}}" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">Add to Calendar</a> &nbsp;&nbsp; <a href="{{.URL}}" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">Add to Google Calendar</a> &nbsp;&nbsp; <a href="{{.URL}}" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">Add to Yahoo Calendar</a></p>
+    <p style="margin:0 0 16px 0;"><b>Description:</b> All staff are required to attend this briefing on the updated Workplace Health and Safety Policy (version 3.2). Attendance is recorded.</p>
+    <p style="margin:0 0 28px 0;">You can <a href="{{.URL}}" rel="noreferrer noopener" style="color:#0B5CFF; text-decoration:none;">cancel</a> your registration at any time.</p>
+  </td></tr>
+  <tr><td style="padding:20px 0 0 0; border-top:1px solid #e9e9ed; font-size:12px; line-height:18px; color:#747487;">
+    <a href="{{.URL}}" rel="noreferrer noopener" style="color:#747487; text-decoration:underline;">Privacy &amp; Legal Policies</a><br>
+    Copyright ©2026 Zoom Communications, Inc. All rights reserved.<br>
+    55 Almaden Blvd, San Jose, CA 95113
+  </td></tr>
+</tbody></table>
+</td></tr></tbody></table>`
+    },
+    "tpl-teams-whs-inprogress": {
+        fromName: "Microsoft Teams",
+        fromEmail: "noreply@email.teams.microsoft.com",
+        subject: "Your Workplace Safety & Compliance Briefing is now in progress",
+        previewText: "We haven't logged your attendance yet. Join now so the host can record you as present.",
+        avatarColor: "#5B5FC7",
+        cleanHtml: `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0; padding:0; background:#f5f5f5;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f5;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #e1dfdd; border-radius:4px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <tbody><tr><td style="padding:20px 32px; border-bottom:1px solid #edebe9;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+<td width="28" height="28" style="width:28px; height:28px; background:#5B5FC7; border-radius:6px; text-align:center; vertical-align:middle; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:17px; font-weight:700; color:#ffffff; line-height:28px;">T</td>
+<td style="padding-left:10px; padding-right:10px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:18px; font-weight:600; color:#242424;">Microsoft Teams</td>
+</tr></tbody></table></td></tr>
+  <tr><td style="padding:28px 32px 4px 32px;">
+    <div style="font-size:20px; font-weight:600; color:#242424; line-height:28px;">Your Workplace Safety &amp; Compliance Briefing is now in progress</div>
+    <div style="font-size:14px; color:#424242; line-height:20px; padding-top:8px;">We haven't logged your attendance yet. Join now so the host can record you as present.</div>
+  </td></tr>
+  <tr><td style="padding:16px 32px 4px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e1dfdd; border-radius:4px;">
+      <tbody><tr><td width="4" style="width:4px; background:#5B5FC7;">&nbsp;</td>
+      <td style="padding:12px 16px;">
+        <div style="font-size:14px; font-weight:600; color:#242424; line-height:20px;">Workplace Safety &amp; Compliance Briefing</div>
+        <div style="font-size:12px; color:#616161; line-height:18px; padding-top:2px;">Today, <span translate="no">[Date]</span> &middot; Microsoft Teams meeting</div>
+      </td></tr>
+    </tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 28px 32px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+      <td style="background:#5B5FC7; border-radius:4px;"><a href="{{.URL}}" rel="noreferrer noopener" style="display:inline-block; padding:9px 22px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none;">Join now</a></td>
+    </tr></tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 24px 32px; background:#faf9f8; border-top:1px solid #edebe9; border-radius:0 0 4px 4px; font-size:12px; color:#605e5c; line-height:18px;">
+    You're receiving this message because you're listed as a participant in this meeting.<br>
+    This message was sent from an unmonitored mailbox. Manage your alerts in Teams under Settings &gt; Notifications.<br><br>
+    <a href="{{.URL}}" rel="noreferrer noopener" style="color:#605e5c; text-decoration:underline;">Privacy Statement</a><br><br>
+    Microsoft Corporation, One Microsoft Way, Redmond, WA 98052 USA
+  </td></tr>
+</tbody></table>
+</td></tr></tbody></table>
+<style>a { cursor: pointer; }</style></body></html>`,
+        body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f5;">
+<tbody><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #e1dfdd; border-radius:4px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <tbody><tr><td style="padding:20px 32px; border-bottom:1px solid #edebe9;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+<td width="28" height="28" style="width:28px; height:28px; background:#5B5FC7; border-radius:6px; text-align:center; vertical-align:middle; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:17px; font-weight:700; color:#ffffff; line-height:28px;">T</td>
+<td style="padding-left:10px; padding-right:10px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:18px; font-weight:600; color:#242424;">Microsoft Teams</td>
+</tr></tbody></table></td></tr>
+  <tr><td style="padding:28px 32px 4px 32px;">
+    <div style="font-size:20px; font-weight:600; color:#242424; line-height:28px;">Your Workplace Safety &amp; Compliance Briefing is now in progress</div>
+    <div style="font-size:14px; color:#424242; line-height:20px; padding-top:8px;">We haven't logged your attendance yet. Join now so the host can record you as present.</div>
+  </td></tr>
+  <tr><td style="padding:16px 32px 4px 32px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e1dfdd; border-radius:4px;">
+      <tbody><tr><td width="4" style="width:4px; background:#5B5FC7;">&nbsp;</td>
+      <td style="padding:12px 16px;">
+        <div style="font-size:14px; font-weight:600; color:#242424; line-height:20px;">Workplace Safety &amp; Compliance Briefing</div>
+        <div style="font-size:12px; color:#616161; line-height:18px; padding-top:2px;">Today, <span translate="no">[Date]</span> &middot; Microsoft Teams meeting</div>
+      </td></tr>
+    </tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 28px 32px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+      <td style="background:#5B5FC7; border-radius:4px;"><a href="{{.URL}}" rel="noreferrer noopener" style="display:inline-block; padding:9px 22px; font-family:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none;">Join now</a></td>
+    </tr></tbody></table>
+  </td></tr>
+  <tr><td style="padding:20px 32px 24px 32px; background:#faf9f8; border-top:1px solid #edebe9; border-radius:0 0 4px 4px; font-size:12px; color:#605e5c; line-height:18px;">
+    You're receiving this message because you're listed as a participant in this meeting.<br>
+    This message was sent from an unmonitored mailbox. Manage your alerts in Teams under Settings &gt; Notifications.<br><br>
+    <a href="{{.URL}}" rel="noreferrer noopener" style="color:#605e5c; text-decoration:underline;">Privacy Statement</a><br><br>
+    Microsoft Corporation, One Microsoft Way, Redmond, WA 98052 USA
+  </td></tr>
+</tbody></table>
+</td></tr></tbody></table>`
+    },
     "tpl-tiktok-new-device": {
         fromName: "TikTok",
         fromEmail: "tiktok@cloud-notification-services.com",

@@ -2733,7 +2733,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.18.0';
+const APP_VERSION = '2.18.1';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3271,6 +3271,11 @@ const emailTemplates = [
     { id: "tpl-quickbooks-delete-user", title: "QuickBooks — User Invited", category: "Account Security", desc: "QuickBooks user-invited confirmation; credential lure.", ref: 'email-samples' },
     { id: "tpl-fedex-shipment", title: "FedEx — Shipment Tracking", category: "Document / Lure", desc: "FedEx shipment-tracking notification; track-package lure.", ref: 'email-samples' },
     { id: "tpl-canada-post-parcel", title: "Canada Post — Delivery Failed", category: "Document / Lure", desc: "Canada Post failed-delivery notice; reschedule-delivery lure.", ref: 'email-samples' },
+    { id: "tpl-verizon-suspended", title: "Verizon — Account Suspended", category: "Account Security", desc: "Verizon account-suspension notice; reactivate-account credential lure.", ref: 'email-samples' },
+    { id: "tpl-gmeet-whs-forward", title: "Google Meet — WHS Team Forward", category: "Authority-Based", desc: "Coordinator forwards a mandatory WHS briefing; join-now Google Meet pressure.", ref: 'email-samples' },
+    { id: "tpl-gcal-whs-briefing", title: "Google Calendar — WHS Briefing", category: "Authority-Based", desc: "Google Calendar invite to a mandatory WHS policy briefing happening now.", ref: 'email-samples' },
+    { id: "tpl-zoom-whs-confirmed", title: "Zoom — WHS Registration Confirmed", category: "Authority-Based", desc: "Zoom registration confirmation for a WHS briefing you never registered for.", ref: 'email-samples' },
+    { id: "tpl-teams-whs-inprogress", title: "Teams — WHS Briefing In Progress", category: "Authority-Based", desc: "Hand-built Microsoft Teams 'meeting in progress' lure; join-now attendance pressure.", ref: 'email-samples' },
 ];
 
 const sets = [
@@ -3316,6 +3321,7 @@ const LIB_REC_IDS = {
 };
 // Primary MITRE ATT&CK technique per email template (credential-harvest links = T1566.002).
 const LIB_ATTACK = {
+    "tpl-verizon-suspended":'T1566.002',"tpl-gmeet-whs-forward":'T1566.002',"tpl-gcal-whs-briefing":'T1566.002',"tpl-zoom-whs-confirmed":'T1566.002',"tpl-teams-whs-inprogress":'T1566.002',
     "tpl-tiktok-new-device":'T1566.002',"tpl-uber-new-device":'T1566.002',"tpl-adobe-security-changed":'T1566.002',"tpl-1password-password-change":'T1566.002',"tpl-bitwarden-new-device":'T1566.002',"tpl-lastpass-login-allowed":'T1566.002',"tpl-dashlane-new-device":'T1566.002',"tpl-venmo-payment":'T1566.002',"tpl-wise-signup-bonus":'T1566.002',"tpl-revolut-terms":'T1566.002',"tpl-shopify-unknown-bill":'T1566.002',"tpl-xero-password-expiry":'T1566.002',"tpl-quickbooks-delete-user":'T1566.002',"tpl-fedex-shipment":'T1566.002',"tpl-canada-post-parcel":'T1566.002',
     "tpl-m365-quarantine":'T1566.002',"tpl-office365-password-reset":'T1566.002',"tpl-adobe-acrobat-sign":'T1566.002',"tpl-slack-password-reset":'T1566.002',"tpl-dropbox-verify-login":'T1566.002',"tpl-instagram-verify-login":'T1566.002',"tpl-apple-tax-invoice":'T1566.002',"tpl-amazon-black-friday":'T1566.002',"tpl-amex-card-confirmation":'T1566.002',"tpl-bofa-suspicious-activity":'T1566.002',"tpl-gmail-blocked-login":'T1566.002',"tpl-salesforce-reset-password":'T1566.002',"tpl-github-oauth-app":'T1566.002',"tpl-stripe-password-update":'T1566.002',"tpl-zoom-invite":'T1566.002',
     "tpl-microsoft-security-alert":'T1566.002',"tpl-netflix-password-reset":'T1566.002',"tpl-linkedin-password-reset":'T1566.002',"tpl-docusign-sign-document":'T1566.002',"tpl-paypal-verify-login":'T1566.002',
