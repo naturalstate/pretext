@@ -2747,7 +2747,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.19.1';
+const APP_VERSION = '2.20.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3305,6 +3305,21 @@ const emailTemplates = [
     { id: "tpl-onedrive-excel-share", title: "OneDrive — Excel Share", category: "Document / Lure", desc: "OneDrive Excel file-share; open-document credential lure.", ref: 'email-samples' },
     { id: "tpl-ceo-payment-auth", title: "CEO — Payment Authorization", category: "Financial", desc: "CEO-impersonation BEC; urgent end-of-day payment approval.", ref: 'email-samples' },
     { id: "tpl-qantas-unusual-login", title: "Qantas — Unusual Login", category: "Account Security", desc: "Qantas Frequent Flyer unusual-login alert; credential lure.", ref: 'email-samples' },
+    { id: "tpl-spam-filter-quarantine", title: "Spam Filter — Quarantine Digest", category: "Account Security", desc: "Spam-filter quarantine digest; release-messages credential lure.", ref: 'email-samples' },
+    { id: "tpl-email-deactivation", title: "Email — Account Deactivation", category: "Account Security", desc: "Email-account deactivation notice; verify-to-keep-access credential lure.", ref: 'email-samples' },
+    { id: "tpl-urgent-software-update", title: "IT — Urgent Software Update", category: "Authority-Based", desc: "IT help-desk urgent software-update order; install/login lure.", ref: 'email-samples' },
+    { id: "tpl-password-change", title: "IT — Change Your Password", category: "Account Security", desc: "Tech-support mandatory password change after a breach; credential lure.", ref: 'email-samples' },
+    { id: "tpl-confluence-calendar", title: "Confluence — Calendar Event", category: "Document / Lure", desc: "Confluence calendar event notification; view-event credential lure.", ref: 'email-samples' },
+    { id: "tpl-monday-policy-violation", title: "Monday.com — Policy Violation", category: "Authority-Based", desc: "monday.com mention in a policy-violation register; view-record lure.", ref: 'email-samples' },
+    { id: "tpl-zoho-group-invite", title: "Zoho — Group Invitation", category: "Document / Lure", desc: "Zoho group invitation; accept-invite credential lure.", ref: 'email-samples' },
+    { id: "tpl-clickup-suspicious-login", title: "ClickUp — Suspicious Login", category: "Account Security", desc: "ClickUp suspicious-login alert; secure-account credential lure.", ref: 'email-samples' },
+    { id: "tpl-mailchimp-policy-violation", title: "Mailchimp — Compliance Violation", category: "Authority-Based", desc: "Mailchimp compliance-violation notice; resolve-now credential lure.", ref: 'email-samples' },
+    { id: "tpl-ziprecruiter-job-offer", title: "ZipRecruiter — Job Offer", category: "Document / Lure", desc: "Fake ZipRecruiter job offer from an automated pairing system; lure.", ref: 'email-samples' },
+    { id: "tpl-vanta-outstanding-task", title: "Vanta — Outstanding Tasks", category: "Account Security", desc: "Vanta onboarding; incomplete-tasks login lure.", ref: 'email-samples' },
+    { id: "tpl-drata-inactivity", title: "Drata — Account Inactivity", category: "Account Security", desc: "Drata inactivity notice; log-in-to-reactivate credential lure.", ref: 'email-samples' },
+    { id: "tpl-bamboohr-benefits", title: "BambooHR — Benefits Active", category: "Document / Lure", desc: "BambooHR benefits-active notice; view-benefits credential lure.", ref: 'email-samples' },
+    { id: "tpl-udemy-credits", title: "Udemy — Credits Received", category: "Document / Lure", desc: "Udemy free-credits notification; claim-credits lure.", ref: 'email-samples' },
+    { id: "tpl-teams-task-assignment", title: "Teams — Task Assigned", category: "Document / Lure", desc: "Microsoft Teams task-assigned notification; view-task credential lure.", ref: 'email-samples' },
 ];
 
 const sets = [
@@ -3350,6 +3365,7 @@ const LIB_REC_IDS = {
 };
 // Primary MITRE ATT&CK technique per email template (credential-harvest links = T1566.002).
 const LIB_ATTACK = {
+    "tpl-spam-filter-quarantine":'T1566.002',"tpl-email-deactivation":'T1566.002',"tpl-urgent-software-update":'T1566.002',"tpl-password-change":'T1566.002',"tpl-confluence-calendar":'T1566.002',"tpl-monday-policy-violation":'T1566.002',"tpl-zoho-group-invite":'T1566.002',"tpl-clickup-suspicious-login":'T1566.002',"tpl-mailchimp-policy-violation":'T1566.002',"tpl-ziprecruiter-job-offer":'T1566.002',"tpl-vanta-outstanding-task":'T1566.002',"tpl-drata-inactivity":'T1566.002',"tpl-bamboohr-benefits":'T1566.002',"tpl-udemy-credits":'T1566.002',"tpl-teams-task-assignment":'T1566.002',
     "tpl-hsbc-account-locked":'T1566.002',"tpl-capitalone-card":'T1566.002',"tpl-facebook-verify-login":'T1566.002',"tpl-trello-workspace-invite":'T1566.002',"tpl-jira-notification":'T1566.002',"tpl-zendesk-password-reset":'T1566.002',"tpl-godaddy-domain-suspended":'T1566.002',"tpl-square-gift-card":'T1566.002',"tpl-starbucks-app":'T1566.002',"tpl-adp-direct-deposit":'T1566.002',"tpl-sharepoint-access-request":'T1566.002',"tpl-gdrive-shared-file":'T1566.002',"tpl-onedrive-excel-share":'T1566.002',"tpl-ceo-payment-auth":'T1566.002',"tpl-qantas-unusual-login":'T1566.002',
     "tpl-verizon-suspended":'T1566.002',"tpl-gmeet-whs-forward":'T1566.002',"tpl-gcal-whs-briefing":'T1566.002',"tpl-zoom-whs-confirmed":'T1566.002',"tpl-teams-whs-inprogress":'T1566.002',
     "tpl-tiktok-new-device":'T1566.002',"tpl-uber-new-device":'T1566.002',"tpl-adobe-security-changed":'T1566.002',"tpl-1password-password-change":'T1566.002',"tpl-bitwarden-new-device":'T1566.002',"tpl-lastpass-login-allowed":'T1566.002',"tpl-dashlane-new-device":'T1566.002',"tpl-venmo-payment":'T1566.002',"tpl-wise-signup-bonus":'T1566.002',"tpl-revolut-terms":'T1566.002',"tpl-shopify-unknown-bill":'T1566.002',"tpl-xero-password-expiry":'T1566.002',"tpl-quickbooks-delete-user":'T1566.002',"tpl-fedex-shipment":'T1566.002',"tpl-canada-post-parcel":'T1566.002',
