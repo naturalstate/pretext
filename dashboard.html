@@ -1766,6 +1766,7 @@
                 <button class="tools-dropdown-item" onclick="showBase64Tool()"><span data-icon="image"></span> Base64 Image Converter</button>
                 <button class="tools-dropdown-item" onclick="showSignatureTool()"><span data-icon="mail"></span> Email Signature Creator</button>
                 <button class="tools-dropdown-item" onclick="showReChainTool()"><span data-icon="mail"></span> RE: Reply-Chain Builder</button>
+                <button class="tools-dropdown-item" onclick="showBlocksTool()"><span data-icon="grid"></span> Page Blocks (Forgot / SSO)</button>
             </div>
         </div>
     </nav>
@@ -1793,6 +1794,7 @@
     <button class="mobile-nav-item sub" onclick="mnav(showBase64Tool)">Base64 Image Converter</button>
     <button class="mobile-nav-item sub" onclick="mnav(showSignatureTool)">Email Signature Creator</button>
     <button class="mobile-nav-item sub" onclick="mnav(showReChainTool)">RE: Reply-Chain Builder</button>
+    <button class="mobile-nav-item sub" onclick="mnav(showBlocksTool)">Page Blocks (Forgot / SSO)</button>
     <button class="mobile-nav-item" onclick="mnav(showSettings)">Settings</button>
     <div class="mobile-nav-version" id="mobile-nav-version"></div>
 </div>
@@ -2043,6 +2045,11 @@
                         <div id="create-token-palette" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
                     </div>
                     <textarea id="create-html" oninput="createPreview()" spellcheck="false" placeholder="Paste full HTML here…" style="width:100%;min-height:260px;font-family:ui-monospace,Menlo,monospace;font-size:12px;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);resize:vertical;box-sizing:border-box;margin-top:6px;"></textarea>
+                    <div id="create-block-insert" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">
+                        <span style="font-size:11px;color:var(--text3);">Add a block at the cursor:</span>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="openBlockForCreate('forgot')">+ Forgot password</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="openBlockForCreate('sso')">+ SSO</button>
+                    </div>
                     <div class="field-hint" id="create-placeholder-hint"></div>
                 </div>
 
@@ -2058,6 +2065,130 @@
                 <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">Live preview</div>
                 <div style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;height:460px;">
                     <iframe id="create-preview-frame" sandbox="allow-same-origin" style="width:100%;height:100%;border:0;background:#fff;"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     BLOCKS (Forgot-password / SSO building blocks)
+═══════════════════════════════════════════ -->
+<div id="view-blocks" class="view">
+    <div class="page">
+        <div class="home-header" style="margin-bottom:18px;display:flex;align-items:flex-start;gap:12px;">
+            <button class="btn btn-ghost" onclick="blkBack()" style="padding:4px 10px;">&#8592;</button>
+            <div>
+                <h2>Page Blocks</h2>
+                <p>Build drop-in blocks for login pages &mdash; a <strong>Forgot-password</strong> link/panel or an <strong>SSO</strong> provider row &mdash; with multiple looks and behaviors. Copy the HTML, or insert it straight into a custom page. Links use <code>{{.URL}}</code> so they wire to the campaign target.</p>
+            </div>
+        </div>
+
+        <div id="blk-insert-banner" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel,#161b22);border:1px solid var(--border);border-left:3px solid #3b82f6;border-radius:10px;padding:12px 16px;margin-bottom:18px;">
+            <div style="font-size:13px;color:var(--text2);">Inserting a block into your custom page. Configure it, then drop it in at the cursor.</div>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+                <button class="btn btn-ghost btn-sm" onclick="blkBackToCreate()">Back without inserting</button>
+                <button class="btn btn-primary btn-sm" onclick="blkInsertToCreate()">Insert into page</button>
+            </div>
+        </div>
+
+        <div style="display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:18px;">
+            <button id="blk-type-forgot" class="blk-type-btn" onclick="setBlkType('forgot')" style="padding:8px 18px;border:none;background:var(--accent);color:#fff;font-family:inherit;font-size:13px;cursor:pointer;">Forgot Password</button>
+            <button id="blk-type-sso" class="blk-type-btn" onclick="setBlkType('sso')" style="padding:8px 18px;border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer;">SSO</button>
+        </div>
+
+        <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,1fr);gap:22px;align-items:start;">
+            <!-- Form -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
+                <!-- Forgot-password options -->
+                <div id="blk-forgot-opts">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                        <div><label class="field-label" for="blk-f-variant">Style</label>
+                            <select id="blk-f-variant" onchange="blkCapture()" style="width:100%;">
+                                <option value="link">Inline link</option>
+                                <option value="link-right">Right-aligned link</option>
+                                <option value="button">Outlined button</option>
+                                <option value="help-row">Help row (two links)</option>
+                                <option value="panel">Boxed panel</option>
+                            </select>
+                        </div>
+                        <div><label class="field-label" for="blk-f-align">Alignment</label>
+                            <select id="blk-f-align" onchange="blkCapture()" style="width:100%;">
+                                <option value="left">Left</option><option value="center">Center</option><option value="right">Right</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-top:12px;"><label class="field-label" for="blk-f-text">Link text</label><input type="text" id="blk-f-text" value="Forgot password?" oninput="blkCapture()"></div>
+                    <div style="margin-top:12px;"><label class="field-label" for="blk-f-url">Target URL</label><input type="text" id="blk-f-url" value="{{.URL}}" oninput="blkCapture()"></div>
+                    <div id="blk-f-help-wrap" style="margin-top:12px;display:none;">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div><label class="field-label" for="blk-f-help-text">Second link text</label><input type="text" id="blk-f-help-text" value="Need help signing in?" oninput="blkCapture()"></div>
+                            <div><label class="field-label" for="blk-f-help-url">Second link URL</label><input type="text" id="blk-f-help-url" value="{{.URL}}" oninput="blkCapture()"></div>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:14px;align-items:end;">
+                        <div><label class="field-label" for="blk-f-color">Color</label><input type="color" id="blk-f-color" value="#0067b8" oninput="blkCapture()" style="width:64px;height:38px;padding:3px;cursor:pointer;"></div>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;padding-bottom:8px;"><input type="checkbox" id="blk-f-inherit" onchange="blkCapture()"> Inherit page color (use <code style="margin:0 3px;">currentColor</code>)</label>
+                    </div>
+                </div>
+
+                <!-- SSO options -->
+                <div id="blk-sso-opts" style="display:none;">
+                    <label class="field-label">Providers</label>
+                    <div id="blk-sso-providers" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-bottom:14px;"></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                        <div><label class="field-label" for="blk-s-layout">Layout</label>
+                            <select id="blk-s-layout" onchange="blkCapture()" style="width:100%;">
+                                <option value="stacked">Stacked buttons</option>
+                                <option value="row">Button row</option>
+                                <option value="icon">Icon only</option>
+                            </select>
+                        </div>
+                        <div><label class="field-label" for="blk-s-style">Button style</label>
+                            <select id="blk-s-style" onchange="blkCapture()" style="width:100%;">
+                                <option value="brand">Brand (canonical)</option>
+                                <option value="filled">Filled</option>
+                                <option value="outlined">Outlined</option>
+                                <option value="neutral">Neutral</option>
+                            </select>
+                        </div>
+                        <div><label class="field-label" for="blk-s-shape">Shape</label>
+                            <select id="blk-s-shape" onchange="blkCapture()" style="width:100%;">
+                                <option value="rounded">Rounded</option><option value="pill">Pill</option><option value="square">Square</option>
+                            </select>
+                        </div>
+                        <div><label class="field-label" for="blk-s-prefix">Label</label>
+                            <select id="blk-s-prefix" onchange="blkCapture()" style="width:100%;">
+                                <option value="Continue with">Continue with…</option>
+                                <option value="Sign in with">Sign in with…</option>
+                                <option value="Log in with">Log in with…</option>
+                                <option value="">Provider name only</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:12px;align-items:end;">
+                        <div><label class="field-label" for="blk-s-divider">Divider text</label><input type="text" id="blk-s-divider" value="or" placeholder="(blank = none)" oninput="blkCapture()"></div>
+                        <div><label class="field-label" for="blk-s-url">Target URL</label><input type="text" id="blk-s-url" value="{{.URL}}" oninput="blkCapture()"></div>
+                        <div><label class="field-label" for="blk-s-color">Accent</label><input type="color" id="blk-s-color" value="#0067b8" oninput="blkCapture()" style="width:64px;height:38px;padding:3px;cursor:pointer;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview + output -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;position:sticky;top:16px;">
+                <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">Live preview</div>
+                <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:22px;max-width:420px;">
+                    <div id="blk-preview"></div>
+                </div>
+                <div class="b64-out-block" style="margin-top:16px;">
+                    <div class="b64-out-head">
+                        <span>Block HTML</span>
+                        <span style="display:flex;gap:8px;">
+                            <button class="b64-copy" onclick="copyText(document.getElementById('blk-html').value, this)">Copy HTML</button>
+                            <button class="b64-copy" onclick="blkDownload()">Download</button>
+                        </span>
+                    </div>
+                    <textarea id="blk-html" class="b64-ta" readonly rows="6"></textarea>
                 </div>
             </div>
         </div>
@@ -2991,7 +3122,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.29.0';
+const APP_VERSION = '2.30.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -8397,6 +8528,7 @@ function setCreateType(type) {
     if (eb) { eb.style.background = isEmail ? 'var(--accent)' : 'transparent'; eb.style.color = isEmail ? '#fff' : 'var(--text2)'; }
     document.getElementById('create-title').textContent = isEmail ? 'Create New Email' : 'Create New Login Page';
     document.getElementById('create-email-meta').style.display = isEmail ? 'block' : 'none';
+    const blkIns = document.getElementById('create-block-insert'); if (blkIns) blkIns.style.display = isEmail ? 'none' : 'flex';
     // Category suggestions
     const dl = document.getElementById('create-cat-list');
     const cats = isEmail
@@ -8485,6 +8617,222 @@ function saveCreateTemplate() {
         showToast('Login page added to the library');
         showLibrary('login');
     }
+}
+
+// ── Page Blocks: Forgot-password & SSO ───────────────────────────────────────────
+// Generate drop-in, inline-styled HTML blocks with several looks/behaviors. Links
+// default to {{.URL}} so they wire to the campaign target. Provider marks are inline
+// SVG (monochrome via currentColor, except Microsoft's fixed four squares) so blocks
+// render with no external calls, in any style.
+
+const SSO_PROVIDERS = {
+    google:    { label: 'Google',    brandBg: '#ffffff', brandText: '#3c4043', brandBorder: '#dadce0', solid: '#4285F4' },
+    microsoft: { label: 'Microsoft', brandBg: '#ffffff', brandText: '#5e5e5e', brandBorder: '#8c8c8c', solid: '#2F2F2F', fixedIcon: true },
+    apple:     { label: 'Apple',     brandBg: '#000000', brandText: '#ffffff', brandBorder: '#000000', solid: '#000000' },
+    facebook:  { label: 'Facebook',  brandBg: '#1877F2', brandText: '#ffffff', brandBorder: '#1877F2', solid: '#1877F2' },
+    github:    { label: 'GitHub',    brandBg: '#24292f', brandText: '#ffffff', brandBorder: '#24292f', solid: '#24292f' },
+    linkedin:  { label: 'LinkedIn',  brandBg: '#0a66c2', brandText: '#ffffff', brandBorder: '#0a66c2', solid: '#0a66c2' },
+    okta:      { label: 'Okta',      brandBg: '#007dc1', brandText: '#ffffff', brandBorder: '#007dc1', solid: '#007dc1' },
+    saml:      { label: 'SSO / SAML', brandBg: '#334155', brandText: '#ffffff', brandBorder: '#334155', solid: '#334155' }
+};
+const SSO_ORDER = ['google','microsoft','apple','facebook','github','linkedin','okta','saml'];
+
+// Inline SVG mark (18px). currentColor so it follows the button text color; Microsoft keeps its four colors.
+function ssoIcon(key) {
+    const o = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block;flex:none;">';
+    switch (key) {
+        case 'microsoft': return '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block;flex:none;"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="13" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="13" width="10" height="10" fill="#00A4EF"/><rect x="13" y="13" width="10" height="10" fill="#FFB900"/></svg>';
+        case 'google':    return o + '<path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>';
+        case 'apple':     return o + '<path fill="currentColor" d="M16.365 1.43c0 1.14-.42 2.2-1.11 2.98-.84.95-2.2 1.68-3.33 1.6-.14-1.11.44-2.27 1.11-3.02.75-.84 2.09-1.47 3.2-1.52.02.33.03.65.03.96zM20.9 17.1c-.58 1.34-.86 1.94-1.6 3.13-1.04 1.66-2.5 3.73-4.31 3.75-1.61.02-2.02-1.05-4.2-1.04-2.18.01-2.63 1.06-4.24 1.04-1.81-.02-3.2-1.89-4.24-3.55C-.38 15.95-.92 9.37 2.3 6.07c1.04-1.08 2.42-1.76 3.88-1.76 1.6 0 2.61 1.05 3.94 1.05 1.28 0 2.06-1.05 3.91-1.05 1.3 0 2.68.71 3.66 1.93-3.22 1.76-2.69 6.36.21 7.86z"/></svg>';
+        case 'facebook':  return o + '<path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>';
+        case 'github':    return '<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="display:block;flex:none;"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+        case 'linkedin':  return o + '<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
+        case 'okta':      return o + '<path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 15a5 5 0 110-10 5 5 0 010 10z"/></svg>';
+        case 'saml':      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none;"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>';
+    }
+    return o + '</svg>';
+}
+
+const blkState = {
+    type: 'forgot',
+    returnTo: null,
+    forgot: { variant: 'link', text: 'Forgot password?', url: '{{.URL}}', align: 'left', color: '#0067b8', inherit: false, helpText: 'Need help signing in?', helpUrl: '{{.URL}}' },
+    sso: { providers: ['google','microsoft'], layout: 'stacked', style: 'brand', shape: 'rounded', prefix: 'Continue with', divider: 'or', url: '{{.URL}}', color: '#0067b8' }
+};
+
+function blkEsc(s) { return escHtml(s); }
+function blkUrlAttr(u) { return String(u || '#').replace(/"/g, '&quot;'); }
+
+function renderBlkProviders() {
+    const host = document.getElementById('blk-sso-providers');
+    if (!host) return;
+    host.innerHTML = SSO_ORDER.map(k => {
+        const checked = blkState.sso.providers.indexOf(k) >= 0 ? 'checked' : '';
+        return `<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;"><input type="checkbox" id="blk-sso-${k}" ${checked} onchange="blkCapture()"> ${blkEsc(SSO_PROVIDERS[k].label)}</label>`;
+    }).join('');
+}
+
+function blkCapture() {
+    const g = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+    const c = id => { const el = document.getElementById(id); return !!(el && el.checked); };
+    // forgot
+    blkState.forgot.variant = g('blk-f-variant') || 'link';
+    blkState.forgot.align   = g('blk-f-align') || 'left';
+    blkState.forgot.text    = g('blk-f-text');
+    blkState.forgot.url     = g('blk-f-url');
+    blkState.forgot.helpText= g('blk-f-help-text');
+    blkState.forgot.helpUrl = g('blk-f-help-url');
+    blkState.forgot.color   = g('blk-f-color') || '#0067b8';
+    blkState.forgot.inherit = c('blk-f-inherit');
+    document.getElementById('blk-f-help-wrap').style.display = (blkState.forgot.variant === 'help-row') ? 'block' : 'none';
+    // sso
+    blkState.sso.providers = SSO_ORDER.filter(k => c('blk-sso-' + k));
+    blkState.sso.layout = g('blk-s-layout') || 'stacked';
+    blkState.sso.style  = g('blk-s-style') || 'brand';
+    blkState.sso.shape  = g('blk-s-shape') || 'rounded';
+    blkState.sso.prefix = g('blk-s-prefix');
+    blkState.sso.divider= g('blk-s-divider');
+    blkState.sso.url    = g('blk-s-url');
+    blkState.sso.color  = g('blk-s-color') || '#0067b8';
+    blkRender();
+}
+
+function blkBuildForgot() {
+    const f = blkState.forgot;
+    const c = f.inherit ? 'currentColor' : (f.color || '#0067b8');
+    const url = blkUrlAttr(f.url);
+    const text = blkEsc(f.text || 'Forgot password?');
+    const align = f.align || 'left';
+    if (f.variant === 'button') {
+        return `<div style="text-align:${align};margin:14px 0;">\n  <a href="${url}" style="display:inline-block;padding:10px 18px;border:1px solid ${c};color:${c};border-radius:6px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;">${text}</a>\n</div>`;
+    }
+    if (f.variant === 'help-row') {
+        const t2 = blkEsc(f.helpText || 'Need help?'); const u2 = blkUrlAttr(f.helpUrl);
+        return `<div style="display:flex;gap:10px;align-items:center;justify-content:${align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start'};margin:14px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;">\n  <a href="${url}" style="color:${c};text-decoration:none;">${text}</a>\n  <span style="color:#bbb;">&bull;</span>\n  <a href="${u2}" style="color:${c};text-decoration:none;">${t2}</a>\n</div>`;
+    }
+    if (f.variant === 'panel') {
+        return `<div style="border:1px solid #e0e0e0;border-radius:8px;padding:16px;margin:14px 0;background:#fafafa;font-family:Arial,Helvetica,sans-serif;">\n  <div style="font-weight:600;margin-bottom:4px;color:#333;font-size:14px;">Can't sign in?</div>\n  <div style="font-size:13px;color:#666;margin-bottom:12px;">Reset your password to regain access to your account.</div>\n  <a href="${url}" style="display:inline-block;background:${c};color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:13px;">${text}</a>\n</div>`;
+    }
+    // link / link-right
+    const a = (f.variant === 'link-right') ? 'right' : align;
+    return `<div style="text-align:${a};margin:12px 0;font-family:Arial,Helvetica,sans-serif;">\n  <a href="${url}" style="color:${c};font-size:14px;text-decoration:none;">${text}</a>\n</div>`;
+}
+
+function blkBuildSso() {
+    const s = blkState.sso;
+    const keys = s.providers.length ? s.providers : ['google'];
+    const radius = s.shape === 'pill' ? '999px' : s.shape === 'square' ? '0' : '8px';
+    const url = blkUrlAttr(s.url);
+    const iconOnly = s.layout === 'icon';
+    const btn = key => {
+        const p = SSO_PROVIDERS[key];
+        let bg, text, border;
+        if (s.style === 'filled')       { bg = p.solid; text = '#ffffff'; border = p.solid; }
+        else if (s.style === 'outlined'){ bg = '#ffffff'; text = '#333333'; border = p.solid; }
+        else if (s.style === 'neutral') { bg = '#ffffff'; text = '#333333'; border = '#d0d0d0'; }
+        else                            { bg = p.brandBg; text = p.brandText; border = p.brandBorder; }
+        const label = (s.prefix ? s.prefix + ' ' : '') + p.label;
+        if (iconOnly) {
+            return `  <a href="${url}" aria-label="${blkEsc(label)}" title="${blkEsc(label)}" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;background:${bg};color:${text};border:1px solid ${border};border-radius:${s.shape === 'square' ? '0' : s.shape === 'pill' ? '999px' : '10px'};text-decoration:none;">${ssoIcon(key)}</a>`;
+        }
+        const block = s.layout === 'stacked';
+        return `  <a href="${url}" style="display:${block ? 'flex' : 'inline-flex'};${block ? 'width:100%;' : ''}align-items:center;justify-content:center;gap:10px;box-sizing:border-box;padding:11px 16px;background:${bg};color:${text};border:1px solid ${border};border-radius:${radius};text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:500;${block ? 'margin-bottom:10px;' : 'margin:0 8px 8px 0;'}">${ssoIcon(key)}<span>${blkEsc(label)}</span></a>`;
+    };
+    const buttons = keys.map(btn).join('\n');
+    const wrapOpen = iconOnly
+        ? `<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0;">`
+        : s.layout === 'row'
+            ? `<div style="display:flex;flex-wrap:wrap;margin:14px 0;">`
+            : `<div style="margin:14px 0;">`;
+    let divider = '';
+    if ((s.divider || '').trim()) {
+        divider = `<div style="display:flex;align-items:center;gap:12px;color:#888;font-family:Arial,Helvetica,sans-serif;font-size:13px;margin:16px 0;">\n  <span style="flex:1;height:1px;background:#e0e0e0;"></span>${blkEsc(s.divider.trim())}<span style="flex:1;height:1px;background:#e0e0e0;"></span>\n</div>`;
+    }
+    return `${divider}\n${wrapOpen}\n${buttons}\n</div>`;
+}
+
+function blkBuildHtml() {
+    return blkState.type === 'sso' ? blkBuildSso() : blkBuildForgot();
+}
+
+function blkRender() {
+    const html = blkBuildHtml();
+    const prev = document.getElementById('blk-preview');
+    if (prev) prev.innerHTML = html;
+    const ta = document.getElementById('blk-html');
+    if (ta) ta.value = html;
+}
+
+function setBlkType(type) {
+    blkState.type = (type === 'sso') ? 'sso' : 'forgot';
+    const isSso = blkState.type === 'sso';
+    const fb = document.getElementById('blk-type-forgot'), sb = document.getElementById('blk-type-sso');
+    if (fb) { fb.style.background = isSso ? 'transparent' : 'var(--accent)'; fb.style.color = isSso ? 'var(--text2)' : '#fff'; }
+    if (sb) { sb.style.background = isSso ? 'var(--accent)' : 'transparent'; sb.style.color = isSso ? '#fff' : 'var(--text2)'; }
+    document.getElementById('blk-forgot-opts').style.display = isSso ? 'none' : 'block';
+    document.getElementById('blk-sso-opts').style.display = isSso ? 'block' : 'none';
+    blkCapture();
+}
+
+function showBlocksTool() {
+    const dd = document.getElementById('tools-dropdown'); if (dd) dd.classList.remove('open');
+    blkState.returnTo = null;
+    document.getElementById('blk-insert-banner').style.display = 'none';
+    renderBlkProviders();
+    setBlkType(blkState.type);
+    showView('blocks');
+    setNavActive('nav-tools');
+    window.scrollTo(0, 0);
+}
+
+function blkBack() {
+    if (blkState.returnTo === 'create') { blkBackToCreate(); return; }
+    goHome();
+}
+
+// Insert bridge: open the Blocks tool from the Create New login builder.
+function openBlockForCreate(type) {
+    blkState.returnTo = 'create';
+    document.getElementById('blk-insert-banner').style.display = 'flex';
+    renderBlkProviders();
+    setBlkType(type);
+    showView('blocks');
+    setNavActive('nav-library');
+    window.scrollTo(0, 0);
+}
+
+function blkInsertToCreate() {
+    const ta = document.getElementById('create-html');
+    const snippet = '\n' + blkBuildHtml() + '\n';
+    if (ta) {
+        const s = (ta.selectionStart != null) ? ta.selectionStart : ta.value.length;
+        const e = (ta.selectionEnd != null) ? ta.selectionEnd : ta.value.length;
+        ta.value = ta.value.slice(0, s) + snippet + ta.value.slice(e);
+        ta.selectionStart = ta.selectionEnd = s + snippet.length;
+    }
+    blkState.returnTo = null;
+    document.getElementById('blk-insert-banner').style.display = 'none';
+    showView('create');
+    setNavActive('nav-library');
+    if (typeof createPreview === 'function') createPreview();
+    showToast('Block inserted');
+}
+
+function blkBackToCreate() {
+    blkState.returnTo = null;
+    document.getElementById('blk-insert-banner').style.display = 'none';
+    showView('create');
+    setNavActive('nav-library');
+}
+
+function blkDownload() {
+    const doc = '<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>Pretext block</title></head><body style="margin:0;padding:24px;background:#fff;max-width:420px;">' + blkBuildHtml() + '</body></html>';
+    const blob = new Blob([doc], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (blkState.type === 'sso' ? 'sso-block' : 'forgot-block') + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 // ── Boot ───────────────────────────────────────────────────────────────────────
