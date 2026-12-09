@@ -1762,6 +1762,7 @@
                 <button class="tools-dropdown-item" onclick="showDomainBuilder()"><span data-icon="globe"></span> Domain Builder</button>
                 <button class="tools-dropdown-item" onclick="showBase64Tool()"><span data-icon="image"></span> Base64 Image Converter</button>
                 <button class="tools-dropdown-item" onclick="showSignatureTool()"><span data-icon="mail"></span> Email Signature Creator</button>
+                <button class="tools-dropdown-item" onclick="showReChainTool()"><span data-icon="mail"></span> RE: Reply-Chain Builder</button>
             </div>
         </div>
     </nav>
@@ -1788,6 +1789,7 @@
     <button class="mobile-nav-item sub" onclick="mnav(showDomainBuilder)">Domain Builder</button>
     <button class="mobile-nav-item sub" onclick="mnav(showBase64Tool)">Base64 Image Converter</button>
     <button class="mobile-nav-item sub" onclick="mnav(showSignatureTool)">Email Signature Creator</button>
+    <button class="mobile-nav-item sub" onclick="mnav(showReChainTool)">RE: Reply-Chain Builder</button>
     <button class="mobile-nav-item" onclick="mnav(showSettings)">Settings</button>
     <div class="mobile-nav-version" id="mobile-nav-version"></div>
 </div>
@@ -2764,6 +2766,78 @@
 </div>
 
 <!-- ═══════════════════════════════════════════
+     RE: REPLY-CHAIN BUILDER (Tools)
+═══════════════════════════════════════════ -->
+<div id="view-rechain" class="view">
+    <div class="page">
+        <div class="home-header" style="margin-bottom:22px;">
+            <div>
+                <h2>RE: Reply-Chain Builder</h2>
+                <p>Make an email look like a forwarded reply thread with a history of quoted messages. Start from the built-in MFA-rollout sample, swap each message's text, and drop a working link into any message &mdash; the call-to-action can sit in an earlier reply, not just the newest one. Copy the body HTML straight into a template.</p>
+            </div>
+        </div>
+
+        <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,1.05fr);gap:22px;align-items:start;">
+            <!-- Form -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
+                <div style="display:grid;grid-template-columns:1fr;gap:12px;">
+                    <div><label class="field-label" for="re-subject">Base subject</label><input type="text" id="re-subject" oninput="reOnGlobal()" placeholder="e.g. Mandatory MFA enrollment"></div>
+                    <div><label class="field-label" for="re-to">Recipients (To:)</label><input type="text" id="re-to" oninput="reOnGlobal()" placeholder="All Staff &lt;all-staff@contoso.com&gt;"></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;align-items:end;">
+                    <div>
+                        <label class="field-label" for="re-count">Messages in chain</label>
+                        <select id="re-count" onchange="reSetCount(this.value)" style="width:100%;">
+                            <option value="2">2</option><option value="3">3</option>
+                            <option value="4">4</option><option value="5">5</option>
+                            <option value="6">6</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="re-style">Client style</label>
+                        <select id="re-style" onchange="reOnGlobal()" style="width:100%;">
+                            <option value="outlook">Outlook — header blocks</option>
+                            <option value="gmail">Gmail — nested quotes</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="re-color">Link color</label>
+                        <input type="color" id="re-color" value="#1a56db" oninput="reOnGlobal()" style="width:100%;height:38px;padding:3px;cursor:pointer;">
+                    </div>
+                </div>
+                <div class="field-hint" style="margin-top:10px;">Messages run <strong>oldest &rarr; newest</strong>; the last one is what the target receives. In any message's text, type <code>{{link}}</code> to place that message's link inline; otherwise it's appended. Use <code>{{.URL}}</code> as the Link URL for the live phishing target link.</div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px;border-top:1px solid var(--border);padding-top:14px;">
+                    <div class="field-label" style="margin:0;">Messages</div>
+                    <button class="btn btn-ghost" onclick="reResetSample()" style="font-size:12px;">Reset to MFA sample</button>
+                </div>
+                <div id="re-msgs"></div>
+            </div>
+
+            <!-- Preview + output -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;position:sticky;top:16px;">
+                <div style="font-size:12px;color:var(--text2);margin-bottom:4px;">Subject line</div>
+                <div id="re-subject-out" style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px;word-break:break-word;"></div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">Live preview</div>
+                <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px;max-height:420px;overflow:auto;">
+                    <div id="re-preview"></div>
+                </div>
+                <div class="b64-out-block" style="margin-top:16px;">
+                    <div class="b64-out-head">
+                        <span>Email body HTML</span>
+                        <span style="display:flex;gap:8px;">
+                            <button class="b64-copy" onclick="copyText(document.getElementById('re-html').value, this)">Copy HTML</button>
+                            <button class="b64-copy" onclick="reDownload()">Download</button>
+                        </span>
+                    </div>
+                    <textarea id="re-html" class="b64-ta" readonly rows="6"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
      SETTINGS VIEW
 ═══════════════════════════════════════════ -->
 <div id="view-settings" class="view">
@@ -2831,7 +2905,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.27.0';
+const APP_VERSION = '2.28.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -7893,6 +7967,204 @@ function sigRender() {
     if (prev) prev.innerHTML = html;
     const ta = document.getElementById('sig-html');
     if (ta) ta.value = html;
+}
+
+// ── Tools: RE: Reply-Chain Builder ───────────────────────────────────────────────
+// Builds an email body that looks like a forwarded reply thread (nested quoted
+// history). Messages run oldest -> newest; the newest is what the target receives.
+// Any message can carry its own working link, so the CTA need not be in the top
+// message. Output is pure inline-styled body HTML (no <style>/<head>) so it drops
+// straight into a template injected via innerHTML.
+
+const reState = {
+    subject: '',
+    to: '',
+    style: 'outlook',
+    color: '#1a56db',
+    messages: []   // oldest -> newest: {name,email,date,body,linkText,linkUrl}
+};
+
+function reSeedMessages() {
+    return [
+        { name: 'IT Security', email: 'it-security@contoso.com', date: 'Tue 12/9/2026 7:45 AM',
+          body: 'Team,\n\nStarting today we are enabling multi-factor authentication (MFA) on all company accounts. Every employee must finish enrollment before end of business today.\n\nThe full rollout memo with step-by-step instructions is here: {{link}}\n\nAccounts not enrolled by 5:00 PM will be temporarily suspended until MFA is set up.\n\nThanks,\nIT Security',
+          linkText: 'View the MFA rollout memo', linkUrl: '{{.URL}}' },
+        { name: 'Dana Whitfield', email: 'dana.whitfield@contoso.com', date: 'Tue 12/9/2026 8:10 AM',
+          body: 'This is really short notice. Some of us are mid-deadline today and now we have to stop and set up MFA before 5? Was there an earlier heads-up on this that I missed?',
+          linkText: '', linkUrl: '' },
+        { name: 'Marcus Lee', email: 'marcus.lee@contoso.com', date: 'Tue 12/9/2026 8:32 AM',
+          body: 'I hear you on the timing, but this is a mandatory security requirement and the deadline is firm — it only takes a couple of minutes.\n\nPlease complete your enrollment here before 5:00 PM: {{link}}\n\nReach out if you hit any issues.',
+          linkText: 'Complete MFA enrollment', linkUrl: '{{.URL}}' },
+        { name: 'Priya Nair', email: 'priya.nair@contoso.com', date: 'Tue 12/9/2026 8:40 AM',
+          body: '+1 — just finished mine, took about two minutes. Don’t leave it to the last minute, everyone.',
+          linkText: '', linkUrl: '' }
+    ];
+}
+
+function reEsc(s) {
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Turn a message's plain text + optional link into inline-styled paragraphs.
+function reBodyHtml(m) {
+    let txt = reEsc(m.body || '');
+    const url = (m.linkUrl || '').trim();
+    const label = (m.linkText || '').trim() || url;
+    const anchor = url
+        ? '<a href="' + url.replace(/"/g, '&quot;') + '" style="color:' + reState.color + ';text-decoration:underline;">' + reEsc(label) + '</a>'
+        : '';
+    if (txt.indexOf('{{link}}') >= 0) {
+        txt = txt.replace(/\{\{link\}\}/g, anchor);
+    } else if (anchor) {
+        txt += '\n\n' + anchor;
+    }
+    const paras = txt.split(/\n{2,}/).map(p => p.replace(/\n/g, '<br>')).filter(p => p.replace(/<br>/g, '').trim().length || p.indexOf('<a ') >= 0);
+    return paras.map(p => '<p style="margin:0 0 10px;">' + p + '</p>').join('');
+}
+
+function reBuildOutlook(msgs) {
+    const base = reState.subject || '';
+    const to = reEsc(reState.to || '');
+    const ff = "font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:11pt;color:#201f1e;line-height:1.5;";
+    const top = msgs[msgs.length - 1];
+    let html = '<div style="' + ff + '">' + reBodyHtml(top) + '</div>';
+    for (let i = msgs.length - 2; i >= 0; i--) {
+        const m = msgs[i];
+        const subj = reEsc('RE: '.repeat(i) + base);
+        html += '<div style="border-top:1px solid #E1E1E1;margin:16px 0 0;padding-top:12px;' + ff + '">'
+            + '<p style="margin:0 0 10px;font-size:11pt;color:#201f1e;">'
+            + '<b>From:</b> ' + reEsc(m.name) + ' &lt;' + reEsc(m.email) + '&gt;<br>'
+            + '<b>Sent:</b> ' + reEsc(m.date) + '<br>'
+            + '<b>To:</b> ' + to + '<br>'
+            + '<b>Subject:</b> ' + subj
+            + '</p>'
+            + '<div>' + reBodyHtml(m) + '</div>'
+            + '</div>';
+    }
+    return html;
+}
+
+function reBuildGmail(msgs) {
+    const ff = 'font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222;line-height:1.5;';
+    function quote(i) {
+        const m = msgs[i];
+        const header = 'On ' + reEsc(m.date) + ', ' + reEsc(m.name) + ' &lt;' + reEsc(m.email) + '&gt; wrote:';
+        let inner = '<div style="' + ff + 'color:#444;">' + reBodyHtml(m) + '</div>';
+        if (i > 0) inner += '<div style="margin-top:10px;">' + quote(i - 1) + '</div>';
+        return '<div style="color:#5f6368;font-size:13px;margin:0 0 4px;">' + header + '</div>'
+            + '<blockquote style="margin:0;border-left:1px solid #ccc;padding-left:12px;">' + inner + '</blockquote>';
+    }
+    let html = '<div style="' + ff + '">' + reBodyHtml(msgs[msgs.length - 1]) + '</div>';
+    if (msgs.length > 1) html += '<div style="margin-top:12px;">' + quote(msgs.length - 2) + '</div>';
+    return html;
+}
+
+function reBuildHTML() {
+    const msgs = reState.messages;
+    if (!msgs || !msgs.length) return '';
+    return reState.style === 'gmail' ? reBuildGmail(msgs) : reBuildOutlook(msgs);
+}
+
+function reOn(i, field, val) {
+    if (reState.messages[i]) { reState.messages[i][field] = val; rePreview(); }
+}
+
+function reOnGlobal() {
+    const g = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+    reState.subject = g('re-subject');
+    reState.to = g('re-to');
+    reState.style = g('re-style') || 'outlook';
+    reState.color = g('re-color') || '#1a56db';
+    rePreview();
+}
+
+function reRenderForm() {
+    const host = document.getElementById('re-msgs');
+    if (!host) return;
+    const n = reState.messages.length;
+    host.innerHTML = reState.messages.map((m, i) => {
+        const role = i === n - 1 ? 'newest · sent to target' : (i === 0 ? 'oldest' : 'reply ' + i);
+        return '<div style="border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--bg,#0d1117);">'
+            + '<div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;">Message ' + (i + 1)
+            + ' <span style="font-weight:400;color:var(--text3);">(' + role + ')</span></div>'
+            + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">'
+            + '<div><label class="field-label">From name</label><input type="text" value="' + reEsc(m.name) + '" oninput="reOn(' + i + ",'name',this.value)\"></div>"
+            + '<div><label class="field-label">From email</label><input type="text" value="' + reEsc(m.email) + '" oninput="reOn(' + i + ",'email',this.value)\"></div>"
+            + '</div>'
+            + '<div style="margin-top:10px;"><label class="field-label">Sent (date / time)</label><input type="text" value="' + reEsc(m.date) + '" oninput="reOn(' + i + ",'date',this.value)\"></div>"
+            + '<div style="margin-top:10px;"><label class="field-label">Message text</label><textarea rows="4" oninput="reOn(' + i + ",'body',this.value)\" style=\"width:100%;resize:vertical;\">" + reEsc(m.body) + '</textarea></div>'
+            + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">'
+            + '<div><label class="field-label">Link text</label><input type="text" value="' + reEsc(m.linkText) + '" oninput="reOn(' + i + ",'linkText',this.value)\" placeholder=\"e.g. Complete enrollment\"></div>"
+            + '<div><label class="field-label">Link URL</label><input type="text" value="' + reEsc(m.linkUrl) + '" oninput="reOn(' + i + ",'linkUrl',this.value)\" placeholder=\"{{.URL}} or https://…\"></div>"
+            + '</div>'
+            + '</div>';
+    }).join('');
+    const sel = document.getElementById('re-count');
+    if (sel) sel.value = String(n);
+}
+
+function reSetCount(n) {
+    n = Math.max(2, Math.min(6, parseInt(n, 10) || 4));
+    const cur = reState.messages;
+    if (n > cur.length) {
+        const blanks = [];
+        for (let i = 0; i < n - cur.length; i++) blanks.push({ name: '', email: '', date: '', body: '', linkText: '', linkUrl: '' });
+        reState.messages = blanks.concat(cur);   // new blanks are older
+    } else if (n < cur.length) {
+        reState.messages = cur.slice(cur.length - n);   // keep the most recent n
+    }
+    reRenderForm();
+    rePreview();
+}
+
+function rePreview() {
+    const body = reBuildHTML();
+    const prev = document.getElementById('re-preview');
+    if (prev) prev.innerHTML = body;
+    const ta = document.getElementById('re-html');
+    if (ta) ta.value = body;
+    const subj = document.getElementById('re-subject-out');
+    if (subj) subj.textContent = 'RE: '.repeat(Math.max(0, reState.messages.length - 1)) + (reState.subject || '');
+}
+
+function reResetSample() {
+    reState.subject = 'Mandatory MFA enrollment — complete by end of day';
+    reState.to = 'All Staff <all-staff@contoso.com>';
+    reState.style = 'outlook';
+    reState.color = '#1a56db';
+    reState.messages = reSeedMessages();
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    set('re-subject', reState.subject);
+    set('re-to', reState.to);
+    set('re-style', 'outlook');
+    set('re-color', '#1a56db');
+    reRenderForm();
+    rePreview();
+}
+
+function reDownload() {
+    const body = reBuildHTML();
+    const title = 'RE: '.repeat(Math.max(0, reState.messages.length - 1)) + (reState.subject || 'RE chain');
+    const doc = '<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>' + reEsc(title)
+        + '</title></head><body style="margin:0;padding:20px;background:#fff;">' + body + '</body></html>';
+    const blob = new Blob([doc], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 're-chain.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function showReChainTool() {
+    const dd = document.getElementById('tools-dropdown');
+    if (dd) dd.classList.remove('open');
+    showView('rechain');
+    setNavActive('nav-tools');
+    if (!reState.messages.length) reResetSample();
+    else { reRenderForm(); rePreview(); }
 }
 
 // ── Boot ───────────────────────────────────────────────────────────────────────
