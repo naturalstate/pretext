@@ -2212,6 +2212,10 @@
                             <div style="margin-top:12px;">
                                 <label class="field-label" for="wiz-proj-signature">Email signature HTML <span style="font-weight:400;color:var(--text3)">(appended to the email body in preview &amp; export)</span></label>
                                 <textarea id="wiz-proj-signature" class="b64-ta" rows="3" placeholder="&lt;table&gt;…&lt;/table&gt;" oninput="onProjInput()"></textarea>
+                                <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="openSignatureForWizard()">Build with Signature Creator</button>
+                                    <button type="button" class="btn btn-ghost btn-sm" onclick="clearWizSignature()">Clear</button>
+                                </div>
                             </div>
                             <div style="margin-top:12px;max-width:340px;">
                                 <label class="field-label" for="wiz-proj-imagemode">Image handling in exports</label>
@@ -2699,6 +2703,14 @@
             </div>
         </div>
 
+        <div id="sig-wizard-return" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel,#161b22);border:1px solid var(--border);border-left:3px solid #3b82f6;border-radius:10px;padding:12px 16px;margin-bottom:18px;">
+            <div style="font-size:13px;color:var(--text2);">You're designing a signature for <strong id="sig-wizard-camp">your campaign</strong>. Build it below, then apply it and jump back to campaign setup.</div>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+                <button class="btn btn-ghost btn-sm" onclick="sigCancelToWizard()">Back without applying</button>
+                <button class="btn btn-primary btn-sm" onclick="sigApplyToWizard()">Use this signature &amp; return</button>
+            </div>
+        </div>
+
         <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,1.1fr);gap:22px;align-items:start;">
             <!-- Form -->
             <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
@@ -2905,7 +2917,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.28.0';
+const APP_VERSION = '2.28.1';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -7720,9 +7732,59 @@ function showBase64Tool() {
 }
 function showSignatureTool() {
     document.getElementById('tools-dropdown').classList.remove('open');
+    sigReturnToWizard = false;                       // opened standalone, not from the wizard
+    const banner = document.getElementById('sig-wizard-return');
+    if (banner) banner.style.display = 'none';
     showView('signature');
     setNavActive('nav-tools');
     sigRender();
+}
+
+// ── Signature Creator ↔ Campaign wizard bridge ───────────────────────────────────
+// Launch the Signature Creator mid-campaign, then apply the built signature back
+// into the wizard's project settings and return to the step we left.
+let sigReturnToWizard = false;
+let sigReturnStep = 'info';
+
+function openSignatureForWizard() {
+    sigReturnToWizard = true;
+    sigReturnStep = activePanel || 'info';
+    const banner = document.getElementById('sig-wizard-return');
+    if (banner) banner.style.display = 'flex';
+    const campEl = document.getElementById('sig-wizard-camp');
+    if (campEl) campEl.textContent = (wiz && wiz.name) ? wiz.name : 'your campaign';
+    showView('signature');
+    setNavActive('nav-new');
+    sigRender();
+    window.scrollTo(0, 0);
+}
+
+function sigApplyToWizard() {
+    const html = (document.getElementById('sig-html').value || '').trim();
+    const ta = document.getElementById('wiz-proj-signature');
+    if (ta) ta.value = html;
+    if (typeof onProjInput === 'function') onProjInput();   // captures into wiz.signatureHtml
+    sigReturnToWizard = false;
+    const banner = document.getElementById('sig-wizard-return');
+    if (banner) banner.style.display = 'none';
+    showView('wizard');
+    setNavActive('nav-new');
+    toPanel(canVisitStep(sigReturnStep) ? sigReturnStep : 'info');
+}
+
+function sigCancelToWizard() {
+    sigReturnToWizard = false;
+    const banner = document.getElementById('sig-wizard-return');
+    if (banner) banner.style.display = 'none';
+    showView('wizard');
+    setNavActive('nav-new');
+    toPanel(canVisitStep(sigReturnStep) ? sigReturnStep : 'info');
+}
+
+function clearWizSignature() {
+    const ta = document.getElementById('wiz-proj-signature');
+    if (ta) ta.value = '';
+    if (typeof onProjInput === 'function') onProjInput();
 }
 
 // Generic clipboard copy with visual feedback (reuses fallbackCopy from the cloner).
