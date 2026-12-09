@@ -2067,6 +2067,7 @@
                         <span style="font-size:11px;color:var(--text3);">Add a block at the cursor:</span>
                         <button type="button" class="btn btn-ghost btn-sm" onclick="openBlockForCreate('forgot')">+ Forgot password</button>
                         <button type="button" class="btn btn-ghost btn-sm" onclick="openBlockForCreate('sso')">+ SSO</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="openBlockForCreate('cookie')">+ Cookie banner</button>
                     </div>
                     <div class="field-hint" id="create-placeholder-hint"></div>
                 </div>
@@ -2113,6 +2114,7 @@
         <div style="display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:18px;">
             <button id="blk-type-forgot" class="blk-type-btn" onclick="setBlkType('forgot')" style="padding:8px 18px;border:none;background:var(--accent);color:#fff;font-family:inherit;font-size:13px;cursor:pointer;">Forgot Password</button>
             <button id="blk-type-sso" class="blk-type-btn" onclick="setBlkType('sso')" style="padding:8px 18px;border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer;">SSO</button>
+            <button id="blk-type-cookie" class="blk-type-btn" onclick="setBlkType('cookie')" style="padding:8px 18px;border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer;">Cookie Banner</button>
         </div>
 
         <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,1fr);gap:22px;align-items:start;">
@@ -2142,6 +2144,19 @@
                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                             <div><label class="field-label" for="blk-f-help-text">Second link text</label><input type="text" id="blk-f-help-text" value="Need help signing in?" oninput="blkCapture()"></div>
                             <div><label class="field-label" for="blk-f-help-url">Second link URL</label><input type="text" id="blk-f-help-url" value="{{.URL}}" oninput="blkCapture()"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+                        <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;">Optional extra links</div>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;"><input type="checkbox" id="blk-f-uid-on" onchange="blkCapture()"> Include <strong style="margin:0 3px;">Forgot user ID</strong> link</label>
+                        <div id="blk-f-uid-wrap" style="display:none;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px;">
+                            <div><label class="field-label" for="blk-f-uid-text">Link text</label><input type="text" id="blk-f-uid-text" value="Forgot username?" oninput="blkCapture()"></div>
+                            <div><label class="field-label" for="blk-f-uid-url">Link URL</label><input type="text" id="blk-f-uid-url" value="{{.URL}}" oninput="blkCapture()"></div>
+                        </div>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;margin-top:10px;"><input type="checkbox" id="blk-f-reg-on" onchange="blkCapture()"> Include <strong style="margin:0 3px;">Create account / Register</strong> link</label>
+                        <div id="blk-f-reg-wrap" style="display:none;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px;">
+                            <div><label class="field-label" for="blk-f-reg-text">Link text</label><input type="text" id="blk-f-reg-text" value="Create account" oninput="blkCapture()"></div>
+                            <div><label class="field-label" for="blk-f-reg-url">Link URL</label><input type="text" id="blk-f-reg-url" value="{{.URL}}" oninput="blkCapture()"></div>
                         </div>
                     </div>
                     <div style="display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:14px;align-items:end;">
@@ -2189,6 +2204,38 @@
                         <div><label class="field-label" for="blk-s-url">Target URL</label><input type="text" id="blk-s-url" value="{{.URL}}" oninput="blkCapture()"></div>
                         <div><label class="field-label" for="blk-s-color">Accent</label><input type="color" id="blk-s-color" value="#0067b8" oninput="blkCapture()" style="width:64px;height:38px;padding:3px;cursor:pointer;"></div>
                     </div>
+                </div>
+
+                <!-- Cookie banner options -->
+                <div id="blk-cookie-opts" style="display:none;">
+                    <label class="field-label" for="blk-c-level">Intrusiveness</label>
+                    <select id="blk-c-level" onchange="blkCapture()" style="width:100%;">
+                        <option value="bottom">Bottom bar &mdash; dismissible (least intrusive)</option>
+                        <option value="floating">Floating corner card &mdash; ignorable</option>
+                        <option value="modal">Blocking modal &mdash; must choose (most intrusive)</option>
+                    </select>
+                    <div style="margin-top:12px;"><label class="field-label" for="blk-c-msg">Message</label><textarea id="blk-c-msg" oninput="blkCapture()" rows="3" style="width:100%;font-family:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);box-sizing:border-box;resize:vertical;">We use cookies to improve your experience, analyze traffic, and for security. By continuing you agree to our use of cookies.</textarea></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+                        <div><label class="field-label" for="blk-c-accept">Accept button</label><input type="text" id="blk-c-accept" value="Accept all" oninput="blkCapture()"></div>
+                        <div><label class="field-label" for="blk-c-title">Heading <span style="font-weight:400;color:var(--text3)">(modal/card)</span></label><input type="text" id="blk-c-title" value="Your privacy" oninput="blkCapture()"></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:12px;align-items:end;">
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;padding-bottom:8px;"><input type="checkbox" id="blk-c-decline-on" checked onchange="blkCapture()"> Decline</label>
+                        <div><label class="field-label" for="blk-c-decline">Decline / reject button text</label><input type="text" id="blk-c-decline" value="Reject non-essential" oninput="blkCapture()"></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+                        <div><label class="field-label" for="blk-c-policy-text">Policy link text</label><input type="text" id="blk-c-policy-text" value="Cookie Policy" oninput="blkCapture()"></div>
+                        <div><label class="field-label" for="blk-c-policy-url">Policy link URL</label><input type="text" id="blk-c-policy-url" value="{{.URL}}" oninput="blkCapture()"></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:12px;align-items:end;">
+                        <div id="blk-c-position-wrap"><label class="field-label" for="blk-c-position">Position</label>
+                            <select id="blk-c-position" onchange="blkCapture()" style="width:100%;">
+                                <option value="bottom">Bottom</option><option value="bottom-left">Bottom-left</option><option value="bottom-right">Bottom-right</option>
+                            </select>
+                        </div>
+                        <div><label class="field-label" for="blk-c-color">Accent</label><input type="color" id="blk-c-color" value="#0067b8" oninput="blkCapture()" style="width:64px;height:38px;padding:3px;cursor:pointer;"></div>
+                    </div>
+                    <div class="field-hint">The banner carries its own inline dismiss script, so drop it anywhere in a page. The policy link uses <code>{{.URL}}</code>.</div>
                 </div>
             </div>
 
@@ -2977,6 +3024,10 @@
             </div>
         </div>
         <div class="lpc-footer" id="lpc-footer" style="display:none;">
+            <button class="btn btn-ghost" onclick="resetLpcCustomizations()" style="margin-right:auto;">Reset to default</button>
+            <button class="btn btn-ghost" onclick="copyLoginHTML()">Copy HTML</button>
+            <button class="btn btn-ghost" onclick="downloadLoginHTML()">Download</button>
+            <button class="btn btn-primary" onclick="saveLpcCustomizations()">Save changes</button>
         </div>
     </div>
 </div>
@@ -3142,6 +3193,13 @@
                 <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px;overflow:auto;">
                     <div id="sig-preview"></div>
                 </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;">
+                    <button class="btn btn-primary" onclick="sigSave()">Save to library</button>
+                    <button class="btn btn-ghost" onclick="sigDownload()">Download</button>
+                    <select id="sig-saved" onchange="sigLoadSaved(this.value)" style="padding:8px 10px;font-size:13px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);font-family:inherit;"><option value="">Saved signatures…</option></select>
+                    <button class="btn btn-ghost btn-sm" id="sig-del-btn" onclick="sigDeleteSaved()" style="display:none;">Delete</button>
+                    <span id="sig-save-status" style="font-size:12px;color:var(--text3);"></span>
+                </div>
                 <div class="b64-out-block" style="margin-top:16px;">
                     <div class="b64-out-head"><span>Signature HTML</span><button class="b64-copy" onclick="copyText(document.getElementById('sig-html').value, this)">Copy HTML</button></div>
                     <textarea id="sig-html" class="b64-ta" readonly rows="6"></textarea>
@@ -3291,7 +3349,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.31.0';
+const APP_VERSION = '2.32.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -4610,7 +4668,7 @@ function _projLpItem(cid, uid) {
 function _projLpInlineHtml(item) {
     if (!item) return '';
     if (item.html) return item.html;
-    if (item.isDesign) return generateLoginPageHTML(item.id, item.loginCustomizations || defaultLoginCustomizations());
+    if (item.isDesign) return generateLoginPageHTML(item.id, item.loginCustomizations || getSavedLoginCustomizations(item.id) || defaultLoginCustomizations());
     return '';
 }
 
@@ -4714,6 +4772,7 @@ function projPreviewLp(cid, uid) {
     lpcDesignId = null;
     document.getElementById('lpc-title').textContent = 'Preview — ' + (item.title || 'Page');
     document.querySelector('.lpc-sidebar').style.display = 'none';
+    document.getElementById('lpc-footer').style.display = 'none';
     const iframe = document.getElementById('lpc-iframe');
     iframe.removeAttribute('src');
     iframe.srcdoc = html;
@@ -5980,7 +6039,7 @@ function copyLibLoginPage(id) {
         return;
     }
     if (lp.isDesign) {
-        const html = generateLoginPageHTML(id, defaultLoginCustomizations());
+        const html = generateLoginPageHTML(id, getLoginCustomizationsFor(id));
         copyToClipboard(html, 'Login page HTML copied!');
         return;
     }
@@ -6819,11 +6878,21 @@ function selectWizMfa(mfaId) {
 
 let lpcDesignId = null;
 
+// Per-design saved customizations — persist edits to the built-in/custom designs so
+// they survive closing the editor, until reset or re-edited.
+const LOGIN_CUSTOM_KEY = 'pretext_login_customizations';
+function loadLoginCustomStore() { try { return JSON.parse(localStorage.getItem(LOGIN_CUSTOM_KEY) || '{}'); } catch { return {}; } }
+function saveLoginCustomStore(o) { localStorage.setItem(LOGIN_CUSTOM_KEY, JSON.stringify(o)); }
+function getSavedLoginCustomizations(id) { const o = loadLoginCustomStore(); return (id && o[id]) ? o[id] : null; }
+function setSavedLoginCustomizations(id, c) { const o = loadLoginCustomStore(); o[id] = c; saveLoginCustomStore(o); }
+function clearSavedLoginCustomizations(id) { const o = loadLoginCustomStore(); delete o[id]; saveLoginCustomStore(o); }
+function getLoginCustomizationsFor(id) { return getSavedLoginCustomizations(id) || defaultLoginCustomizations(); }
+
 function openLoginCustomizer(designId, customizations) {
     lpcDesignId = designId;
     const lp = getLoginPage(designId);
     document.getElementById('lpc-title').textContent = 'Customize — ' + (lp ? lp.title : designId);
-    const c = customizations || wiz.loginCustomizations || defaultLoginCustomizations();
+    const c = customizations || getSavedLoginCustomizations(designId) || wiz.loginCustomizations || defaultLoginCustomizations();
     // Populate fields
     const fields = ['companyName', 'logoUrl', 'subtitle', 'supportEmail', 'footerText'];
     fields.forEach(f => {
@@ -6831,9 +6900,31 @@ function openLoginCustomizer(designId, customizations) {
         document.getElementById('lpc-' + f).value = c[f].value;
         document.getElementById('lpc-' + f).disabled = !c[f].enabled;
     });
+    document.querySelector('.lpc-sidebar').style.display = '';
+    document.getElementById('lpc-footer').style.display = 'flex';
     document.getElementById('login-customizer-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
     updateLoginPreview();
+}
+
+function saveLpcCustomizations() {
+    if (!lpcDesignId) return;
+    setSavedLoginCustomizations(lpcDesignId, getLpcCustomizations());
+    if (typeof showToast === 'function') showToast('Saved — these edits will persist for this design');
+    try { if (typeof renderLibLoginPages === 'function') renderLibLoginPages(); } catch (e) {}
+}
+function resetLpcCustomizations() {
+    if (!lpcDesignId) return;
+    clearSavedLoginCustomizations(lpcDesignId);
+    const c = defaultLoginCustomizations();
+    ['companyName', 'logoUrl', 'subtitle', 'supportEmail', 'footerText'].forEach(f => {
+        document.getElementById('lpc-' + f + '-on').checked = c[f].enabled;
+        document.getElementById('lpc-' + f).value = c[f].value;
+        document.getElementById('lpc-' + f).disabled = !c[f].enabled;
+    });
+    updateLoginPreview();
+    if (typeof showToast === 'function') showToast('Reset to default');
+    try { if (typeof renderLibLoginPages === 'function') renderLibLoginPages(); } catch (e) {}
 }
 
 function closeLoginCustomizer() {
@@ -6907,6 +6998,7 @@ function openLoginPagePreview(loginPageId) {
     lpcDesignId = null;
     document.getElementById('lpc-title').textContent = 'Preview — ' + (lp.title || lp.file || 'Cloned page');
     document.querySelector('.lpc-sidebar').style.display = 'none';
+    document.getElementById('lpc-footer').style.display = 'none';
     const iframe = document.getElementById('lpc-iframe');
     if (lp.html) {
         iframe.removeAttribute('src');
@@ -6923,6 +7015,7 @@ function openLoginPagePreviewByFile(filePath, title) {
     lpcDesignId = null;
     document.getElementById('lpc-title').textContent = 'Preview — ' + (title || filePath);
     document.querySelector('.lpc-sidebar').style.display = 'none';
+    document.getElementById('lpc-footer').style.display = 'none';
     const iframe = document.getElementById('lpc-iframe');
     iframe.removeAttribute('srcdoc');
     iframe.src = filePath;
@@ -7625,7 +7718,7 @@ function openEmailPreview(tplId, campaignCtx, startView) {
         const resolved = { title: _lp.title || 'Login page' };
         if (_lp.file) resolved.file = _lp.file;
         else if (_lp.html) resolved.html = _lp.html;
-        else if (_lp.isDesign) { try { resolved.html = generateLoginPageHTML(_lp.id, (campaignCtx.loginCustomizations || defaultLoginCustomizations())); } catch(e) {} }
+        else if (_lp.isDesign) { try { resolved.html = generateLoginPageHTML(_lp.id, (campaignCtx.loginCustomizations || getSavedLoginCustomizations(_lp.id) || defaultLoginCustomizations())); } catch(e) {} }
         epState.landingPage = (resolved.file || resolved.html) ? resolved : null;
     } else { epState.landingPage = null; }
     const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
@@ -8183,6 +8276,7 @@ function showSignatureTool() {
     if (banner) banner.style.display = 'none';
     showView('signature');
     setNavActive('nav-tools');
+    sigRenderSavedList();
     sigRender();
 }
 
@@ -8475,6 +8569,67 @@ function sigRender() {
     if (prev) prev.innerHTML = html;
     const ta = document.getElementById('sig-html');
     if (ta) ta.value = html;
+}
+
+// ── Signature library: save / load / download ────────────────────────────────────
+const SIG_KEY = 'pretext_signatures';
+const SIG_FIELDS = ['sig-name','sig-title','sig-company','sig-email','sig-phone','sig-website','sig-tagline','sig-linkedin','sig-cta-label','sig-cta-url','sig-color','sig-style'];
+function loadSignatures() { try { return JSON.parse(localStorage.getItem(SIG_KEY) || '[]'); } catch { return []; } }
+function saveSignatures(a) { localStorage.setItem(SIG_KEY, JSON.stringify(a)); }
+function sigStatus(m) { const el = document.getElementById('sig-save-status'); if (el) el.textContent = m; }
+function sigGetState() { const s = { logo: sigState.logo || '' }; SIG_FIELDS.forEach(id => { const el = document.getElementById(id); s[id] = el ? el.value : ''; }); return s; }
+function sigSetState(s) {
+    if (!s) return;
+    SIG_FIELDS.forEach(id => { const el = document.getElementById(id); if (el && s[id] != null) el.value = s[id]; });
+    sigState.logo = s.logo || '';
+    sigLogoStatus(sigState.logo ? 'Logo embedded (base64).' : 'No logo set. Logos are embedded as base64 so they render without external calls.');
+    sigRender();
+}
+function sigSave() {
+    const nm = (document.getElementById('sig-name').value || '').trim();
+    const co = (document.getElementById('sig-company').value || '').trim();
+    const name = (nm && co) ? (nm + ' — ' + co) : (nm || co || 'Signature');
+    const arr = loadSignatures();
+    const html = document.getElementById('sig-html').value;
+    const existing = arr.find(x => x.name === name);
+    if (existing) { existing.html = html; existing.state = sigGetState(); }
+    else { arr.push({ id: 'sig-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, html, state: sigGetState(), createdAt: Date.now() }); }
+    saveSignatures(arr);
+    sigRenderSavedList(name);
+    sigStatus('Saved “' + name + '”');
+    if (typeof showToast === 'function') showToast('Signature saved to the library');
+}
+function sigRenderSavedList(selName) {
+    const sel = document.getElementById('sig-saved'); if (!sel) return;
+    const arr = loadSignatures();
+    sel.innerHTML = '<option value="">Saved signatures…</option>' + arr.map(x => `<option value="${escHtml(x.id)}">${escHtml(x.name)}</option>`).join('');
+    if (selName) { const m = arr.find(x => x.name === selName); if (m) sel.value = m.id; }
+    const del = document.getElementById('sig-del-btn'); if (del) del.style.display = sel.value ? 'inline-flex' : 'none';
+}
+function sigLoadSaved(id) {
+    const del = document.getElementById('sig-del-btn');
+    if (!id) { if (del) del.style.display = 'none'; return; }
+    const m = loadSignatures().find(x => x.id === id);
+    if (m) {
+        if (m.state) sigSetState(m.state);
+        else { document.getElementById('sig-html').value = m.html; const p = document.getElementById('sig-preview'); if (p) p.innerHTML = m.html; }
+        sigStatus('Loaded “' + m.name + '”');
+    }
+    if (del) del.style.display = 'inline-flex';
+}
+function sigDeleteSaved() {
+    const sel = document.getElementById('sig-saved'); if (!sel || !sel.value) return;
+    const arr = loadSignatures(); const m = arr.find(x => x.id === sel.value);
+    if (m && confirm('Delete saved signature “' + m.name + '”?')) { saveSignatures(arr.filter(x => x.id !== sel.value)); sigRenderSavedList(); sigStatus('Deleted'); }
+}
+function sigDownload() {
+    const html = document.getElementById('sig-html').value;
+    const doc = '<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>Email signature</title></head><body style="margin:0;padding:24px;background:#fff;">' + html + '</body></html>';
+    const blob = new Blob([doc], { type: 'text/html' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    const base = ((document.getElementById('sig-name').value || 'signature').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) || 'signature';
+    a.download = base + '-signature.html'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 // ── Tools: RE: Reply-Chain Builder ───────────────────────────────────────────────
@@ -8825,8 +8980,10 @@ function ssoIcon(key) {
 const blkState = {
     type: 'forgot',
     returnTo: null,
-    forgot: { variant: 'link', text: 'Forgot password?', url: '{{.URL}}', align: 'left', color: '#0067b8', inherit: false, helpText: 'Need help signing in?', helpUrl: '{{.URL}}' },
-    sso: { providers: ['google','microsoft'], layout: 'stacked', style: 'brand', shape: 'rounded', prefix: 'Continue with', divider: 'or', url: '{{.URL}}', color: '#0067b8' }
+    forgot: { variant: 'link', text: 'Forgot password?', url: '{{.URL}}', align: 'left', color: '#0067b8', inherit: false, helpText: 'Need help signing in?', helpUrl: '{{.URL}}',
+        uidOn: false, uidText: 'Forgot username?', uidUrl: '{{.URL}}', regOn: false, regText: 'Create account', regUrl: '{{.URL}}' },
+    sso: { providers: ['google','microsoft'], layout: 'stacked', style: 'brand', shape: 'rounded', prefix: 'Continue with', divider: 'or', url: '{{.URL}}', color: '#0067b8' },
+    cookie: { level: 'bottom', title: 'Your privacy', msg: 'We use cookies to improve your experience, analyze traffic, and for security. By continuing you agree to our use of cookies.', accept: 'Accept all', declineOn: true, decline: 'Reject non-essential', policyText: 'Cookie Policy', policyUrl: '{{.URL}}', position: 'bottom', color: '#0067b8' }
 };
 
 function blkEsc(s) { return escHtml(s); }
@@ -8853,7 +9010,15 @@ function blkCapture() {
     blkState.forgot.helpUrl = g('blk-f-help-url');
     blkState.forgot.color   = g('blk-f-color') || '#0067b8';
     blkState.forgot.inherit = c('blk-f-inherit');
+    blkState.forgot.uidOn   = c('blk-f-uid-on');
+    blkState.forgot.uidText = g('blk-f-uid-text');
+    blkState.forgot.uidUrl  = g('blk-f-uid-url');
+    blkState.forgot.regOn   = c('blk-f-reg-on');
+    blkState.forgot.regText = g('blk-f-reg-text');
+    blkState.forgot.regUrl  = g('blk-f-reg-url');
     document.getElementById('blk-f-help-wrap').style.display = (blkState.forgot.variant === 'help-row') ? 'block' : 'none';
+    const uw = document.getElementById('blk-f-uid-wrap'); if (uw) uw.style.display = blkState.forgot.uidOn ? 'grid' : 'none';
+    const rw = document.getElementById('blk-f-reg-wrap'); if (rw) rw.style.display = blkState.forgot.regOn ? 'grid' : 'none';
     // sso
     blkState.sso.providers = SSO_ORDER.filter(k => c('blk-sso-' + k));
     blkState.sso.layout = g('blk-s-layout') || 'stacked';
@@ -8863,7 +9028,34 @@ function blkCapture() {
     blkState.sso.divider= g('blk-s-divider');
     blkState.sso.url    = g('blk-s-url');
     blkState.sso.color  = g('blk-s-color') || '#0067b8';
+    // cookie
+    blkState.cookie.level     = g('blk-c-level') || 'bottom';
+    blkState.cookie.title     = g('blk-c-title');
+    blkState.cookie.msg       = g('blk-c-msg');
+    blkState.cookie.accept    = g('blk-c-accept') || 'Accept all';
+    blkState.cookie.declineOn = c('blk-c-decline-on');
+    blkState.cookie.decline   = g('blk-c-decline') || 'Reject';
+    blkState.cookie.policyText= g('blk-c-policy-text');
+    blkState.cookie.policyUrl = g('blk-c-policy-url');
+    blkState.cookie.position  = g('blk-c-position') || 'bottom';
+    blkState.cookie.color     = g('blk-c-color') || '#0067b8';
+    const posWrap = document.getElementById('blk-c-position-wrap'); if (posWrap) posWrap.style.visibility = (blkState.cookie.level === 'modal') ? 'hidden' : 'visible';
     blkRender();
+}
+
+// Secondary optional links (Forgot user ID, Create account) shared across variants.
+function blkForgotExtras(f) {
+    const items = [];
+    if (f.uidOn) items.push({ t: f.uidText || 'Forgot username?', u: blkUrlAttr(f.uidUrl) });
+    if (f.regOn) items.push({ t: f.regText || 'Create account', u: blkUrlAttr(f.regUrl) });
+    return items;
+}
+function blkForgotExtrasHtml(f, c, align) {
+    const items = blkForgotExtras(f);
+    if (!items.length) return '';
+    const just = align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start';
+    const links = items.map(x => `<a href="${x.u}" style="color:${c};text-decoration:none;">${blkEsc(x.t)}</a>`).join('<span style="color:#bbb;">&bull;</span>');
+    return `\n  <div style="display:flex;gap:10px;align-items:center;justify-content:${just};margin-top:8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;">${links}</div>`;
 }
 
 function blkBuildForgot() {
@@ -8873,18 +9065,73 @@ function blkBuildForgot() {
     const text = blkEsc(f.text || 'Forgot password?');
     const align = f.align || 'left';
     if (f.variant === 'button') {
-        return `<div style="text-align:${align};margin:14px 0;">\n  <a href="${url}" style="display:inline-block;padding:10px 18px;border:1px solid ${c};color:${c};border-radius:6px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;">${text}</a>\n</div>`;
+        return `<div style="text-align:${align};margin:14px 0;">\n  <a href="${url}" style="display:inline-block;padding:10px 18px;border:1px solid ${c};color:${c};border-radius:6px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;">${text}</a>${blkForgotExtrasHtml(f, c, align)}\n</div>`;
     }
     if (f.variant === 'help-row') {
         const t2 = blkEsc(f.helpText || 'Need help?'); const u2 = blkUrlAttr(f.helpUrl);
-        return `<div style="display:flex;gap:10px;align-items:center;justify-content:${align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start'};margin:14px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;">\n  <a href="${url}" style="color:${c};text-decoration:none;">${text}</a>\n  <span style="color:#bbb;">&bull;</span>\n  <a href="${u2}" style="color:${c};text-decoration:none;">${t2}</a>\n</div>`;
+        const extras = blkForgotExtras(f).map(x => `\n  <span style="color:#bbb;">&bull;</span>\n  <a href="${x.u}" style="color:${c};text-decoration:none;">${blkEsc(x.t)}</a>`).join('');
+        return `<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:${align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start'};margin:14px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;">\n  <a href="${url}" style="color:${c};text-decoration:none;">${text}</a>\n  <span style="color:#bbb;">&bull;</span>\n  <a href="${u2}" style="color:${c};text-decoration:none;">${t2}</a>${extras}\n</div>`;
     }
     if (f.variant === 'panel') {
-        return `<div style="border:1px solid #e0e0e0;border-radius:8px;padding:16px;margin:14px 0;background:#fafafa;font-family:Arial,Helvetica,sans-serif;">\n  <div style="font-weight:600;margin-bottom:4px;color:#333;font-size:14px;">Can't sign in?</div>\n  <div style="font-size:13px;color:#666;margin-bottom:12px;">Reset your password to regain access to your account.</div>\n  <a href="${url}" style="display:inline-block;background:${c};color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:13px;">${text}</a>\n</div>`;
+        const extras = blkForgotExtras(f);
+        const extrasHtml = extras.length ? `\n  <div style="margin-top:12px;font-size:13px;font-family:Arial,Helvetica,sans-serif;">${extras.map(x => `<a href="${x.u}" style="color:${c === '#fff' ? '#333' : c};text-decoration:none;margin-right:14px;">${blkEsc(x.t)}</a>`).join('')}</div>` : '';
+        return `<div style="border:1px solid #e0e0e0;border-radius:8px;padding:16px;margin:14px 0;background:#fafafa;font-family:Arial,Helvetica,sans-serif;">\n  <div style="font-weight:600;margin-bottom:4px;color:#333;font-size:14px;">Can't sign in?</div>\n  <div style="font-size:13px;color:#666;margin-bottom:12px;">Reset your password to regain access to your account.</div>\n  <a href="${url}" style="display:inline-block;background:${c};color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;font-size:13px;">${text}</a>${extrasHtml}\n</div>`;
     }
     // link / link-right
     const a = (f.variant === 'link-right') ? 'right' : align;
-    return `<div style="text-align:${a};margin:12px 0;font-family:Arial,Helvetica,sans-serif;">\n  <a href="${url}" style="color:${c};font-size:14px;text-decoration:none;">${text}</a>\n</div>`;
+    return `<div style="text-align:${a};margin:12px 0;font-family:Arial,Helvetica,sans-serif;">\n  <a href="${url}" style="color:${c};font-size:14px;text-decoration:none;">${text}</a>${blkForgotExtrasHtml(f, c, a)}\n</div>`;
+}
+
+// Cookie-consent banner — three intrusiveness levels, each self-contained with an
+// inline dismiss script so it drops into any page. Policy link uses {{.URL}}.
+function blkBuildCookie() {
+    const k = blkState.cookie;
+    const accent = k.color || '#0067b8';
+    const uid = 'ck' + Math.random().toString(36).slice(2, 8);
+    const msg = blkEsc(k.msg || '');
+    const title = blkEsc(k.title || 'Your privacy');
+    const accept = blkEsc(k.accept || 'Accept');
+    const decline = blkEsc(k.decline || 'Reject');
+    const policy = (k.policyText || '').trim()
+        ? ` <a href="${blkUrlAttr(k.policyUrl)}" style="color:${accent};text-decoration:underline;">${blkEsc(k.policyText)}</a>`
+        : '';
+    const acceptBtn = `<button type="button" onclick="document.getElementById('${uid}').style.display='none'" style="background:${accent};color:#fff;border:none;border-radius:6px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,Helvetica,sans-serif;">${accept}</button>`;
+    const declineBtn = k.declineOn
+        ? `<button type="button" onclick="document.getElementById('${uid}').style.display='none'" style="background:transparent;color:#444;border:1px solid #cfcfcf;border-radius:6px;padding:10px 18px;font-size:13px;cursor:pointer;font-family:Arial,Helvetica,sans-serif;">${decline}</button>`
+        : '';
+    const ff = 'font-family:Arial,Helvetica,sans-serif;';
+
+    if (k.level === 'modal') {
+        return `<div id="${uid}" style="position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;padding:20px;${ff}">
+  <div style="background:#fff;max-width:440px;width:100%;border-radius:14px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.3);">
+    <div style="font-size:19px;font-weight:700;color:#111;margin-bottom:10px;">${title}</div>
+    <div style="font-size:14px;color:#555;line-height:1.5;margin-bottom:20px;">${msg}${policy}</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">${declineBtn}${acceptBtn}</div>
+  </div>
+</div>`;
+    }
+    if (k.level === 'floating') {
+        const side = k.position === 'bottom-right' ? 'right:20px;' : 'left:20px;';
+        return `<div id="${uid}" style="position:fixed;bottom:20px;${side}z-index:9999;max-width:340px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);${ff}">
+  <div style="font-size:15px;font-weight:700;color:#111;margin-bottom:6px;">${title}</div>
+  <div style="font-size:13px;color:#555;line-height:1.5;margin-bottom:14px;">${msg}${policy}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">${acceptBtn}${declineBtn}</div>
+</div>`;
+    }
+    // bottom bar (dismissible)
+    const closeX = `<button type="button" aria-label="Close" onclick="document.getElementById('${uid}').style.display='none'" style="background:none;border:none;color:#888;font-size:20px;line-height:1;cursor:pointer;padding:0 4px;">&times;</button>`;
+    return `<div id="${uid}" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#1f2937;color:#e5e7eb;padding:16px 20px;${ff}">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:220px;font-size:13px;line-height:1.5;">${msg}${policy ? policy.replace(`color:${accent}`, 'color:#93c5fd') : ''}</div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">${declineBtn.replace('color:#444;border:1px solid #cfcfcf', 'color:#e5e7eb;border:1px solid #4b5563')}${acceptBtn}${closeX}</div>
+  </div>
+</div>`;
+}
+
+function blkBuildHtml() {
+    if (blkState.type === 'sso') return blkBuildSso();
+    if (blkState.type === 'cookie') return blkBuildCookie();
+    return blkBuildForgot();
 }
 
 function blkBuildSso() {
@@ -8920,26 +9167,34 @@ function blkBuildSso() {
     return `${divider}\n${wrapOpen}\n${buttons}\n</div>`;
 }
 
-function blkBuildHtml() {
-    return blkState.type === 'sso' ? blkBuildSso() : blkBuildForgot();
-}
-
 function blkRender() {
     const html = blkBuildHtml();
     const prev = document.getElementById('blk-preview');
-    if (prev) prev.innerHTML = html;
+    if (prev) {
+        if (blkState.type === 'cookie') {
+            // Render in an iframe so position:fixed scopes to the preview, not the app.
+            prev.innerHTML = '<iframe id="blk-ck-frame" sandbox="allow-same-origin allow-scripts" style="width:100%;height:320px;border:0;border-radius:6px;background:#fff;"></iframe>';
+            const fr = document.getElementById('blk-ck-frame');
+            if (fr) fr.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;min-height:100vh;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif;"><div style="padding:24px;color:#9ca3af;font-size:13px;">Page content preview…</div>' + html.replace(/\{\{\.URL\}\}/g, '#') + '</body></html>';
+        } else {
+            prev.innerHTML = html;
+        }
+    }
     const ta = document.getElementById('blk-html');
     if (ta) ta.value = html;
 }
 
 function setBlkType(type) {
-    blkState.type = (type === 'sso') ? 'sso' : 'forgot';
-    const isSso = blkState.type === 'sso';
-    const fb = document.getElementById('blk-type-forgot'), sb = document.getElementById('blk-type-sso');
-    if (fb) { fb.style.background = isSso ? 'transparent' : 'var(--accent)'; fb.style.color = isSso ? 'var(--text2)' : '#fff'; }
-    if (sb) { sb.style.background = isSso ? 'var(--accent)' : 'transparent'; sb.style.color = isSso ? '#fff' : 'var(--text2)'; }
-    document.getElementById('blk-forgot-opts').style.display = isSso ? 'none' : 'block';
-    document.getElementById('blk-sso-opts').style.display = isSso ? 'block' : 'none';
+    blkState.type = (type === 'sso' || type === 'cookie') ? type : 'forgot';
+    const t = blkState.type;
+    const map = { forgot: 'blk-type-forgot', sso: 'blk-type-sso', cookie: 'blk-type-cookie' };
+    Object.keys(map).forEach(key => {
+        const btn = document.getElementById(map[key]);
+        if (btn) { btn.style.background = (key === t) ? 'var(--accent)' : 'transparent'; btn.style.color = (key === t) ? '#fff' : 'var(--text2)'; }
+    });
+    document.getElementById('blk-forgot-opts').style.display = (t === 'forgot') ? 'block' : 'none';
+    document.getElementById('blk-sso-opts').style.display = (t === 'sso') ? 'block' : 'none';
+    const ck = document.getElementById('blk-cookie-opts'); if (ck) ck.style.display = (t === 'cookie') ? 'block' : 'none';
     blkCapture();
 }
 
@@ -8999,7 +9254,7 @@ function blkDownload() {
     const blob = new Blob([doc], { type: 'text/html' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = (blkState.type === 'sso' ? 'sso-block' : 'forgot-block') + '.html';
+    a.download = (blkState.type === 'sso' ? 'sso-block' : blkState.type === 'cookie' ? 'cookie-banner' : 'forgot-block') + '.html';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
