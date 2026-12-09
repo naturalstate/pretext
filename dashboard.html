@@ -2794,7 +2794,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.26.0';
+const APP_VERSION = '2.26.1';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -2968,7 +2968,7 @@ const builtinLoginPages = [
     { id: "lp-wa-bank-of-america-online-banking-log-in-user-id", title: "Bank of America", desc: "Bank of America online banking log-in (User ID, then password).", file: "login-pages/imported/bank-of-america-online-banking-log-in-user-id.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
     { id: "lp-wa-bitwarden-web-vault", title: "Bitwarden Web Vault", desc: "Bitwarden web vault sign-in page.", file: "login-pages/imported/bitwarden-web-vault.html", logo: 'generic', isClone: false, category: "Password Managers" },
     { id: "lp-wa-generic-dark-login", title: "Generic Dark Login", desc: "Minimal dark-themed generic username/password login.", file: "login-pages/imported/generic-dark-login.html", logo: 'generic', isClone: false, category: "Custom Designs" },
-    { id: "lp-wa-github-login", title: "GitHub Sign-in", desc: "GitHub sign-in page (username/email + password).", file: "login-pages/imported/github-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
+    { id: "lp-wa-github-login", title: "GitHub Sign-in", desc: "GitHub sign-in page (username/email + password). Includes a light/dark toggle (native GitHub dark theme).", file: "login-pages/imported/github-login.html", logo: 'generic', isClone: false, category: "Tech & Dev", hasDark: true },
     { id: "lp-wa-google-meet-meeting", title: "Google Meet — Meeting", desc: "Google Meet meeting join screen.", file: "login-pages/imported/google-meet-meeting.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
     { id: "lp-wa-google-meet-one-on-one-call", title: "Google Meet — 1:1 Call", desc: "Google Meet one-on-one call join screen.", file: "login-pages/imported/google-meet-one-on-one-call.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
     { id: "lp-wa-microsoft-teams-interactive", title: "Microsoft Teams — Join", desc: "Microsoft Teams \"how do you want to join\" meeting page.", file: "login-pages/imported/microsoft-teams-interactive.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
@@ -5371,7 +5371,7 @@ function renderLibLoginPages() {
                 <span><span style="color:${catColor}">${catIcon}</span> ${escHtml(lp.title)}</span>
             </div>
             <div class="lib-card-desc">${escHtml(lp.desc)}</div>
-            <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}</div>
+            <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.hasDark?'<span class="lib-card-tag" style="background:#1f2937;color:#c9d4e3;" title="Includes a light/dark toggle">&#9680; Dark mode</span>':''}${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}</div>
             </div>
             <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}</div>
         </div>`;
