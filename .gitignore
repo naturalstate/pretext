@@ -18,3 +18,6 @@ iana_rdap_bootstrap.json
 login-pages/*.webarchive
 login-pages/imported/_contact.html
 gmail_graphics/_thumbsrc/
+
+# Local Claude settings (may contain tokens/remotes)
+.claude/settings.local.json

@@ -40,6 +40,8 @@ $cl = $input['cleanupLevel']  ?? 'standard'; $cleanupLevel  = in_array($cl, ['st
 $ih = $input['imageHandling'] ?? 'external'; $imageHandling = in_array($ih, ['base64','external','download'], true) ? $ih : 'external';
 $fh = $input['fontHandling']  ?? 'cdn';      $fontHandling  = in_array($fh, ['cdn','inline','strip'], true) ? $fh : 'cdn';
 $of = $input['outputFormat']  ?? 'php';      $outputFormat  = in_array($of, ['php','html'], true) ? $of : 'php';
+$pasteSource = isset($input['source']) ? (string)$input['source'] : '';
+if (strlen($pasteSource) > 6 * 1024 * 1024) $pasteSource = substr($pasteSource, 0, 6 * 1024 * 1024);
 
 $warnings = [];
 
@@ -69,38 +71,68 @@ function cl_host_is_public($host) {
     return true;
 }
 
-if (!cl_host_is_public($host)) {
+// SSRF guard only matters when we actually fetch. In paste-source mode the URL is
+// just the base for resolving relative asset paths, so we don't gate on it.
+if (!$pasteSource && !cl_host_is_public($host)) {
     http_response_code(400);
     echo json_encode(['success' => false, 'error' => 'Target host is not a public address (SSRF guard). Refusing to fetch private/reserved targets.']);
     exit;
 }
 
 // ── Fetch ───────────────────────────────────────────────────────────────────────
+// One curl attempt at a specific HTTP version. Returns body|false; sets $err/$finalUrl/$ctype.
+function cl_curl_once($url, $httpVer, $ua, $maxBytes, &$finalUrl, &$ctype, &$err) {
+    $ch = curl_init($url);
+    $opts = [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_MAXREDIRS      => 4,
+        CURLOPT_TIMEOUT        => 20,
+        CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_USERAGENT      => $ua,
+        CURLOPT_SSL_VERIFYPEER => false,
+        CURLOPT_ENCODING       => '', // accept gzip/deflate/br, curl decodes
+        CURLOPT_PROTOCOLS      => defined('CURLPROTO_HTTP') ? (CURLPROTO_HTTP | CURLPROTO_HTTPS) : 0,
+        CURLOPT_REDIR_PROTOCOLS=> defined('CURLPROTO_HTTP') ? (CURLPROTO_HTTP | CURLPROTO_HTTPS) : 0,
+        CURLOPT_BUFFERSIZE     => 65536,
+        CURLOPT_NOPROGRESS     => false,
+        // Browser-like headers so anti-bot front-ends don't reset the stream.
+        CURLOPT_HTTPHEADER     => [
+            'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+            'Accept-Language: en-US,en;q=0.9',
+            'Sec-Fetch-Dest: document', 'Sec-Fetch-Mode: navigate',
+            'Sec-Fetch-Site: none', 'Sec-Fetch-User: ?1',
+            'Upgrade-Insecure-Requests: 1',
+        ],
+        CURLOPT_PROGRESSFUNCTION => function($ch,$dt,$dn,$ut,$un) use ($maxBytes){ return ($dn > $maxBytes) ? 1 : 0; },
+    ];
+    if ($httpVer !== null && defined('CURLOPT_HTTP_VERSION')) $opts[CURLOPT_HTTP_VERSION] = $httpVer;
+    curl_setopt_array($ch, $opts);
+    $body = curl_exec($ch);
+    if ($body === false) { $err = curl_error($ch); curl_close($ch); return false; }
+    $finalUrl = curl_getinfo($ch, CURLINFO_EFFECTIVE_URL) ?: $url;
+    $ctype    = curl_getinfo($ch, CURLINFO_CONTENT_TYPE) ?: '';
+    curl_close($ch);
+    return substr($body, 0, $maxBytes);
+}
+
 function cl_fetch($url, &$finalUrl, &$ctype, &$err) {
-    $ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+    $ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
     $maxBytes = 3 * 1024 * 1024; // 3MB cap
     if (function_exists('curl_init')) {
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_MAXREDIRS      => 4,
-            CURLOPT_TIMEOUT        => 15,
-            CURLOPT_CONNECTTIMEOUT => 8,
-            CURLOPT_USERAGENT      => $ua,
-            CURLOPT_SSL_VERIFYPEER => false,
-            CURLOPT_PROTOCOLS      => defined('CURLPROTO_HTTP') ? (CURLPROTO_HTTP | CURLPROTO_HTTPS) : 0,
-            CURLOPT_REDIR_PROTOCOLS=> defined('CURLPROTO_HTTP') ? (CURLPROTO_HTTP | CURLPROTO_HTTPS) : 0,
-            CURLOPT_BUFFERSIZE     => 65536,
-            CURLOPT_NOPROGRESS     => false,
-            CURLOPT_PROGRESSFUNCTION => function($ch,$dt,$dn,$ut,$un) use ($maxBytes){ return ($dn > $maxBytes) ? 1 : 0; },
-        ]);
-        $body = curl_exec($ch);
-        if ($body === false) { $err = 'Fetch failed: ' . curl_error($ch); curl_close($ch); return false; }
-        $finalUrl = curl_getinfo($ch, CURLINFO_EFFECTIVE_URL) ?: $url;
-        $ctype    = curl_getinfo($ch, CURLINFO_CONTENT_TYPE) ?: '';
-        curl_close($ch);
-        return substr($body, 0, $maxBytes);
+        // Attempt 1: HTTP/2 (TLS). Many sites prefer it.
+        $v2 = defined('CURL_HTTP_VERSION_2TLS') ? CURL_HTTP_VERSION_2TLS : (defined('CURL_HTTP_VERSION_2_0') ? CURL_HTTP_VERSION_2_0 : null);
+        $e1 = '';
+        $body = cl_curl_once($url, $v2, $ua, $maxBytes, $finalUrl, $ctype, $e1);
+        if ($body !== false) return $body;
+        // Attempt 2: fall back to HTTP/1.1 — fixes "HTTP/2 stream N reset (PROTOCOL_ERROR)"
+        // and other h2 negotiation resets that strict/anti-bot front-ends trigger.
+        $v11 = defined('CURL_HTTP_VERSION_1_1') ? CURL_HTTP_VERSION_1_1 : null;
+        $e2 = '';
+        $body = cl_curl_once($url, $v11, $ua, $maxBytes, $finalUrl, $ctype, $e2);
+        if ($body !== false) return $body;
+        $err = 'Fetch failed: ' . $e1 . ($e2 && $e2 !== $e1 ? ' (HTTP/1.1 retry also failed: ' . $e2 . ')' : '');
+        return false;
     }
     // Fallback: shell curl
     $tmp = tempnam(sys_get_temp_dir(), 'cl_');
@@ -122,18 +154,32 @@ function cl_fetch($url, &$finalUrl, &$ctype, &$err) {
 
 $finalUrl = $url = $rawUrl;
 $ctype = ''; $err = '';
-$html = cl_fetch($rawUrl, $finalUrl, $ctype, $err);
-if ($html === false) {
-    http_response_code(502);
-    echo json_encode(['success' => false, 'error' => $err ?: 'Could not fetch URL']);
-    exit;
-}
-// Re-validate the effective host after any redirects.
-$fp = parse_url($finalUrl);
-if (!empty($fp['host']) && !cl_host_is_public($fp['host'])) {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'error' => 'Redirected to a non-public host (SSRF guard).']);
-    exit;
+if ($pasteSource !== '') {
+    // Paste-source mode: process the HTML the user supplied (View Source → paste).
+    // No network fetch, so anti-bot / HTTP-2 resets can't block it. The URL is used
+    // only as the base for making relative asset paths absolute.
+    $html = $pasteSource;
+    $finalUrl = $rawUrl;
+    $warnings[] = 'Processed from pasted page source (no fetch). Relative assets resolved against ' . $host . '.';
+} else {
+    $html = cl_fetch($rawUrl, $finalUrl, $ctype, $err);
+    if ($html === false) {
+        http_response_code(502);
+        echo json_encode([
+            'success' => false,
+            'error'   => $err ?: 'Could not fetch URL',
+            'canPasteSource' => true,
+            'hint'    => 'The target blocked the fetch (common with Cloudflare / anti-bot sites). Open the page in your browser, use View Source, and paste the HTML into "Paste source" to clone it without fetching.',
+        ]);
+        exit;
+    }
+    // Re-validate the effective host after any redirects.
+    $fp = parse_url($finalUrl);
+    if (!empty($fp['host']) && !cl_host_is_public($fp['host'])) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'Redirected to a non-public host (SSRF guard).']);
+        exit;
+    }
 }
 $baseUrl = $finalUrl;
 

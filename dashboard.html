@@ -671,8 +671,48 @@
             background: var(--bg-card); border: 1px solid var(--border);
             border-radius: 8px; padding: 16px; cursor: default;
             transition: border-color 0.15s, box-shadow 0.15s;
+            display: flex; flex-direction: column;
         }
         .lib-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+        .lib-card-body { flex: 1 1 auto; min-width: 0; }
+        /* ── Thumbnails ── */
+        .lib-thumb-wrap {
+            position: relative; width: 100%; aspect-ratio: 4 / 3;
+            background: var(--bg2); border: 1px solid var(--border);
+            border-radius: 6px; overflow: hidden; margin-bottom: 12px; flex: none;
+        }
+        .lib-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+        .lib-thumb-ph {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 4px; color: var(--text3); font-size: 11px; text-align: center; padding: 6px;
+        }
+        /* ── View modes ── */
+        .lib-grid.mode-text .lib-thumb-wrap { display: none; }
+        .lib-grid.mode-list {
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .lib-grid.mode-list .lib-card {
+            flex-direction: row; align-items: center; gap: 14px; padding: 9px 12px;
+        }
+        .lib-grid.mode-list .lib-thumb-wrap {
+            width: 92px; height: 62px; aspect-ratio: auto; margin: 0; flex: none;
+        }
+        .lib-grid.mode-list .lib-card-title { margin-bottom: 2px; }
+        .lib-grid.mode-list .lib-card-desc { margin-bottom: 0; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        .lib-grid.mode-list .lib-card-tags { display: none; }
+        .lib-grid.mode-list .lib-card-actions { flex: none; }
+        /* ── View toggle control ── */
+        .lib-countbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+        .lib-countbar .lib-count { margin-bottom: 0; }
+        .lib-viewtoggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+        .lib-viewtoggle button {
+            background: none; border: none; border-left: 1px solid var(--border);
+            color: var(--text2); padding: 4px 9px; cursor: pointer; font: inherit; font-size: 11px;
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .lib-viewtoggle button:first-child { border-left: none; }
+        .lib-viewtoggle button.active { background: var(--accent); color: #fff; }
+        .lib-viewtoggle button:not(.active):hover { background: var(--bg2); }
         .lib-card-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
         .lib-card-desc { font-size: 12px; color: var(--text2); margin-bottom: 10px; line-height: 1.4; }
         .lib-card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
@@ -1912,7 +1952,7 @@
                 <input type="text" id="lib-login-search" placeholder="Search login pages..." oninput="renderLibLoginPages()" class="lib-search">
                 <div id="lib-login-cats" class="lib-cat-row"></div>
             </div>
-            <div class="lib-count" id="lib-login-count"></div>
+            <div class="lib-countbar"><div class="lib-count" id="lib-login-count"></div><div class="lib-viewtoggle" id="lib-login-viewtoggle"></div></div>
             <div class="lib-grid" id="lib-login-grid"></div>
             <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);">
                 <button class="btn btn-ghost" onclick="showCloner()" style="font-size:13px;display:inline-flex;align-items:center;gap:7px;"><span data-icon="link"></span> Clone a new page from URL</button>
@@ -1925,7 +1965,7 @@
                 <input type="text" id="lib-email-search" placeholder="Search email templates..." oninput="renderLibEmails()" class="lib-search">
                 <div id="lib-email-cats" class="lib-cat-row"></div>
             </div>
-            <div class="lib-count" id="lib-email-count"></div>
+            <div class="lib-countbar"><div class="lib-count" id="lib-email-count"></div><div class="lib-viewtoggle" id="lib-email-viewtoggle"></div></div>
             <div class="lib-grid" id="lib-email-grid"></div>
         </div>
 
@@ -1962,6 +2002,13 @@
                         <button class="btn-clone" id="btn-run-clone" onclick="runClone()" disabled>Clone</button>
                     </div>
                     <div class="url-hint">HTTPS recommended. JavaScript-heavy pages may not render fully.</div>
+                    <details id="clone-paste-wrap" style="margin-top:10px;">
+                        <summary style="cursor:pointer;font-size:12px;color:var(--text2);user-select:none;">Can't fetch it? Paste the page source instead &#9662;</summary>
+                        <div style="margin-top:8px;">
+                            <textarea id="clone-source-input" placeholder="Open the target in your browser, use View Source, and paste the full HTML here. The Target URL above is used to resolve images/CSS." oninput="checkClonerActions()" style="width:100%;min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:11px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);resize:vertical;box-sizing:border-box;"></textarea>
+                            <div class="url-hint">Processes your pasted HTML with no network fetch &mdash; bypasses Cloudflare / anti-bot blocks and HTTP/2 resets.</div>
+                        </div>
+                    </details>
                 </div>
 
                 <hr class="setting-divider">
@@ -2747,7 +2794,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.25.0';
+const APP_VERSION = '2.26.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -2932,7 +2979,7 @@ const builtinLoginPages = [
     { id: "lp-wa-slack-login", title: "Slack Sign-in", desc: "Slack workspace sign-in (SSO + email/password).", file: "login-pages/imported/slack-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
     { id: "lp-wa-zoom-meeting-one-on-one-call", title: "Zoom — 1:1 Call", desc: "Zoom one-on-one call join screen.", file: "login-pages/imported/zoom-meeting-one-on-one-call.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
     { id: "lp-wa-zoom-meeting", title: "Zoom — Meeting", desc: "Zoom meeting join screen.", file: "login-pages/imported/zoom-meeting.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
-    { id: "lp-wa-icloud", title: "iCloud Sign-in", desc: "iCloud / Apple ID sign-in (auth form is a captured widget — partial styling).", file: "login-pages/imported/icloud.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
+    { id: "lp-wa-icloud", title: "iCloud Sign-in", desc: "iCloud / Apple ID sign-in — two-step (Apple ID, then password), responsive, with the fade-in.", file: "login-pages/imported/icloud.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
     { id: "lp-wa-1password", title: "1Password Sign-in", desc: "1Password account sign-in (email, Secret Key, and master password).", file: "login-pages/imported/1password-login.html", logo: 'generic', isClone: false, category: "Password Managers" },
     { id: "lp-wa-adobe-id", title: "Adobe ID Sign-in", desc: "Adobe ID / Creative Cloud sign-in (email, then password).", file: "login-pages/imported/adobe-id-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
     { id: "lp-wa-atlassian", title: "Atlassian Sign-in", desc: "Atlassian account log-in (Jira / Confluence SSO).", file: "login-pages/imported/atlassian-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
@@ -5254,6 +5301,23 @@ function switchLibTab(tab) {
     if (tab === 'mfa') { renderLibMfaCats(); renderLibMfaPages(); }
 }
 
+let libViewMode = (function(){ try { return localStorage.getItem('pretext_lib_view') || 'grid'; } catch(e){ return 'grid'; } })();
+function setLibView(mode){
+    libViewMode = mode;
+    try { localStorage.setItem('pretext_lib_view', mode); } catch(e){}
+    renderLibLoginPages(); renderLibEmails();
+}
+function viewToggleHtml(){
+    const opt = (m,label,svg)=>`<button class="${libViewMode===m?'active':''}" onclick="setLibView('${m}')" title="${label} view">${svg}<span>${label}</span></button>`;
+    const gridIc='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>';
+    const listIc='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>';
+    const textIc='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="4" y1="14" x2="14" y2="14"/><line x1="4" y1="18" x2="18" y2="18"/></svg>';
+    return opt('grid','Grid',gridIc)+opt('list','List',listIc)+opt('text','Cards',textIc);
+}
+function libThumbHtml(src, label){
+    return `<div class="lib-thumb-wrap"><img src="${src}" loading="lazy" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="lib-thumb-ph" style="display:none;">${escHtml(label||'No preview')}</div></div>`;
+}
+
 function renderLibLoginCats() {
     const cats = ['All', 'Starred', 'New', 'Recommended', ...Object.keys(loginPageCategories)];
     const cloned = loadTemplates();
@@ -5280,7 +5344,9 @@ function renderLibLoginPages() {
         return (lp.category || '') === libCatFilter;
     }), 'login');
     document.getElementById('lib-login-count').textContent = pages.length + ' login page' + (pages.length !== 1 ? 's' : '');
-    document.getElementById('lib-login-grid').innerHTML = pages.map(lp => {
+    const _lgt = document.getElementById('lib-login-viewtoggle'); if (_lgt) _lgt.innerHTML = viewToggleHtml();
+    const _lgg = document.getElementById('lib-login-grid'); _lgg.className = 'lib-grid mode-' + libViewMode;
+    _lgg.innerHTML = pages.map(lp => {
         const catMeta = loginPageCategories[lp.category];
         const catColor = catMeta ? catMeta.color : '#888';
         const catIcon = catMeta ? catMeta.icon : icon('box');
@@ -5298,12 +5364,15 @@ function renderLibLoginPages() {
         const downloadBtn = (lp.file || lp.html) ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
         const copyBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
         return `<div class="lib-card">
+            ${libThumbHtml('login-pages/thumbs/' + encodeURIComponent(lp.id) + '.png', lp.title)}
+            <div class="lib-card-body">
             <div class="lib-card-title" style="display:flex;align-items:center;gap:6px;">
                 <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('login','${escHtml(lp.id)}');renderLibLoginPages();" title="Star">&#9733;</button>
                 <span><span style="color:${catColor}">${catIcon}</span> ${escHtml(lp.title)}</span>
             </div>
             <div class="lib-card-desc">${escHtml(lp.desc)}</div>
             <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}</div>
+            </div>
             <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}</div>
         </div>`;
     }).join('');
@@ -5430,12 +5499,16 @@ function renderLibEmails() {
         return (t.category || '') === libEmailCatFilter;
     }), 'email');
     document.getElementById('lib-email-count').textContent = all.length + ' email template' + (all.length !== 1 ? 's' : '');
-    document.getElementById('lib-email-grid').innerHTML = all.map(t => {
+    const _egt = document.getElementById('lib-email-viewtoggle'); if (_egt) _egt.innerHTML = viewToggleHtml();
+    const _egg = document.getElementById('lib-email-grid'); _egg.className = 'lib-grid mode-' + libViewMode;
+    _egg.innerHTML = all.map(t => {
         const starred = isFav('email', t.id);
         const typeTag = t.type === 'template'
             ? `<span class="lib-card-tag" style="background:var(--success-dim);color:var(--success);">Ready to Send</span>`
             : `<span class="lib-card-tag" style="background:var(--tag-custom-bg);color:var(--tag-custom-text);">Pretext Scenario</span>`;
         return `<div class="lib-card">
+            ${libThumbHtml('gmail_graphics/email-thumbs/' + encodeURIComponent(t.id) + '.png', t.title)}
+            <div class="lib-card-body">
             <div class="lib-card-title" style="display:flex;align-items:center;gap:6px;">
                 <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('email','${escHtml(t.id)}');renderLibEmails();" title="Star">&#9733;</button>
                 <span>${escHtml(t.title)}</span>
@@ -5448,6 +5521,7 @@ function renderLibEmails() {
                 ${t.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}
                 ${t.attack?`<span class="lib-card-tag" style="background:#64748b22;color:#64748b;" title="MITRE ATT&amp;CK technique">${escHtml(t.attack)}</span>`:''}
                 ${isEmailEdited(t.id)?'<span class="lib-card-tag" style="background:#0ea5e922;color:#0ea5e9;">Edited</span>':''}
+            </div>
             </div>
             <div class="lib-card-actions">
                 <button onclick="previewLibEmail('${t.id}')">Preview</button>
@@ -5578,21 +5652,28 @@ async function runClone() {
     // A brand-new URL means a new template; option re-clones keep the same one.
     if (clonerState.clonedUrl && clonerState.clonedUrl !== url) clonerState.savedId = null;
     clonerState.clonedUrl = url;
-    setCloneStatus('loading', 'Cloning...');
+    const source = (document.getElementById('clone-source-input')?.value || '').trim();
+    setCloneStatus('loading', source ? 'Processing pasted source...' : 'Cloning...');
     document.getElementById('btn-run-clone').disabled = true;
     try {
         const response = await fetch('cloner.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ url, fetchMethod: clonerState.fetchMethod, cleanupLevel: clonerState.cleanupLevel, imageHandling: clonerState.imageHandling, fontHandling: clonerState.fontHandling, outputFormat: clonerState.outputFormat })
+            body: JSON.stringify({ url, source, fetchMethod: clonerState.fetchMethod, cleanupLevel: clonerState.cleanupLevel, imageHandling: clonerState.imageHandling, fontHandling: clonerState.fontHandling, outputFormat: clonerState.outputFormat })
         });
         const data = await response.json();
         if (data.success) {
             clonerState.result = data;
             setCloneResult(data);
-            setCloneStatus('done', data.stub ? 'Stub response (backend not implemented)' : 'Done — review preview below');
+            setCloneStatus('done', source ? 'Done — processed from pasted source' : (data.stub ? 'Stub response (backend not implemented)' : 'Done — review preview below'));
         } else {
             setCloneStatus('error', data.error || 'Clone failed');
+            // Fetch blocked by the target? Surface the paste-source fallback.
+            if (data.canPasteSource) {
+                const w = document.getElementById('clone-paste-wrap');
+                if (w) { w.open = true; }
+                if (data.hint) setCloneStatus('error', (data.error || 'Clone failed') + ' — ' + data.hint);
+            }
         }
     } catch (err) {
         setCloneStatus('error', 'Could not reach cloner.php — is the PHP server running?');
