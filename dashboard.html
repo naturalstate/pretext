@@ -1885,8 +1885,15 @@
                     <button class="btn btn-ghost" onclick="projClearLogo()" style="font-size:12px;">Clear logo</button>
                 </div>
                 <div style="margin-top:12px;">
-                    <label class="field-label" for="proj-signature">Email signature HTML <span style="font-weight:400;color:var(--text3)">(paste from the Signature Creator)</span></label>
+                    <label class="field-label" for="proj-signature">Email signature HTML <span style="font-weight:400;color:var(--text3)">(appended to the email body in preview &amp; export)</span></label>
                     <textarea id="proj-signature" class="b64-ta" rows="3" placeholder="&lt;table&gt;…&lt;/table&gt;"></textarea>
+                </div>
+                <div style="margin-top:12px;max-width:340px;">
+                    <label class="field-label" for="proj-imagemode">Image handling in exports</label>
+                    <select id="proj-imagemode" style="width:100%;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;">
+                        <option value="embed">Embed images (base64, self-contained)</option>
+                        <option value="separate">Separate image files (bundled in ZIP)</option>
+                    </select>
                 </div>
                 <div style="margin-top:12px;display:flex;gap:8px;">
                     <button class="btn btn-primary" onclick="saveProjectSettings()" style="font-size:13px;">Save settings</button>
@@ -2183,6 +2190,36 @@
                         </div>
                     </div>
                     <div class="field-hint" style="margin-top:8px;">Company and target info customizes the email inbox preview with realistic role-specific emails.</div>
+
+                    <details class="wiz-proj-settings" style="margin-top:22px;border:1px solid var(--border);border-radius:8px;">
+                        <summary style="cursor:pointer;padding:12px 14px;font-weight:600;font-size:13px;color:var(--text);">&#9881; Project settings <span style="font-weight:400;color:var(--text3);">(optional — logo, domains, signature, export options)</span></summary>
+                        <div style="padding:4px 14px 16px;">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                                <div><label class="field-label" for="wiz-proj-website">Website</label><input type="text" id="wiz-proj-website" placeholder="www.client.com" oninput="onProjInput()"></div>
+                                <div><label class="field-label" for="wiz-proj-domain">Phishing domain</label><input type="text" id="wiz-proj-domain" placeholder="client-secure.com" oninput="onProjInput()"></div>
+                            </div>
+                            <div style="margin-top:12px;">
+                                <label class="field-label">Company logo <span style="font-weight:400;color:var(--text3)">(stored with the project &amp; bundled in exports — not added to emails)</span></label>
+                                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('wiz-proj-logo-file').click()">Upload logo</button>
+                                    <input type="file" id="wiz-proj-logo-file" accept="image/*" style="display:none;" onchange="wizHandleLogo(this.files[0])">
+                                    <button type="button" class="btn btn-ghost btn-sm" onclick="wizClearLogo()">Clear</button>
+                                    <span id="wiz-proj-logo-status" style="font-size:12px;color:var(--text3);">No logo set</span>
+                                </div>
+                            </div>
+                            <div style="margin-top:12px;">
+                                <label class="field-label" for="wiz-proj-signature">Email signature HTML <span style="font-weight:400;color:var(--text3)">(appended to the email body in preview &amp; export)</span></label>
+                                <textarea id="wiz-proj-signature" class="b64-ta" rows="3" placeholder="&lt;table&gt;…&lt;/table&gt;" oninput="onProjInput()"></textarea>
+                            </div>
+                            <div style="margin-top:12px;max-width:340px;">
+                                <label class="field-label" for="wiz-proj-imagemode">Image handling in exports</label>
+                                <select id="wiz-proj-imagemode" oninput="onProjInput()" style="width:100%;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;">
+                                    <option value="embed">Embed images (base64, self-contained)</option>
+                                    <option value="separate">Separate image files (bundled in ZIP)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="btn-row">
                     <button class="btn btn-ghost" onclick="cancelWizard()">Cancel</button>
@@ -2794,7 +2831,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.26.2';
+const APP_VERSION = '2.27.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3912,7 +3949,8 @@ function renderProjectSettingsView(c) {
         row('Website', p.website ? escHtml(p.website) : dash) +
         row('Phishing domain', p.domain ? escHtml(p.domain) : dash) +
         row('Logo', p.logo ? `<img src="${p.logo}" alt="logo" style="max-height:28px;max-width:120px;vertical-align:middle;border-radius:3px;">` : dash) +
-        row('Signature', p.signatureHtml ? '<span style="color:var(--success)">Set</span>' : dash);
+        row('Signature', p.signatureHtml ? '<span style="color:var(--success)">Set</span>' : dash) +
+        row('Export images', (p.imageMode === 'separate') ? 'Separate files' : 'Embedded (base64)');
     // Collapse editor if open
     document.getElementById('proj-settings-edit').style.display = 'none';
     document.getElementById('proj-settings-view').style.display = 'block';
@@ -3932,6 +3970,7 @@ function toggleProjectSettings() {
         document.getElementById('proj-website').value   = p.website || '';
         document.getElementById('proj-domain').value    = p.domain || '';
         document.getElementById('proj-signature').value = p.signatureHtml || '';
+        document.getElementById('proj-imagemode').value = (p.imageMode === 'separate') ? 'separate' : 'embed';
         _projLogoDraft = p.logo || '';
         document.getElementById('proj-logo-status').textContent = p.logo ? 'Logo set (base64)' : 'No logo set';
         editEl.style.display = 'block'; viewEl.style.display = 'none'; btn.textContent = 'Close';
@@ -3959,7 +3998,8 @@ function saveProjectSettings() {
         website:       document.getElementById('proj-website').value.trim(),
         domain:        document.getElementById('proj-domain').value.trim(),
         logo:          _projLogoDraft || '',
-        signatureHtml: document.getElementById('proj-signature').value
+        signatureHtml: document.getElementById('proj-signature').value,
+        imageMode:     document.getElementById('proj-imagemode').value === 'separate' ? 'separate' : 'embed'
     };
     c.companyName = c.project.companyName;
     c.companyShort = c.project.companyShort;
@@ -4297,12 +4337,25 @@ function editCampaignObj(campaign) {
     wiz.targetRole   = campaign.targetRole  || 'General';
     wiz.mfaPage      = campaign.mfaPage ? (builtinMfaPages.find(m => m.id === campaign.mfaPage.id) || campaign.mfaPage) : null;
 
+    // Restore project settings
+    const _pj = campaign.project || {};
+    wiz.website       = _pj.website || '';
+    wiz.domain        = _pj.domain || '';
+    wiz.logo          = _pj.logo || '';
+    wiz.signatureHtml = _pj.signatureHtml || '';
+    wiz.imageMode     = _pj.imageMode === 'separate' ? 'separate' : 'embed';
+
     // Pre-fill inputs
     document.getElementById('campaign-name-input').value  = wiz.name;
     document.getElementById('company-name-input').value   = wiz.companyName;
     document.getElementById('company-short-input').value  = wiz.companyShort;
     document.getElementById('target-name-input').value    = wiz.targetName;
     document.getElementById('target-role-select').value   = wiz.targetRole;
+    document.getElementById('wiz-proj-website').value     = wiz.website;
+    document.getElementById('wiz-proj-domain').value      = wiz.domain;
+    document.getElementById('wiz-proj-signature').value   = wiz.signatureHtml;
+    document.getElementById('wiz-proj-logo-status').textContent = wiz.logo ? 'Logo set (base64)' : 'No logo set';
+    document.getElementById('wiz-proj-imagemode').value   = wiz.imageMode;
     document.getElementById('btn-info-next').disabled     = false;
 
     wizLoginCatFilter = 'All';
@@ -5441,10 +5494,8 @@ function copyLibLoginPage(id) {
     }
 }
 
-function copyEmailHTML(tplId) {
-    const data = getEmailForTemplate(tplId);
-    if (!data) return;
-    const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escHtml(data.subject || '')}</title></head><body>${data.body || ''}</body></html>`;
+async function copyEmailHTML(tplId) {
+    const html = await buildEmailHtmlResolved(tplId, null, { imageMode: 'embed' });
     copyToClipboard(html, 'Email HTML copied!');
 }
 
@@ -5855,12 +5906,17 @@ const wiz = {
 function startWizard() {
     editId = null;
     resetWizardLabels();
-    Object.assign(wiz, { name: '', approach: 'custom', selectedSet: null, loginPage: null, emailTemplate: null, mfaPage: null, loginOverridden: false, emailOverridden: false, activeOverride: null, customTab: 'templates', customCategory: Object.keys(pretextScenarios)[0], companyName: '', companyShort: '', targetName: '', targetRole: 'General' });
+    Object.assign(wiz, { name: '', approach: 'custom', selectedSet: null, loginPage: null, emailTemplate: null, mfaPage: null, loginOverridden: false, emailOverridden: false, activeOverride: null, customTab: 'templates', customCategory: Object.keys(pretextScenarios)[0], companyName: '', companyShort: '', targetName: '', targetRole: 'General', website: '', domain: '', logo: '', signatureHtml: '', imageMode: 'embed' });
     document.getElementById('campaign-name-input').value = '';
     document.getElementById('company-name-input').value = '';
     document.getElementById('company-short-input').value = '';
     document.getElementById('target-name-input').value = '';
     document.getElementById('target-role-select').value = 'General';
+    document.getElementById('wiz-proj-website').value = '';
+    document.getElementById('wiz-proj-domain').value = '';
+    document.getElementById('wiz-proj-signature').value = '';
+    document.getElementById('wiz-proj-logo-status').textContent = 'No logo set';
+    document.getElementById('wiz-proj-imagemode').value = 'embed';
     document.getElementById('btn-info-next').disabled = true;
     wizLoginCatFilter = 'All';
     wizEmailCatFilter = 'All';
@@ -5955,6 +6011,22 @@ function onNameInput() {
     document.getElementById('btn-info-next').disabled = wiz.name.length === 0;
 }
 
+// Optional Project Settings captured on the creation screen (Step 1).
+function onProjInput() {
+    wiz.website      = document.getElementById('wiz-proj-website').value.trim();
+    wiz.domain       = document.getElementById('wiz-proj-domain').value.trim();
+    wiz.signatureHtml= document.getElementById('wiz-proj-signature').value;
+    wiz.imageMode    = document.getElementById('wiz-proj-imagemode').value === 'separate' ? 'separate' : 'embed';
+}
+function wizHandleLogo(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    if (file.size > 2 * 1024 * 1024) { document.getElementById('wiz-proj-logo-status').textContent = 'Logo exceeds 2 MB — use a smaller image.'; return; }
+    const reader = new FileReader();
+    reader.onload = () => { wiz.logo = String(reader.result); document.getElementById('wiz-proj-logo-status').textContent = 'Logo set (' + humanBytes(file.size) + ', base64)'; };
+    reader.readAsDataURL(file);
+}
+function wizClearLogo() { wiz.logo = ''; document.getElementById('wiz-proj-logo-status').textContent = 'No logo set'; }
+
 // ── Wizard: Login Page Panel ──────────────────────────────────────────────────
 
 function getRecommendedEmails(loginPageId) {
@@ -6039,12 +6111,59 @@ function selectWizLogin(id) {
 
 // ── Wizard: Email Template Panel ──────────────────────────────────────────────
 
+// Brand inference — relates login pages to emails from the same entity so that
+// picking (e.g.) a Microsoft login surfaces Microsoft emails at the top of the list.
+const BRAND_ALIASES = {
+    microsoft:  { label: 'Microsoft', words: ['microsoft', 'm365', 'office 365', 'office365', 'o365', 'outlook', 'onedrive', 'sharepoint', 'teams', 'azure', 'windows'] },
+    google:     { label: 'Google',    words: ['google', 'gmail', 'gcal', 'gdrive', 'gworkspace', 'g suite', 'workspace', 'google meet', 'gmeet'] },
+    apple:      { label: 'Apple',     words: ['apple', 'icloud', 'itunes'] },
+    paypal:     { label: 'PayPal',    words: ['paypal'] },
+    amazon:     { label: 'Amazon',    words: ['amazon', 'aws'] },
+    netflix:    { label: 'Netflix',   words: ['netflix'] },
+    linkedin:   { label: 'LinkedIn',  words: ['linkedin'] },
+    facebook:   { label: 'Facebook',  words: ['facebook', 'meta '] },
+    instagram:  { label: 'Instagram', words: ['instagram'] },
+    github:     { label: 'GitHub',    words: ['github'] },
+    dropbox:    { label: 'Dropbox',   words: ['dropbox'] },
+    docusign:   { label: 'DocuSign',  words: ['docusign'] },
+    adobe:      { label: 'Adobe',     words: ['adobe', 'acrobat'] },
+    slack:      { label: 'Slack',     words: ['slack'] },
+    onepassword:{ label: '1Password', words: ['1password'] },
+    bitwarden:  { label: 'Bitwarden', words: ['bitwarden'] },
+    lastpass:   { label: 'LastPass',  words: ['lastpass'] },
+    dashlane:   { label: 'Dashlane',  words: ['dashlane'] },
+    wordpress:  { label: 'WordPress', words: ['wordpress', 'wp-admin', 'wp-login'] },
+    stripe:     { label: 'Stripe',    words: ['stripe'] },
+    salesforce: { label: 'Salesforce',words: ['salesforce'] },
+    zoom:       { label: 'Zoom',      words: ['zoom'] },
+    chase:      { label: 'Chase',     words: ['chase'] },
+    netsuite:   { label: 'Okta',      words: ['okta'] },
+    tiktok:     { label: 'TikTok',    words: ['tiktok'] },
+    twitter:    { label: 'X',         words: ['twitter'] },
+    coinbase:   { label: 'Coinbase',  words: ['coinbase'] },
+    binance:    { label: 'Binance',   words: ['binance'] },
+    playstation:{ label: 'PlayStation', words: ['playstation'] },
+    steam:      { label: 'Steam',     words: ['steam'] }
+};
+function _brandOf(item) {
+    if (!item) return null;
+    const hay = ' ' + ((item.id || '') + ' ' + (item.title || '') + ' ' + (item.desc || '')).toLowerCase() + ' ';
+    for (const key in BRAND_ALIASES) {
+        for (const w of BRAND_ALIASES[key].words) { if (hay.includes(w)) return key; }
+    }
+    return null;
+}
+function _brandLabel(key) { return key && BRAND_ALIASES[key] ? BRAND_ALIASES[key].label : ''; }
+
 function renderWizEmailPanel() {
     // Show recommended email hint if login page has paired sets
     const recEmails = wiz.loginPage ? getRecommendedEmails(wiz.loginPage.id) : [];
     const subEl = document.getElementById('wiz-email-sub');
+    const brand = wiz.loginPage ? _brandOf(wiz.loginPage) : null;
     if (recEmails.length) {
         subEl.innerHTML = `Your selected login page (<strong>${escHtml(wiz.loginPage.title)}</strong>) has ${recEmails.length} recommended email${recEmails.length > 1 ? 's' : ''} marked with &#9733;`;
+    } else if (brand) {
+        subEl.innerHTML = `Matching <strong>${escHtml(_brandLabel(brand))}</strong> emails for your selected login page are shown first.`;
     } else {
         subEl.textContent = 'Select an email template or pretext scenario to pair with your login page.';
     }
@@ -6074,27 +6193,26 @@ function renderWizEmailList() {
     });
     // Check which emails are recommended for current login page
     const recIds = wiz.loginPage ? sets.filter(s => s.loginPageId === wiz.loginPage.id).map(s => s.emailTemplateId) : [];
-    // Sort: recommended first
-    all.sort((a, b) => {
-        const aRec = recIds.includes(a.id) ? 0 : 1;
-        const bRec = recIds.includes(b.id) ? 0 : 1;
-        return aRec - bRec;
-    });
+    const loginBrand = wiz.loginPage ? _brandOf(wiz.loginPage) : null;
+    // Rank: curated recommendation (0) → same brand as login page (1) → everything else (2)
+    const rankOf = t => recIds.includes(t.id) ? 0 : (loginBrand && _brandOf(t) === loginBrand ? 1 : 2);
+    all.sort((a, b) => rankOf(a) - rankOf(b));
     document.getElementById('wiz-email-count').textContent = all.length + ' email templates';
     document.getElementById('wiz-email-list').innerHTML = all.map(t => {
         const sel = wiz.emailTemplate && wiz.emailTemplate.id === t.id;
         const isRec = recIds.includes(t.id);
+        const isBrand = !isRec && loginBrand && _brandOf(t) === loginBrand;
         const typeLabel = t.type === 'template' ? 'Written Template' : 'Pretext Scenario';
         const eStarred = isFav('email', t.id);
         return `<div class="wiz-email-card ${sel ? 'selected' : ''}" onclick="selectWizEmail('${escHtml(t.id)}','${escHtml(t.type)}','${escHtml(t.category || '')}')">
             <button class="btn-star ${eStarred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('email','${escHtml(t.id)}');renderWizEmailList();" title="Star" style="margin-right:4px;">&#9733;</button>
             <input type="radio" name="wiz-email" ${sel ? 'checked' : ''} readonly>
             <div style="flex:1;">
-                <div class="wiz-email-card-title">${isRec ? '<span style="color:var(--tag-set-text);margin-right:4px;">&#9733;</span>' : ''}${escHtml(t.title)}</div>
+                <div class="wiz-email-card-title">${isRec ? '<span style="color:var(--tag-set-text);margin-right:4px;">&#9733;</span>' : ''}${escHtml(t.title)}${isBrand ? ` <span class="tag" style="background:var(--accent);color:#fff;font-size:9px;vertical-align:middle;">Matches ${escHtml(_brandLabel(loginBrand))}</span>` : ''}</div>
                 <div class="wiz-email-card-desc">${escHtml(t.desc)}</div>
-                <div class="wiz-email-card-meta">${escHtml(t.category || '')} &mdash; ${typeLabel}${isRec ? ' &mdash; <strong style="color:var(--tag-set-text);">Recommended</strong>' : ''}</div>
+                <div class="wiz-email-card-meta">${escHtml(t.category || '')} &mdash; ${typeLabel}${isRec ? ' &mdash; <strong style="color:var(--tag-set-text);">Recommended</strong>' : isBrand ? ` &mdash; <strong style="color:var(--accent);">${escHtml(_brandLabel(loginBrand))}</strong>` : ''}</div>
                 <div class="wiz-email-card-actions">
-                    <button class="btn btn-ghost" onclick="event.stopPropagation();openEmailPreview('${escHtml(t.id)}',{companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole,loginPage:wiz.loginPage,loginCustomizations:wiz.loginCustomizations})">Preview</button>
+                    <button class="btn btn-ghost" onclick="event.stopPropagation();openEmailPreview('${escHtml(t.id)}',{companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole,loginPage:wiz.loginPage,loginCustomizations:wiz.loginCustomizations,signatureHtml:wiz.signatureHtml||''})">Preview</button>
                 </div>
             </div>
         </div>`;
@@ -6305,23 +6423,72 @@ closeLoginCustomizer = function() {
 
 // ── Download Email HTML ───────────────────────────────────────────────────────
 
+// Signature helpers — a project signature is appended to the email body in both
+// previews and exports so what you see in the preview is what ships.
+function _emailSigBlock(sigHtml) {
+    return (sigHtml && String(sigHtml).trim())
+        ? `\n<div class="pretext-signature" style="margin-top:20px;">${sigHtml}</div>\n` : '';
+}
+function _injectSigIntoDoc(fullHtml, sigHtml) {
+    const block = _emailSigBlock(sigHtml);
+    if (!block) return fullHtml;
+    return /<\/body>/i.test(fullHtml) ? fullHtml.replace(/<\/body>/i, block + '</body>') : (fullHtml + block);
+}
+function _applyEmailCtx(body, campaignCtx) {
+    if (!campaignCtx || !body) return body;
+    if (campaignCtx.companyName)  body = body.replace(/\{\{company\}\}/gi, escHtml(campaignCtx.companyName));
+    if (campaignCtx.companyShort) body = body.replace(/\{\{companyShort\}\}/gi, escHtml(campaignCtx.companyShort));
+    if (campaignCtx.targetName)   body = body.replace(/\{\{target\}\}/gi, escHtml(campaignCtx.targetName));
+    return body;
+}
+
 function buildEmailHtml(templateId, campaignCtx) {
-    const data = getEmailForTemplate(templateId);
-    if (campaignCtx) {
-        if (campaignCtx.companyName) data.body = data.body.replace(/\{\{company\}\}/gi, escHtml(campaignCtx.companyName));
-        if (campaignCtx.targetName) data.body = data.body.replace(/\{\{target\}\}/gi, escHtml(campaignCtx.targetName));
-    }
-    // If the project has a signature, append it after the body.
-    const sig = (campaignCtx && campaignCtx.signatureHtml) ? `\n<div style="margin-top:20px;">${campaignCtx.signatureHtml}</div>` : '';
+    // Shallow-copy so {{token}} substitution never mutates the shared emailContent entry.
+    const data = Object.assign({}, getEmailForTemplate(templateId));
+    const body = _applyEmailCtx(data.body || '', campaignCtx);
+    const sig = _emailSigBlock(campaignCtx && campaignCtx.signatureHtml);
     return `<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><title>${escHtml(data.subject)}</title></head>
+<html><head><meta charset="UTF-8"><title>${escHtml(data.subject || '')}</title></head>
 <body style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;max-width:600px;margin:0 auto;padding:20px;">
-${data.body}${sig}
+${body}${sig}
 </body></html>`;
 }
 
-function downloadEmailHTML(templateId, campaignCtx) {
+// Resolve an email's relative image assets for download/export.
+//   imageMode 'embed'    → inline every relative asset as base64 (default; no external calls)
+//   imageMode 'separate' → leave relative paths intact (caller bundles the asset files)
+async function buildEmailHtmlResolved(templateId, campaignCtx, opts) {
+    opts = opts || {};
     const html = buildEmailHtml(templateId, campaignCtx);
+    if (opts.imageMode === 'separate') return html;
+    // './' (not '') — inlineHtmlAssets early-returns on a falsy baseDir.
+    try { return await inlineHtmlAssets(html, './'); } catch (e) { return html; }
+}
+async function _fetchBytes(url) {
+    try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        return new Uint8Array(await res.arrayBuffer());
+    } catch (e) { return null; }
+}
+// Collect the relative image/url() assets referenced by an email HTML string (for ZIP bundling).
+async function _collectEmailAssets(html) {
+    const out = [];
+    let doc;
+    try { doc = new DOMParser().parseFromString(html, 'text/html'); } catch (e) { return out; }
+    const refs = new Set();
+    doc.querySelectorAll('img[src]').forEach(img => { const p = _resolveAssetPath('', img.getAttribute('src')); if (p) refs.add(p); });
+    doc.querySelectorAll('style').forEach(st => {
+        const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/gi; let m;
+        while ((m = re.exec(st.textContent)) !== null) { const p = _resolveAssetPath('', m[2]); if (p) refs.add(p); }
+    });
+    for (const p of refs) { const b = await _fetchBytes(p); if (b) out.push({ path: p, bytes: b }); }
+    return out;
+}
+
+async function downloadEmailHTML(templateId, campaignCtx) {
+    // Single-file download always embeds images so it can't break when opened from Downloads.
+    const html = await buildEmailHtmlResolved(templateId, campaignCtx, { imageMode: 'embed' });
     const blob = new Blob([html], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -6386,7 +6553,24 @@ async function exportProjectZip(cid) {
     manifest += `\nFor authorized penetration testing only.\n`;
     add('README.txt', manifest);
 
-    (c.emails || []).forEach((e, i) => add(`emails/${String(i + 1).padStart(2, '0')}-${_slug(e.title)}.html`, buildEmailHtml(e.id, ctx)));
+    // Emails: embed images as base64 (default) or write them as separate files bundled
+    // alongside the email, controlled by the project's imageMode setting.
+    const imageMode = (p.imageMode === 'separate') ? 'separate' : 'embed';
+    const seenAssets = new Set();
+    for (let i = 0; i < (c.emails || []).length; i++) {
+        const e = c.emails[i];
+        const html = await buildEmailHtmlResolved(e.id, ctx, { imageMode });
+        add(`emails/${String(i + 1).padStart(2, '0')}-${_slug(e.title)}.html`, html);
+        if (imageMode === 'separate') {
+            const assets = await _collectEmailAssets(html);
+            for (const a of assets) {
+                if (seenAssets.has(a.path)) continue;
+                seenAssets.add(a.path);
+                // Served next to the email files so the email's relative src still resolves.
+                files.push({ name: root + '/emails/' + a.path, bytes: a.bytes });
+            }
+        }
+    }
 
     for (let i = 0; i < (c.loginPages || []).length; i++) {
         const pg = c.loginPages[i];
@@ -6476,8 +6660,8 @@ function renderSummary() {
         (lpActions ? `<div style="margin-top:6px;">${lpActions}</div>` : '');
 
     // Email template row with Preview / Download / Copy
-    const emailActions = ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(tpl.id)}', {companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole,loginPage:wiz.loginPage,loginCustomizations:wiz.loginCustomizations})">Preview</button>` +
-        ` <button class="btn-preview-email" onclick="downloadEmailHTML('${escHtml(tpl.id)}', {companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole,loginPage:wiz.loginPage,loginCustomizations:wiz.loginCustomizations})">Download</button>` +
+    const emailActions = ` <button class="btn-preview-email" onclick="openEmailPreview('${escHtml(tpl.id)}', {companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole,loginPage:wiz.loginPage,loginCustomizations:wiz.loginCustomizations,signatureHtml:wiz.signatureHtml||''})">Preview</button>` +
+        ` <button class="btn-preview-email" onclick="downloadEmailHTML('${escHtml(tpl.id)}', {companyName:wiz.companyName,companyShort:wiz.companyShort,targetName:wiz.targetName,targetRole:wiz.targetRole,loginPage:wiz.loginPage,loginCustomizations:wiz.loginCustomizations,signatureHtml:wiz.signatureHtml||''})">Download</button>` +
         ` <button class="btn-preview-email" onclick="copyEmailHTML('${escHtml(tpl.id)}')">Copy</button>`;
     document.getElementById('sum-email-tpl').innerHTML =
         `${escHtml(tpl.title)}` +
@@ -6518,7 +6702,16 @@ function saveCampaign() {
         emailTemplate:   { id: tpl.id, title: tpl.title, category: tpl.category, ref: tpl.ref },
         mfaPage:         wiz.mfaPage ? { id: wiz.mfaPage.id, title: wiz.mfaPage.title, file: wiz.mfaPage.file } : null,
         loginOverridden: false,
-        emailOverridden: false
+        emailOverridden: false,
+        project: {
+            companyName:   wiz.companyName || '',
+            companyShort:  wiz.companyShort || '',
+            website:       wiz.website || '',
+            domain:        wiz.domain || '',
+            logo:          wiz.logo || '',
+            signatureHtml: wiz.signatureHtml || '',
+            imageMode:     wiz.imageMode === 'separate' ? 'separate' : 'embed'
+        }
     };
 
     const campaigns = loadCampaigns();
@@ -6987,7 +7180,8 @@ function renderEmailPreview() {
     if (epState.view === 'clean') {
         area.innerHTML = `<div class="ep-clean-wrap"><iframe class="ep-clean-frame" id="ep-clean-frame" sandbox="allow-same-origin"></iframe></div>`;
         const f = document.getElementById('ep-clean-frame');
-        const fullHtml = data.cleanHtml || (`<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#fff;}body{font-family:Arial,Helvetica,sans-serif;color:#3d3d3d;}img{max-width:100%;height:auto;}</style></head><body>${data.body}</body></html>`);
+        let fullHtml = data.cleanHtml || (`<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#fff;}body{font-family:Arial,Helvetica,sans-serif;color:#3d3d3d;}img{max-width:100%;height:auto;}</style></head><body>${data.body}</body></html>`);
+        fullHtml = _injectSigIntoDoc(fullHtml, epState.campaignCtx && epState.campaignCtx.signatureHtml);
         f.onload = () => { try { f.style.height = Math.max(f.contentDocument.documentElement.scrollHeight, 200) + 'px'; } catch(e){} };
         f.srcdoc = fullHtml;
         return;
@@ -7062,7 +7256,7 @@ function renderEmailPreview() {
                         </div>
                         <div style="font-size:12px;color:#5f6368;margin-left:auto;white-space:nowrap;">${now}</div>
                     </div>
-                    <div class="ep-gmail-body" style="padding:20px 0;color:#202124;">${data.body}</div>
+                    <div class="ep-gmail-body" style="padding:20px 0;color:#202124;">${data.body}${_emailSigBlock(epState.campaignCtx && epState.campaignCtx.signatureHtml)}</div>
                     <div style="border-top:1px solid #e8eaed;padding:16px 0;display:flex;gap:8px;">
                         <button class="ep-gmail-reply-btn" style="color:#444746;border-color:#dadce0;">&#8592; Reply</button>
                         <button class="ep-gmail-reply-btn" style="color:#444746;border-color:#dadce0;">Forward</button>
@@ -7118,7 +7312,7 @@ function renderEmailPreview() {
                         </div>
                         <div class="ep-outlook-date" style="margin-left:auto;white-space:nowrap;">${now}</div>
                     </div>
-                    <div class="ep-outlook-body" style="padding:16px 0;">${data.body}</div>
+                    <div class="ep-outlook-body" style="padding:16px 0;">${data.body}${_emailSigBlock(epState.campaignCtx && epState.campaignCtx.signatureHtml)}</div>
                     <div style="border-top:1px solid #edebe9;padding:14px 0;display:flex;gap:8px;">
                         <button class="ep-outlook-action-btn">&#8592; Reply</button>
                         <button class="ep-outlook-action-btn">Reply All</button>
