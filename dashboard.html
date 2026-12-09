@@ -2794,7 +2794,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.26.1';
+const APP_VERSION = '2.26.2';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3011,6 +3011,7 @@ const builtinLoginPages = [
     { id: "lp-wa-zendesk", title: "Zendesk Sign-in", desc: "Zendesk support portal sign-in (email + password).", file: "login-pages/imported/zendesk-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
     { id: "lp-wa-zoom", title: "Zoom Sign-in", desc: "Zoom account sign-in (email + password).", file: "login-pages/imported/zoom-login.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
     { id: "lp-wa-venmo", title: "Venmo Sign-in", desc: "Venmo login (email/phone + password).", file: "login-pages/imported/venmo-login.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
+    { id: "lp-chase-signin", title: "Chase — Sign In", desc: "Chase online banking sign-in (username + password), with FDIC banner and skyline hero. Rebuilt clean and self-contained.", file: "login-pages/imported/chase-signin.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
 ];
 
 // ── MFA Pages ─────────────────────────────────────────────────────────────────
