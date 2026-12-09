@@ -682,6 +682,9 @@
             border-radius: 6px; overflow: hidden; margin-bottom: 12px; flex: none;
         }
         .lib-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+        /* Live scaled-down render used as the thumbnail for user-created custom templates. */
+        .lib-thumb-frame { position: absolute; top: 0; left: 0; width: 400%; height: 400%; border: 0;
+            transform: scale(.25); transform-origin: top left; pointer-events: none; background: #fff; }
         .lib-thumb-ph {
             position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
             flex-direction: column; gap: 4px; color: var(--text3); font-size: 11px; text-align: center; padding: 6px;
@@ -1963,7 +1966,8 @@
             </div>
             <div class="lib-countbar"><div class="lib-count" id="lib-login-count"></div><div class="lib-viewtoggle" id="lib-login-viewtoggle"></div></div>
             <div class="lib-grid" id="lib-login-grid"></div>
-            <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);">
+            <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-secondary" onclick="showCreateNew('login')" style="font-size:13px;display:inline-flex;align-items:center;gap:7px;"><span data-icon="plus-square"></span> Create New — paste HTML</button>
                 <button class="btn btn-ghost" onclick="showCloner()" style="font-size:13px;display:inline-flex;align-items:center;gap:7px;"><span data-icon="link"></span> Clone a new page from URL</button>
             </div>
         </div>
@@ -1976,6 +1980,9 @@
             </div>
             <div class="lib-countbar"><div class="lib-count" id="lib-email-count"></div><div class="lib-viewtoggle" id="lib-email-viewtoggle"></div></div>
             <div class="lib-grid" id="lib-email-grid"></div>
+            <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-secondary" onclick="showCreateNew('email')" style="font-size:13px;display:inline-flex;align-items:center;gap:7px;"><span data-icon="plus-square"></span> Create New — paste HTML</button>
+            </div>
         </div>
 
         <!-- MFA Pages Panel -->
@@ -1986,6 +1993,73 @@
             </div>
             <div class="lib-count" id="lib-mfa-count"></div>
             <div class="lib-grid" id="lib-mfa-grid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CREATE NEW (paste raw HTML → library template)
+═══════════════════════════════════════════ -->
+<div id="view-create" class="view">
+    <div class="page">
+        <div class="home-header" style="margin-bottom:18px;display:flex;align-items:flex-start;gap:12px;">
+            <button class="btn btn-ghost" onclick="showLibrary(createState.type)" style="padding:4px 10px;">&#8592;</button>
+            <div>
+                <h2 id="create-title">Create New Template</h2>
+                <p>Paste full HTML for a login page or an email and add it to the library as a regular template &mdash; with its own category, tags, live thumbnail, and preview. Keep the standard placeholders so it works in campaigns.</p>
+            </div>
+        </div>
+
+        <!-- Type toggle -->
+        <div style="display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:18px;">
+            <button id="create-type-login" class="create-type-btn" onclick="setCreateType('login')" style="padding:8px 18px;border:none;background:var(--accent);color:#fff;font-family:inherit;font-size:13px;cursor:pointer;">Login Page</button>
+            <button id="create-type-email" class="create-type-btn" onclick="setCreateType('email')" style="padding:8px 18px;border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer;">Email</button>
+        </div>
+
+        <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,1fr);gap:22px;align-items:start;">
+            <!-- Form -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div><label class="field-label" for="create-name">Title</label><input type="text" id="create-name" oninput="createPreview()" placeholder="e.g. Acme VPN Portal"></div>
+                    <div><label class="field-label" for="create-cat">Category</label><input type="text" id="create-cat" list="create-cat-list" oninput="createPreview()" placeholder="e.g. Custom"><datalist id="create-cat-list"></datalist></div>
+                </div>
+                <div style="margin-top:12px;"><label class="field-label" for="create-desc">Short description</label><input type="text" id="create-desc" oninput="createPreview()" placeholder="One line shown on the library card"></div>
+                <div style="margin-top:12px;"><label class="field-label" for="create-tags">Tags <span style="font-weight:400;color:var(--text3)">(comma-separated)</span></label><input type="text" id="create-tags" placeholder="vpn, portal, finance"></div>
+
+                <!-- Email-only metadata -->
+                <details id="create-email-meta" style="margin-top:12px;display:none;">
+                    <summary style="cursor:pointer;font-size:12px;color:var(--text2);">Email metadata (From / Subject) — optional</summary>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;">
+                        <div><label class="field-label" for="create-from-name">From name</label><input type="text" id="create-from-name" placeholder="IT Service Desk"></div>
+                        <div><label class="field-label" for="create-from-email">From email</label><input type="text" id="create-from-email" placeholder="it@{{domain}}"></div>
+                    </div>
+                    <div style="margin-top:10px;"><label class="field-label" for="create-subject">Subject</label><input type="text" id="create-subject" placeholder="[Action Required] …"></div>
+                    <div style="margin-top:10px;"><label class="field-label" for="create-preview-text">Preview text</label><input type="text" id="create-preview-text" placeholder="Shown as the inbox snippet"></div>
+                </details>
+
+                <div style="margin-top:14px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                        <label class="field-label" style="margin:0;" for="create-html">HTML code</label>
+                        <div id="create-token-palette" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+                    </div>
+                    <textarea id="create-html" oninput="createPreview()" spellcheck="false" placeholder="Paste full HTML here…" style="width:100%;min-height:260px;font-family:ui-monospace,Menlo,monospace;font-size:12px;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);resize:vertical;box-sizing:border-box;margin-top:6px;"></textarea>
+                    <div class="field-hint" id="create-placeholder-hint"></div>
+                </div>
+
+                <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="create-save-btn" onclick="saveCreateTemplate()">Add to Library</button>
+                    <button class="btn btn-ghost" onclick="showLibrary(createState.type)">Cancel</button>
+                    <span id="create-status" style="font-size:12px;color:var(--text3);align-self:center;"></span>
+                </div>
+            </div>
+
+            <!-- Preview -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;position:sticky;top:16px;">
+                <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">Live preview</div>
+                <div style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;height:460px;">
+                    <iframe id="create-preview-frame" sandbox="allow-same-origin" style="width:100%;height:100%;border:0;background:#fff;"></iframe>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -2917,7 +2991,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.28.1';
+const APP_VERSION = '2.29.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3727,6 +3801,25 @@ function migrateCampaign(c) {
 function loadTemplates()  { try { return JSON.parse(localStorage.getItem(TEMPLATES_KEY) || '[]'); } catch { return []; } }
 function saveTemplates(t) { localStorage.setItem(TEMPLATES_KEY, JSON.stringify(t)); }
 
+// ── Custom (user-created) templates ──────────────────────────────────────────────
+// Login pages reuse TEMPLATES_KEY (with manual:true); emails get their own store.
+const CUSTOM_EMAILS_KEY = 'pretext_custom_emails';
+function loadCustomEmails() { try { return JSON.parse(localStorage.getItem(CUSTOM_EMAILS_KEY) || '[]'); } catch { return []; } }
+function saveCustomEmails(a) { localStorage.setItem(CUSTOM_EMAILS_KEY, JSON.stringify(a)); }
+function getCustomEmail(id) { return loadCustomEmails().find(e => e.id === id); }
+function customLoginPages() { return loadTemplates().filter(t => t.manual); }
+// Strip <script> (never runs via innerHTML anyway, and would leak); keep everything else.
+function _stripScripts(h) { return String(h || '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ''); }
+function _stripStyleBlocks(h) { return String(h || '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ''); }
+function _extractBody(h) { const m = /<body[^>]*>([\s\S]*?)<\/body>/i.exec(h); return m ? m[1] : h; }
+function _wrapEmailDoc(frag) {
+    return `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;max-width:600px;margin:0 auto;padding:20px;">${frag}</body></html>`;
+}
+// Live scaled-down iframe used as a thumbnail for custom items (no pre-rendered PNG).
+function libThumbIframe(html) {
+    return `<div class="lib-thumb-wrap"><iframe class="lib-thumb-frame" sandbox="" scrolling="no" tabindex="-1" aria-hidden="true" srcdoc="${escHtml(html || '')}"></iframe></div>`;
+}
+
 // ── Favorites ─────────────────────────────────────────────────────────────────
 function loadFavorites()  { try { return JSON.parse(localStorage.getItem(FAVORITES_KEY) || '{}'); } catch { return {}; } }
 function saveFavorites(f) { localStorage.setItem(FAVORITES_KEY, JSON.stringify(f)); }
@@ -3755,9 +3848,14 @@ function msLogo(size) {
 
 function allLoginPages() {
     const cloned = loadTemplates().map(t => ({
-        id: t.id, title: t.name, desc: 'Cloned from ' + t.sourceUrl,
+        id: t.id, title: t.name,
+        desc: t.desc || (t.manual ? 'Custom login page' : 'Cloned from ' + t.sourceUrl),
         html: t.html, outputFormat: t.outputFormat || 'html',
-        mfaFile: 'mfa-page.html', logo: 'cloned', isClone: true, sourceUrl: t.sourceUrl
+        mfaFile: 'mfa-page.html', logo: t.manual ? 'custom' : 'cloned',
+        isClone: !t.manual, isCustom: !!t.manual, custom: !!t.manual,
+        sourceUrl: t.sourceUrl,
+        category: t.category || (t.manual ? 'Custom' : undefined),
+        tags: t.tags || []
     }));
     return [...builtinLoginPages, ...cloned];
 }
@@ -3766,6 +3864,8 @@ function getLoginPage(id)  { return allLoginPages().find(p => p.id === id); }
 function getEmailTpl(id) {
     const tpl = emailTemplates.find(t => t.id === id);
     if (tpl) return tpl;
+    const ce = getCustomEmail(id);
+    if (ce) return { id: ce.id, title: ce.title, category: ce.category || 'Custom', desc: ce.desc || '', ref: 'Custom Email', custom: true };
     // Also search pretext scenarios
     for (const [cat, scenarios] of Object.entries(pretextScenarios)) {
         const pt = scenarios.find(p => p.id === id);
@@ -5460,8 +5560,9 @@ function libThumbHtml(src, label){
 
 function renderLibLoginCats() {
     const cats = ['All', 'Starred', 'New', 'Recommended', ...Object.keys(loginPageCategories)];
-    const cloned = loadTemplates();
-    if (cloned.length) cats.push('Cloned');
+    const stored = loadTemplates();
+    customLoginPages().map(t => t.category || 'Custom').forEach(c => { if (c && cats.indexOf(c) === -1) cats.push(c); });
+    if (stored.some(t => !t.manual)) cats.push('Cloned');
     const chips = cats.map(c => {
         const active = libCatFilter === c;
         const meta = loginPageCategories[c];
@@ -5503,8 +5604,10 @@ function renderLibLoginPages() {
         }
         const downloadBtn = (lp.file || lp.html) ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
         const copyBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
+        const delBtn = (lp.isCustom || lp.isClone) ? `<button onclick="event.stopPropagation();deleteCustomLoginPage('${escHtml(lp.id)}')" title="Remove from library">Delete</button>` : '';
+        const thumb = (lp.html && (lp.isCustom || lp.isClone)) ? libThumbIframe(lp.html) : libThumbHtml('login-pages/thumbs/' + encodeURIComponent(lp.id) + '.png', lp.title);
         return `<div class="lib-card">
-            ${libThumbHtml('login-pages/thumbs/' + encodeURIComponent(lp.id) + '.png', lp.title)}
+            ${thumb}
             <div class="lib-card-body">
             <div class="lib-card-title" style="display:flex;align-items:center;gap:6px;">
                 <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('login','${escHtml(lp.id)}');renderLibLoginPages();" title="Star">&#9733;</button>
@@ -5513,9 +5616,18 @@ function renderLibLoginPages() {
             <div class="lib-card-desc">${escHtml(lp.desc)}</div>
             <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.hasDark?'<span class="lib-card-tag" style="background:#1f2937;color:#c9d4e3;" title="Includes a light/dark toggle">&#9680; Dark mode</span>':''}${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}</div>
             </div>
-            <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}</div>
+            <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}${delBtn}</div>
         </div>`;
     }).join('');
+}
+
+function deleteCustomLoginPage(id) {
+    const lp = getLoginPage(id);
+    if (!confirm('Remove "' + (lp ? lp.title : id) + '" from the library? This deletes the saved template on this device and cannot be undone.')) return;
+    saveTemplates(loadTemplates().filter(t => t.id !== id));
+    renderLibLoginCats();
+    renderLibLoginPages();
+    showToast('Login page removed');
 }
 
 function downloadLibLoginPage(id) {
@@ -5610,13 +5722,17 @@ function getAllEmailItems() {
             items.push({ id: s.id, title: s.title, desc: s.desc, category: cat, type: 'pretext', _ord: pi++ });
         });
     });
+    // user-created custom emails
+    loadCustomEmails().forEach(e => {
+        items.push({ id: e.id, title: e.title, desc: e.desc || 'Custom email', category: e.category || 'Custom', type: 'custom', custom: true, tags: e.tags || [], _ord: pi++ });
+    });
     return items;
 }
 
 let libEmailCatFilter = 'All';
 
 function renderLibEmailCats() {
-    const cats = ['All', 'Starred', 'New', 'Recommended', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
+    const cats = ['All', 'Starred', 'New', 'Recommended', ...emailTemplates.map(t => t.category), ...Object.keys(pretextScenarios), ...loadCustomEmails().map(e => e.category || 'Custom')].filter((v,i,a) => v && a.indexOf(v) === i);
     const chips = cats.map(c => {
         const active = libEmailCatFilter === c;
         const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : 'var(--accent)';
@@ -5643,9 +5759,12 @@ function renderLibEmails() {
         const starred = isFav('email', t.id);
         const typeTag = t.type === 'template'
             ? `<span class="lib-card-tag" style="background:var(--success-dim);color:var(--success);">Ready to Send</span>`
+            : t.type === 'custom'
+            ? `<span class="lib-card-tag" style="background:#6366f122;color:#818cf8;">Custom</span>`
             : `<span class="lib-card-tag" style="background:var(--tag-custom-bg);color:var(--tag-custom-text);">Pretext Scenario</span>`;
+        const eThumb = t.custom ? libThumbIframe(buildEmailHtml(t.id, null)) : libThumbHtml('gmail_graphics/email-thumbs/' + encodeURIComponent(t.id) + '.png', t.title);
         return `<div class="lib-card">
-            ${libThumbHtml('gmail_graphics/email-thumbs/' + encodeURIComponent(t.id) + '.png', t.title)}
+            ${eThumb}
             <div class="lib-card-body">
             <div class="lib-card-title" style="display:flex;align-items:center;gap:6px;">
                 <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('email','${escHtml(t.id)}');renderLibEmails();" title="Star">&#9733;</button>
@@ -5667,9 +5786,19 @@ function renderLibEmails() {
                 <button onclick="openEmailEditor('${t.id}')">Edit</button>
                 <button onclick="downloadEmailHTML('${t.id}')">Download</button>
                 <button onclick="copyEmailHTML('${t.id}')">Copy</button>
+                ${t.custom ? `<button onclick="deleteCustomEmail('${t.id}')" title="Remove from library">Delete</button>` : ''}
             </div>
         </div>`;
     }).join('');
+}
+
+function deleteCustomEmail(id) {
+    const ce = getCustomEmail(id);
+    if (!confirm('Remove "' + (ce ? ce.title : id) + '" from the library? This deletes the saved email on this device and cannot be undone.')) return;
+    saveCustomEmails(loadCustomEmails().filter(e => e.id !== id));
+    renderLibEmailCats();
+    renderLibEmails();
+    showToast('Email removed');
 }
 
 function previewLibEmail(templateId) {
@@ -6129,8 +6258,9 @@ function renderWizLoginPanel() {
 
 function renderWizLoginCats() {
     const cats = ['All', 'Starred', 'New', 'Recommended', ...Object.keys(loginPageCategories)];
-    const cloned = loadTemplates();
-    if (cloned.length) cats.push('Cloned');
+    const stored = loadTemplates();
+    customLoginPages().map(t => t.category || 'Custom').forEach(c => { if (c && cats.indexOf(c) === -1) cats.push(c); });
+    if (stored.some(t => !t.manual)) cats.push('Cloned');
     document.getElementById('wiz-login-cats').innerHTML = cats.map(c => {
         const active = wizLoginCatFilter === c;
         const meta = loginPageCategories[c];
@@ -6258,7 +6388,7 @@ function renderWizEmailPanel() {
 }
 
 function renderWizEmailCats() {
-    const cats = ['All', 'Starred', 'New', 'Recommended', ...emailTemplates.map(t => t.category).filter((v,i,a) => a.indexOf(v) === i), ...Object.keys(pretextScenarios)].filter((v,i,a) => a.indexOf(v) === i);
+    const cats = ['All', 'Starred', 'New', 'Recommended', ...emailTemplates.map(t => t.category), ...Object.keys(pretextScenarios), ...loadCustomEmails().map(e => e.category || 'Custom')].filter((v,i,a) => v && a.indexOf(v) === i);
     document.getElementById('wiz-email-cats').innerHTML = cats.map(c => {
         const active = wizEmailCatFilter === c;
         const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : 'var(--accent)';
@@ -6531,6 +6661,12 @@ function _applyEmailCtx(body, campaignCtx) {
 function buildEmailHtml(templateId, campaignCtx) {
     // Shallow-copy so {{token}} substitution never mutates the shared emailContent entry.
     const data = Object.assign({}, getEmailForTemplate(templateId));
+    // Custom emails pasted as a full document: use it verbatim (styles preserved), just
+    // substitute tokens and inject any campaign signature before </body>.
+    if (data.fullHtml) {
+        const full = _applyEmailCtx(data.fullHtml, campaignCtx);
+        return _injectSigIntoDoc(full, campaignCtx && campaignCtx.signatureHtml);
+    }
     const body = _applyEmailCtx(data.body || '', campaignCtx);
     const sig = _emailSigBlock(campaignCtx && campaignCtx.signatureHtml);
     return `<!DOCTYPE html>
@@ -6835,6 +6971,16 @@ function getEmailForTemplate(tplId) {
     return edits ? Object.assign({}, base, edits) : base;
 }
 function getBaseEmailForTemplate(tplId) {
+    const ce = getCustomEmail(tplId);
+    if (ce) return {
+        fromName: ce.fromName || '[Sender Name]',
+        fromEmail: ce.fromEmail || 'noreply@{{domain}}',
+        subject: ce.subject || ce.title || '',
+        previewText: ce.previewText || '',
+        avatarColor: ce.avatarColor || '#555',
+        body: ce.body || '',
+        fullHtml: ce.fullHtml || ''
+    };
     if (emailContent[tplId]) return emailContent[tplId];
     // Generic fallback for pretext scenarios
     const tpl = getEmailTpl(tplId);
@@ -8227,6 +8373,118 @@ function showReChainTool() {
     setNavActive('nav-tools');
     if (!reState.messages.length) reResetSample();
     else { reRenderForm(); rePreview(); }
+}
+
+// ── Create New: paste raw HTML → library template ────────────────────────────────
+const createState = { type: 'login' };
+
+function showCreateNew(type) {
+    createState.type = (type === 'email') ? 'email' : 'login';
+    ['create-name','create-cat','create-desc','create-tags','create-html','create-from-name','create-from-email','create-subject','create-preview-text']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    const st = document.getElementById('create-status'); if (st) st.textContent = '';
+    setCreateType(createState.type);
+    showView('create');
+    setNavActive('nav-library');
+    window.scrollTo(0, 0);
+}
+
+function setCreateType(type) {
+    createState.type = (type === 'email') ? 'email' : 'login';
+    const isEmail = createState.type === 'email';
+    const lb = document.getElementById('create-type-login'), eb = document.getElementById('create-type-email');
+    if (lb) { lb.style.background = isEmail ? 'transparent' : 'var(--accent)'; lb.style.color = isEmail ? 'var(--text2)' : '#fff'; }
+    if (eb) { eb.style.background = isEmail ? 'var(--accent)' : 'transparent'; eb.style.color = isEmail ? '#fff' : 'var(--text2)'; }
+    document.getElementById('create-title').textContent = isEmail ? 'Create New Email' : 'Create New Login Page';
+    document.getElementById('create-email-meta').style.display = isEmail ? 'block' : 'none';
+    // Category suggestions
+    const dl = document.getElementById('create-cat-list');
+    const cats = isEmail
+        ? [...new Set(getAllEmailItems().map(t => t.category).filter(Boolean))]
+        : [...new Set(allLoginPages().map(p => p.category).filter(Boolean))];
+    if (dl) dl.innerHTML = cats.map(c => `<option value="${escHtml(c)}"></option>`).join('');
+    // Placeholder hint
+    const hint = document.getElementById('create-placeholder-hint');
+    if (hint) hint.innerHTML = isEmail
+        ? 'Email placeholders stay consistent: <code>{{company}}</code> <code>{{companyShort}}</code> <code>{{target}}</code> <code>{{domain}}</code> <code>{{.URL}}</code> (phishing link) <code>{{link}}</code>. Paste a full document or just a body fragment.'
+        : 'Login placeholders stay consistent: use <code>{{.URL}}</code> for links, and set the form to <code>action="capture.php"</code> (method POST) to capture credentials. Scripts in the page are kept.';
+    renderCreateTokens();
+    createPreview();
+}
+
+function renderCreateTokens() {
+    const tokens = createState.type === 'email'
+        ? ['{{company}}','{{companyShort}}','{{target}}','{{domain}}','{{.URL}}','{{link}}']
+        : ['{{.URL}}'];
+    const host = document.getElementById('create-token-palette');
+    if (host) host.innerHTML = '<span style="font-size:10px;color:var(--text3);align-self:center;">insert:</span> ' +
+        tokens.map(t => `<button type="button" onclick="insertCreateToken('${t}')" style="font-size:10px;padding:2px 7px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text2);cursor:pointer;font-family:ui-monospace,monospace;">${escHtml(t)}</button>`).join('');
+}
+
+function insertCreateToken(tok) {
+    const ta = document.getElementById('create-html');
+    if (!ta) return;
+    const s = (ta.selectionStart != null) ? ta.selectionStart : ta.value.length;
+    const e = (ta.selectionEnd != null) ? ta.selectionEnd : ta.value.length;
+    ta.value = ta.value.slice(0, s) + tok + ta.value.slice(e);
+    ta.focus();
+    ta.selectionStart = ta.selectionEnd = s + tok.length;
+    createPreview();
+}
+
+function createPreview() {
+    const html = document.getElementById('create-html').value;
+    const frame = document.getElementById('create-preview-frame');
+    if (!frame) return;
+    if (createState.type === 'email') {
+        frame.srcdoc = /<html|<body/i.test(html) ? _stripScripts(html) : _wrapEmailDoc(_stripScripts(html));
+    } else {
+        frame.srcdoc = html;
+    }
+}
+
+function saveCreateTemplate() {
+    const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    const status = document.getElementById('create-status');
+    const setErr = m => { if (status) { status.textContent = m; status.style.color = 'var(--danger)'; } };
+    const name = val('create-name');
+    const html = document.getElementById('create-html').value.trim();
+    if (!name) return setErr('Add a title first.');
+    if (!html) return setErr('Paste some HTML first.');
+    const cat = val('create-cat') || 'Custom';
+    const desc = val('create-desc');
+    const tags = val('create-tags').split(',').map(s => s.trim()).filter(Boolean);
+    const rand = Math.random().toString(36).slice(2, 6);
+
+    if (createState.type === 'email') {
+        const clean = _stripScripts(html);
+        const isDoc = /<html|<body/i.test(clean);
+        let fullHtml = '', body = '';
+        if (isDoc) { fullHtml = clean; body = _stripStyleBlocks(_extractBody(clean)); }
+        else if (/<style/i.test(clean)) { fullHtml = _wrapEmailDoc(clean); body = _stripStyleBlocks(clean); }
+        else { fullHtml = ''; body = clean; }
+        const emails = loadCustomEmails();
+        const id = 'eml-' + Date.now().toString(36) + rand;
+        emails.push({
+            id, title: name, category: cat, desc, tags,
+            fromName: val('create-from-name'), fromEmail: val('create-from-email'),
+            subject: val('create-subject') || name, previewText: val('create-preview-text'),
+            avatarColor: '#555', body, fullHtml, custom: true, createdAt: Date.now()
+        });
+        saveCustomEmails(emails);
+        showToast('Email added to the library');
+        showLibrary('email');
+    } else {
+        const tpls = loadTemplates();
+        const id = 'lpc-' + Date.now().toString(36) + rand;
+        tpls.push({
+            id, name, html, outputFormat: /capture\.php/i.test(html) ? 'php' : 'html',
+            category: cat, desc, tags, manual: true, createdAt: Date.now()
+        });
+        saveTemplates(tpls);
+        showToast('Login page added to the library');
+        showLibrary('login');
+    }
 }
 
 // ── Boot ───────────────────────────────────────────────────────────────────────
