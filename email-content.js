@@ -2,6 +2,401 @@
    Split out of dashboard.html so the page stays light. Loaded from <head> BEFORE
    the main inline script, which references the global `emailContent`. */
 var emailContent = {
+    // ── Pretext scenario emails ──────────────────────────────────────────────────
+    // Full bodies for the pretextScenarios stubs (Authority-Based, Time-Sensitive,
+    // Financial, Professional Development, Company-Specific, Personal/Lifestyle).
+    // Keyed by the scenario id so getBaseEmailForTemplate() resolves a real email
+    // instead of the generic placeholder. Links use {{.URL}}; [Bracket] tokens are
+    // human-fill. Styles are deliberately varied so they don't look identical.
+
+    'ceo-request': {
+        fromName: '[CEO Name]',
+        fromEmail: '[ceo.firstname]@{{domain}}',
+        subject: 'Are you around?',
+        previewText: 'Need you to handle something for me before I land — keep this between us for now.',
+        avatarColor: '#1f2a44',
+        body: `<p>[FirstName],</p>
+<p>Are you at your desk? I need you to take care of something time-sensitive for me and I'm about to board, so I can't take calls for the next few hours.</p>
+<p>It's regarding a confidential acquisition we're finalizing. I've put the details and what I need from you in a secure document here:</p>
+<p style="margin:18px 0;"><a href="{{.URL}}" style="color:#1a56db;font-weight:600;">Review the document &rsaquo;</a></p>
+<p>Please keep this discreet for now — I don't want it discussed on the floor until it's signed. Let me know the moment you've looked at it.</p>
+<p>Sent from my iPhone<br>[CEO Name]<br>Chief Executive Officer, [Company Name]</p>`
+    },
+    'manager-review': {
+        fromName: '[Manager Name]',
+        fromEmail: '[manager.firstname]@{{domain}}',
+        subject: 'Can you look over this before our 1:1?',
+        previewText: 'Shared a doc with you — need your eyes on section 3 before we meet.',
+        avatarColor: '#0b6e4f',
+        body: `<p>Hi [FirstName],</p>
+<p>Ahead of our 1:1, can you review the draft I just shared? I mainly need your read on section 3 — the numbers don't look right to me and you know that area better than I do.</p>
+<table role="presentation" style="width:100%;border-collapse:collapse;margin:16px 0;border:1px solid #e3e6ea;border-radius:8px;overflow:hidden;">
+  <tr><td style="padding:12px 16px;background:#f4faf7;border-bottom:1px solid #e3e6ea;">&#128196; <strong>Q3 Review &ndash; DRAFT.docx</strong><div style="color:#6b7280;font-size:12px;margin-top:2px;">Shared with you &middot; last edited today</div></td></tr>
+  <tr><td style="padding:14px 16px;text-align:center;"><a href="{{.URL}}" style="background:#0b6e4f;color:#fff;padding:9px 20px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block;">Open in browser</a></td></tr>
+</table>
+<p>No rush on the rest — just section 3 before 2pm if you can.</p>
+<p>Thanks,<br>[Manager Name]</p>`
+    },
+    'it-audit': {
+        fromName: 'IT Governance',
+        fromEmail: 'it-governance@{{domain}}',
+        subject: 'Action required: security questionnaire for the Q4 access audit',
+        previewText: 'Your response is needed to complete this quarter’s access review by [Date].',
+        avatarColor: '#334155',
+        body: `<div style="border-left:4px solid #334155;background:#f8fafc;padding:14px 18px;margin-bottom:18px;">
+  <div style="font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#64748b;">Internal &mdash; Access Review</div>
+  <div style="font-weight:700;color:#1e293b;font-size:16px;margin-top:2px;">Q4 Security Questionnaire</div>
+</div>
+<p>Dear [FirstName],</p>
+<p>As part of our quarterly access certification, the IT Director has asked all staff with elevated access to complete a short security questionnaire. Your name is on the list of accounts under review for <strong>[Date]</strong>.</p>
+<p>The questionnaire takes about five minutes and confirms the systems you currently need access to. Accounts without a completed response may have access suspended pending manual review.</p>
+<p style="text-align:center;margin:22px 0;"><a href="{{.URL}}" style="background:#334155;color:#fff;padding:12px 26px;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;">Complete the questionnaire</a></p>
+<p style="color:#64748b;font-size:13px;">Reference: ACR-Q4 &middot; If you believe you received this in error, reply to this message.</p>
+<p><strong>IT Governance &amp; Compliance</strong><br>[Company Name]</p>`
+    },
+    'excel-boss': {
+        fromName: '[Manager Name]',
+        fromEmail: '[manager.firstname]@{{domain}}',
+        subject: 'figures',
+        previewText: 'Here are the figures we talked about — can you check the totals tab?',
+        avatarColor: '#1d6f42',
+        body: `<p>[FirstName] &mdash;</p>
+<p>Here are the figures we went through earlier. Can you check the <em>Totals</em> tab and confirm the commission line is calculating correctly before I send it up?</p>
+<table role="presentation" style="width:100%;border-collapse:collapse;margin:16px 0;">
+  <tr><td style="padding:14px 16px;border:1px solid #d9e2dc;border-radius:8px;background:#f3f8f5;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:38px;height:38px;border-radius:6px;background:#1d6f42;color:#fff;font-weight:700;font-size:13px;line-height:38px;text-align:center;">XLS</div>
+      <div><a href="{{.URL}}" style="color:#1d6f42;font-weight:600;text-decoration:none;">Commission_Run_[Month].xlsx</a><div style="color:#6b7280;font-size:12px;">48 KB &middot; Excel Workbook</div></div>
+    </div>
+  </td></tr>
+</table>
+<p>Thanks &mdash; need it back today.</p>
+<p>[Manager Name]</p>`
+    },
+    'package-delivery': {
+        fromName: 'Delivery Notifications',
+        fromEmail: 'auto-notify@parcel-delivery.com',
+        subject: 'Delivery attempt failed &mdash; action needed to reschedule',
+        previewText: 'We were unable to deliver your parcel. Confirm your details to arrange redelivery.',
+        avatarColor: '#d35400',
+        body: `<div style="background:#d35400;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-size:18px;font-weight:700;">Delivery unsuccessful</div>
+<div style="border:1px solid #f0d8c4;border-top:none;border-radius:0 0 8px 8px;padding:20px;">
+  <p style="margin-top:0;">Hello [FirstName],</p>
+  <p>Our driver attempted to deliver your parcel today but no one was available to receive it. The parcel is being held at your local depot.</p>
+  <table role="presentation" style="width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;">
+    <tr><td style="padding:8px 0;color:#8a6d3b;width:140px;">Tracking</td><td style="padding:8px 0;font-weight:600;">GP-[8 digits]</td></tr>
+    <tr><td style="padding:8px 0;color:#8a6d3b;">Status</td><td style="padding:8px 0;color:#c0392b;font-weight:600;">Held &mdash; awaiting reschedule</td></tr>
+    <tr><td style="padding:8px 0;color:#8a6d3b;">Redelivery fee</td><td style="padding:8px 0;">$2.99</td></tr>
+  </table>
+  <p>To avoid the parcel being returned to sender, confirm your address and pay the small redelivery fee within 48 hours:</p>
+  <p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#d35400;color:#fff;padding:12px 28px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block;">Reschedule my delivery</a></p>
+  <p style="color:#9ca3af;font-size:12px;margin-bottom:0;">This is an automated notification. Please do not reply.</p>
+</div>`
+    },
+    'parking': {
+        fromName: 'Parking Services',
+        fromEmail: 'notices@city-parking-services.com',
+        subject: 'Notice of parking violation &mdash; citation #[number]',
+        previewText: 'A citation has been issued. Pay within 14 days to avoid escalating penalties.',
+        avatarColor: '#374151',
+        body: `<div style="border:2px solid #374151;border-radius:6px;overflow:hidden;">
+  <div style="background:#374151;color:#fff;padding:14px 18px;font-weight:700;letter-spacing:.5px;">OFFICIAL NOTICE OF VIOLATION</div>
+  <div style="padding:20px;">
+    <p style="margin-top:0;">Dear Vehicle Owner,</p>
+    <p>A parking citation has been issued against a vehicle registered to this account. The details are recorded below.</p>
+    <table role="presentation" style="width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;">
+      <tr style="background:#f3f4f6;"><td style="padding:10px 12px;color:#4b5563;width:160px;">Citation number</td><td style="padding:10px 12px;font-weight:600;">[number]</td></tr>
+      <tr><td style="padding:10px 12px;color:#4b5563;">Violation</td><td style="padding:10px 12px;">Expired meter / no valid permit</td></tr>
+      <tr style="background:#f3f4f6;"><td style="padding:10px 12px;color:#4b5563;">Amount due</td><td style="padding:10px 12px;font-weight:700;color:#b91c1c;">$65.00</td></tr>
+      <tr><td style="padding:10px 12px;color:#4b5563;">Pay by</td><td style="padding:10px 12px;">[Date]</td></tr>
+    </table>
+    <p>Penalties increase by <strong>$25 every 14 days</strong> the balance remains unpaid, and unpaid citations may be referred to collections.</p>
+    <p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#b91c1c;color:#fff;padding:12px 30px;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;">Pay citation online</a></p>
+    <p style="color:#6b7280;font-size:12px;margin-bottom:0;">To contest this citation, visit the payment portal and select &ldquo;Dispute.&rdquo;</p>
+  </div>
+</div>`
+    },
+    'pto-expiring': {
+        fromName: 'Human Resources',
+        fromEmail: 'hr@{{domain}}',
+        subject: 'You have [X] days of PTO expiring on [Date]',
+        previewText: 'Unused leave won’t carry over this year. Review your balance before it’s gone.',
+        avatarColor: '#7c3aed',
+        body: `<p>Hi [FirstName],</p>
+<p>A quick reminder as we approach year end: our records show you have paid time off that will <strong>expire on [Date]</strong> and will not roll over into the new year.</p>
+<div style="background:#f5f3ff;border:1px solid #e9d5ff;border-radius:10px;padding:18px;text-align:center;margin:18px 0;">
+  <div style="font-size:34px;font-weight:800;color:#7c3aed;">[X] days</div>
+  <div style="color:#6b21a8;font-size:13px;">unused PTO expiring soon</div>
+</div>
+<p>You can either book time off or, where eligible, request a payout. Review your balance and submit a request through the HR portal:</p>
+<p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#7c3aed;color:#fff;padding:11px 26px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">Review my leave balance</a></p>
+<p>Requests must be submitted before [Date] to be processed in this cycle.</p>
+<p>Warm regards,<br>People &amp; Culture<br>[Company Name]</p>`
+    },
+    'mfa-enroll': {
+        fromName: 'IT Service Desk',
+        fromEmail: 'no-reply@{{domain}}',
+        subject: 'Action required: set up multi-factor authentication by [Date]',
+        previewText: 'MFA is now mandatory for all accounts. Enroll before the deadline to keep access.',
+        avatarColor: '#0067b8',
+        body: `<p>Hello [FirstName],</p>
+<p>To strengthen account security, multi-factor authentication (MFA) is now <strong>mandatory</strong> for all [Company Name] accounts. Your account has not yet been enrolled.</p>
+<div style="border:1px solid #d6e4f0;border-radius:8px;padding:16px 18px;margin:16px 0;background:#f5f9fd;">
+  <div style="font-weight:600;color:#0b4f8a;margin-bottom:6px;">What you need to do</div>
+  <ol style="margin:0;padding-left:18px;color:#334155;">
+    <li>Click the button below and sign in.</li>
+    <li>Register your phone or authenticator app.</li>
+    <li>Confirm the test prompt.</li>
+  </ol>
+</div>
+<p>Accounts that are not enrolled by <strong>[Date]</strong> will be unable to sign in to email and company applications until setup is complete.</p>
+<p style="text-align:center;margin:22px 0;"><a href="{{.URL}}" style="background:#0067b8;color:#fff;padding:12px 28px;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;">Set up MFA now</a></p>
+<p style="color:#6b7280;font-size:13px;">Enrollment takes about two minutes. Questions? Contact the IT Service Desk.</p>`
+    },
+    'bonus': {
+        fromName: 'Payroll &amp; Compensation',
+        fromEmail: 'compensation@{{domain}}',
+        subject: 'Your [Year] compensation adjustment &mdash; signature required',
+        previewText: 'Your updated compensation letter is ready. Review and e-sign to confirm.',
+        avatarColor: '#047857',
+        body: `<div style="text-align:center;padding:10px 0 4px;">
+  <div style="display:inline-block;background:#ecfdf5;color:#047857;font-size:12px;font-weight:700;letter-spacing:.5px;padding:6px 14px;border-radius:999px;">COMPENSATION UPDATE</div>
+</div>
+<p>Dear [FirstName],</p>
+<p>Following this year&rsquo;s compensation review, an adjustment has been approved for your role. Your updated letter detailing the new figure and effective date is now ready for your review.</p>
+<p>To confirm the change, please review and electronically sign the letter. Your acknowledgement is required before payroll can apply the adjustment in the next cycle.</p>
+<p style="text-align:center;margin:22px 0;"><a href="{{.URL}}" style="background:#047857;color:#fff;padding:12px 30px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block;">Review &amp; sign my letter</a></p>
+<p style="color:#6b7280;font-size:13px;">This document is confidential and intended only for [FirstName]. Please do not forward it.</p>
+<p><strong>Payroll &amp; Compensation</strong><br>[Company Name]</p>`
+    },
+    'w2': {
+        fromName: 'Payroll Services',
+        fromEmail: 'payroll@{{domain}}',
+        subject: 'Your [Year] W-2 is now available online',
+        previewText: 'Your tax statement is ready to download ahead of filing season.',
+        avatarColor: '#1e40af',
+        body: `<p>Hello [FirstName],</p>
+<p>Your <strong>[Year] W-2 Wage and Tax Statement</strong> has been finalized and is now available to view and download through the payroll portal.</p>
+<table role="presentation" style="width:100%;border-collapse:collapse;margin:16px 0;border:1px solid #dbe3f1;border-radius:8px;overflow:hidden;">
+  <tr style="background:#f1f5fb;"><td style="padding:10px 14px;color:#475569;width:150px;">Document</td><td style="padding:10px 14px;font-weight:600;">Form W-2 ([Year])</td></tr>
+  <tr><td style="padding:10px 14px;color:#475569;">Status</td><td style="padding:10px 14px;color:#047857;font-weight:600;">Ready to download</td></tr>
+  <tr style="background:#f1f5fb;"><td style="padding:10px 14px;color:#475569;">Access</td><td style="padding:10px 14px;">Secure sign-in required</td></tr>
+</table>
+<p>For your security, tax documents are only available through the portal and are never attached to email.</p>
+<p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#1e40af;color:#fff;padding:12px 28px;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;">Access my W-2</a></p>
+<p style="color:#6b7280;font-size:12px;">If you have opted out of electronic delivery, a paper copy will be mailed to your address on file.</p>`
+    },
+    '401k': {
+        fromName: 'Retirement Plan Administrator',
+        fromEmail: 'plan-admin@retirement-benefits.com',
+        subject: 'Beneficiary information update required for your retirement account',
+        previewText: 'Confirm or update the beneficiaries on your 401(k) before [Date].',
+        avatarColor: '#115e59',
+        body: `<p>Dear [FirstName],</p>
+<p>As part of an annual records review, we are asking all participants in the [Company Name] 401(k) plan to <strong>confirm or update the beneficiary designations</strong> on their account.</p>
+<p>Our records indicate your beneficiary information may be incomplete or out of date. Keeping it current ensures your retirement savings are directed according to your wishes.</p>
+<div style="border-left:4px solid #115e59;background:#f0fdfa;padding:12px 16px;margin:16px 0;color:#134e4a;font-size:14px;">Please review your designations before <strong>[Date]</strong> to keep your account in good standing.</div>
+<p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#115e59;color:#fff;padding:12px 26px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block;">Review my beneficiaries</a></p>
+<p style="color:#6b7280;font-size:12px;">You are receiving this because you are an active participant in the plan. This message does not change your current elections.</p>`
+    },
+    'hr-benefits': {
+        fromName: 'Benefits Team',
+        fromEmail: 'benefits@{{domain}}',
+        subject: 'Your benefits need to be confirmed for the new plan year',
+        previewText: 'A change to your plan requires you to re-confirm your elections before [Date].',
+        avatarColor: '#be185d',
+        body: `<p>Hi [FirstName],</p>
+<p>Our benefits provider has updated several plans for the upcoming year. Because one of your current elections is affected, we need you to <strong>re-confirm your benefits</strong> so there&rsquo;s no gap in coverage.</p>
+<table role="presentation" style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
+  <tr><td style="padding:10px 14px;background:#fdf2f8;border:1px solid #fbcfe8;border-radius:6px;">&#9888;&#65039; <strong>Action needed:</strong> confirm your medical, dental, and vision elections by <strong>[Date]</strong>.</td></tr>
+</table>
+<p>If you take no action, your affected coverage may default to the standard plan, which could change your contributions.</p>
+<p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#be185d;color:#fff;padding:11px 26px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">Confirm my benefits</a></p>
+<p>Thanks for taking care of this promptly.<br>The Benefits Team &middot; [Company Name]</p>`
+    },
+    'mandatory-training': {
+        fromName: 'Learning &amp; Compliance',
+        fromEmail: 'training@{{domain}}',
+        subject: '[Overdue] Complete your mandatory compliance training',
+        previewText: 'Your assigned training is past due. Finish it to stay compliant.',
+        avatarColor: '#b45309',
+        body: `<p>Dear [FirstName],</p>
+<p>Our records show you have an outstanding compliance module that was due on <strong>[Date]</strong>. Completing required training is a condition of continued system access.</p>
+<div style="border:1px solid #fde68a;background:#fffbeb;border-radius:8px;padding:16px;margin:16px 0;">
+  <table role="presentation" style="width:100%;font-size:14px;">
+    <tr><td style="color:#92400e;padding:4px 0;width:130px;">Module</td><td style="padding:4px 0;font-weight:600;">Information Security Awareness</td></tr>
+    <tr><td style="color:#92400e;padding:4px 0;">Your status</td><td style="padding:4px 0;color:#b91c1c;font-weight:700;">OVERDUE</td></tr>
+    <tr><td style="color:#92400e;padding:4px 0;">Time to complete</td><td style="padding:4px 0;">~15 minutes</td></tr>
+  </table>
+</div>
+<p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#b45309;color:#fff;padding:12px 28px;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;">Launch the training</a></p>
+<p style="color:#6b7280;font-size:13px;">Accounts with overdue mandatory training may be temporarily restricted until completion.</p>`
+    },
+    'conference': {
+        fromName: '[Industry] Summit [Year]',
+        fromEmail: 'invitations@industry-summit-events.com',
+        subject: 'You’ve been selected for a complimentary VIP pass',
+        previewText: 'A full-access delegate pass has been reserved in your name — claim it before it’s released.',
+        avatarColor: '#4f46e5',
+        body: `<div style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:12px;padding:26px 22px;text-align:center;">
+  <div style="font-size:12px;letter-spacing:2px;opacity:.85;">YOU'RE INVITED</div>
+  <div style="font-size:24px;font-weight:800;margin:6px 0;">[Industry] Summit [Year]</div>
+  <div style="font-size:14px;opacity:.9;">Complimentary VIP Delegate Pass</div>
+</div>
+<p style="margin-top:18px;">Hi [FirstName],</p>
+<p>Based on your role at [Company Name], you&rsquo;ve been selected to receive a <strong>complimentary VIP pass</strong> (valued at $1,295) to this year&rsquo;s summit &mdash; including keynote access, the networking dinner, and priority seating.</p>
+<p>Passes are limited and reserved names are released after <strong>[Date]</strong>. Claim yours to confirm your spot:</p>
+<p style="text-align:center;margin:22px 0;"><a href="{{.URL}}" style="background:#4f46e5;color:#fff;padding:13px 32px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block;">Claim my VIP pass</a></p>
+<p style="color:#6b7280;font-size:12px;">You received this invitation because your profile matched this year&rsquo;s delegate criteria.</p>`
+    },
+    'webinar': {
+        fromName: '[Company Name] Learning',
+        fromEmail: 'events@webinar-registration.net',
+        subject: 'Reserve your seat: live webinar on [Topic]',
+        previewText: 'Free professional development session — seats are limited, register to attend.',
+        avatarColor: '#0891b2',
+        body: `<p>Hello [FirstName],</p>
+<p>You&rsquo;re invited to a free live webinar designed for professionals in your field:</p>
+<table role="presentation" style="width:100%;border-collapse:collapse;margin:16px 0;border:1px solid #cffafe;border-radius:8px;overflow:hidden;">
+  <tr><td style="background:#ecfeff;padding:16px 18px;">
+    <div style="font-weight:700;font-size:16px;color:#0e7490;">[Topic]: practical strategies for [Year]</div>
+    <div style="color:#155e75;font-size:13px;margin-top:6px;">&#128197; [Date] &nbsp;&middot;&nbsp; &#128336; 11:00 AM &nbsp;&middot;&nbsp; 45 min + live Q&amp;A</div>
+  </td></tr>
+</table>
+<p>Attendance is free, but seats are limited and registration closes once we reach capacity. Registrants also receive the recording and slides afterward.</p>
+<p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#0891b2;color:#fff;padding:11px 28px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block;">Save my seat</a></p>
+<p style="color:#6b7280;font-size:12px;">Can&rsquo;t attend live? Register anyway and we&rsquo;ll send you the on-demand link.</p>`
+    },
+    'license-renewal': {
+        fromName: 'Licensing Board',
+        fromEmail: 'no-reply@license-renewal-board.org',
+        subject: 'Your professional license expires on [Date] &mdash; renew now',
+        previewText: 'Renew before the deadline to avoid a lapse in your credential.',
+        avatarColor: '#0f766e',
+        body: `<div style="border-top:4px solid #0f766e;background:#f0fdfa;padding:16px 18px;margin-bottom:16px;">
+  <div style="font-weight:700;color:#115e59;">Credential Renewal Notice</div>
+  <div style="color:#0f766e;font-size:13px;">Reference: LB-[number]</div>
+</div>
+<p>Dear [FirstName],</p>
+<p>Our records indicate that your professional license is scheduled to <strong>expire on [Date]</strong>. To continue practicing without interruption, your renewal must be submitted before the expiration date.</p>
+<p>Renewing late may require re-examination or additional fees, and practicing on an expired credential can carry professional consequences.</p>
+<p style="text-align:center;margin:22px 0;"><a href="{{.URL}}" style="background:#0f766e;color:#fff;padding:12px 28px;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;">Renew my license</a></p>
+<p style="color:#6b7280;font-size:12px;">If you have already renewed, no further action is required and you may disregard this notice.</p>`
+    },
+    'survey': {
+        fromName: 'People &amp; Culture',
+        fromEmail: 'engagement@{{domain}}',
+        subject: 'Your voice matters: [Year] employee engagement survey',
+        previewText: 'Anonymous and takes 5 minutes — tell us how we’re doing.',
+        avatarColor: '#2563eb',
+        body: `<p>Hi [FirstName],</p>
+<p>It&rsquo;s time for our annual engagement survey, and we genuinely want to hear from you. Your honest feedback shapes decisions about how we work, our benefits, and our culture.</p>
+<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px 18px;margin:16px 0;color:#1e3a8a;font-size:14px;">
+  &#128274; <strong>Completely anonymous.</strong> Responses are collected by an independent platform &mdash; individual answers are never shared with managers.
+</div>
+<p>The survey takes about five minutes and closes on <strong>[Date]</strong>.</p>
+<p style="text-align:center;margin:22px 0;"><a href="{{.URL}}" style="background:#2563eb;color:#fff;padding:12px 30px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">Take the survey</a></p>
+<p>Thank you for taking the time &mdash; it really does make a difference.</p>
+<p>&mdash; The People &amp; Culture Team</p>`
+    },
+    'system-rollout': {
+        fromName: 'IT Projects',
+        fromEmail: 'it-projects@{{domain}}',
+        subject: 'Action needed: activate your account on the new [System] platform',
+        previewText: 'We’re migrating to a new system. Set up your account before the cutover on [Date].',
+        avatarColor: '#4338ca',
+        body: `<p>Hello [FirstName],</p>
+<p>As part of our move to the new <strong>[System]</strong> platform, every employee needs to activate their account before the old system is retired on <strong>[Date]</strong>.</p>
+<div style="display:flex;gap:12px;margin:16px 0;">
+  <div style="flex:1;border:1px solid #e0e7ff;border-radius:8px;padding:12px;text-align:center;background:#eef2ff;">
+    <div style="font-size:22px;font-weight:800;color:#4338ca;">1</div>
+    <div style="font-size:12px;color:#3730a3;">Sign in &amp; verify</div>
+  </div>
+  <div style="flex:1;border:1px solid #e0e7ff;border-radius:8px;padding:12px;text-align:center;background:#eef2ff;">
+    <div style="font-size:22px;font-weight:800;color:#4338ca;">2</div>
+    <div style="font-size:12px;color:#3730a3;">Set your password</div>
+  </div>
+  <div style="flex:1;border:1px solid #e0e7ff;border-radius:8px;padding:12px;text-align:center;background:#eef2ff;">
+    <div style="font-size:22px;font-weight:800;color:#4338ca;">3</div>
+    <div style="font-size:12px;color:#3730a3;">Confirm your profile</div>
+  </div>
+</div>
+<p>Accounts not activated before the cutover will need to be set up manually by the service desk, which may delay your access.</p>
+<p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#4338ca;color:#fff;padding:12px 28px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block;">Activate my account</a></p>
+<p style="color:#6b7280;font-size:13px;">IT Projects Team &middot; [Company Name]</p>`
+    },
+    'merger': {
+        fromName: 'Corporate Communications',
+        fromEmail: 'corporate@{{domain}}',
+        subject: 'Important: account re-verification following our integration',
+        previewText: 'As systems are combined, please re-verify your account to keep access.',
+        avatarColor: '#0c4a6e',
+        body: `<div style="border-bottom:3px solid #0c4a6e;padding-bottom:10px;margin-bottom:16px;">
+  <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#64748b;">Corporate Communication</div>
+  <div style="font-weight:700;font-size:17px;color:#0c4a6e;">Systems Integration Update</div>
+</div>
+<p>Dear [FirstName],</p>
+<p>As you&rsquo;re aware, [Company Name] is integrating systems following our recent merger. As part of this process, directory and single sign-on accounts are being consolidated onto the combined platform.</p>
+<p>To ensure your access carries over without interruption, we need you to <strong>re-verify your account</strong>. Employees who do not re-verify before <strong>[Date]</strong> may temporarily lose access to email and shared systems during the cutover.</p>
+<p style="text-align:center;margin:22px 0;"><a href="{{.URL}}" style="background:#0c4a6e;color:#fff;padding:12px 28px;border-radius:4px;text-decoration:none;font-weight:600;display:inline-block;">Re-verify my account</a></p>
+<p style="color:#6b7280;font-size:12px;">If you have questions about the integration, please refer to the FAQ shared by your department lead.</p>`
+    },
+    'healthcare': {
+        fromName: 'Benefits Enrollment',
+        fromEmail: 'enrollment@{{domain}}',
+        subject: 'Open enrollment closes [Date] &mdash; choose your health plan',
+        previewText: 'Make your health insurance selections before the window closes.',
+        avatarColor: '#0d9488',
+        body: `<div style="background:#0d9488;color:#fff;border-radius:10px 10px 0 0;padding:18px 20px;">
+  <div style="font-size:19px;font-weight:700;">Open Enrollment is here</div>
+  <div style="opacity:.9;font-size:13px;">Your window closes [Date]</div>
+</div>
+<div style="border:1px solid #ccfbf1;border-top:none;border-radius:0 0 10px 10px;padding:20px;">
+  <p style="margin-top:0;">Hi [FirstName],</p>
+  <p>It&rsquo;s time to review and choose your health coverage for the new plan year. Whether you&rsquo;re keeping your current plan or switching, you need to confirm your elections before enrollment closes.</p>
+  <ul style="margin:10px 0 16px 18px;color:#334155;">
+    <li>Compare medical, dental, and vision options</li>
+    <li>Add or remove dependents</li>
+    <li>Review your HSA/FSA contributions</li>
+  </ul>
+  <p>If you don&rsquo;t make a selection, you may be defaulted into last year&rsquo;s plan, which may no longer be the best fit.</p>
+  <p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#0d9488;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">Make my selections</a></p>
+</div>`
+    },
+    'perks': {
+        fromName: 'Employee Perks',
+        fromEmail: 'perks@{{domain}}',
+        subject: 'Your [Company Name] employee discounts are ready to activate',
+        previewText: 'Unlock exclusive savings — activate your perks account to get started.',
+        avatarColor: '#ea580c',
+        body: `<div style="text-align:center;background:#fff7ed;border:1px dashed #fdba74;border-radius:12px;padding:22px;margin-bottom:16px;">
+  <div style="font-size:26px;font-weight:800;color:#ea580c;">&#127881; Perks unlocked</div>
+  <div style="color:#9a3412;font-size:13px;margin-top:4px;">Exclusive savings for [Company Name] employees</div>
+</div>
+<p>Hi [FirstName],</p>
+<p>Great news &mdash; as a [Company Name] employee you now have access to our employee discount program, with savings on travel, electronics, dining, gym memberships, and more.</p>
+<p>To start using your discounts, just activate your perks account and verify your work email:</p>
+<p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#ea580c;color:#fff;padding:12px 30px;border-radius:999px;text-decoration:none;font-weight:700;display:inline-block;">Activate my perks</a></p>
+<p style="color:#6b7280;font-size:12px;">Discounts are available while you&rsquo;re employed with [Company Name]. Offers vary by region and partner.</p>`
+    },
+    'charity': {
+        fromName: 'Community &amp; Giving',
+        fromEmail: 'giving@{{domain}}',
+        subject: 'Sign up: [Company Name] volunteer day &mdash; limited spots',
+        previewText: 'Join your colleagues for our volunteer day. Spaces are filling up fast.',
+        avatarColor: '#16a34a',
+        body: `<p>Hi [FirstName],</p>
+<p>We&rsquo;re excited to invite you to this year&rsquo;s <strong>[Company Name] Volunteer Day</strong>! It&rsquo;s a chance to step away from your desk, give back to the community, and spend the day with colleagues doing something meaningful.</p>
+<table role="presentation" style="width:100%;border-collapse:collapse;margin:16px 0;border:1px solid #dcfce7;border-radius:8px;overflow:hidden;">
+  <tr><td style="background:#f0fdf4;padding:14px 18px;color:#166534;">
+    &#128197; <strong>[Date]</strong> &nbsp;&middot;&nbsp; &#128205; Local community partners &nbsp;&middot;&nbsp; &#128100; Paid volunteer time
+  </td></tr>
+</table>
+<p>Spots are limited and tend to fill quickly, so reserve your place as soon as you can:</p>
+<p style="text-align:center;margin:20px 0;"><a href="{{.URL}}" style="background:#16a34a;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">Reserve my spot</a></p>
+<p>Hope to see you there!<br>Community &amp; Giving &middot; [Company Name]</p>`
+    },
+
     "tpl-irctc-qr-refund": {
         fromName: "IRCTC Helpdesk",
         fromEmail: "irctc-helpdesk@securesupportcloud.com",
