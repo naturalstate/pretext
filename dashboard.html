@@ -1019,6 +1019,11 @@
         .lib-card-action .lac-icon { color: var(--accent); display: flex; }
         .lib-card-action .lac-title { font-weight: 600; color: var(--text); margin-top: 8px; font-size: 14px; }
         .lib-card-action .lac-sub { font-size: 11px; color: var(--text3); margin-top: 3px; max-width: 210px; }
+        /* Full-screen preview (wizard + Create New) */
+        .pw-fs { position: fixed !important; inset: 0 !important; z-index: 9000; margin: 0 !important; border-radius: 0 !important; max-height: none !important; overflow: auto; }
+        .pw-fs #pw-preview-holder, .pw-fs #pw-code-ta,
+        .pw-fs #create-preview-holder, .pw-fs #create-code-ta { height: calc(100vh - 70px) !important; }
+        .pw-fs #create-preview-frame { height: 100% !important; }
         .wiz-action-row { border: 1.5px dashed var(--accent) !important; background: var(--accent-dim); cursor: pointer; }
         .wiz-action-row:hover { background: var(--accent); }
         .wiz-action-row:hover .war-title, .wiz-action-row:hover .war-sub { color: #fff; }
@@ -1792,7 +1797,7 @@
                 <button class="tools-dropdown-item" onclick="showSignatureTool()"><span data-icon="mail"></span> Email Signature Creator</button>
                 <button class="tools-dropdown-item" onclick="showReChainTool()"><span data-icon="mail"></span> RE: Reply-Chain Builder</button>
                 <button class="tools-dropdown-item" onclick="showBlocksTool()"><span data-icon="grid"></span> Page Blocks (Forgot / SSO)</button>
-                <button class="tools-dropdown-item" onclick="showPageWizard()"><span data-icon="layout"></span> Login Page Wizard</button>
+                <button class="tools-dropdown-item" onclick="showPageWizard('login')"><span data-icon="layout"></span> Email / Login Page Wizard</button>
                 <button class="tools-dropdown-item" onclick="showCreateNew('login')"><span data-icon="plus-square"></span> Create New — paste HTML</button>
             </div>
         </div>
@@ -1822,7 +1827,7 @@
     <button class="mobile-nav-item sub" onclick="mnav(showSignatureTool)">Email Signature Creator</button>
     <button class="mobile-nav-item sub" onclick="mnav(showReChainTool)">RE: Reply-Chain Builder</button>
     <button class="mobile-nav-item sub" onclick="mnav(showBlocksTool)">Page Blocks (Forgot / SSO)</button>
-    <button class="mobile-nav-item sub" onclick="mnav(showPageWizard)">Login Page Wizard</button>
+    <button class="mobile-nav-item sub" onclick="mnav(function(){showPageWizard('login')})">Email / Login Page Wizard</button>
     <button class="mobile-nav-item sub" onclick="mnav(function(){showCreateNew('login')})">Create New — paste HTML</button>
     <button class="mobile-nav-item" onclick="mnav(showSettings)">Settings</button>
     <div class="mobile-nav-version" id="mobile-nav-version"></div>
@@ -2090,9 +2095,12 @@
             </div>
 
             <!-- Preview -->
-            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;position:sticky;top:16px;">
-                <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">Live preview</div>
-                <div style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;height:460px;">
+            <div id="create-preview-panel" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;position:sticky;top:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <div style="font-size:12px;color:var(--text2);">Live preview</div>
+                    <button type="button" id="create-fs-btn" class="b64-copy" onclick="createToggleFullscreen()" title="Toggle full-screen preview">&#9974; Fullscreen</button>
+                </div>
+                <div id="create-preview-holder" style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;height:460px;">
                     <iframe id="create-preview-frame" sandbox="allow-same-origin" style="width:100%;height:100%;border:0;background:#fff;"></iframe>
                 </div>
             </div>
@@ -2278,13 +2286,19 @@
         <div class="home-header" style="margin-bottom:18px;display:flex;align-items:flex-start;gap:12px;">
             <button class="btn btn-ghost" onclick="pwBack()" style="padding:4px 10px;">&#8592;</button>
             <div>
-                <h2>Login Page Wizard</h2>
-                <p>Build a custom login page step by step &mdash; background, theme, layout style, form behavior, and optional blocks &mdash; then save it to the library as a regular template. Forgot-password, SSO, and extra links inherit your theme and wire to <code>{{.URL}}</code>. The form captures to <code>capture.php</code>.</p>
+                <h2 id="pw-heading-h2">Login Page Wizard</h2>
+                <p>Build a custom login page or email step by step, then save it to the library as a regular template. Forgot-password, SSO, links and buttons wire to <code>{{.URL}}</code>; login forms capture to <code>capture.php</code>.</p>
             </div>
         </div>
 
+        <!-- Mode toggle -->
+        <div style="display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:18px;">
+            <button id="pw-mode-login" onclick="setPwMode('login')" style="padding:8px 20px;border:none;background:var(--accent);color:#fff;font-family:inherit;font-size:13px;cursor:pointer;">Login Page</button>
+            <button id="pw-mode-email" onclick="setPwMode('email')" style="padding:8px 20px;border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer;">Email</button>
+        </div>
+
         <div id="pw-return-banner" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel,#161b22);border:1px solid var(--border);border-left:3px solid #3b82f6;border-radius:10px;padding:12px 16px;margin-bottom:18px;">
-            <div style="font-size:13px;color:var(--text2);">Building a login page for your campaign. Click <strong>Add to Library</strong> and it will be selected and you'll return to campaign setup.</div>
+            <div style="font-size:13px;color:var(--text2);">Building this for your campaign. Click <strong>Add to Library</strong> and it will be selected and you'll return to campaign setup.</div>
             <button class="btn btn-ghost btn-sm" onclick="pwBack()" style="flex-shrink:0;">Cancel &mdash; back to campaign</button>
         </div>
 
@@ -2292,6 +2306,7 @@
             <!-- Controls -->
             <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;max-height:calc(100vh - 150px);overflow:auto;">
 
+              <div id="pw-login-controls">
                 <!-- Basics -->
                 <div class="pw-sec">
                     <div class="pw-sec-h">Basics</div>
@@ -2395,15 +2410,83 @@
                     <div id="pw-links" style="margin-top:8px;display:flex;flex-direction:column;gap:8px;"></div>
                 </div>
 
-                <!-- Save -->
+                <!-- Save (login) -->
                 <div class="pw-sec" style="border-top:1px solid var(--border);border-bottom:none;padding-top:16px;margin-top:4px;">
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                         <div><label class="field-label" for="pw-cat">Category</label><input type="text" id="pw-cat" list="pw-cat-list" placeholder="Custom"><datalist id="pw-cat-list"></datalist></div>
                         <div><label class="field-label" for="pw-tags">Tags</label><input type="text" id="pw-tags" placeholder="vpn, portal"></div>
                     </div>
-                    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+                </div>
+              </div><!-- /pw-login-controls -->
+
+              <!-- EMAIL MODE CONTROLS -->
+              <div id="pw-email-controls" style="display:none;">
+                <div class="pw-sec">
+                    <div class="pw-sec-h">Email basics</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                        <div><label class="field-label" for="pwe-title">Library title</label><input type="text" id="pwe-title" placeholder="e.g. MFA Enrollment Notice"></div>
+                        <div><label class="field-label" for="pwe-subject">Subject</label><input type="text" id="pwe-subject" oninput="pweCapture()" placeholder="[Action Required] …"></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+                        <div><label class="field-label" for="pwe-from-name">From name</label><input type="text" id="pwe-from-name" oninput="pweCapture()" placeholder="IT Service Desk"></div>
+                        <div><label class="field-label" for="pwe-from-email">From email</label><input type="text" id="pwe-from-email" oninput="pweCapture()" placeholder="no-reply@{{domain}}"></div>
+                    </div>
+                    <div style="margin-top:12px;"><label class="field-label" for="pwe-preview">Preview text</label><input type="text" id="pwe-preview" oninput="pweCapture()" placeholder="Inbox snippet"></div>
+                </div>
+                <div class="pw-sec">
+                    <div class="pw-sec-h">Content</div>
+                    <div><label class="field-label" for="pwe-heading">Heading</label><input type="text" id="pwe-heading" oninput="pweCapture()" placeholder="Hello [FirstName],"></div>
+                    <div style="margin-top:12px;"><label class="field-label" for="pwe-intro">Body <span style="font-weight:400;color:var(--text3)">(blank line = new paragraph)</span></label><textarea id="pwe-intro" oninput="pweCapture()" rows="6" style="width:100%;font-family:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);box-sizing:border-box;resize:vertical;"></textarea><div class="field-hint">Use <code>[FirstName]</code>, <code>[Company Name]</code>, <code>[Date]</code> and <code>{{.URL}}</code>.</div></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+                        <div><label class="field-label" for="pwe-btn-text">Button text <span style="font-weight:400;color:var(--text3)">(blank = none)</span></label><input type="text" id="pwe-btn-text" oninput="pweCapture()" placeholder="Review now"></div>
+                        <div><label class="field-label" for="pwe-btn-url">Button URL</label><input type="text" id="pwe-btn-url" value="{{.URL}}" oninput="pweCapture()"></div>
+                    </div>
+                    <div style="margin-top:12px;"><label class="field-label" for="pwe-footer">Footer text</label><input type="text" id="pwe-footer" oninput="pweCapture()" placeholder="© 2026 …"></div>
+                </div>
+                <div class="pw-sec">
+                    <div class="pw-sec-h">Style</div>
+                    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+                        <label style="font-size:12px;color:var(--text2);">Accent <input type="color" id="pwe-theme" value="#2563eb" oninput="pwSyncHex('pwe-theme','pwe-theme-hex');pweCapture()" style="width:44px;height:30px;padding:2px;vertical-align:middle;"></label>
+                        <input type="text" id="pwe-theme-hex" value="#2563eb" oninput="pwSyncHex('pwe-theme-hex','pwe-theme');pweCapture()" style="width:100px;">
+                        <div style="flex:1;min-width:150px;"><label class="field-label" for="pwe-font" style="margin:0 0 4px;">Font</label>
+                            <select id="pwe-font" onchange="pweCapture()">
+                                <option value="Arial, Helvetica, sans-serif">Arial</option>
+                                <option value="'Segoe UI', Tahoma, sans-serif">Segoe UI</option>
+                                <option value="'Helvetica Neue', Helvetica, Arial, sans-serif">Helvetica Neue</option>
+                                <option value="Georgia, 'Times New Roman', serif">Georgia</option>
+                                <option value="'Trebuchet MS', Verdana, sans-serif">Trebuchet MS</option>
+                                <option value="Verdana, Geneva, sans-serif">Verdana</option>
+                                <option value="Tahoma, Geneva, sans-serif">Tahoma</option>
+                                <option value="'Courier New', monospace">Courier New</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="pwe-theme-swatches" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"></div>
+                </div>
+                <div class="pw-sec">
+                    <div class="pw-sec-h">Logo &amp; signature</div>
+                    <label class="field-label" for="pwe-logo-mode">Logo</label>
+                    <select id="pwe-logo-mode" onchange="pweCapture()"><option value="none">None</option><option value="text">Text wordmark</option><option value="image">Image URL / data URI</option><option value="project">Reuse project logo</option></select>
+                    <div id="pwe-logo-text-wrap" style="margin-top:10px;display:none;"><input type="text" id="pwe-logo-text" oninput="pweCapture()" placeholder="ACME"></div>
+                    <div id="pwe-logo-url-wrap" style="margin-top:10px;display:none;"><input type="text" id="pwe-logo-url" oninput="pweCapture()" placeholder="https://… or data:image/…"></div>
+                    <div id="pwe-logo-proj-note" class="field-hint" style="display:none;"></div>
+                    <label class="field-label" for="pwe-sig-mode" style="margin-top:12px;">Signature</label>
+                    <select id="pwe-sig-mode" onchange="pweCapture()"><option value="none">None</option><option value="project">Append project / campaign signature</option></select>
+                    <div id="pwe-sig-note" class="field-hint" style="display:none;"></div>
+                </div>
+                <div class="pw-sec" style="border-bottom:none;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                        <div><label class="field-label" for="pwe-cat">Category</label><input type="text" id="pwe-cat" list="pwe-cat-list" placeholder="Custom"><datalist id="pwe-cat-list"></datalist></div>
+                        <div><label class="field-label" for="pwe-tags">Tags</label><input type="text" id="pwe-tags" placeholder="mfa, it"></div>
+                    </div>
+                </div>
+              </div>
+
+                <!-- Shared actions -->
+                <div class="pw-sec" style="border-top:1px solid var(--border);border-bottom:none;padding-top:16px;margin-top:4px;">
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
                         <button class="btn btn-primary" onclick="pwSave()">Add to Library</button>
-                        <button class="btn btn-ghost" onclick="copyText(pwGen(pwState), this)">Copy HTML</button>
+                        <button class="btn btn-ghost" onclick="copyText(pwCurrentHtml(), this)">Copy HTML</button>
                         <button class="btn btn-ghost" onclick="pwDownload()">Download</button>
                         <span id="pw-status" style="font-size:12px;color:var(--text3);align-self:center;"></span>
                     </div>
@@ -2412,14 +2495,24 @@
 
             <!-- Preview -->
             <div style="position:sticky;top:16px;">
-                <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <div style="font-size:12px;color:var(--text2);">Live preview</div>
-                        <div id="pw-flow-note" style="font-size:11px;color:var(--text3);"></div>
+                <div id="pw-preview-panel" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <div style="font-size:12px;color:var(--text2);">Live preview</div>
+                            <div id="pw-flow-note" style="font-size:11px;color:var(--text3);"></div>
+                        </div>
+                        <div style="display:flex;gap:6px;flex-shrink:0;">
+                            <button type="button" id="pw-code-btn" class="b64-copy" onclick="pwToggleCode()" title="Show/edit the generated HTML">&lt;/&gt; Code</button>
+                            <button type="button" id="pw-fs-btn" class="b64-copy" onclick="pwToggleFullscreen()" title="Toggle full-screen preview">&#9974; Fullscreen</button>
+                        </div>
                     </div>
-                    <div style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;height:540px;">
+                    <div id="pw-code-note" style="display:none;font-size:11px;color:#eab308;background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.3);border-radius:6px;padding:8px 10px;margin-bottom:8px;">
+                        &#9888;&#65039; Editing the code here overrides the wizard. If you then change any control above, your hand edits are replaced by freshly generated HTML. Save after editing to keep your version.
+                    </div>
+                    <div id="pw-preview-holder" style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;height:540px;">
                         <iframe id="pw-preview-frame" sandbox="allow-same-origin" style="width:100%;height:100%;border:0;background:#fff;"></iframe>
                     </div>
+                    <textarea id="pw-code-ta" spellcheck="false" oninput="pwCodeEdit()" style="display:none;width:100%;height:540px;font-family:ui-monospace,Menlo,monospace;font-size:12px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);resize:none;box-sizing:border-box;"></textarea>
                 </div>
             </div>
         </div>
@@ -3364,7 +3457,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.35.0';
+const APP_VERSION = '2.36.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -6768,15 +6861,19 @@ function renderWizLoginList() {
         let previewBtn = '';
         if (isDesign) {
             previewBtn = `<button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-left:6px;" onclick="event.stopPropagation();openLoginCustomizer('${lp.id}')">Customize</button>`;
-        } else if (lp.file) {
+        } else if (lp.file || lp.html) {
             previewBtn = `<button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-left:6px;" onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview</button>`;
         }
+        // Custom / cloned pages: let users download, copy, or remove right from the list.
+        let extraBtns = '';
+        if (lp.file || lp.html) extraBtns += `<button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-left:4px;" onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button><button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-left:4px;" onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>`;
+        if (lp.isCustom || lp.isClone) extraBtns += `<button class="btn btn-ghost" style="font-size:11px;padding:2px 8px;margin-left:4px;" onclick="event.stopPropagation();deleteCustomLoginPage('${escHtml(lp.id)}');renderWizLoginList();" title="Remove from library">Delete</button>`;
         const starred = isFav('login', lp.id);
         return `<div class="login-row ${sel ? 'selected' : ''}" onclick="selectWizLogin('${lp.id}')">
             <button class="btn-star ${starred ? 'active' : ''}" onclick="event.stopPropagation();toggleFav('login','${escHtml(lp.id)}');renderWizLoginList();" title="Star" style="margin-right:4px;">&#9733;</button>
             ${logo}
             <div style="flex:1;">
-                <div class="login-row-title">${escHtml(lp.title)} ${badge} ${previewBtn}</div>
+                <div class="login-row-title">${escHtml(lp.title)} ${badge} ${previewBtn}${extraBtns}</div>
                 <div class="login-row-desc">${escHtml(lp.desc)}</div>
                 ${recHtml ? `<div style="margin-top:4px;">${recHtml}</div>` : ''}
             </div>
@@ -8957,16 +9054,18 @@ function _libActionCard(onclick, iconName, title, sub) {
     </div>`;
 }
 function libLoginActionCards(forCampaign) {
-    const w  = forCampaign ? 'openPageWizardForCampaign()'      : 'showPageWizard()';
-    const c  = forCampaign ? "openCreateForCampaign('login')"   : "showCreateNew('login')";
-    const cl = forCampaign ? 'openClonerForCampaign()'          : 'showCloner()';
+    const w  = forCampaign ? "openPageWizardForCampaign('login')" : "showPageWizard('login')";
+    const c  = forCampaign ? "openCreateForCampaign('login')"     : "showCreateNew('login')";
+    const cl = forCampaign ? 'openClonerForCampaign()'            : 'showCloner()';
     return _libActionCard(w,  'layout',      'Build with Wizard',      'Guided custom login page')
          + _libActionCard(c,  'plus-square', 'Create New (HTML)',      'Paste full HTML into the library')
          + _libActionCard(cl, 'link',        'Clone from URL',         'Import an existing page');
 }
 function libEmailActionCards(forCampaign) {
-    const c = forCampaign ? "openCreateForCampaign('email')" : "showCreateNew('email')";
-    return _libActionCard(c, 'plus-square', 'Create New Email (HTML)', 'Paste full HTML into the library');
+    const w = forCampaign ? "openPageWizardForCampaign('email')" : "showPageWizard('email')";
+    const c = forCampaign ? "openCreateForCampaign('email')"     : "showCreateNew('email')";
+    return _libActionCard(w, 'layout',      'Create Email Wizard',     'Guided email builder')
+         + _libActionCard(c, 'plus-square', 'Create New Email (HTML)', 'Paste full HTML into the library');
 }
 // Wizard-list variants (match the login-row / wiz-email-card look).
 function wizLoginActionRows() {
@@ -8975,13 +9074,13 @@ function wizLoginActionRows() {
             <div class="clone-icon" style="color:var(--accent)">${icon(ic, 17)}</div>
             <div style="flex:1;"><div class="login-row-title war-title" style="color:var(--accent);">${title}</div><div class="login-row-desc war-sub">${sub}</div></div>
         </div>`;
-    return row('openPageWizardForCampaign()', 'layout', 'Build with Wizard', 'Create a custom login page now')
+    return row("openPageWizardForCampaign('login')", 'layout', 'Build with Wizard', 'Create a custom login page now')
          + row("openCreateForCampaign('login')", 'plus-square', 'Create New (paste HTML)', 'Add your own login-page HTML');
 }
 function wizEmailActionRows() {
-    return `<div class="wiz-email-card wiz-action-row" onclick="openCreateForCampaign('email')">
-        <div style="flex:1;"><div class="wiz-email-card-title war-title" style="color:var(--accent);">+ Create New Email (paste HTML)</div><div class="wiz-email-card-desc war-sub">Add your own email HTML to this campaign</div></div>
-    </div>`;
+    const card = (onclick, title, sub) => `<div class="wiz-email-card wiz-action-row" onclick="${onclick}"><div style="flex:1;"><div class="wiz-email-card-title war-title" style="color:var(--accent);">${title}</div><div class="wiz-email-card-desc war-sub">${sub}</div></div></div>`;
+    return card("openPageWizardForCampaign('email')", '+ Create with Email Wizard', 'Guided email builder for this campaign')
+         + card("openCreateForCampaign('email')", '+ Create New Email (paste HTML)', 'Add your own email HTML to this campaign');
 }
 const LOGIN_ACTION_CATS = ['All', 'Custom', 'Custom Designs'];
 const EMAIL_ACTION_CATS = ['All', 'Custom'];
@@ -8991,8 +9090,8 @@ const EMAIL_ACTION_CATS = ['All', 'Custom'];
 let pwReturnToCampaign = false;
 let createReturnToCampaign = false;
 
-function openPageWizardForCampaign() {
-    showPageWizard();
+function openPageWizardForCampaign(mode) {
+    showPageWizard(mode === 'email' ? 'email' : 'login');
     pwReturnToCampaign = true;
     const b = document.getElementById('pw-return-banner'); if (b) b.style.display = 'flex';
 }
@@ -9031,6 +9130,8 @@ function showCreateNew(type) {
     createState.type = (type === 'email') ? 'email' : 'login';
     createReturnToCampaign = false;
     const rb = document.getElementById('create-return-banner'); if (rb) rb.style.display = 'none';
+    const cfp = document.getElementById('create-preview-panel'); if (cfp) cfp.classList.remove('pw-fs');
+    const cfb = document.getElementById('create-fs-btn'); if (cfb) cfb.innerHTML = '⛶ Fullscreen';
     ['create-name','create-cat','create-desc','create-tags','create-html','create-from-name','create-from-email','create-subject','create-preview-text']
         .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     const st = document.getElementById('create-status'); if (st) st.textContent = '';
@@ -9084,6 +9185,11 @@ function insertCreateToken(tok) {
     createPreview();
 }
 
+function createToggleFullscreen() {
+    const panel = document.getElementById('create-preview-panel'); if (!panel) return;
+    const on = panel.classList.toggle('pw-fs');
+    const btn = document.getElementById('create-fs-btn'); if (btn) btn.innerHTML = on ? '✕ Exit' : '⛶ Fullscreen';
+}
 function createPreview() {
     const html = document.getElementById('create-html').value;
     const frame = document.getElementById('create-preview-frame');
@@ -9505,6 +9611,22 @@ const pwState = {
     links:[]
 };
 
+// Email-mode state (the wizard builds either a login page or an email).
+let pwMode = 'login';                 // 'login' | 'email'
+let pwOverride = null;                // hand-edited HTML from Code view (overrides generation)
+let pwCodeMode = false;               // Code view visible?
+const pweState = {
+    company:'', fromName:'', fromEmail:'', subject:'', preview:'', heading:'', intro:'',
+    btnText:'', btnUrl:'{{.URL}}', footer:'', theme:'#2563eb', font:"Arial, Helvetica, sans-serif",
+    logoMode:'none', logoText:'', logoUrl:'', projectLogo:'', sigMode:'none', sigHtml:''
+};
+
+// HTML currently shown/saved: a hand edit (Code view) wins, else freshly generated.
+function pwCurrentHtml() {
+    if (pwOverride != null) return pwOverride;
+    return pwMode === 'email' ? pwGenEmail(pweState) : pwGen(pwState);
+}
+
 function pwNorm(hex) {
     hex = String(hex || '').trim();
     if (/^#?[0-9a-fA-F]{3}$/.test(hex)) { hex = hex.replace('#',''); return '#' + hex.split('').map(c => c + c).join(''); }
@@ -9563,6 +9685,8 @@ function pwRenderLinks() {
 function pwCapture() {
     const g = id => { const el = document.getElementById(id); return el ? el.value : ''; };
     const ck = id => { const el = document.getElementById(id); return !!(el && el.checked); };
+    if (pwMode === 'email') { pweCapture(); return; }
+    pwOverride = null;   // a control changed — drop any hand-edited HTML and regenerate
     pwState.company  = g('pw-company');  pwState.heading = g('pw-heading'); pwState.subtitle = g('pw-subtitle'); pwState.footer = g('pw-footer');
     pwState.logoMode = g('pw-logo-mode') || 'none'; pwState.logoText = g('pw-logo-text'); pwState.logoUrl = g('pw-logo-url');
     pwState.bgType   = g('pw-bg-type') || 'solid'; pwState.bgColor = pwNorm(g('pw-bg-color')) || '#f3f4f6';
@@ -9737,13 +9861,43 @@ function pwGen(s) {
 }
 
 function pwRender() {
+    const html = pwCurrentHtml();
     const frame = document.getElementById('pw-preview-frame');
-    if (frame) frame.srcdoc = pwGen(pwState);
+    if (frame) frame.srcdoc = html;
     const note = document.getElementById('pw-flow-note');
-    if (note) note.textContent = pwState.flow === 'two-step' ? 'Two-step — preview shows step 1' : '';
+    if (note) note.textContent = (pwMode === 'login' && pwState.flow === 'two-step') ? 'Two-step — preview shows step 1' : '';
+    if (pwCodeMode) { const ta = document.getElementById('pw-code-ta'); if (ta && document.activeElement !== ta) ta.value = html; }
 }
 
-function showPageWizard() {
+// Code view: show/edit the generated HTML. Edits override generation until a control changes.
+function pwToggleCode() {
+    pwCodeMode = !pwCodeMode;
+    const ta = document.getElementById('pw-code-ta'), holder = document.getElementById('pw-preview-holder'),
+          note = document.getElementById('pw-code-note'), btn = document.getElementById('pw-code-btn');
+    if (pwCodeMode) {
+        if (ta) { ta.value = pwCurrentHtml(); ta.style.display = 'block'; }
+        if (holder) holder.style.display = 'none';
+        if (note) note.style.display = 'block';
+        if (btn) { btn.style.background = 'var(--accent)'; btn.style.color = '#fff'; }
+    } else {
+        if (ta) ta.style.display = 'none';
+        if (holder) holder.style.display = 'block';
+        if (note) note.style.display = 'none';
+        if (btn) { btn.style.background = ''; btn.style.color = ''; }
+        pwRender();
+    }
+}
+function pwCodeEdit() {
+    const ta = document.getElementById('pw-code-ta');
+    if (ta) pwOverride = ta.value;   // hand edit wins until a control is touched
+}
+function pwToggleFullscreen() {
+    const panel = document.getElementById('pw-preview-panel'); if (!panel) return;
+    const on = panel.classList.toggle('pw-fs');
+    const btn = document.getElementById('pw-fs-btn'); if (btn) btn.innerHTML = on ? '✕ Exit' : '⛶ Fullscreen';
+}
+
+function showPageWizard(mode) {
     const dd = document.getElementById('tools-dropdown'); if (dd) dd.classList.remove('open');
     pwState.projectLogo = (typeof wiz !== 'undefined' && wiz.logo) ? wiz.logo : '';
     const defCompany = (typeof wiz !== 'undefined' && (wiz.companyShort || wiz.companyName)) ? (wiz.companyShort || wiz.companyName) : '';
@@ -9763,13 +9917,52 @@ function showPageWizard() {
     const st = document.getElementById('pw-status'); if (st) st.textContent = '';
     const dl = document.getElementById('pw-cat-list');
     if (dl) { const cats = [...new Set(allLoginPages().map(p => p.category).filter(Boolean))]; dl.innerHTML = cats.map(c => `<option value="${escHtml(c)}"></option>`).join(''); }
+    // Email-mode defaults
+    pweSet('pwe-title', ''); pweSet('pwe-cat', ''); pweSet('pwe-tags', '');
+    pweSet('pwe-from-name', defCompany ? (defCompany + ' Team') : 'IT Service Desk');
+    pweSet('pwe-from-email', 'no-reply@{{domain}}'); pweSet('pwe-subject', ''); pweSet('pwe-preview', '');
+    pweSet('pwe-heading', 'Hello [FirstName],'); pweSet('pwe-intro', 'We need you to review your account.\n\nPlease use the button below to continue.');
+    pweSet('pwe-btn-text', 'Review now'); pweSet('pwe-btn-url', '{{.URL}}');
+    pweSet('pwe-footer', defCompany ? ('© 2026 ' + defCompany + '. All rights reserved.') : '');
+    pweSet('pwe-theme', '#2563eb'); pweSet('pwe-theme-hex', '#2563eb'); pweSet('pwe-font', 'Arial, Helvetica, sans-serif');
+    pweSet('pwe-logo-mode', 'none'); pweSet('pwe-logo-text', defCompany); pweSet('pwe-logo-url', '');
+    pweSet('pwe-sig-mode', 'none');
+    pweState.company = defCompany; pweState.projectLogo = pwState.projectLogo;
+    pweState.sigHtml = (typeof wiz !== 'undefined' && wiz.signatureHtml) ? wiz.signatureHtml : '';
+    const edl = document.getElementById('pwe-cat-list');
+    if (edl) { const cats = [...new Set(getAllEmailItems().map(t => t.category).filter(Boolean))]; edl.innerHTML = cats.map(c => `<option value="${escHtml(c)}"></option>`).join(''); }
+
     pwRenderSwatches(); pwRenderProviders(); pwRenderLinks();
     pwReturnToCampaign = false;
     const rb = document.getElementById('pw-return-banner'); if (rb) rb.style.display = 'none';
-    pwCapture();
+    pwOverride = null;
+    // reset code view + fullscreen
+    pwCodeMode = false;
+    const cta = document.getElementById('pw-code-ta'); if (cta) cta.style.display = 'none';
+    const holder = document.getElementById('pw-preview-holder'); if (holder) holder.style.display = 'block';
+    const cnote = document.getElementById('pw-code-note'); if (cnote) cnote.style.display = 'none';
+    const cbtn = document.getElementById('pw-code-btn'); if (cbtn) { cbtn.style.background = ''; cbtn.style.color = ''; }
+    const panel = document.getElementById('pw-preview-panel'); if (panel) panel.classList.remove('pw-fs');
+    const fsbtn = document.getElementById('pw-fs-btn'); if (fsbtn) fsbtn.innerHTML = '⛶ Fullscreen';
+    setPwMode(mode === 'email' ? 'email' : 'login');
     showView('pagewiz');
     setNavActive('nav-library');
     window.scrollTo(0, 0);
+}
+function pweSet(id, v) { const el = document.getElementById(id); if (el) el.value = v; }
+
+function setPwMode(mode) {
+    pwMode = (mode === 'email') ? 'email' : 'login';
+    pwOverride = null;
+    const isEmail = pwMode === 'email';
+    const lb = document.getElementById('pw-mode-login'), eb = document.getElementById('pw-mode-email');
+    if (lb) { lb.style.background = isEmail ? 'transparent' : 'var(--accent)'; lb.style.color = isEmail ? 'var(--text2)' : '#fff'; }
+    if (eb) { eb.style.background = isEmail ? 'var(--accent)' : 'transparent'; eb.style.color = isEmail ? '#fff' : 'var(--text2)'; }
+    const lc = document.getElementById('pw-login-controls'); if (lc) lc.style.display = isEmail ? 'none' : 'block';
+    const ec = document.getElementById('pw-email-controls'); if (ec) ec.style.display = isEmail ? 'block' : 'none';
+    const h2 = document.getElementById('pw-heading-h2'); if (h2) h2.textContent = isEmail ? 'Email Wizard' : 'Login Page Wizard';
+    pweRenderSwatches();
+    if (isEmail) pweCapture(); else pwCapture();
 }
 
 function pwBack() {
@@ -9777,18 +9970,38 @@ function pwBack() {
         pwReturnToCampaign = false;
         const b = document.getElementById('pw-return-banner'); if (b) b.style.display = 'none';
         showView('wizard'); setNavActive('nav-new');
-        if (typeof toPanel === 'function') toPanel('login');
+        if (typeof toPanel === 'function') toPanel(pwMode === 'email' ? 'email' : 'login');
         return;
     }
-    showLibrary('login');
+    showLibrary(pwMode === 'email' ? 'email' : 'login');
 }
 
 async function pwSave() {
     const status = document.getElementById('pw-status');
     const setErr = m => { if (status) { status.textContent = m; status.style.color = 'var(--danger)'; } };
+    if (pwMode === 'email') {
+        const title = (document.getElementById('pwe-title').value || '').trim();
+        if (!title) return setErr('Add a library title first.');
+        const fullHtml = (pwOverride != null) ? pwOverride : pwGenEmail(pweState);
+        const cat = (document.getElementById('pwe-cat').value || '').trim() || 'Custom';
+        const tags = (document.getElementById('pwe-tags').value || '').split(',').map(x => x.trim()).filter(Boolean);
+        const body = _stripStyleBlocks(_extractBody(_stripScripts(fullHtml)));
+        const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+        const emails = loadCustomEmails();
+        const id = 'eml-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        emails.push({ id, title, category: cat, desc: (pweState.subject || 'Custom email'), tags,
+            fromName: g('pwe-from-name'), fromEmail: g('pwe-from-email'), subject: g('pwe-subject') || title, previewText: g('pwe-preview'),
+            avatarColor: pweState.theme, body, fullHtml, custom: true, wizard: true, createdAt: Date.now() });
+        const ok = await saveCustomEmails(emails);
+        if (!ok) return setErr('Could not save — too large for browser storage. Use Download instead.');
+        showToast('Email added to the library');
+        if (pwReturnToCampaign) { _returnToCampaignEmail(id); return; }
+        showLibrary('email');
+        return;
+    }
     const title = (document.getElementById('pw-title').value || '').trim();
     if (!title) return setErr('Add a library title first.');
-    const html = pwGen(pwState);
+    const html = (pwOverride != null) ? pwOverride : pwGen(pwState);
     const cat = (document.getElementById('pw-cat').value || '').trim() || 'Custom';
     const tags = (document.getElementById('pw-tags').value || '').split(',').map(x => x.trim()).filter(Boolean);
     const tpls = loadTemplates();
@@ -9802,14 +10015,66 @@ async function pwSave() {
 }
 
 function pwDownload() {
-    const html = pwGen(pwState);
+    const html = pwCurrentHtml();
     const blob = new Blob([html], { type: 'text/html' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    const base = ((document.getElementById('pw-title').value || 'login-page').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) || 'login-page';
+    const titleEl = document.getElementById(pwMode === 'email' ? 'pwe-title' : 'pw-title');
+    const base = (((titleEl && titleEl.value) || (pwMode === 'email' ? 'email' : 'login-page')).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) || (pwMode === 'email' ? 'email' : 'login-page');
     a.download = base + '.html';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ── Email wizard mode ─────────────────────────────────────────────────────────────
+function pweRenderSwatches() {
+    const host = document.getElementById('pwe-theme-swatches');
+    if (host) host.innerHTML = PW_THEME_SWATCHES.map(c => `<button type="button" class="pw-swatch" style="background:${c};" title="${c}" onclick="pwePickTheme('${c}')"></button>`).join('');
+}
+function pwePickTheme(c) { pweSet('pwe-theme', c); pweSet('pwe-theme-hex', c); pweCapture(); }
+function pweMarkThemeSwatch() {
+    const host = document.getElementById('pwe-theme-swatches'); if (!host) return;
+    Array.from(host.children).forEach(ch => ch.classList.toggle('sel', (ch.getAttribute('title') || '').toLowerCase() === String(pweState.theme).toLowerCase()));
+}
+function pweCapture() {
+    pwOverride = null;
+    const g = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+    pweState.fromName = g('pwe-from-name'); pweState.fromEmail = g('pwe-from-email'); pweState.subject = g('pwe-subject'); pweState.preview = g('pwe-preview');
+    pweState.heading = g('pwe-heading'); pweState.intro = g('pwe-intro');
+    pweState.btnText = g('pwe-btn-text'); pweState.btnUrl = g('pwe-btn-url') || '{{.URL}}';
+    pweState.footer = g('pwe-footer');
+    pweState.theme = pwNorm(g('pwe-theme')) || '#2563eb'; pweState.font = g('pwe-font') || 'Arial, Helvetica, sans-serif';
+    pweState.logoMode = g('pwe-logo-mode') || 'none'; pweState.logoText = g('pwe-logo-text'); pweState.logoUrl = g('pwe-logo-url');
+    pweState.sigMode = g('pwe-sig-mode') || 'none';
+    const show = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? 'block' : 'none'; };
+    show('pwe-logo-text-wrap', pweState.logoMode === 'text');
+    show('pwe-logo-url-wrap', pweState.logoMode === 'image');
+    const pn = document.getElementById('pwe-logo-proj-note');
+    if (pn) { pn.style.display = pweState.logoMode === 'project' ? 'block' : 'none'; pn.innerHTML = pweState.projectLogo ? 'Using the uploaded project logo.' : 'No project logo uploaded yet — add one in a campaign, or choose Image URL.'; }
+    const sn = document.getElementById('pwe-sig-note');
+    if (sn) { sn.style.display = pweState.sigMode === 'project' ? 'block' : 'none'; sn.innerHTML = pweState.sigHtml ? 'Appending the project / campaign signature.' : 'No signature set yet — build one in the Signature Creator or inside a campaign.'; }
+    pweMarkThemeSwatch();
+    pwRender();
+}
+function pweLogoHtml(s) {
+    const esc = escHtml;
+    if (s.logoMode === 'image' && s.logoUrl) return `<img src="${esc(s.logoUrl)}" alt="${esc(s.company || 'Logo')}" style="max-height:44px;max-width:200px;display:block;margin-bottom:16px;border:0;">`;
+    if (s.logoMode === 'project' && s.projectLogo) return `<img src="${esc(s.projectLogo)}" alt="${esc(s.company || 'Logo')}" style="max-height:44px;max-width:200px;display:block;margin-bottom:16px;border:0;">`;
+    if (s.logoMode === 'text' && (s.logoText || s.company)) return `<div style="font-size:20px;font-weight:700;color:${pwNorm(s.theme) || '#2563eb'};margin-bottom:16px;">${esc(s.logoText || s.company)}</div>`;
+    return '';
+}
+function pwGenEmail(s) {
+    const esc = escHtml;
+    const accent = pwNorm(s.theme) || '#2563eb';
+    const font = s.font || 'Arial, Helvetica, sans-serif';
+    const logo = pweLogoHtml(s);
+    const heading = s.heading ? `<h1 style="font-size:20px;font-weight:600;color:#111827;margin:0 0 14px;">${esc(s.heading)}</h1>` : '';
+    const paras = (s.intro || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p style="margin:0 0 14px;">${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+    const btn = s.btnText ? `<p style="text-align:center;margin:26px 0;"><a href="${String(s.btnUrl || '{{.URL}}').replace(/"/g, '&quot;')}" style="display:inline-block;background:${accent};color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 30px;border-radius:8px;">${esc(s.btnText)}</a></p>` : '';
+    const sig = (s.sigMode === 'project' && s.sigHtml) ? `<div style="margin-top:22px;">${s.sigHtml}</div>` : '';
+    const footer = s.footer ? `<div style="margin-top:28px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:12px;color:#9ca3af;">${esc(s.footer)}</div>` : '';
+    const body = `${logo}${heading}${paras}${btn}${sig}${footer}`;
+    return `<!DOCTYPE html>\n<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${esc(s.subject || 'Email')}</title></head>\n<body style="margin:0;background:#f3f4f6;padding:24px 12px;font-family:${font};">\n<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:10px;padding:32px 30px;font-size:14px;line-height:1.6;color:#374151;">\n${body}\n</div>\n</body></html>`;
 }
 
 // ── Boot ───────────────────────────────────────────────────────────────────────
