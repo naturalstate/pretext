@@ -2083,6 +2083,7 @@
 
                 <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
                     <button class="btn btn-primary" id="create-save-btn" onclick="saveCreateTemplate()">Add to Library</button>
+                    <button class="btn btn-ghost" onclick="createDownload()">Download</button>
                     <button class="btn btn-ghost" onclick="showLibrary(createState.type)">Cancel</button>
                     <span id="create-status" style="font-size:12px;color:var(--text3);align-self:center;"></span>
                 </div>
@@ -3363,7 +3364,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.34.0';
+const APP_VERSION = '2.35.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -4170,14 +4171,107 @@ function migrateCampaign(c) {
     c.companyShort = c.project.companyShort;
     return c;
 }
-function loadTemplates()  { try { return JSON.parse(localStorage.getItem(TEMPLATES_KEY) || '[]'); } catch { return []; } }
-function saveTemplates(t) { localStorage.setItem(TEMPLATES_KEY, JSON.stringify(t)); }
+// ── Resilient storage: in-memory cache + IndexedDB (large quota) + localStorage ───
+// Custom login pages / emails can embed megabytes of base64 images — far past the
+// ~5 MB localStorage cap, where setItem throws QuotaExceededError and a naive save
+// fails silently. So reads come from a sync in-memory cache, and every write mirrors
+// to IndexedDB (hundreds of MB+) as the source of truth, with localStorage as a
+// best-effort fast path. saveX() returns a Promise<boolean> (persisted?) that the
+// create/save flows await so they can report success or a real error instead of
+// doing nothing.
+let _idbPromise = null;
+function _idbOpen() {
+    if (_idbPromise) return _idbPromise;
+    _idbPromise = new Promise((res, rej) => {
+        let r;
+        try { r = indexedDB.open('pretext-store', 1); } catch (e) { rej(e); return; }
+        r.onupgradeneeded = () => { try { r.result.createObjectStore('kv'); } catch (e) {} };
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+    }).catch(() => null);
+    return _idbPromise;
+}
+async function idbGet(key) {
+    const db = await _idbOpen(); if (!db) return undefined;
+    return new Promise((res) => {
+        try { const tx = db.transaction('kv', 'readonly').objectStore('kv').get(key); tx.onsuccess = () => res(tx.result); tx.onerror = () => res(undefined); }
+        catch (e) { res(undefined); }
+    });
+}
+async function idbSet(key, val) {
+    const db = await _idbOpen(); if (!db) return false;
+    return new Promise((res) => {
+        try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(val, key); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); }
+        catch (e) { res(false); }
+    });
+}
+
+let _tplCache = null, _emlCache = null;
+function loadTemplates() {
+    if (!_tplCache) { try { _tplCache = JSON.parse(localStorage.getItem(TEMPLATES_KEY) || '[]'); } catch { _tplCache = []; } }
+    return _tplCache.slice();   // copy: callers may .push into it; the cache stays canonical so rollback works
+}
+function saveTemplates(t) {
+    const prev = _tplCache;
+    _tplCache = t;
+    const json = JSON.stringify(t);
+    let lsOk = false;
+    try { localStorage.setItem(TEMPLATES_KEY, json); lsOk = true; } catch (e) {}
+    return idbSet(TEMPLATES_KEY, json).then(idbOk => {
+        const ok = lsOk || idbOk;
+        if (!ok) _tplCache = prev;   // nothing persisted — don't leave it in memory
+        return ok;
+    });
+}
 
 // ── Custom (user-created) templates ──────────────────────────────────────────────
 // Login pages reuse TEMPLATES_KEY (with manual:true); emails get their own store.
 const CUSTOM_EMAILS_KEY = 'pretext_custom_emails';
-function loadCustomEmails() { try { return JSON.parse(localStorage.getItem(CUSTOM_EMAILS_KEY) || '[]'); } catch { return []; } }
-function saveCustomEmails(a) { localStorage.setItem(CUSTOM_EMAILS_KEY, JSON.stringify(a)); }
+function loadCustomEmails() {
+    if (!_emlCache) { try { _emlCache = JSON.parse(localStorage.getItem(CUSTOM_EMAILS_KEY) || '[]'); } catch { _emlCache = []; } }
+    return _emlCache.slice();
+}
+function saveCustomEmails(a) {
+    const prev = _emlCache;
+    _emlCache = a;
+    const json = JSON.stringify(a);
+    let lsOk = false;
+    try { localStorage.setItem(CUSTOM_EMAILS_KEY, json); lsOk = true; } catch (e) {}
+    return idbSet(CUSTOM_EMAILS_KEY, json).then(idbOk => {
+        const ok = lsOk || idbOk;
+        if (!ok) _emlCache = prev;
+        return ok;
+    });
+}
+
+// Re-render store-dependent views after the async IndexedDB hydrate corrects the cache.
+function _afterStoreHydrate(kind) {
+    try {
+        const vis = id => { const el = document.getElementById(id); return el && el.classList.contains('active'); };
+        if (vis('view-library')) {
+            if (kind === 'login' && typeof renderLibLoginCats === 'function') { renderLibLoginCats(); renderLibLoginPages(); }
+            if (kind === 'email' && typeof renderLibEmailCats === 'function') { renderLibEmailCats(); renderLibEmails(); }
+        }
+        if (vis('view-wizard')) {
+            if (kind === 'login' && typeof renderWizLoginList === 'function') renderWizLoginList();
+            if (kind === 'email' && typeof renderWizEmailList === 'function') renderWizEmailList();
+        }
+        if (vis('view-home') && typeof renderHomeStats === 'function') renderHomeStats();
+    } catch (e) {}
+}
+// Boot hydrate: IndexedDB is the source of truth once this version has run. On first
+// run (nothing in IDB yet) migrate the existing localStorage data into IDB.
+async function hydrateStores() {
+    try {
+        loadTemplates(); loadCustomEmails(); // seed caches from localStorage for first paint
+        const tv = await idbGet(TEMPLATES_KEY);
+        if (tv != null) { try { _tplCache = JSON.parse(tv); _afterStoreHydrate('login'); } catch (e) {} }
+        else { const ls = localStorage.getItem(TEMPLATES_KEY); if (ls) idbSet(TEMPLATES_KEY, ls); }
+        const ev = await idbGet(CUSTOM_EMAILS_KEY);
+        if (ev != null) { try { _emlCache = JSON.parse(ev); _afterStoreHydrate('email'); } catch (e) {} }
+        else { const ls = localStorage.getItem(CUSTOM_EMAILS_KEY); if (ls) idbSet(CUSTOM_EMAILS_KEY, ls); }
+    } catch (e) {}
+}
 function getCustomEmail(id) { return loadCustomEmails().find(e => e.id === id); }
 function customLoginPages() { return loadTemplates().filter(t => t.manual); }
 // Strip <script> (never runs via innerHTML anyway, and would leak); keep everything else.
@@ -9001,14 +9095,17 @@ function createPreview() {
     }
 }
 
-function saveCreateTemplate() {
+async function saveCreateTemplate() {
     const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
     const status = document.getElementById('create-status');
     const setErr = m => { if (status) { status.textContent = m; status.style.color = 'var(--danger)'; } };
+    const setBusy = m => { if (status) { status.textContent = m; status.style.color = 'var(--text3)'; } };
     const name = val('create-name');
     const html = document.getElementById('create-html').value.trim();
     if (!name) return setErr('Add a title first.');
     if (!html) return setErr('Paste some HTML first.');
+    const bigMB = (html.length / 1048576);
+    if (bigMB > 0.5) setBusy('Saving (' + bigMB.toFixed(1) + ' MB)…');
     const cat = val('create-cat') || 'Custom';
     const desc = val('create-desc');
     const tags = val('create-tags').split(',').map(s => s.trim()).filter(Boolean);
@@ -9029,7 +9126,8 @@ function saveCreateTemplate() {
             subject: val('create-subject') || name, previewText: val('create-preview-text'),
             avatarColor: '#555', body, fullHtml, custom: true, createdAt: Date.now()
         });
-        saveCustomEmails(emails);
+        const ok = await saveCustomEmails(emails);
+        if (!ok) return setErr('Could not save — this email is too large for browser storage. Use Download to keep it as a file.');
         showToast('Email added to the library');
         if (createReturnToCampaign) { _returnToCampaignEmail(id); return; }
         showLibrary('email');
@@ -9040,11 +9138,27 @@ function saveCreateTemplate() {
             id, name, html, outputFormat: /capture\.php/i.test(html) ? 'php' : 'html',
             category: cat, desc, tags, manual: true, createdAt: Date.now()
         });
-        saveTemplates(tpls);
+        const ok = await saveTemplates(tpls);
+        if (!ok) return setErr('Could not save — this page is too large for browser storage. Use Download to keep it as a file.');
         showToast('Login page added to the library');
         if (createReturnToCampaign) { _returnToCampaignLogin(id); return; }
         showLibrary('login');
     }
+}
+
+// Download the currently pasted Create New content as a standalone file (safety net
+// for pages too large to keep in browser storage, and handy in general).
+function createDownload() {
+    const html = (document.getElementById('create-html').value || '').trim();
+    if (!html) { const s = document.getElementById('create-status'); if (s) { s.textContent = 'Paste some HTML first.'; s.style.color = 'var(--danger)'; } return; }
+    const isEmail = createState.type === 'email';
+    const doc = isEmail && !/<html|<body/i.test(html) ? _wrapEmailDoc(html) : html;
+    const blob = new Blob([doc], { type: 'text/html' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    const base = ((document.getElementById('create-name').value || (isEmail ? 'email' : 'login-page')).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) || (isEmail ? 'email' : 'login-page');
+    a.download = base + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 // ── Page Blocks: Forgot-password & SSO ───────────────────────────────────────────
@@ -9669,7 +9783,7 @@ function pwBack() {
     showLibrary('login');
 }
 
-function pwSave() {
+async function pwSave() {
     const status = document.getElementById('pw-status');
     const setErr = m => { if (status) { status.textContent = m; status.style.color = 'var(--danger)'; } };
     const title = (document.getElementById('pw-title').value || '').trim();
@@ -9680,7 +9794,8 @@ function pwSave() {
     const tpls = loadTemplates();
     const id = 'lpw-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     tpls.push({ id, name: title, html, outputFormat: 'php', category: cat, desc: (pwState.subtitle || 'Custom login page'), tags, manual: true, wizard: true, createdAt: Date.now() });
-    saveTemplates(tpls);
+    const ok = await saveTemplates(tpls);
+    if (!ok) return setErr('Could not save — too large for browser storage. Use Download instead.');
     showToast('Login page added to the library');
     if (pwReturnToCampaign) { _returnToCampaignLogin(id); return; }
     showLibrary('login');
@@ -9699,6 +9814,7 @@ function pwDownload() {
 
 // ── Boot ───────────────────────────────────────────────────────────────────────
 
+hydrateStores();
 initTheme();
 renderStaticIcons();
 renderAppVersion();
