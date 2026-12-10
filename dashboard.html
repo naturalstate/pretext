@@ -1012,6 +1012,16 @@
         #view-pagewiz .pw-grad-chip { width: 42px; height: 24px; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; padding: 0; }
         #view-pagewiz .pw-link-row { display: flex; gap: 8px; align-items: center; }
         #view-pagewiz .pw-link-row input { flex: 1; }
+        /* Library "create new" action cards (wizard / paste HTML / clone) */
+        .lib-card.lib-card-action { border: 1.5px dashed var(--accent); background: var(--accent-dim); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 160px; padding: 16px; transition: background .15s, border-color .15s, transform .1s; }
+        .lib-card.lib-card-action:hover { background: var(--accent); transform: translateY(-1px); }
+        .lib-card.lib-card-action:hover .lac-title, .lib-card.lib-card-action:hover .lac-sub, .lib-card.lib-card-action:hover .lac-icon { color: #fff; }
+        .lib-card-action .lac-icon { color: var(--accent); display: flex; }
+        .lib-card-action .lac-title { font-weight: 600; color: var(--text); margin-top: 8px; font-size: 14px; }
+        .lib-card-action .lac-sub { font-size: 11px; color: var(--text3); margin-top: 3px; max-width: 210px; }
+        .wiz-action-row { border: 1.5px dashed var(--accent) !important; background: var(--accent-dim); cursor: pointer; }
+        .wiz-action-row:hover { background: var(--accent); }
+        .wiz-action-row:hover .war-title, .wiz-action-row:hover .war-sub { color: #fff; }
         .cloner-actions {
             padding: 16px 24px; border-top: 1px solid var(--border);
             display: flex; flex-direction: column; gap: 8px;
@@ -1783,6 +1793,7 @@
                 <button class="tools-dropdown-item" onclick="showReChainTool()"><span data-icon="mail"></span> RE: Reply-Chain Builder</button>
                 <button class="tools-dropdown-item" onclick="showBlocksTool()"><span data-icon="grid"></span> Page Blocks (Forgot / SSO)</button>
                 <button class="tools-dropdown-item" onclick="showPageWizard()"><span data-icon="layout"></span> Login Page Wizard</button>
+                <button class="tools-dropdown-item" onclick="showCreateNew('login')"><span data-icon="plus-square"></span> Create New — paste HTML</button>
             </div>
         </div>
     </nav>
@@ -1812,6 +1823,7 @@
     <button class="mobile-nav-item sub" onclick="mnav(showReChainTool)">RE: Reply-Chain Builder</button>
     <button class="mobile-nav-item sub" onclick="mnav(showBlocksTool)">Page Blocks (Forgot / SSO)</button>
     <button class="mobile-nav-item sub" onclick="mnav(showPageWizard)">Login Page Wizard</button>
+    <button class="mobile-nav-item sub" onclick="mnav(function(){showCreateNew('login')})">Create New — paste HTML</button>
     <button class="mobile-nav-item" onclick="mnav(showSettings)">Settings</button>
     <div class="mobile-nav-version" id="mobile-nav-version"></div>
 </div>
@@ -1985,11 +1997,6 @@
             </div>
             <div class="lib-countbar"><div class="lib-count" id="lib-login-count"></div><div class="lib-viewtoggle" id="lib-login-viewtoggle"></div></div>
             <div class="lib-grid" id="lib-login-grid"></div>
-            <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="btn btn-secondary" onclick="showPageWizard()" style="font-size:13px;display:inline-flex;align-items:center;gap:7px;"><span data-icon="layout"></span> Build with wizard</button>
-                <button class="btn btn-secondary" onclick="showCreateNew('login')" style="font-size:13px;display:inline-flex;align-items:center;gap:7px;"><span data-icon="plus-square"></span> Create New — paste HTML</button>
-                <button class="btn btn-ghost" onclick="showCloner()" style="font-size:13px;display:inline-flex;align-items:center;gap:7px;"><span data-icon="link"></span> Clone a new page from URL</button>
-            </div>
         </div>
 
         <!-- Email Templates Panel -->
@@ -2000,9 +2007,6 @@
             </div>
             <div class="lib-countbar"><div class="lib-count" id="lib-email-count"></div><div class="lib-viewtoggle" id="lib-email-viewtoggle"></div></div>
             <div class="lib-grid" id="lib-email-grid"></div>
-            <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="btn btn-secondary" onclick="showCreateNew('email')" style="font-size:13px;display:inline-flex;align-items:center;gap:7px;"><span data-icon="plus-square"></span> Create New — paste HTML</button>
-            </div>
         </div>
 
         <!-- MFA Pages Panel -->
@@ -2034,6 +2038,11 @@
         <div style="display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:18px;">
             <button id="create-type-login" class="create-type-btn" onclick="setCreateType('login')" style="padding:8px 18px;border:none;background:var(--accent);color:#fff;font-family:inherit;font-size:13px;cursor:pointer;">Login Page</button>
             <button id="create-type-email" class="create-type-btn" onclick="setCreateType('email')" style="padding:8px 18px;border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer;">Email</button>
+        </div>
+
+        <div id="create-return-banner" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel,#161b22);border:1px solid var(--border);border-left:3px solid #3b82f6;border-radius:10px;padding:12px 16px;margin-bottom:18px;">
+            <div style="font-size:13px;color:var(--text2);">Creating this for your campaign. Click <strong>Add to Library</strong> and it will be selected and you'll return to campaign setup.</div>
+            <button class="btn btn-ghost btn-sm" onclick="showView('wizard');setNavActive('nav-new');toPanel(createState.type==='email'?'email':'login');" style="flex-shrink:0;">Cancel &mdash; back to campaign</button>
         </div>
 
         <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,1fr);gap:22px;align-items:start;">
@@ -2271,6 +2280,11 @@
                 <h2>Login Page Wizard</h2>
                 <p>Build a custom login page step by step &mdash; background, theme, layout style, form behavior, and optional blocks &mdash; then save it to the library as a regular template. Forgot-password, SSO, and extra links inherit your theme and wire to <code>{{.URL}}</code>. The form captures to <code>capture.php</code>.</p>
             </div>
+        </div>
+
+        <div id="pw-return-banner" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel,#161b22);border:1px solid var(--border);border-left:3px solid #3b82f6;border-radius:10px;padding:12px 16px;margin-bottom:18px;">
+            <div style="font-size:13px;color:var(--text2);">Building a login page for your campaign. Click <strong>Add to Library</strong> and it will be selected and you'll return to campaign setup.</div>
+            <button class="btn btn-ghost btn-sm" onclick="pwBack()" style="flex-shrink:0;">Cancel &mdash; back to campaign</button>
         </div>
 
         <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(340px,1fr) minmax(360px,1.15fr);gap:22px;align-items:start;">
@@ -3349,7 +3363,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.33.0';
+const APP_VERSION = '2.34.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5946,7 +5960,8 @@ function renderLibLoginPages() {
     document.getElementById('lib-login-count').textContent = pages.length + ' login page' + (pages.length !== 1 ? 's' : '');
     const _lgt = document.getElementById('lib-login-viewtoggle'); if (_lgt) _lgt.innerHTML = viewToggleHtml();
     const _lgg = document.getElementById('lib-login-grid'); _lgg.className = 'lib-grid mode-' + libViewMode;
-    _lgg.innerHTML = pages.map(lp => {
+    const _lgLead = LOGIN_ACTION_CATS.includes(libCatFilter) ? libLoginActionCards(false) : '';
+    _lgg.innerHTML = _lgLead + pages.map(lp => {
         const catMeta = loginPageCategories[lp.category];
         const catColor = catMeta ? catMeta.color : '#888';
         const catIcon = catMeta ? catMeta.icon : icon('box');
@@ -6091,7 +6106,7 @@ function getAllEmailItems() {
 let libEmailCatFilter = 'All';
 
 function renderLibEmailCats() {
-    const cats = ['All', 'Starred', 'New', 'Recommended', ...emailTemplates.map(t => t.category), ...Object.keys(pretextScenarios), ...loadCustomEmails().map(e => e.category || 'Custom')].filter((v,i,a) => v && a.indexOf(v) === i);
+    const cats = ['All', 'Starred', 'New', 'Recommended', 'Custom', ...emailTemplates.map(t => t.category), ...Object.keys(pretextScenarios), ...loadCustomEmails().map(e => e.category || 'Custom')].filter((v,i,a) => v && a.indexOf(v) === i);
     const chips = cats.map(c => {
         const active = libEmailCatFilter === c;
         const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : 'var(--accent)';
@@ -6114,7 +6129,8 @@ function renderLibEmails() {
     document.getElementById('lib-email-count').textContent = all.length + ' email template' + (all.length !== 1 ? 's' : '');
     const _egt = document.getElementById('lib-email-viewtoggle'); if (_egt) _egt.innerHTML = viewToggleHtml();
     const _egg = document.getElementById('lib-email-grid'); _egg.className = 'lib-grid mode-' + libViewMode;
-    _egg.innerHTML = all.map(t => {
+    const _egLead = EMAIL_ACTION_CATS.includes(libEmailCatFilter) ? libEmailActionCards(false) : '';
+    _egg.innerHTML = _egLead + all.map(t => {
         const starred = isFav('email', t.id);
         const typeTag = t.type === 'template'
             ? `<span class="lib-card-tag" style="background:var(--success-dim);color:var(--success);">Ready to Send</span>`
@@ -6641,7 +6657,8 @@ function renderWizLoginList() {
         return (lp.category || '') === wizLoginCatFilter;
     });
     document.getElementById('wiz-login-count').textContent = pages.length + ' login pages';
-    document.getElementById('wiz-login-list').innerHTML = pages.map(lp => {
+    const _wlLead = LOGIN_ACTION_CATS.includes(wizLoginCatFilter) ? wizLoginActionRows() : '';
+    document.getElementById('wiz-login-list').innerHTML = _wlLead + pages.map(lp => {
         const sel = wiz.loginPage && wiz.loginPage.id === lp.id;
         const isDesign = lp.isDesign;
         const catMeta = loginPageCategories[lp.category];
@@ -6747,7 +6764,7 @@ function renderWizEmailPanel() {
 }
 
 function renderWizEmailCats() {
-    const cats = ['All', 'Starred', 'New', 'Recommended', ...emailTemplates.map(t => t.category), ...Object.keys(pretextScenarios), ...loadCustomEmails().map(e => e.category || 'Custom')].filter((v,i,a) => v && a.indexOf(v) === i);
+    const cats = ['All', 'Starred', 'New', 'Recommended', 'Custom', ...emailTemplates.map(t => t.category), ...Object.keys(pretextScenarios), ...loadCustomEmails().map(e => e.category || 'Custom')].filter((v,i,a) => v && a.indexOf(v) === i);
     document.getElementById('wiz-email-cats').innerHTML = cats.map(c => {
         const active = wizEmailCatFilter === c;
         const col = c === 'Starred' ? '#f5a623' : c === 'New' ? '#16a34a' : c === 'Recommended' ? '#b8860b' : 'var(--accent)';
@@ -6773,7 +6790,8 @@ function renderWizEmailList() {
     const rankOf = t => recIds.includes(t.id) ? 0 : (loginBrand && _brandOf(t) === loginBrand ? 1 : 2);
     all.sort((a, b) => rankOf(a) - rankOf(b));
     document.getElementById('wiz-email-count').textContent = all.length + ' email templates';
-    document.getElementById('wiz-email-list').innerHTML = all.map(t => {
+    const _welLead = EMAIL_ACTION_CATS.includes(wizEmailCatFilter) ? wizEmailActionRows() : '';
+    document.getElementById('wiz-email-list').innerHTML = _welLead + all.map(t => {
         const sel = wiz.emailTemplate && wiz.emailTemplate.id === t.id;
         const isRec = recIds.includes(t.id);
         const isBrand = !isRec && loginBrand && _brandOf(t) === loginBrand;
@@ -8833,8 +8851,92 @@ function showReChainTool() {
 // ── Create New: paste raw HTML → library template ────────────────────────────────
 const createState = { type: 'login' };
 
+// ── "Create new" action cards + campaign bridge ──────────────────────────────────
+// Surface the wizard / paste-HTML / clone entry points as cards at the TOP of the
+// Custom (and All) categories in both the Library and the campaign builder, instead
+// of easy-to-miss buttons at the bottom of the page.
+function _libActionCard(onclick, iconName, title, sub) {
+    return `<div class="lib-card lib-card-action" onclick="${onclick}">
+        <div class="lac-icon">${icon(iconName, 32)}</div>
+        <div class="lac-title">${title}</div>
+        <div class="lac-sub">${sub}</div>
+    </div>`;
+}
+function libLoginActionCards(forCampaign) {
+    const w  = forCampaign ? 'openPageWizardForCampaign()'      : 'showPageWizard()';
+    const c  = forCampaign ? "openCreateForCampaign('login')"   : "showCreateNew('login')";
+    const cl = forCampaign ? 'openClonerForCampaign()'          : 'showCloner()';
+    return _libActionCard(w,  'layout',      'Build with Wizard',      'Guided custom login page')
+         + _libActionCard(c,  'plus-square', 'Create New (HTML)',      'Paste full HTML into the library')
+         + _libActionCard(cl, 'link',        'Clone from URL',         'Import an existing page');
+}
+function libEmailActionCards(forCampaign) {
+    const c = forCampaign ? "openCreateForCampaign('email')" : "showCreateNew('email')";
+    return _libActionCard(c, 'plus-square', 'Create New Email (HTML)', 'Paste full HTML into the library');
+}
+// Wizard-list variants (match the login-row / wiz-email-card look).
+function wizLoginActionRows() {
+    const row = (onclick, ic, title, sub) =>
+        `<div class="login-row wiz-action-row" onclick="${onclick}">
+            <div class="clone-icon" style="color:var(--accent)">${icon(ic, 17)}</div>
+            <div style="flex:1;"><div class="login-row-title war-title" style="color:var(--accent);">${title}</div><div class="login-row-desc war-sub">${sub}</div></div>
+        </div>`;
+    return row('openPageWizardForCampaign()', 'layout', 'Build with Wizard', 'Create a custom login page now')
+         + row("openCreateForCampaign('login')", 'plus-square', 'Create New (paste HTML)', 'Add your own login-page HTML');
+}
+function wizEmailActionRows() {
+    return `<div class="wiz-email-card wiz-action-row" onclick="openCreateForCampaign('email')">
+        <div style="flex:1;"><div class="wiz-email-card-title war-title" style="color:var(--accent);">+ Create New Email (paste HTML)</div><div class="wiz-email-card-desc war-sub">Add your own email HTML to this campaign</div></div>
+    </div>`;
+}
+const LOGIN_ACTION_CATS = ['All', 'Custom', 'Custom Designs'];
+const EMAIL_ACTION_CATS = ['All', 'Custom'];
+
+// Campaign bridge: launch the wizard / create-new from a campaign step and return
+// with the new page/email selected into the campaign.
+let pwReturnToCampaign = false;
+let createReturnToCampaign = false;
+
+function openPageWizardForCampaign() {
+    showPageWizard();
+    pwReturnToCampaign = true;
+    const b = document.getElementById('pw-return-banner'); if (b) b.style.display = 'flex';
+}
+function openCreateForCampaign(type) {
+    showCreateNew(type);
+    createReturnToCampaign = true;
+    const b = document.getElementById('create-return-banner'); if (b) b.style.display = 'flex';
+}
+function openClonerForCampaign() {
+    // Cloner saves into pretext_templates like the others; it already returns to the
+    // library. For the campaign we just open it; the saved page is then selectable.
+    showCloner();
+}
+function _returnToCampaignLogin(id) {
+    pwReturnToCampaign = false;
+    const b = document.getElementById('pw-return-banner'); if (b) b.style.display = 'none';
+    const b2 = document.getElementById('create-return-banner'); if (b2) b2.style.display = 'none';
+    createReturnToCampaign = false;
+    if (id && typeof selectWizLogin === 'function') selectWizLogin(id);
+    showView('wizard'); setNavActive('nav-new');
+    if (typeof toPanel === 'function') toPanel('login');
+    if (typeof renderWizLoginCats === 'function') renderWizLoginCats();
+    if (typeof renderWizLoginList === 'function') renderWizLoginList();
+}
+function _returnToCampaignEmail(id) {
+    createReturnToCampaign = false;
+    const b = document.getElementById('create-return-banner'); if (b) b.style.display = 'none';
+    if (id) { const t = getEmailTpl(id); if (t) wiz.emailTemplate = t; }
+    showView('wizard'); setNavActive('nav-new');
+    if (typeof toPanel === 'function') toPanel('email');
+    if (typeof renderWizEmailCats === 'function') renderWizEmailCats();
+    if (typeof renderWizEmailList === 'function') renderWizEmailList();
+}
+
 function showCreateNew(type) {
     createState.type = (type === 'email') ? 'email' : 'login';
+    createReturnToCampaign = false;
+    const rb = document.getElementById('create-return-banner'); if (rb) rb.style.display = 'none';
     ['create-name','create-cat','create-desc','create-tags','create-html','create-from-name','create-from-email','create-subject','create-preview-text']
         .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     const st = document.getElementById('create-status'); if (st) st.textContent = '';
@@ -8929,6 +9031,7 @@ function saveCreateTemplate() {
         });
         saveCustomEmails(emails);
         showToast('Email added to the library');
+        if (createReturnToCampaign) { _returnToCampaignEmail(id); return; }
         showLibrary('email');
     } else {
         const tpls = loadTemplates();
@@ -8939,6 +9042,7 @@ function saveCreateTemplate() {
         });
         saveTemplates(tpls);
         showToast('Login page added to the library');
+        if (createReturnToCampaign) { _returnToCampaignLogin(id); return; }
         showLibrary('login');
     }
 }
@@ -9546,13 +9650,24 @@ function showPageWizard() {
     const dl = document.getElementById('pw-cat-list');
     if (dl) { const cats = [...new Set(allLoginPages().map(p => p.category).filter(Boolean))]; dl.innerHTML = cats.map(c => `<option value="${escHtml(c)}"></option>`).join(''); }
     pwRenderSwatches(); pwRenderProviders(); pwRenderLinks();
+    pwReturnToCampaign = false;
+    const rb = document.getElementById('pw-return-banner'); if (rb) rb.style.display = 'none';
     pwCapture();
     showView('pagewiz');
     setNavActive('nav-library');
     window.scrollTo(0, 0);
 }
 
-function pwBack() { showLibrary('login'); }
+function pwBack() {
+    if (pwReturnToCampaign) {
+        pwReturnToCampaign = false;
+        const b = document.getElementById('pw-return-banner'); if (b) b.style.display = 'none';
+        showView('wizard'); setNavActive('nav-new');
+        if (typeof toPanel === 'function') toPanel('login');
+        return;
+    }
+    showLibrary('login');
+}
 
 function pwSave() {
     const status = document.getElementById('pw-status');
@@ -9567,6 +9682,7 @@ function pwSave() {
     tpls.push({ id, name: title, html, outputFormat: 'php', category: cat, desc: (pwState.subtitle || 'Custom login page'), tags, manual: true, wizard: true, createdAt: Date.now() });
     saveTemplates(tpls);
     showToast('Login page added to the library');
+    if (pwReturnToCampaign) { _returnToCampaignLogin(id); return; }
     showLibrary('login');
 }
 
