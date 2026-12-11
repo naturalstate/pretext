@@ -1,9 +1,9 @@
 # Pretext — Working To-Do
 
-> The shared backlog we work off of. Current build: **v2.37.0**. Add anything under **Inbox / to triage** and I'll fold it into the right section.
+> The shared backlog we work off of. Current build: **v2.38.0**. Add anything under **Inbox / to triage** and I'll fold it into the right section.
 > Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `(?)` needs a decision from you first.
 >
-> Two parts: the **Active feature backlog** (from our recent sessions) and the preserved **Engineering backlog** (the 2026-11-28 analysis pass).
+> Three sections: the **Active feature backlog** (what's next), the **Completed changelog** (everything shipped, for review/planning), and the preserved **Engineering backlog** (the 2026-11-28 analysis pass).
 
 ---
 
@@ -47,6 +47,57 @@
 *(Add new backlog items here — I'll sort them into the sections above.)*
 
 -
+
+---
+
+# Completed — changelog
+
+Everything shipped, newest first. Versioned releases are tagged in `git` (subject = `vX.Y.Z — …`); the running build shows in the nav bar and Settings. 110 commits total.
+
+## Login-page test & recent features
+- **v2.38.0** — Login-page **live test**: submitting a login page in Preview/Test captures the entered fields and advances to a branded "Pretext — Login Page Preview" result; Simulate-submit button for JS/SPA logins. *(A1/A2)*
+- **v2.37.0** — GitHub email **logo fix** (Unicode glyph → real emblem) + repo-wide logo audit; **ready-made RE: reply-chain** library email with an "Edit in RE: Reply-Chain Builder" link. *(D1/D3)*
+- **v2.36.0** — **Email wizard** (Login/Email mode toggle), full-screen + editable **code view** on the wizard & Create-New, campaign-row actions, README refresh.
+- **v2.35.0** — Fix **silent save failure** on large custom pages/emails (localStorage quota → **IndexedDB** persistence layer + in-memory cache).
+- **v2.34.0** — Surface **Wizard / Create-New / Clone as cards** in the Library + campaign builder; add a **Custom** category for emails.
+- **v2.33.0** — Real, distinct **emails for all 22 pretext scenarios** (were placeholder stubs).
+
+## Custom builder & blocks (the multi-phase build)
+- **v2.32.1** — Restore the **real 1Password logo** on its login page (was a crude recreated SVG).
+- **v2.32.0** — **Signature save-to-library**; **cookie-banner block** (3 intrusiveness levels); forgot-block extras (**Forgot User ID** / **Register**); custom-design **edit persistence**.
+- **v2.31.0** — **Login Page Wizard**: guided custom login-page builder *(Phase 3)*.
+- **v2.30.0** — **Page Blocks**: reusable Forgot-password + SSO blocks *(Phase 2)*.
+- **v2.29.0** — **Create New**: paste raw HTML straight into the library *(Phase 1)*.
+- **v2.28.1** — Link the Signature Creator into the campaign flow.
+- **v2.28.0** — **RE: Reply-Chain Builder** tool.
+
+## Campaign, library & content
+- **v2.27.0** — Campaign wizard: brand-matched emails, settings on creation, signature + image fixes.
+- **v2.26.0 – v2.26.2** — Library **grid/list views + thumbnails**, iCloud rebuild, cloner fixes; GitHub login **dark-mode toggle** + badge; Chase sign-in page.
+- **v2.25.0** — Convert **all 46 web-archive login pages** to self-contained local pages + thumbnails.
+- **v2.14.0 – v2.24.0** — Built the **pixel-exact email library**: imported ~145 brand/phishing email templates across 9 batches, externalized content to `email-content.js`, added the **clean template preview** (Gmail/Outlook toggle), fixed logos/styling.
+- **v2.13.0 – v2.13.2** — Rebuild 8 emails from originals with real images; add **CLAUDE.md** project rules (use email HTML as-is, never rebuild from text).
+- **v2.10.0 – v2.12.0** — Import 15 archived login pages; add 18 email templates; auto **"New"** badge by recency.
+- **v2.8.0 – v2.9.0** — WHS email templates + Policy Overview formatting; 10 more email templates.
+- **v2.6.0 – v2.7.0** — Teams "Meeting In Progress" email + M365 Teams campaign set.
+
+## Platform, redesign & projects
+- **v2.11.0 – v2.11.1** — **Responsive layout**: mobile hamburger nav + desktop alignment; Windows-safe filename fix.
+- **v2.4.0 – v2.5.0** — Self-contained login-page export; dedicated **Settings** page.
+- **v2.3.0 – v2.3.2** — **Visual redesign** (warm-black + ember-orange, Hanken Grotesk, monochrome icons).
+- **v2.2.0 – v2.2.1** — **Projects**: multiple emails + landing pages, shared settings, **export-all-as-zip**.
+- **v2.1.0 – v2.1.1** — Batch D tools + versioning scheme; Signature Creator layouts.
+
+## Foundation (pre-versioning, v2.0 and earlier)
+- Dashboard + **campaign builder/wizard**, sets with override, localStorage persistence.
+- Login-page **Library** with 44 Zphisher templates; **email preview modal** (Gmail + Outlook OWA), marker toggle, email download.
+- **MFA page library** + dedicated wizard step; **Favorites**; Settings.
+- **Electron desktop app** with Express backend; CI builds (Win/Mac/Linux).
+- **Domain Builder** tool (6 strategies, availability checking, IANA bootstrap TLDs).
+- **Page Cloner** UI + `cloner.php` (later: working URL cloner, split-screen source viewer).
+- **Security hardening**: redirect/CSV/SSRF/XSS fixes, captured data moved outside the web root, PHP 8.3.
+- Landing-page rebuilds (self-contained), repo tidy, README overhauls + SVG hero, Docker support.
+- **Pre-public secret scrub**: rotated the leaked GitHub PAT and purged it from git history.
 
 ---
 
