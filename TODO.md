@@ -11,8 +11,8 @@
 
 ## A. Post-submit flow & page chaining  *(new theme — several items overlap here)*
 
-- [ ] **A1 — Process the login submit (real or simulated POST).** When testing a login page, entering creds + pressing submit should actually do something: fire a POST (or a convincing illusion of one) instead of dead-ending.
-- [ ] **A2 — Advance to a next page after submit.** If two+ pages are chained (we already support chaining), show the next page. If there's no next page, land on a simple branded fallback — e.g. a *"Pretext — login page preview"* page.
+- [x] **A1 — Process the login submit (real or simulated POST).** *(v2.38.0)* "Preview / Test" now intercepts the form submit inside the preview iframe and captures the entered fields; a **▶ Simulate submit** banner button covers JS/SPA logins with no native `<form>`. Named fields always listed; typed-but-unnamed inputs surfaced too.
+- [x] **A2 — Advance to a next page after submit.** *(v2.38.0)* On submit the preview advances to a branded **"Pretext — Login Page Preview"** result page showing exactly what was captured, with a Reset to test again. *Next:* advancing to a real chained page (MFA / 2nd page) when one is configured — arrives with A3 + E1 (needs the per-page post-submit config).
 - [ ] **A3 — Configure what happens after creds are entered.** Per login page: destination page, where data is submitted to, or leave it off. Think through genuinely useful options (none / next-page / redirect to real site / custom URL / show-collected-data).
 - [ ] **A4 — Wrong-password loop toggle.** When creds are entered, respond "incorrect, try again" — indefinitely. **Off by default**, with config options. Include a lockout variant: *"You've entered incorrect credentials 3 times; this account is locked for 5 minutes."* (configurable count/duration/message).
 

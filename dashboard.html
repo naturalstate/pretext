@@ -3091,6 +3091,12 @@
                 <button class="btn btn-ghost" onclick="closeLoginCustomizer()">&#10005;</button>
             </div>
         </div>
+        <div id="lpc-test-banner" style="display:none;align-items:center;gap:12px;padding:9px 16px;background:rgba(88,166,255,.08);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--text2);">
+            <span style="color:var(--accent);font-weight:700;white-space:nowrap;">&#9654; Live test</span>
+            <span style="flex:1;">Submit the login form — or click Simulate — to see what gets captured and where the flow goes next.</span>
+            <button class="btn btn-primary" style="padding:4px 10px;font-size:12px;white-space:nowrap;" onclick="pretextSimulateSubmit()">&#9654; Simulate submit</button>
+            <button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;white-space:nowrap;" onclick="pretextRetestLogin()">&#8635; Reset</button>
+        </div>
         <div class="lpc-body">
             <div class="lpc-sidebar">
                 <h3>Company Branding</h3>
@@ -3460,7 +3466,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.37.0';
+const APP_VERSION = '2.38.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -6165,7 +6171,7 @@ function renderLibLoginPages() {
         if (lp.isDesign) {
             previewBtn = `<button onclick="event.stopPropagation();openLoginCustomizer('${lp.id}')">Customize &amp; Preview</button>`;
         } else if (lp.file || lp.html) {
-            previewBtn = `<button onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview</button>`;
+            previewBtn = `<button onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview / Test</button>`;
         }
         const downloadBtn = (lp.file || lp.html) ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
         const copyBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
@@ -7103,6 +7109,9 @@ function getLoginCustomizationsFor(id) { return getSavedLoginCustomizations(id) 
 
 function openLoginCustomizer(designId, customizations) {
     lpcDesignId = designId;
+    // Customizer is not a live-test context: drop any test harness + banner.
+    const _lpcIf0 = document.getElementById('lpc-iframe'); if (_lpcIf0) _lpcIf0.onload = null;
+    const _tb0 = document.getElementById('lpc-test-banner'); if (_tb0) _tb0.style.display = 'none';
     const lp = getLoginPage(designId);
     document.getElementById('lpc-title').textContent = 'Customize — ' + (lp ? lp.title : designId);
     const c = customizations || getSavedLoginCustomizations(designId) || wiz.loginCustomizations || defaultLoginCustomizations();
@@ -7204,42 +7213,122 @@ function openLoginCustomizerForCampaign(campaignId) {
     openLoginCustomizer(c.loginPage.id, c.loginCustomizations || defaultLoginCustomizations());
 }
 
-function openLoginPagePreview(loginPageId) {
-    const lp = getLoginPage(loginPageId);
-    if (!lp || (!lp.file && !lp.html)) return;
-    // Reuse the customizer modal but hide the sidebar and "Use This Page" button
+// ── Login-page live test (A1/A2) ─────────────────────────────────────────────
+// Intercept the form submit inside the preview iframe, show what was captured,
+// and advance to a branded "Pretext — Login Page Preview" result page. In a real
+// engagement this is where the target would be recorded + routed to the next step;
+// the exact destination is configurable per page (A3, post-submit settings).
+let loginTest = { html: null, file: null, title: '' };
+
+function _loginTestFields(scope) {
+    const fields = [];
+    scope.querySelectorAll('input, select, textarea').forEach(el => {
+        const t = (el.type || 'text').toLowerCase();
+        if (t === 'submit' || t === 'button' || t === 'reset' || t === 'image') return;
+        if ((t === 'checkbox' || t === 'radio') && !el.checked) return;
+        // Named fields always listed (shows the form shape, as the real capture would see it).
+        // Unnamed inputs only if the analyst actually typed something, keyed by id/placeholder.
+        if (!el.name && !el.value) return;
+        const key = el.name || el.id || el.getAttribute('placeholder') || ('(' + (t || 'field') + ')');
+        fields.push({ name: key, value: el.value, hidden: t === 'hidden', unnamed: !el.name });
+    });
+    return fields;
+}
+
+function _attachLoginTestHarness(iframe) {
+    let doc;
+    try { doc = iframe.contentDocument; } catch (e) { return; }
+    if (!doc || doc.__pretextTestWired) return;
+    doc.__pretextTestWired = true;
+    doc.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const fields = _loginTestFields(e.target);
+        iframe.srcdoc = brandedTestResultHtml(fields, loginTest.title);
+    }, true);
+}
+
+function _loadLoginTest(html, file, title) {
+    loginTest = { html: (html != null ? html : null), file: file || null, title: title || '' };
+    const iframe = document.getElementById('lpc-iframe');
+    iframe.onload = function () { _attachLoginTestHarness(iframe); };
+    if (loginTest.html != null) { iframe.removeAttribute('src'); iframe.srcdoc = loginTest.html; }
+    else { iframe.removeAttribute('srcdoc'); iframe.src = loginTest.file; }
+}
+
+function pretextRetestLogin() {
+    if (loginTest.html != null || loginTest.file != null) _loadLoginTest(loginTest.html, loginTest.file, loginTest.title);
+}
+
+// Works for any page (incl. JS/SPA logins with no native <form> submit): scan every
+// field currently in the preview doc and show the capture + advance result.
+function pretextSimulateSubmit() {
+    const iframe = document.getElementById('lpc-iframe');
+    let doc; try { doc = iframe.contentDocument; } catch (e) {}
+    if (!doc) return;
+    const fields = _loginTestFields(doc);
+    iframe.srcdoc = brandedTestResultHtml(fields, loginTest.title);
+}
+
+function brandedTestResultHtml(fields, title) {
+    const rows = (fields && fields.length)
+        ? fields.map(f => `<tr><td class="k">${escHtml(f.name)}${f.hidden ? ' <span class="h">hidden</span>' : ''}${f.unnamed ? ' <span class="h">no name attr</span>' : ''}</td><td class="v">${escHtml(f.value || '(empty)')}</td></tr>`).join('')
+        : `<tr><td colspan="2" style="color:#8b949e;padding:14px 12px;">No named fields were submitted.</td></tr>`;
+    return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+      *{box-sizing:border-box;}
+      body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#0d1117;color:#e6edf3;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+      .card{max-width:540px;width:100%;background:#161b22;border:1px solid #30363d;border-radius:14px;padding:30px 32px;box-shadow:0 10px 40px rgba(0,0,0,.45);}
+      .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(88,166,255,.14);color:#58a6ff;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px;}
+      .badge .dot{width:8px;height:8px;border-radius:50%;background:#3fb950;}
+      h1{font-size:20px;margin:0 0 6px;}
+      p.sub{color:#9da7b3;font-size:13.5px;margin:0 0 22px;line-height:1.5;}
+      table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 20px;}
+      td{padding:9px 12px;border-bottom:1px solid #21262d;vertical-align:top;}
+      td.k{color:#8b949e;width:42%;font-weight:600;}
+      td.k .h{font-size:10px;color:#6e7681;font-weight:500;border:1px solid #30363d;border-radius:4px;padding:0 4px;margin-left:4px;}
+      td.v{color:#e6edf3;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;}
+      .note{font-size:12.5px;color:#8b949e;background:#0d1117;border:1px dashed #30363d;border-radius:10px;padding:12px 14px;line-height:1.5;}
+      .note b{color:#c9d1d9;}
+    </style></head><body>
+      <div class="card">
+        <div class="badge"><span class="dot"></span> Pretext — Login Page Preview</div>
+        <h1>&#10003; Submission received</h1>
+        <p class="sub">Simulated capture for <b>${escHtml(title || 'this login page')}</b>. In a live engagement these values would be recorded and the target advanced to the next step.</p>
+        <table><tbody>${rows}</tbody></table>
+        <div class="note"><b>What happens next is configurable per page</b> (post-submit settings): continue to a chained page such as an MFA step, redirect to the real site, send to a custom URL, or stop here. With no next page set, this branded preview is the end of the flow.</div>
+      </div>
+    </body></html>`;
+}
+
+function _openLoginTestModal(title) {
     lpcDesignId = null;
-    document.getElementById('lpc-title').textContent = 'Preview — ' + (lp.title || lp.file || 'Cloned page');
+    document.getElementById('lpc-title').textContent = 'Preview / Test — ' + title;
     document.querySelector('.lpc-sidebar').style.display = 'none';
     document.getElementById('lpc-footer').style.display = 'none';
-    const iframe = document.getElementById('lpc-iframe');
-    if (lp.html) {
-        iframe.removeAttribute('src');
-        iframe.srcdoc = lp.html;
-    } else {
-        iframe.removeAttribute('srcdoc');
-        iframe.src = lp.file;
-    }
+    const banner = document.getElementById('lpc-test-banner');
+    if (banner) banner.style.display = 'flex';
     document.getElementById('login-customizer-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
 
+function openLoginPagePreview(loginPageId) {
+    const lp = getLoginPage(loginPageId);
+    if (!lp || (!lp.file && !lp.html)) return;
+    _openLoginTestModal(lp.title || lp.file || 'Cloned page');
+    _loadLoginTest(lp.html, lp.file, lp.title || lp.file || 'this login page');
+}
+
 function openLoginPagePreviewByFile(filePath, title) {
-    lpcDesignId = null;
-    document.getElementById('lpc-title').textContent = 'Preview — ' + (title || filePath);
-    document.querySelector('.lpc-sidebar').style.display = 'none';
-    document.getElementById('lpc-footer').style.display = 'none';
-    const iframe = document.getElementById('lpc-iframe');
-    iframe.removeAttribute('srcdoc');
-    iframe.src = filePath;
-    document.getElementById('login-customizer-modal').style.display = 'flex';
-    document.body.style.overflow = 'hidden';
+    _openLoginTestModal(title || filePath);
+    _loadLoginTest(null, filePath, title || filePath);
 }
 
 // Override close to restore sidebar visibility
 const _origCloseLoginCustomizer = closeLoginCustomizer;
 closeLoginCustomizer = function() {
     document.querySelector('.lpc-sidebar').style.display = '';
+    const _tb = document.getElementById('lpc-test-banner'); if (_tb) _tb.style.display = 'none';
+    const _if = document.getElementById('lpc-iframe'); if (_if) _if.onload = null;
+    loginTest = { html: null, file: null, title: '' };
     _origCloseLoginCustomizer();
 };
 
