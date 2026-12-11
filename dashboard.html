@@ -3043,7 +3043,10 @@
 
         <!-- Modal header -->
         <div class="ep-modal-header">
-            <span class="ep-modal-title">Email Preview &mdash; <span id="ep-template-name"></span></span>
+            <div style="display:flex;align-items:center;gap:14px;min-width:0;">
+                <span class="ep-modal-title">Email Preview &mdash; <span id="ep-template-name"></span></span>
+                <button id="ep-rechain-edit" class="ep-view-btn" style="display:none;" onclick="editReChainFromPreview()" title="Open this reply-thread in the RE: Reply-Chain Builder">&#9998; Edit in RE: Reply-Chain Builder</button>
+            </div>
             <button class="ep-modal-close" onclick="closeEmailPreview()">&#10005;</button>
         </div>
 
@@ -3457,7 +3460,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.36.0';
+const APP_VERSION = '2.37.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3966,6 +3969,7 @@ const emailTemplates = [
     { id: 'tpl-m365-billing',       title: 'Microsoft 365 — Billing Failure', category: 'Billing / Payment', desc: 'Subscription suspension after a declined card. Broad business reach.',          ref: 'Template 14 — email-templates.md' },
     { id: 'tpl-ga-anomaly',         title: 'Analytics — Traffic Anomaly',   category: 'Analytics / Alerts', desc: 'Sudden traffic drop / spike alert. Targets marketing and web owners.',          ref: 'Template 15 — email-templates.md' },
     { id: 'tpl-clickfix',           title: 'ClickFix — Verify to View',     category: 'Document / Lure',    desc: 'Shared-doc lure leading to a ClickFix "verify you are human" page.',            ref: 'Template 16 — email-templates.md' },
+    { id: 'tpl-re-mfa-chain',       title: 'RE: Reply-Chain — MFA Rollout', category: 'Authority-Based',    desc: 'Ready-made Outlook reply-thread (RE:) about mandatory MFA enrollment; CTA sits in a quoted reply. Open it in the RE: Reply-Chain Builder to customize.', ref: 'RE: Reply-Chain Builder' },
     { id: 'tpl-lastpass-master',    title: 'LastPass — Reset Master Password', category: 'Account Security', desc: 'Security notice urging a master-password reset. Plays on real breach fatigue.',  ref: 'Template 17 — email-templates.md' },
     { id: 'tpl-1password-signin',   title: '1Password — New Sign-in',       category: 'Account Security',   desc: 'New sign-in to your 1Password account from a new device/location.',             ref: 'Template 18 — email-templates.md' },
     { id: 'tpl-bitwarden-device',   title: 'Bitwarden — New Device',        category: 'Account Security',   desc: 'A new device logged in to your vault. Verify or secure the account.',            ref: 'Template 19 — email-templates.md' },
@@ -7573,6 +7577,19 @@ function getEmailForTemplate(tplId) {
     return edits ? Object.assign({}, base, edits) : base;
 }
 function getBaseEmailForTemplate(tplId) {
+    // Ready-made RE: reply-chain email — body generated live from the builder so it
+    // never drifts from what the RE: Reply-Chain Builder would produce.
+    if (tplId === 'tpl-re-mfa-chain') {
+        const r = reChainTemplateData();
+        return {
+            fromName: r.fromName,
+            fromEmail: r.fromEmail,
+            subject: r.subject,
+            previewText: '+1 — just finished mine, took about two minutes. Don’t leave it to the last minute, everyone.',
+            avatarColor: '#1a56db',
+            body: r.body
+        };
+    }
     const ce = getCustomEmail(tplId);
     if (ce) return {
         fromName: ce.fromName || '[Sender Name]',
@@ -7942,6 +7959,8 @@ function openEmailPreview(tplId, campaignCtx, startView) {
     const name = tpl ? tpl.title : (tplId || 'Pretext Scenario');
 
     document.getElementById('ep-template-name').textContent = name;
+    const _reBtn = document.getElementById('ep-rechain-edit');
+    if (_reBtn) _reBtn.style.display = (tplId === 'tpl-re-mfa-chain') ? 'inline-flex' : 'none';
     renderSubjectBar(data.subject);
     renderEmailPreview();
     setPreviewThemeBtns(epState.theme);
@@ -9037,6 +9056,29 @@ function showReChainTool() {
     setNavActive('nav-tools');
     if (!reState.messages.length) reResetSample();
     else { reRenderForm(); rePreview(); }
+}
+
+// Build the ready-made RE: chain library email from the builder's seed, without
+// disturbing whatever the analyst currently has loaded in the live builder.
+function reChainTemplateData() {
+    const prev = { subject: reState.subject, to: reState.to, style: reState.style, color: reState.color, messages: reState.messages };
+    reState.subject = 'Mandatory MFA enrollment — complete by end of day';
+    reState.to = 'All Staff <all-staff@contoso.com>';
+    reState.style = 'outlook';
+    reState.color = '#1a56db';
+    reState.messages = reSeedMessages();
+    const body = reBuildHTML();
+    const top = reState.messages[reState.messages.length - 1];
+    const subject = 'RE: '.repeat(Math.max(0, reState.messages.length - 1)) + reState.subject;
+    reState.subject = prev.subject; reState.to = prev.to; reState.style = prev.style; reState.color = prev.color; reState.messages = prev.messages;
+    return { subject: subject, body: body, fromName: top.name, fromEmail: top.email };
+}
+
+// "Edit in RE: Reply-Chain Builder" link on the ready-made chain's preview.
+function editReChainFromPreview() {
+    closeEmailPreview();
+    reResetSample();     // load the MFA chain into the builder's live state + form
+    showReChainTool();
 }
 
 // ── Create New: paste raw HTML → library template ────────────────────────────────

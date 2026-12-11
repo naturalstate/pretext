@@ -50153,7 +50153,7 @@ a[x-apple-data-detectors] {
         subject: '[GitHub] A fine-grained personal access token has been added to your account',
         previewText: 'A fine-grained personal access token (Headhunter) was recently added to your account.',
         avatarColor: '#1f2328',
-        body: `<p style="text-align:center;margin:4px 0 18px;font-size:22px;">&#9775;</p>
+        body: `<p style="text-align:center;margin:4px 0 18px;"><img src="gmail_graphics/email-assets/tpl-github-oauth-app/01-GitHub-Emblem.png" alt="GitHub" height="40" style="height:40px;outline:none;border:0;text-decoration:none;"></p>
 <p style="text-align:center;font-size:20px;font-weight:600;margin:0 0 20px;line-height:1.3;">@[Username], a personal access token was created on your account.</p>
 <table style="width:100%;border:1px solid #d0d7de;border-radius:6px;border-collapse:separate;">
   <tr><td style="padding:20px 24px;">
@@ -50173,7 +50173,7 @@ a[x-apple-data-detectors] {
         subject: '[GitHub] A new device signed in to your account',
         previewText: 'A new device or location signed in to your GitHub account. Review it now.',
         avatarColor: '#1f2328',
-        body: `<p style="text-align:center;margin:4px 0 18px;font-size:22px;">&#9775;</p>
+        body: `<p style="text-align:center;margin:4px 0 18px;"><img src="gmail_graphics/email-assets/tpl-github-oauth-app/01-GitHub-Emblem.png" alt="GitHub" height="40" style="height:40px;outline:none;border:0;text-decoration:none;"></p>
 <p style="margin:0 0 12px;">Hey [FirstName],</p>
 <p style="margin:0 0 16px;">Your GitHub account was recently signed in to from a new device. If this was you, you can safely ignore this email. If this wasn't you, review your security settings right away.</p>
 <table style="width:100%;border-collapse:collapse;margin:0 0 20px;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;overflow:hidden;">

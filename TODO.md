@@ -1,11 +1,61 @@
-# Pretext — TODO / Roadmap
+# Pretext — Working To-Do
+
+> The shared backlog we work off of. Current build: **v2.37.0**. Add anything under **Inbox / to triage** and I'll fold it into the right section.
+> Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `(?)` needs a decision from you first.
+>
+> Two parts: the **Active feature backlog** (from our recent sessions) and the preserved **Engineering backlog** (the 2026-11-28 analysis pass).
+
+---
+
+# Active feature backlog
+
+## A. Post-submit flow & page chaining  *(new theme — several items overlap here)*
+
+- [ ] **A1 — Process the login submit (real or simulated POST).** When testing a login page, entering creds + pressing submit should actually do something: fire a POST (or a convincing illusion of one) instead of dead-ending.
+- [ ] **A2 — Advance to a next page after submit.** If two+ pages are chained (we already support chaining), show the next page. If there's no next page, land on a simple branded fallback — e.g. a *"Pretext — login page preview"* page.
+- [ ] **A3 — Configure what happens after creds are entered.** Per login page: destination page, where data is submitted to, or leave it off. Think through genuinely useful options (none / next-page / redirect to real site / custom URL / show-collected-data).
+- [ ] **A4 — Wrong-password loop toggle.** When creds are entered, respond "incorrect, try again" — indefinitely. **Off by default**, with config options. Include a lockout variant: *"You've entered incorrect credentials 3 times; this account is locked for 5 minutes."* (configurable count/duration/message).
+
+## B. Login-page editing, gating & snippets
+
+- [ ] **B1 — Edit button on every library login page + copy-on-edit.** Today pages have Preview / Copy / Download — add **Edit**. Editing the code (view → change → save → re-edit) **auto-creates a new copy** so the original stays intact.
+- [ ] **B2 — RID / referer-gating toggle (GoPhish-style).** Per-page toggle: page only shows the payload when the visitor arrives via the campaign link (e.g. `?email={{RID}}`); otherwise forward to the real site. Blocks bots/crawlers and stray form submissions. Build it as the **first of a reusable "snippets" framework** we can extend later.
+- [ ] **B3 — Responsiveness toggle in template building.** A toggle to enable responsive/mobile design, **on by default**, wherever we build templates.
+
+## C. Mobile & responsiveness
+
+- [ ] **C1 — Audit ALL login pages for mobile / responsive design.** Full pass; fix layout breaks in place (keep real logos/images intact). Pairs with **B3**.
+
+## D. Email library & builders
+
+- [x] **D1 — RE: Reply-Chain as a ready-made library email.** *(v2.37.0)* Shipped `tpl-re-mfa-chain` in the email library (Authority-Based); body generated live from the builder seed (zero drift), with an **Edit in RE: Reply-Chain Builder** link in the preview header that seeds the tool.
+- [ ] **D2 — ClickFix builder tool.** Expand the existing ClickFix email into a tool that helps build these. Include a **"Verify You Are Human" / "I'm not a robot" / fake-reCAPTCHA** variant (per your screenshot). ⚠️ Keep the copied command a **benign marker only** (prints "this was a simulation") — never ship a real payload, per project policy.
+- [x] **D3 — Fix the GitHub token email + re-audit missing logos.** *(v2.37.0)* Root cause: `tpl-github-pat` and `tpl-github-signin` used a Unicode glyph (`&#9775;`) in place of a logo, so the earlier `<img>`-based audit never flagged them. Both now point at the real GitHub emblem PNG already in the repo. Full repo audit: 0 remaining glyph-as-logo emails. ⚠️ *Your GitHub screenshot didn't attach (only the CAPTCHA image came through) — if you want the body copy/layout to match your exact received email, re-send it and I'll adjust.*
+
+## E. Full simulation preview mode
+
+- [ ] **E1 — End-to-end flow preview.** One mode that walks the analyst through: simulated email → click link → configured landing page → submit → view the data collected. A thinking/preview aid for the whole engagement flow. (Ties together A1–A3 and D1.)
+
+## Carryover (previously identified, still open)
+
+- [ ] **X1 — Email wizard: image insertion** (inline body images beyond the logo; upload or reuse project images).
+- [ ] **X2 — Email wizard: variable/token palette** (drop `{{company}}`, `{{target}}`, `{{domain}}`, etc. at the cursor).
+- [ ] **X3 — Multi-page login flows** (2+ linked pages in one flow, theme inherited) — now largely merged with **A2**.
+- [ ] **(?) X4 —** Confirm repo visibility (goal: flip `naturalstate/pretext` public once scrubbed) and optionally ask GitHub to GC old pre-rewrite commits.
+
+## Inbox / to triage
+*(Add new backlog items here — I'll sort them into the sections above.)*
+
+-
+
+---
+
+# Engineering backlog
 
 Working backlog from the 2026-11-28 analysis pass. Grouped by area and priority:
 🔴 security · 🟠 broken/incomplete · 🟡 consistency/quality · 🟢 architecture · 🔵 front-end · ⚪ docs/repo.
 
-> Status note: a security hardening pass already landed (redirect/CSV/SSRF/XSS fixes,
-> `.htaccess`, PHP 8.3) and captured data now writes outside the web root. The items
-> below are what remains.
+> **Reconciliation note (2026-12-11):** since this list was written, several items have shipped and are struck through / marked `[x]` below — the 22 placeholder scenario emails now have real bodies (v2.33.0); the template/email stores gained try/catch + IndexedDB persistence, fixing the silent `QuotaExceededError` data loss (v2.35.0); the 5 custom-design login pages gained Copy/Download/Save in the editor (v2.32.0); and the GitHub logo-glyph bug is fixed (v2.37.0). The original hardening pass also already moved captured data outside the web root and landed redirect/CSV/SSRF/XSS fixes, `.htaccess`, and PHP 8.3. The rest below still needs triage.
 
 ---
 
@@ -37,24 +87,24 @@ Working backlog from the 2026-11-28 analysis pass. Grouped by area and priority:
 
 ## 🟢 Architecture / app
 
-- [ ] **Persistence is localStorage-only** (campaigns + favorites) — clearing the browser wipes all engagement data. Add export/import (JSON) and/or an optional file/DB backend.
+- [~] **Persistence is localStorage-only** (campaigns + favorites) — clearing the browser wipes all engagement data. *(v2.35.0 moved custom templates/emails to IndexedDB; campaigns + favorites are still localStorage-only.)* Add export/import (JSON) and/or an optional file/DB backend.
 - [ ] **Keep Electron ↔ PHP parity** — the Express server should implement every PHP endpoint (currently missing the domain endpoints). Add a parity test.
 - [x] **Remove dead/duplicate files** — removed `dashboard-backup.html`, `clone_page.html`, `clone_page2.html`. (Legacy `mfa-page.html` kept for now — still the standalone MFA page.)
 - [ ] **Root tidy (done partially)** — docs moved to `docs/`, README images to `docs/images/`, `gmail_logo.png` to `gmail_graphics/`, RDAP cache untracked. Optional next step: move the whole served app into a `public/` folder for a minimal root (touches Docker / `php -S` / Electron / Apache config).
-- [ ] **Captured-data viewer** — add an in-dashboard view/export of captured results instead of reading `captured.json` / `captured_mfa.csv` by hand.
+- [ ] **Captured-data viewer** — add an in-dashboard view/export of captured results instead of reading `captured.json` / `captured_mfa.csv` by hand. *(Related to E1 above.)*
 - [ ] **Tests** — none exist. Add smoke tests for the capture endpoints and a template linter (asserts each template has a form that posts to `capture.php`).
 
 ## 🔵 Front-end (`dashboard.html`)
 
 **Capture-breaking (highest priority)**
-- [ ] **The 5 custom-design login pages capture nothing** — the generated capture script POSTs `application/json` to `capture.php`, which only reads `$_POST` (PHP doesn't populate `$_POST` from a JSON body), so `fields` is logged empty. Fix: send a form-encoded body, or make `capture.php` also parse a JSON body. (The `sites/*` templates use native form POST and work.)
-- [ ] **Custom-design redirect is hardcoded to Microsoft** — every design bounces to `login.microsoftonline.com` and never sends `_redirect`, so `capture.php`'s configurable-redirect logic is unreachable from generated pages.
+- [ ] **The 5 custom-design login pages capture nothing** — the generated capture script POSTs `application/json` to `capture.php`, which only reads `$_POST` (PHP doesn't populate `$_POST` from a JSON body), so `fields` is logged empty. Fix: send a form-encoded body, or make `capture.php` also parse a JSON body. (The `sites/*` templates use native form POST and work.) *(Overlaps with A1/A3 — the post-submit work.)*
+- [ ] **Custom-design redirect is hardcoded to Microsoft** — every design bounces to `login.microsoftonline.com` and never sends `_redirect`, so `capture.php`'s configurable-redirect logic is unreachable from generated pages. *(Overlaps with A3.)*
 
 **Broken features**
-- [ ] **Download is a no-op for the 5 custom designs** — `downloadLibLoginPage` bails on `!lp.file`; designs have no `file`, so Download does nothing in the wizard summary, Library, and campaign detail (Copy works).
-- [ ] **Cloned templates are un-viewable** — saved with inline `html`, but `allLoginPages()` maps them to a `templates/<id>.<fmt>` path that nothing writes; Preview/Download/Copy then `fetch()` a 404. Use the stored inline HTML instead.
-- [ ] **Email variable substitution never fires** — three clashing token syntaxes: real bodies use `[FirstName]`/`[Company Name]`, `substituteTokens` expects `{{company}}`/`{{targetName}}`, `downloadEmailHTML` uses `{{company}}`/`{{target}}`. Preview and download render literal `[FirstName]`. Pick one format and apply it to the selected body.
-- [ ] **22 of 28 email templates are placeholders** — only the 6 written templates have real bodies; the 22 pretext scenarios fall through to a generic "placeholder preview" string. (README sells 28 usable templates.)
+- [x] **Download is a no-op for the 5 custom designs** — *(v2.32.0)* the customizer now has Copy HTML / Download / Save changes / Reset in `#lpc-footer`.
+- [ ] **Cloned templates are un-viewable** — saved with inline `html`, but `allLoginPages()` maps them to a `templates/<id>.<fmt>` path that nothing writes; Preview/Download/Copy then `fetch()` a 404. Use the stored inline HTML instead. *(The newer Create-New flow uses stored inline HTML + live iframe thumbs; verify the legacy cloner path.)*
+- [~] **Email variable substitution** — three clashing token syntaxes historically: real bodies use `[FirstName]`/`[Company Name]`, plus `{{company}}`/`{{target}}`/`{{.URL}}`. `_applyEmailCtx` now substitutes `{{company/companyShort/target}}`; `[Bracket]` tokens are intentional human-fill. Decide if any `[Bracket]` tokens should auto-fill too.
+- [x] **22 of 28 email templates are placeholders** — *(v2.33.0)* all 22 pretext scenarios now have real, visually-distinct bodies in `email-content.js`.
 - [ ] **API-keys feature is dead** — `namecheap`/`domainr` keys save to localStorage but are never read into any request. Wire them in or drop the inputs.
 
 **Bugs**
@@ -62,7 +112,7 @@ Working backlog from the 2026-11-28 analysis pass. Grouped by area and priority:
 - [ ] `renderCampaignDetail` null-derefs `c.loginPage.file/.title` and `c.emailTemplate.id` — a campaign missing either object blanks the detail view.
 - [ ] No `.catch`/error state on `downloadMfaPage`, `copyMfaPage`, or iframe previews → silent failures / blank iframes.
 - [ ] Blob URL leak in `setCloneResult` (never `revokeObjectURL`'d).
-- [ ] `localStorage.setItem` saves lack try/catch — a `QuotaExceededError` (cloned templates store full HTML inline) silently loses the write.
+- [x] `localStorage.setItem` saves lack try/catch — a `QuotaExceededError` silently loses the write. *(v2.35.0 — template/email stores now try/catch + fall back to IndexedDB; extend the same guard to campaigns/favorites.)*
 - [ ] Campaign/template IDs use `Date.now()` — same-millisecond clone/save can collide.
 
 **UX / accessibility**
