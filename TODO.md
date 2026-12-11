@@ -1,6 +1,6 @@
 # Pretext — Working To-Do
 
-> The shared backlog we work off of. Current build: **v2.38.0**. Add anything under **Inbox / to triage** and I'll fold it into the right section.
+> The shared backlog we work off of. Current build: **v2.39.0**. Add anything under **Inbox / to triage** and I'll fold it into the right section.
 > Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `(?)` needs a decision from you first.
 >
 > Three sections: the **Active feature backlog** (what's next), the **Completed changelog** (everything shipped, for review/planning), and the preserved **Engineering backlog** (the 2026-11-28 analysis pass).
@@ -13,13 +13,13 @@
 
 - [x] **A1 — Process the login submit (real or simulated POST).** *(v2.38.0)* "Preview / Test" now intercepts the form submit inside the preview iframe and captures the entered fields; a **▶ Simulate submit** banner button covers JS/SPA logins with no native `<form>`. Named fields always listed; typed-but-unnamed inputs surfaced too.
 - [x] **A2 — Advance to a next page after submit.** *(v2.38.0)* On submit the preview advances to a branded **"Pretext — Login Page Preview"** result page showing exactly what was captured, with a Reset to test again. *Next:* advancing to a real chained page (MFA / 2nd page) when one is configured — arrives with A3 + E1 (needs the per-page post-submit config).
-- [ ] **A3 — Configure what happens after creds are entered.** Per login page: destination page, where data is submitted to, or leave it off. Think through genuinely useful options (none / next-page / redirect to real site / custom URL / show-collected-data).
+- [x] **A3 — Configure what happens after creds are entered.** *(v2.39.0)* Per-page **⚙ Post-submit & gating** modal (button on every login card + in the test banner): after-submit action (capture-only branded result / redirect to real site / redirect to custom URL) and configurable capture endpoint. Applied to the exported Copy/Download HTML and reflected in the live test result. *Note:* the 5 JS-fetch "custom design" pages have a hardcoded redirect — parametrizing those is a small follow-up (see engineering backlog).
 - [ ] **A4 — Wrong-password loop toggle.** When creds are entered, respond "incorrect, try again" — indefinitely. **Off by default**, with config options. Include a lockout variant: *"You've entered incorrect credentials 3 times; this account is locked for 5 minutes."* (configurable count/duration/message).
 
 ## B. Login-page editing, gating & snippets
 
 - [ ] **B1 — Edit button on every library login page + copy-on-edit.** Today pages have Preview / Copy / Download — add **Edit**. Editing the code (view → change → save → re-edit) **auto-creates a new copy** so the original stays intact.
-- [ ] **B2 — RID / referer-gating toggle (GoPhish-style).** Per-page toggle: page only shows the payload when the visitor arrives via the campaign link (e.g. `?email={{RID}}`); otherwise forward to the real site. Blocks bots/crawlers and stray form submissions. Build it as the **first of a reusable "snippets" framework** we can extend later.
+- [x] **B2 — RID / referer-gating toggle (GoPhish-style).** *(v2.39.0)* Per-page gating in the same modal: the **exported** page redirects anyone arriving without `?<param>=…` (default `email` for `{{RID}}`) to the real site — blocking crawlers/scanners/coworkers and stray submissions. Injected as a single self-contained `<head>` snippet via `applyLoginBehavior()` — the **first of the reusable snippet framework**. The in-app test always shows the page.
 - [ ] **B3 — Responsiveness toggle in template building.** A toggle to enable responsive/mobile design, **on by default**, wherever we build templates.
 
 ## C. Mobile & responsiveness
@@ -55,6 +55,7 @@
 Everything shipped, newest first. Versioned releases are tagged in `git` (subject = `vX.Y.Z — …`); the running build shows in the nav bar and Settings. 110 commits total.
 
 ## Login-page test & recent features
+- **v2.39.0** — Per-page **Post-submit & gating** (A3/B2): configure the after-submit redirect (real site / custom URL / capture-only) + capture endpoint, and a GoPhish-style **RID gate** that hides the payload from non-targets — injected into the exported HTML and reflected in the live test.
 - **v2.38.0** — Login-page **live test**: submitting a login page in Preview/Test captures the entered fields and advances to a branded "Pretext — Login Page Preview" result; Simulate-submit button for JS/SPA logins. *(A1/A2)*
 - **v2.37.0** — GitHub email **logo fix** (Unicode glyph → real emblem) + repo-wide logo audit; **ready-made RE: reply-chain** library email with an "Edit in RE: Reply-Chain Builder" link. *(D1/D3)*
 - **v2.36.0** — **Email wizard** (Login/Email mode toggle), full-screen + editable **code view** on the wizard & Create-New, campaign-row actions, README refresh.
