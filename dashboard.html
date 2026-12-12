@@ -2436,7 +2436,7 @@
                 <div class="pw-sec">
                     <div class="pw-sec-h">Content</div>
                     <div><label class="field-label" for="pwe-heading">Heading</label><input type="text" id="pwe-heading" oninput="pweCapture()" placeholder="Hello [FirstName],"></div>
-                    <div style="margin-top:12px;"><label class="field-label" for="pwe-intro">Body <span style="font-weight:400;color:var(--text3)">(blank line = new paragraph)</span></label><textarea id="pwe-intro" oninput="pweCapture()" rows="6" style="width:100%;font-family:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);box-sizing:border-box;resize:vertical;"></textarea><div class="field-hint">Use <code>[FirstName]</code>, <code>[Company Name]</code>, <code>[Date]</code> and <code>{{.URL}}</code>.</div></div>
+                    <div style="margin-top:12px;"><label class="field-label" for="pwe-intro">Body <span style="font-weight:400;color:var(--text3)">(blank line = new paragraph)</span></label><textarea id="pwe-intro" oninput="pweCapture()" rows="6" style="width:100%;font-family:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);box-sizing:border-box;resize:vertical;"></textarea><div class="field-hint">Merge tags: <code>[FirstName]</code>, <code>[Company Name]</code>, <code>[Date]</code>, <code>{{.URL}}</code>. Inline shortcodes: <code>{{BUTTON:Label|URL}}</code> and <code>{{LINK:text|URL}}</code> — a line that is just <code>{{BUTTON}}</code> becomes a centered button (bare tags reuse the Button fields below; default URL is <code>{{.URL}}</code>).</div></div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
                         <div><label class="field-label" for="pwe-btn-text">Button text <span style="font-weight:400;color:var(--text3)">(blank = none)</span></label><input type="text" id="pwe-btn-text" oninput="pweCapture()" placeholder="Review now"></div>
                         <div><label class="field-label" for="pwe-btn-url">Button URL</label><input type="text" id="pwe-btn-url" value="{{.URL}}" oninput="pweCapture()"></div>
@@ -3523,7 +3523,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.39.0';
+const APP_VERSION = '2.40.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -9166,19 +9166,15 @@ function reEsc(s) {
 
 // Turn a message's plain text + optional link into inline-styled paragraphs.
 function reBodyHtml(m) {
-    let txt = reEsc(m.body || '');
     const url = (m.linkUrl || '').trim();
     const label = (m.linkText || '').trim() || url;
-    const anchor = url
-        ? '<a href="' + url.replace(/"/g, '&quot;') + '" style="color:' + reState.color + ';text-decoration:underline;">' + reEsc(label) + '</a>'
-        : '';
-    if (txt.indexOf('{{link}}') >= 0) {
-        txt = txt.replace(/\{\{link\}\}/g, anchor);
-    } else if (anchor) {
-        txt += '\n\n' + anchor;
-    }
-    const paras = txt.split(/\n{2,}/).map(p => p.replace(/\n/g, '<br>')).filter(p => p.replace(/<br>/g, '').trim().length || p.indexOf('<a ') >= 0);
-    return paras.map(p => '<p style="margin:0 0 10px;">' + p + '</p>').join('');
+    // Shortcodes resolve their defaults from this message's own Link fields, so a bare
+    // {{link}} / {{LINK}} / {{BUTTON}} drops the per-message link in place.
+    const ctx = { accent: reState.color, btnText: label || 'Continue', btnUrl: url || '{{.URL}}', linkText: label, linkUrl: url || '{{.URL}}', pMargin: '0 0 10px' };
+    let raw = m.body || '';
+    // Back-compat: no shortcode placed but a link is set → append it as its own line.
+    if (!_hasEditorToken(raw) && url) raw += '\n\n{{LINK}}';
+    return renderBodyWithTokens(raw, ctx);
 }
 
 function reBuildOutlook(msgs) {
@@ -9251,7 +9247,7 @@ function reRenderForm() {
             + '<div><label class="field-label">From email</label><input type="text" value="' + reEsc(m.email) + '" oninput="reOn(' + i + ",'email',this.value)\"></div>"
             + '</div>'
             + '<div style="margin-top:10px;"><label class="field-label">Sent (date / time)</label><input type="text" value="' + reEsc(m.date) + '" oninput="reOn(' + i + ",'date',this.value)\"></div>"
-            + '<div style="margin-top:10px;"><label class="field-label">Message text</label><textarea rows="4" oninput="reOn(' + i + ",'body',this.value)\" style=\"width:100%;resize:vertical;\">" + reEsc(m.body) + '</textarea></div>'
+            + '<div style="margin-top:10px;"><label class="field-label">Message text <span style="font-weight:400;color:var(--text3)">— type {{BUTTON}} or {{LINK}} to place them inline; both default to this message\'s Link fields</span></label><textarea rows="4" oninput="reOn(' + i + ",'body',this.value)\" style=\"width:100%;resize:vertical;\">" + reEsc(m.body) + '</textarea></div>'
             + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">'
             + '<div><label class="field-label">Link text</label><input type="text" value="' + reEsc(m.linkText) + '" oninput="reOn(' + i + ",'linkText',this.value)\" placeholder=\"e.g. Complete enrollment\"></div>"
             + '<div><label class="field-label">Link URL</label><input type="text" value="' + reEsc(m.linkUrl) + '" oninput="reOn(' + i + ",'linkUrl',this.value)\" placeholder=\"{{.URL}} or https://…\"></div>"
@@ -10372,14 +10368,76 @@ function pweLogoHtml(s) {
     if (s.logoMode === 'text' && (s.logoText || s.company)) return `<div style="font-size:20px;font-weight:700;color:${pwNorm(s.theme) || '#2563eb'};margin-bottom:16px;">${esc(s.logoText || s.company)}</div>`;
     return '';
 }
+// ── Inline editor shortcodes: {{BUTTON}} / {{LINK}} ──────────────────────────────
+// Let authors drop styled buttons and links straight into any body text, on top of
+// the dedicated form fields (which still work unchanged). Forgiving syntax:
+//   {{BUTTON}}                           → button; label + URL fall back to the form
+//   {{BUTTON:Verify account}}            → custom label, URL defaults to {{.URL}}
+//   {{BUTTON:Verify account|https://x}}  → custom label + explicit URL
+//   {{LINK:click here|https://x}}        → inline hyperlink (same arg rules)
+// Keyword is case-insensitive; args follow a ":" or a space, "|" splits label|url.
+// A line that is only {{BUTTON}} becomes a centered button; inline ones flow with
+// the text. Any OTHER {{...}} (GoPhish {{.URL}}, {{.FirstName}}, {{RID}}) is left
+// untouched so merge tags still reach the final HTML.
+function _tokArgs(rest) {
+    rest = String(rest || '').replace(/^[:\s]+/, '');
+    if (!rest) return { label: '', url: '' };
+    const bar = rest.indexOf('|');
+    if (bar >= 0) return { label: rest.slice(0, bar).trim(), url: rest.slice(bar + 1).trim() };
+    return { label: rest.trim(), url: '' };
+}
+function _tokBtnHtml(label, url, ctx, inline) {
+    const accent = ctx.accent || '#2563eb';
+    const href = String(url || ctx.btnUrl || '{{.URL}}').replace(/"/g, '&quot;');
+    const base = 'display:inline-block;background:' + accent + ';color:#fff;text-decoration:none;font-weight:600;border-radius:' + (inline ? '6px' : '8px') + ';';
+    const sized = inline ? 'font-size:14px;padding:8px 18px;margin:2px 4px 2px 0;' : 'font-size:15px;padding:12px 30px;';
+    const a = '<a href="' + href + '" style="' + base + sized + '">' + escHtml(label || ctx.btnText || 'Continue') + '</a>';
+    return inline ? a : '<p style="text-align:center;margin:26px 0;">' + a + '</p>';
+}
+function _tokLinkHtml(label, url, ctx) {
+    const accent = ctx.accent || '#2563eb';
+    const resolvedUrl = url || ctx.linkUrl || ctx.btnUrl || '{{.URL}}';
+    const href = String(resolvedUrl).replace(/"/g, '&quot;');
+    const text = label || ctx.linkText || resolvedUrl;
+    return '<a href="' + href + '" style="color:' + accent + ';text-decoration:underline;">' + escHtml(text) + '</a>';
+}
+function _hasEditorToken(txt) { return /\{\{\s*(button|link)\b[^}]*\}\}/i.test(String(txt || '')); }
+function _expandInlineTokens(text, ctx) {
+    const re = /\{\{\s*(button|link)\b([^}]*)\}\}/gi;
+    let out = '', last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+        out += escHtml(text.slice(last, m.index)).replace(/\n/g, '<br>');
+        const a = _tokArgs(m[2]);
+        out += (m[1].toLowerCase() === 'button') ? _tokBtnHtml(a.label, a.url, ctx, true) : _tokLinkHtml(a.label, a.url, ctx);
+        last = re.lastIndex;
+    }
+    out += escHtml(text.slice(last)).replace(/\n/g, '<br>');
+    return out;
+}
+// Turn a block of plain text into inline-styled paragraphs, expanding shortcodes.
+function renderBodyWithTokens(raw, ctx) {
+    ctx = ctx || {};
+    const pMargin = ctx.pMargin || '0 0 14px';
+    const out = [];
+    String(raw || '').split(/\n\s*\n/).forEach(para => {
+        const trimmed = para.trim();
+        if (!trimmed) return;
+        const solo = trimmed.match(/^\{\{\s*button\b([^}]*)\}\}$/i);
+        if (solo) { const a = _tokArgs(solo[1]); out.push(_tokBtnHtml(a.label, a.url, ctx, false)); return; }
+        out.push('<p style="margin:' + pMargin + ';">' + _expandInlineTokens(para, ctx) + '</p>');
+    });
+    return out.join('');
+}
+
 function pwGenEmail(s) {
     const esc = escHtml;
     const accent = pwNorm(s.theme) || '#2563eb';
     const font = s.font || 'Arial, Helvetica, sans-serif';
     const logo = pweLogoHtml(s);
     const heading = s.heading ? `<h1 style="font-size:20px;font-weight:600;color:#111827;margin:0 0 14px;">${esc(s.heading)}</h1>` : '';
-    const paras = (s.intro || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p style="margin:0 0 14px;">${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
-    const btn = s.btnText ? `<p style="text-align:center;margin:26px 0;"><a href="${String(s.btnUrl || '{{.URL}}').replace(/"/g, '&quot;')}" style="display:inline-block;background:${accent};color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 30px;border-radius:8px;">${esc(s.btnText)}</a></p>` : '';
+    const paras = renderBodyWithTokens(s.intro, { accent, btnText: s.btnText, btnUrl: s.btnUrl || '{{.URL}}', linkText: s.btnText, linkUrl: s.btnUrl || '{{.URL}}', pMargin: '0 0 14px' });
+    const hasBtnTok = /\{\{\s*button\b[^}]*\}\}/i.test(s.intro || '');
+    const btn = (s.btnText && !hasBtnTok) ? `<p style="text-align:center;margin:26px 0;"><a href="${String(s.btnUrl || '{{.URL}}').replace(/"/g, '&quot;')}" style="display:inline-block;background:${accent};color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 30px;border-radius:8px;">${esc(s.btnText)}</a></p>` : '';
     const sig = (s.sigMode === 'project' && s.sigHtml) ? `<div style="margin-top:22px;">${s.sigHtml}</div>` : '';
     const footer = s.footer ? `<div style="margin-top:28px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:12px;color:#9ca3af;">${esc(s.footer)}</div>` : '';
     const body = `${logo}${heading}${paras}${btn}${sig}${footer}`;

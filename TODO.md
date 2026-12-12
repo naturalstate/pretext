@@ -1,6 +1,6 @@
 # Pretext — Working To-Do
 
-> The shared backlog we work off of. Current build: **v2.39.0**. Add anything under **Inbox / to triage** and I'll fold it into the right section.
+> The shared backlog we work off of. Current build: **v2.40.0**. Add anything under **Inbox / to triage** and I'll fold it into the right section.
 > Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `(?)` needs a decision from you first.
 >
 > Three sections: the **Active feature backlog** (what's next), the **Completed changelog** (everything shipped, for review/planning), and the preserved **Engineering backlog** (the 2026-11-28 analysis pass).
@@ -39,7 +39,8 @@
 ## Carryover (previously identified, still open)
 
 - [ ] **X1 — Email wizard: image insertion** (inline body images beyond the logo; upload or reuse project images).
-- [ ] **X2 — Email wizard: variable/token palette** (drop `{{company}}`, `{{target}}`, `{{domain}}`, etc. at the cursor).
+- [x] **X2a — Inline body shortcodes `{{BUTTON}}` / `{{LINK}}`.** *(v2.40.0)* Type `{{BUTTON}}`, `{{BUTTON:Label}}`, `{{BUTTON:Label|URL}}`, or `{{LINK:text|URL}}` directly in any body text to drop styled buttons/links inline — lets authors place several buttons with copy between them. A line that's just `{{BUTTON}}` becomes a centered button; inline tags flow with the text; bare tags reuse the form's Button/Link fields; default URL is `{{.URL}}`. Shared engine (`renderBodyWithTokens`) wired into the **Email Wizard body** and the **RE: Reply-Chain** message editor (old `{{link}}` still works). The dedicated form fields are untouched — shortcodes are purely additive. GoPhish merge tags (`{{.URL}}`, `{{.FirstName}}`, `{{RID}}`) pass through untouched.
+- [ ] **X2b — Variable/token palette** (clickable chips to drop `{{company}}`, `{{target}}`, `{{domain}}`, the new shortcodes, etc. at the cursor — the discoverable UI layer over X2a).
 - [ ] **X3 — Multi-page login flows** (2+ linked pages in one flow, theme inherited) — now largely merged with **A2**.
 - [ ] **(?) X4 —** Confirm repo visibility (goal: flip `naturalstate/pretext` public once scrubbed) and optionally ask GitHub to GC old pre-rewrite commits.
 
@@ -55,6 +56,7 @@
 Everything shipped, newest first. Versioned releases are tagged in `git` (subject = `vX.Y.Z — …`); the running build shows in the nav bar and Settings. 110 commits total.
 
 ## Login-page test & recent features
+- **v2.40.0** — **Inline body shortcodes** `{{BUTTON}}` / `{{LINK}}` in the Email Wizard body and RE: chain message editor: drop styled buttons and links straight into the text (multiple buttons with copy between them), with forgiving `:Label|URL` args and sensible defaults. Shared `renderBodyWithTokens()` engine; dedicated form fields and GoPhish merge tags left intact. *(X2a)*
 - **v2.39.0** — Per-page **Post-submit & gating** (A3/B2): configure the after-submit redirect (real site / custom URL / capture-only) + capture endpoint, and a GoPhish-style **RID gate** that hides the payload from non-targets — injected into the exported HTML and reflected in the live test.
 - **v2.38.0** — Login-page **live test**: submitting a login page in Preview/Test captures the entered fields and advances to a branded "Pretext — Login Page Preview" result; Simulate-submit button for JS/SPA logins. *(A1/A2)*
 - **v2.37.0** — GitHub email **logo fix** (Unicode glyph → real emblem) + repo-wide logo audit; **ready-made RE: reply-chain** library email with an "Edit in RE: Reply-Chain Builder" link. *(D1/D3)*
