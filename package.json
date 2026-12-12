@@ -1,6 +1,6 @@
 {
   "name": "pretext",
-  "version": "2.41.0",
+  "version": "2.42.0",
   "description": "Social Engineering Simulation Toolkit",
   "main": "electron/main.js",
   "scripts": {
@@ -20,11 +20,13 @@
       "electron/**/*",
       "dashboard.html",
       "email-content.js",
+      "qrcode.js",
       "index.html",
       "m365-login.html",
       "mfa-page.html",
       "sites/**/*",
       "mfa-pages/**/*",
+      "login-pages/**/*",
       "gmail_graphics/**/*",
       "*.png",
       "*.jpg",

@@ -1774,6 +1774,7 @@
         }
     </style>
     <script src="email-content.js"></script>
+    <script src="qrcode.js"></script>
 </head>
 <body>
 
@@ -1794,6 +1795,7 @@
                 <button class="tools-dropdown-item" onclick="showClonerFromTools()"><span data-icon="copy"></span> Clone a Page</button>
                 <button class="tools-dropdown-item" onclick="showDomainBuilder()"><span data-icon="globe"></span> Domain Builder</button>
                 <button class="tools-dropdown-item" onclick="showBase64Tool()"><span data-icon="image"></span> Base64 Image Converter</button>
+                <button class="tools-dropdown-item" onclick="showQrTool()"><span data-icon="grid"></span> QR Code Generator</button>
                 <button class="tools-dropdown-item" onclick="showSignatureTool()"><span data-icon="mail"></span> Email Signature Creator</button>
                 <button class="tools-dropdown-item" onclick="showReChainTool()"><span data-icon="mail"></span> RE: Reply-Chain Builder</button>
                 <button class="tools-dropdown-item" onclick="showBlocksTool()"><span data-icon="grid"></span> Page Blocks (Forgot / SSO)</button>
@@ -3386,6 +3388,74 @@
 <!-- ═══════════════════════════════════════════
      RE: REPLY-CHAIN BUILDER (Tools)
 ═══════════════════════════════════════════ -->
+<div id="view-qrgen" class="view">
+    <div class="page">
+        <div class="home-header" style="margin-bottom:22px;">
+            <div>
+                <h2>QR Code Generator</h2>
+                <p>Turn a link into a scannable QR code for QR-phishing ("quishing") lures &mdash; email bodies, posters, flyers or printed handouts. Runs entirely offline; nothing is sent anywhere. Download as PNG or SVG, or copy it straight to the clipboard.</p>
+            </div>
+        </div>
+        <div class="resp-grid-2" style="display:grid;grid-template-columns:minmax(320px,1fr) minmax(300px,0.9fr);gap:22px;align-items:start;">
+            <!-- Controls -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;">
+                <div><label class="field-label" for="qr-text">Link or text</label>
+                    <textarea id="qr-text" rows="3" oninput="qrRender()" placeholder="https://your-landing-page.example/login" style="width:100%;font-family:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);box-sizing:border-box;resize:vertical;"></textarea>
+                    <div class="field-hint">Paste the real destination URL. A QR is a baked image, so it can't carry a GoPhish <code>{{.URL}}</code> merge tag (that resolves per-recipient at send time) &mdash; use a fixed campaign link here.</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+                    <div><label class="field-label" for="qr-ecl">Error correction</label>
+                        <select id="qr-ecl" onchange="qrRender()" style="width:100%;">
+                            <option value="L">L &mdash; ~7% (smallest)</option>
+                            <option value="M" selected>M &mdash; ~15% (default)</option>
+                            <option value="Q">Q &mdash; ~25%</option>
+                            <option value="H">H &mdash; ~30% (use with logo)</option>
+                        </select>
+                    </div>
+                    <div><label class="field-label" for="qr-size">Size: <span id="qr-size-val">320</span>px</label>
+                        <input type="range" id="qr-size" min="128" max="1024" step="32" value="320" oninput="document.getElementById('qr-size-val').textContent=this.value;qrRender()" style="width:100%;">
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;align-items:end;">
+                    <div><label class="field-label">Dark</label>
+                        <div style="display:flex;gap:6px;align-items:center;"><input type="color" id="qr-fg" value="#000000" oninput="pwSyncHex('qr-fg','qr-fg-hex');qrRender()" style="width:40px;height:30px;padding:2px;"><input type="text" id="qr-fg-hex" value="#000000" oninput="pwSyncHex('qr-fg-hex','qr-fg');qrRender()" style="width:100%;"></div>
+                    </div>
+                    <div><label class="field-label">Light</label>
+                        <div style="display:flex;gap:6px;align-items:center;"><input type="color" id="qr-bg" value="#ffffff" oninput="pwSyncHex('qr-bg','qr-bg-hex');qrRender()" style="width:40px;height:30px;padding:2px;"><input type="text" id="qr-bg-hex" value="#ffffff" oninput="pwSyncHex('qr-bg-hex','qr-bg');qrRender()" style="width:100%;"></div>
+                    </div>
+                    <div><label class="field-label" for="qr-margin">Quiet zone</label>
+                        <select id="qr-margin" onchange="qrRender()" style="width:100%;">
+                            <option value="0">None</option>
+                            <option value="2">2</option>
+                            <option value="4" selected>4 (standard)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;"><input type="checkbox" id="qr-logo-on" onchange="qrToggleLogo();qrRender()"> Center logo (optional)</label>
+                    <div id="qr-logo-wrap" style="display:none;margin-top:10px;">
+                        <input type="file" id="qr-logo-file" accept="image/*" onchange="qrLoadLogo(this)" style="font-size:12px;color:var(--text2);">
+                        <div style="margin-top:8px;"><label class="field-label" for="qr-logo-size">Logo size: <span id="qr-logo-size-val">22</span>%</label>
+                            <input type="range" id="qr-logo-size" min="12" max="30" step="1" value="22" oninput="document.getElementById('qr-logo-size-val').textContent=this.value;qrRender()" style="width:100%;">
+                        </div>
+                        <div class="field-hint">A center logo covers part of the code &mdash; keep error correction at Q or H so it still scans, and always test it before use.</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Preview -->
+            <div style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;">
+                <div id="qr-preview" style="display:flex;align-items:center;justify-content:center;min-height:260px;background:#fff;border-radius:8px;padding:12px;box-sizing:border-box;"></div>
+                <div id="qr-meta" style="font-size:11px;color:var(--text3);margin-top:8px;min-height:14px;"></div>
+                <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="qrDownloadPng()">Download PNG</button>
+                    <button class="btn btn-sm" onclick="qrDownloadSvg()">Download SVG</button>
+                    <button class="btn btn-sm" onclick="qrCopyPng()">Copy image</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div id="view-rechain" class="view">
     <div class="page">
         <div class="home-header" style="margin-bottom:22px;">
@@ -3523,7 +3593,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.41.0';
+const APP_VERSION = '2.42.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -9323,6 +9393,104 @@ function reDownload() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ── QR Code Generator ────────────────────────────────────────────────────────
+// Offline QR generation via the vendored qrcode-generator lib (global `qrcode`).
+let qrLogoImg = null;        // HTMLImageElement once a center logo is chosen
+let qrLogoDataUrl = '';
+let qrCurrent = null;        // { qr, opts } of the last successful render
+
+function showQrTool() {
+    const dd = document.getElementById('tools-dropdown'); if (dd) dd.classList.remove('open');
+    showView('qrgen');
+    setNavActive('nav-tools');
+    qrRender();
+}
+function qrToggleLogo() {
+    const on = document.getElementById('qr-logo-on').checked;
+    const w = document.getElementById('qr-logo-wrap'); if (w) w.style.display = on ? 'block' : 'none';
+}
+function qrLoadLogo(input) {
+    const f = input.files && input.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = e => { qrLogoDataUrl = e.target.result; const img = new Image(); img.onload = () => { qrLogoImg = img; qrRender(); }; img.src = qrLogoDataUrl; };
+    r.readAsDataURL(f);
+}
+function _qrReadOpts() {
+    const g = id => document.getElementById(id);
+    return {
+        text:    g('qr-text').value || '',
+        ecl:     g('qr-ecl').value || 'M',
+        size:    parseInt(g('qr-size').value, 10) || 320,
+        fg:      g('qr-fg').value || '#000000',
+        bg:      g('qr-bg').value || '#ffffff',
+        margin:  parseInt(g('qr-margin').value, 10) || 0,
+        logoOn:  g('qr-logo-on').checked,
+        logoPct: parseInt(g('qr-logo-size').value, 10) || 22
+    };
+}
+function qrRender() {
+    const host = document.getElementById('qr-preview');
+    const meta = document.getElementById('qr-meta');
+    if (!host) return;
+    const o = _qrReadOpts();
+    if (!o.text.trim()) { host.innerHTML = '<div style="color:#9ca3af;font-size:13px;">Enter a link above to generate a QR code.</div>'; if (meta) meta.textContent = ''; qrCurrent = null; return; }
+    let qr;
+    try { qr = qrcode(0, o.ecl); qr.addData(o.text); qr.make(); }
+    catch (e) { host.innerHTML = '<div style="color:#dc2626;font-size:13px;">That\'s too long to fit in a QR code — shorten the link or lower the error-correction level.</div>'; if (meta) meta.textContent = ''; qrCurrent = null; return; }
+    qrCurrent = { qr, opts: o };
+    host.innerHTML = qrToSvg(qr, o, Math.min(o.size, 300));
+    const n = qr.getModuleCount();
+    if (meta) meta.textContent = 'QR version ' + ((n - 17) / 4) + ' · ECC ' + o.ecl + ' · exports at ' + o.size + '×' + o.size + 'px' + (o.logoOn && qrLogoImg ? ' · center logo' : '');
+}
+function qrToSvg(qr, o, px) {
+    const n = qr.getModuleCount();
+    const m = o.margin, total = n + m * 2;
+    let path = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) path += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+    let logo = '';
+    if (o.logoOn && qrLogoImg && qrLogoDataUrl) {
+        const lw = total * (o.logoPct / 100), lx = (total - lw) / 2, pad = lw * 0.14;
+        logo = '<rect x="' + (lx - pad) + '" y="' + (lx - pad) + '" width="' + (lw + pad * 2) + '" height="' + (lw + pad * 2) + '" rx="' + (lw * 0.14) + '" fill="' + o.bg + '"/>'
+             + '<image href="' + qrLogoDataUrl + '" x="' + lx + '" y="' + lx + '" width="' + lw + '" height="' + lw + '" preserveAspectRatio="xMidYMid meet"/>';
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges" style="max-width:100%;height:auto;">'
+        + '<rect width="' + total + '" height="' + total + '" fill="' + o.bg + '"/><path d="' + path + '" fill="' + o.fg + '"/>' + logo + '</svg>';
+}
+function _qrCanvas(o) {
+    if (!qrCurrent) return null;
+    const qr = qrCurrent.qr, n = qr.getModuleCount(), m = o.margin, total = n + m * 2;
+    const scale = Math.max(1, Math.round(o.size / total)), px = total * scale;
+    const cv = document.createElement('canvas'); cv.width = px; cv.height = px;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = o.bg; ctx.fillRect(0, 0, px, px);
+    ctx.fillStyle = o.fg;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect((c + m) * scale, (r + m) * scale, scale, scale);
+    if (o.logoOn && qrLogoImg) {
+        const lw = px * (o.logoPct / 100), lx = (px - lw) / 2, pad = lw * 0.14, r = lw * 0.14;
+        ctx.fillStyle = o.bg; ctx.beginPath();
+        const x = lx - pad, y = lx - pad, w = lw + pad * 2, h = lw + pad * 2;
+        ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fill();
+        ctx.drawImage(qrLogoImg, lx, lx, lw, lw);
+    }
+    return cv;
+}
+function _qrFilename(o) { try { const u = new URL(o.text); return 'qr-' + (u.hostname || 'code').replace(/[^a-z0-9.-]/gi, '_'); } catch (e) { return 'qr-code'; } }
+function qrDownloadPng() {
+    const o = _qrReadOpts(); const cv = _qrCanvas(o); if (!cv) { showToast('Enter a link first'); return; }
+    cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = _qrFilename(o) + '.png'; document.body.appendChild(a); a.click(); setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 1500); }, 'image/png');
+}
+function qrDownloadSvg() {
+    const o = _qrReadOpts(); if (!qrCurrent) { showToast('Enter a link first'); return; }
+    const svg = qrToSvg(qrCurrent.qr, o, o.size);
+    const blob = new Blob([svg], { type: 'image/svg+xml' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = _qrFilename(o) + '.svg';
+    document.body.appendChild(a); a.click(); setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 1500);
+}
+function qrCopyPng() {
+    const o = _qrReadOpts(); const cv = _qrCanvas(o); if (!cv) { showToast('Enter a link first'); return; }
+    cv.toBlob(b => { try { navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(() => showToast('QR copied to clipboard'), () => showToast('Copy not supported here — use Download')); } catch (e) { showToast('Copy not supported here — use Download'); } }, 'image/png');
 }
 
 function showReChainTool() {
