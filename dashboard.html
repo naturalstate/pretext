@@ -1796,6 +1796,7 @@
                 <button class="tools-dropdown-item" onclick="showDomainBuilder()"><span data-icon="globe"></span> Domain Builder</button>
                 <button class="tools-dropdown-item" onclick="showBase64Tool()"><span data-icon="image"></span> Base64 Image Converter</button>
                 <button class="tools-dropdown-item" onclick="showQrTool()"><span data-icon="grid"></span> QR Code Generator</button>
+                <button class="tools-dropdown-item" onclick="showExportCenter()"><span data-icon="box"></span> Export Center</button>
                 <button class="tools-dropdown-item" onclick="showSignatureTool()"><span data-icon="mail"></span> Email Signature Creator</button>
                 <button class="tools-dropdown-item" onclick="showReChainTool()"><span data-icon="mail"></span> RE: Reply-Chain Builder</button>
                 <button class="tools-dropdown-item" onclick="showBlocksTool()"><span data-icon="grid"></span> Page Blocks (Forgot / SSO)</button>
@@ -3388,6 +3389,56 @@
 <!-- ═══════════════════════════════════════════
      RE: REPLY-CHAIN BUILDER (Tools)
 ═══════════════════════════════════════════ -->
+<div id="view-export" class="view">
+    <div class="page" style="max-width:860px;">
+        <div class="home-header" style="margin-bottom:18px;">
+            <div>
+                <h2>Export Center</h2>
+                <p>Package a saved login page or email for another platform or device &mdash; GoPhish, PhishingClub, an Evilginx lure, or a captive-portal device. Everything builds locally into a <code>.zip</code>.</p>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <div class="settings-card-head"><h3>1 &middot; Source</h3><p>What are you exporting?</p></div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <button id="exp-src-login" class="settings-action" onclick="expSetSourceType('login')">Login page</button>
+                <button id="exp-src-email" class="settings-action" onclick="expSetSourceType('email')">Email</button>
+            </div>
+            <select id="exp-source" onchange="expOnSourceChange()" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;"></select>
+        </div>
+
+        <div class="settings-card">
+            <div class="settings-card-head"><h3>2 &middot; Target</h3><p>Where is it going?</p></div>
+            <select id="exp-target" onchange="expSync()" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;">
+                <option value="portable">Portable bundle &mdash; works almost anywhere</option>
+                <option value="gophish">GoPhish</option>
+                <option value="phishingclub">PhishingClub</option>
+                <option value="evilginx">Evilginx companion (lure link)</option>
+                <option value="device">Device captive portal</option>
+            </select>
+            <div id="exp-device-row" style="display:none;margin-top:12px;">
+                <label class="field-label" for="exp-device">Device</label>
+                <select id="exp-device" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;"></select>
+            </div>
+            <div id="exp-lure-row" style="display:none;margin-top:12px;">
+                <label class="field-label" for="exp-lure">Evilginx lure URL</label>
+                <input id="exp-lure" type="text" placeholder="https://login.example-lure.com/…" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;">
+            </div>
+        </div>
+
+        <div class="settings-card" id="exp-fonts-row">
+            <div class="settings-card-head"><h3>3 &middot; Fonts</h3><p>Bundle referenced open-source fonts so the page renders identically offline.</p></div>
+            <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text);cursor:pointer;"><input type="checkbox" id="exp-fonts" checked onchange="expUpdateFontPreview()"> Bundle open-source fonts (only if the page uses one)</label>
+            <div id="exp-fonts-note" style="margin-top:8px;font-size:12px;color:var(--text2);"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:4px;">
+            <button id="exp-run" class="settings-action" style="background:var(--accent);color:#fff;border-color:var(--accent);" onclick="expRun()">Build &amp; download export</button>
+        </div>
+        <div id="exp-result" style="margin-top:16px;"></div>
+    </div>
+</div>
+
 <div id="view-qrgen" class="view">
     <div class="page">
         <div class="home-header" style="margin-bottom:22px;">
@@ -3564,15 +3615,29 @@
             </div>
         </div>
 
+        <!-- Backup & Restore -->
+        <div class="settings-card">
+            <div class="settings-card-head">
+                <h3>Backup &amp; Restore</h3>
+                <p>Save everything &mdash; your saved login pages, custom emails, campaigns, customizations, signatures and preferences &mdash; to a single file, or restore it on this or another machine. The file never leaves your device unless you move it.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="settings-action" onclick="downloadBackup()">&#8681;&nbsp; Download backup</button>
+                <button class="settings-action" onclick="triggerBackupImport()">&#8679;&nbsp; Import backup&hellip;</button>
+                <input type="file" id="backup-import-file" accept="application/json,.json" style="display:none" onchange="handleBackupFile(this)">
+            </div>
+        </div>
+
         <!-- Data -->
         <div class="settings-card">
             <div class="settings-card-head">
                 <h3>Data</h3>
-                <p>Remove locally stored campaigns or saved login-page templates. This cannot be undone.</p>
+                <p>Remove locally stored data. This cannot be undone &mdash; download a backup first if you might want it back.</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <button class="settings-action danger" onclick="clearCampaigns()">Clear all campaigns</button>
                 <button class="settings-action danger" onclick="clearTemplates()">Clear login page templates</button>
+                <button class="settings-action danger" onclick="factoryReset()">Factory reset &mdash; erase everything</button>
             </div>
         </div>
 
@@ -3593,7 +3658,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.42.0';
+const APP_VERSION = '2.43.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3811,7 +3876,6 @@ const builtinLoginPages = [
     { id: "lp-wa-zendesk", title: "Zendesk Sign-in", desc: "Zendesk support portal sign-in (email + password).", file: "login-pages/imported/zendesk-login.html", logo: 'generic', isClone: false, category: "Tech & Dev" },
     { id: "lp-wa-zoom", title: "Zoom Sign-in", desc: "Zoom account sign-in (email + password).", file: "login-pages/imported/zoom-login.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
     { id: "lp-wa-venmo", title: "Venmo Sign-in", desc: "Venmo login (email/phone + password).", file: "login-pages/imported/venmo-login.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
-    { id: "lp-chase-signin", title: "Chase — Sign In", desc: "Chase online banking sign-in (username + password), with FDIC banner and skyline hero. Rebuilt clean and self-contained.", file: "login-pages/imported/chase-signin.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
 
     // ── Captive Portals (Wi-Fi splash / "evil portal" style — from CodyTolene/Red-Portals, MIT) ──
     { id: "lp-cp-spectrum",  title: "Spectrum — Wi-Fi Portal",        desc: "Captive Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/spectrum.html",          logo: 'generic', isClone: false, category: "Captive Portals" },
@@ -4448,6 +4512,13 @@ async function idbSet(key, val) {
         catch (e) { res(false); }
     });
 }
+async function idbDel(key) {
+    const db = await _idbOpen(); if (!db) return false;
+    return new Promise((res) => {
+        try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete(key); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); }
+        catch (e) { res(false); }
+    });
+}
 
 let _tplCache = null, _emlCache = null;
 function loadTemplates() {
@@ -4628,8 +4699,90 @@ function clearCampaigns() {
 function clearTemplates() {
     if (!confirm('Delete all login page templates? This cannot be undone.')) return;
     localStorage.removeItem(TEMPLATES_KEY);
+    idbDel(TEMPLATES_KEY);
+    _tplCache = null;
     renderTemplates();
     showToast('Login page templates cleared');
+}
+
+// ── Backup / Restore / Factory reset ───────────────────────────────────────────
+// Large stores (saved pages, custom emails) live in IndexedDB; everything else is
+// in localStorage under the pretext_ prefix. A backup captures both.
+const PRETEXT_IDB_KEYS = [TEMPLATES_KEY, CUSTOM_EMAILS_KEY];
+function _pretextLocalKeys() {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf('pretext_') === 0) keys.push(k);
+    }
+    return keys;
+}
+async function buildBackupObject() {
+    const local = {};
+    _pretextLocalKeys().forEach(k => { const v = localStorage.getItem(k); if (v != null) local[k] = v; });
+    const idb = {};
+    for (const k of PRETEXT_IDB_KEYS) {
+        try { const v = await idbGet(k); if (v != null) { idb[k] = v; delete local[k]; } } catch (e) {}
+    }
+    return { app: 'pretext', kind: 'backup', appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : ''), exportedAt: new Date().toISOString(), local, idb };
+}
+async function downloadBackup() {
+    try {
+        const obj = await buildBackupObject();
+        const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+        const d = new Date(), p = n => String(n).padStart(2, '0');
+        const stamp = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'pretext-backup-' + stamp + '.json';
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 1500);
+        showToast('Backup downloaded (' + (Object.keys(obj.local).length + Object.keys(obj.idb).length) + ' stores)');
+    } catch (e) { showToast('Backup failed'); }
+}
+function triggerBackupImport() { const el = document.getElementById('backup-import-file'); if (el) { el.value = ''; el.click(); } }
+async function handleBackupFile(input) {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    let obj;
+    try { obj = JSON.parse(await f.text()); } catch (e) { showToast('Not a valid backup file'); return; }
+    if (!obj || obj.app !== 'pretext' || typeof obj.local !== 'object') { showToast('Not a Pretext backup file'); return; }
+    const replace = confirm(
+        'Restore this backup?\n\n' +
+        'OK  = Replace: wipe current data first, then load the backup.\n' +
+        'Cancel = Merge: keep current data, backup overwrites matching stores only.'
+    );
+    await restoreBackup(obj, replace ? 'replace' : 'merge');
+}
+async function restoreBackup(obj, mode) {
+    try {
+        if (mode === 'replace') {
+            _pretextLocalKeys().forEach(k => localStorage.removeItem(k));
+            for (const k of PRETEXT_IDB_KEYS) { try { await idbDel(k); } catch (e) {} }
+        }
+        Object.keys(obj.local || {}).forEach(k => { try { localStorage.setItem(k, obj.local[k]); } catch (e) {} });
+        for (const k of Object.keys(obj.idb || {})) {
+            try { await idbSet(k, obj.idb[k]); try { localStorage.setItem(k, obj.idb[k]); } catch (e2) {} } catch (e) {}
+        }
+        showToast('Backup restored — reloading…');
+        setTimeout(() => location.reload(), 900);
+    } catch (e) { showToast('Restore failed'); }
+}
+async function factoryReset() {
+    const typed = prompt(
+        'Factory reset permanently erases ALL Pretext data on this device:\n' +
+        'saved login pages, custom emails, campaigns, customizations, signatures, API keys and preferences.\n\n' +
+        'This cannot be undone. Download a backup first if you might want any of it back.\n\n' +
+        'Type RESET to confirm:'
+    );
+    if (typed == null) return;
+    if (typed.trim().toUpperCase() !== 'RESET') { showToast('Reset cancelled'); return; }
+    try {
+        _pretextLocalKeys().forEach(k => localStorage.removeItem(k));
+        for (const k of PRETEXT_IDB_KEYS) { try { await idbDel(k); } catch (e) {} }
+        showToast('All data erased — reloading…');
+        setTimeout(() => location.reload(), 900);
+    } catch (e) { showToast('Reset failed'); }
 }
 
 // ── View management ────────────────────────────────────────────────────────────
@@ -9491,6 +9644,284 @@ function qrDownloadSvg() {
 function qrCopyPng() {
     const o = _qrReadOpts(); const cv = _qrCanvas(o); if (!cv) { showToast('Enter a link first'); return; }
     cv.toBlob(b => { try { navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(() => showToast('QR copied to clipboard'), () => showToast('Copy not supported here — use Download')); } catch (e) { showToast('Copy not supported here — use Download'); } }, 'image/png');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// Export Center — portable bundles, external-platform exports, device portals
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── Minimal store-only ZIP writer (no compression; validated round-trip) ──
+const _CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; } return t; })();
+function _crc32(bytes) { let c = 0 ^ (-1); for (let i = 0; i < bytes.length; i++) c = (c >>> 8) ^ _CRC_TABLE[(c ^ bytes[i]) & 0xFF]; return (c ^ (-1)) >>> 0; }
+function _strBytes(s) { return new TextEncoder().encode(s); }
+function _toBytes(d) { return (typeof d === 'string') ? _strBytes(d) : (d instanceof Uint8Array ? d : new Uint8Array(d)); }
+function _zipParts(files) {
+    const parts = [], central = []; let offset = 0;
+    const d = new Date();
+    const time = ((d.getHours() & 0x1f) << 11) | ((d.getMinutes() & 0x3f) << 5) | ((Math.floor(d.getSeconds() / 2)) & 0x1f);
+    const date = (((d.getFullYear() - 1980) & 0x7f) << 9) | (((d.getMonth() + 1) & 0xf) << 5) | (d.getDate() & 0x1f);
+    const le16 = n => { const b = new Uint8Array(2); b[0] = n & 0xff; b[1] = (n >>> 8) & 0xff; return b; };
+    const le32 = n => { const b = new Uint8Array(4); b[0] = n & 0xff; b[1] = (n >>> 8) & 0xff; b[2] = (n >>> 16) & 0xff; b[3] = (n >>> 24) & 0xff; return b; };
+    for (const f of files) {
+        const nameBytes = _strBytes(f.name), data = _toBytes(f.data), crc = _crc32(data);
+        const lh = [le32(0x04034b50), le16(20), le16(0x0800), le16(0), le16(time), le16(date), le32(crc), le32(data.length), le32(data.length), le16(nameBytes.length), le16(0), nameBytes];
+        let lhLen = 0; lh.forEach(x => lhLen += x.length);
+        parts.push(...lh, data);
+        central.push(le32(0x02014b50), le16(20), le16(20), le16(0x0800), le16(0), le16(time), le16(date), le32(crc), le32(data.length), le32(data.length), le16(nameBytes.length), le16(0), le16(0), le16(0), le16(0), le32(0), le32(offset), nameBytes);
+        offset += lhLen + data.length;
+    }
+    let centralLen = 0; central.forEach(x => centralLen += x.length);
+    const eocd = [le32(0x06054b50), le16(0), le16(0), le16(files.length), le16(files.length), le32(centralLen), le32(offset), le16(0)];
+    return [...parts, ...central, ...eocd];
+}
+function _zipBlob(files) { return new Blob(_zipParts(files), { type: 'application/zip' }); }
+function _downloadBlob(blob, filename) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 1500); }
+
+// ── Curated open-source fonts (bundled under /fonts) ──
+const EXPORT_FONTS = {
+    'inter':          { family: 'Inter',         files: { 400: 'fonts/Inter-400.woff2',       700: 'fonts/Inter-700.woff2' } },
+    'roboto':         { family: 'Roboto',        files: { 400: 'fonts/Roboto-400.woff2',      700: 'fonts/Roboto-700.woff2' } },
+    'open sans':      { family: 'Open Sans',     files: { 400: 'fonts/OpenSans-400.woff2',    700: 'fonts/OpenSans-700.woff2' } },
+    'lato':           { family: 'Lato',          files: { 400: 'fonts/Lato-400.woff2',        700: 'fonts/Lato-700.woff2' } },
+    'source sans 3':  { family: 'Source Sans 3', files: { 400: 'fonts/SourceSans3-400.woff2', 700: 'fonts/SourceSans3-700.woff2' } },
+    'source sans pro':{ family: 'Source Sans 3', files: { 400: 'fonts/SourceSans3-400.woff2', 700: 'fonts/SourceSans3-700.woff2' } }
+};
+const _FONT_SYSTEM = /^(sans-serif|serif|monospace|cursive|fantasy|system-ui|ui-sans-serif|ui-serif|ui-monospace|-apple-system|blinkmacsystemfont|inherit|initial|unset|arial|helvetica|helvetica neue|segoe ui|times|times new roman|georgia|courier|courier new|verdana|tahoma|trebuchet ms|roboto condensed|'')$/;
+function _detectFonts(html) {
+    const referenced = new Set(), matched = [], external = [], seen = new Set();
+    let m;
+    const linkRe = /<link\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>/gi;
+    while ((m = linkRe.exec(html))) { if (/fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit|fonts\.bunny\.net|fontawesome/i.test(m[1])) external.push(m[1]); }
+    const ffRe = /font-family\s*:\s*([^;}{]+)/gi;
+    while ((m = ffRe.exec(html))) { m[1].split(',').forEach(f => { const name = f.trim().replace(/^["']|["']$/g, '').toLowerCase(); if (name && !_FONT_SYSTEM.test(name)) referenced.add(name); }); }
+    referenced.forEach(name => { const key = name.replace(/\s+var$/, ''); if (EXPORT_FONTS[key] && !seen.has(key)) { seen.add(key); matched.push(key); } });
+    return { referenced: [...referenced], matched, external };
+}
+async function _fetchBytes(path) { try { const r = await fetch(path); if (!r.ok) return null; return new Uint8Array(await r.arrayBuffer()); } catch (e) { return null; } }
+function _b64(bytes) { let s = ''; const CH = 0x8000; for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH)); return btoa(s); }
+async function _buildFontAssets(matchedKeys, inline) {
+    const files = []; let css = '/* Bundled open-source fonts — SIL OFL 1.1 / Apache 2.0 */\n';
+    for (const key of matchedKeys) {
+        const f = EXPORT_FONTS[key]; if (!f) continue;
+        for (const w of [400, 700]) {
+            const path = f.files[w]; const bytes = await _fetchBytes(path); if (!bytes) continue;
+            let src;
+            if (inline) { src = "url(data:font/woff2;base64," + _b64(bytes) + ") format('woff2')"; }
+            else { const name = 'fonts/' + path.split('/').pop(); files.push({ name: name, data: bytes }); src = "url('" + name + "') format('woff2')"; }
+            css += "@font-face{font-family:'" + f.family + "';font-style:normal;font-weight:" + w + ";font-display:swap;src:" + src + ";}\n";
+        }
+    }
+    return { css, files };
+}
+
+// ── HTML shaping helpers ──
+function _injectHeadStyle(html, css) {
+    const tag = '<style>\n' + css + '</style>';
+    if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, tag + '</head>');
+    if (/<head[^>]*>/i.test(html)) return html.replace(/(<head[^>]*>)/i, '$1' + tag);
+    if (/<html[^>]*>/i.test(html)) return html.replace(/(<html[^>]*>)/i, '$1<head>' + tag + '</head>');
+    return tag + html;
+}
+function _ensureViewport(html) {
+    if (/<meta[^>]+name\s*=\s*["']viewport["']/i.test(html)) return html;
+    const tag = '<meta name="viewport" content="width=device-width, initial-scale=1">';
+    if (/<head[^>]*>/i.test(html)) return html.replace(/(<head[^>]*>)/i, '$1' + tag);
+    if (/<html[^>]*>/i.test(html)) return html.replace(/(<html[^>]*>)/i, '$1<head>' + tag + '</head>');
+    return '<head>' + tag + '</head>' + html;
+}
+function _setFormAction(html, action) {
+    const a = String(action).replace(/"/g, '&quot;');
+    return String(html).replace(/<form\b([^>]*)>/gi, (mm, attrs) => {
+        attrs = attrs.replace(/\saction\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+        return '<form' + attrs + ' action="' + a + '">';
+    });
+}
+function _slug(s) { return String(s || 'page').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'page'; }
+function _buildEml(meta, html) {
+    meta = meta || {};
+    const from = meta.fromName ? (meta.fromName + ' <' + (meta.fromEmail || '') + '>') : (meta.fromEmail || 'sender@example.com');
+    return ['From: ' + from, 'Subject: ' + (meta.subject || ''), 'Date: ' + new Date().toUTCString(), 'MIME-Version: 1.0', 'Content-Type: text/html; charset=utf-8', 'Content-Transfer-Encoding: 8bit', '', html].join('\r\n');
+}
+
+// ── Device targets ──
+const EXPORT_DEVICES = {
+    flipper:     { label: 'Flipper Zero (Wi-Fi dev board)',          flavor: 'single', action: '/get', deploy: 'Copy index.html onto the SD card in your Evil Portal data path (e.g. /apps_data/evil_portal/) as index.html. Open the Evil Portal app and Start Portal. The board serves this single file; the form posts to /get, which the firmware logs.' },
+    esp32:       { label: 'ESP32 / ESP8266 — Marauder or Bruce',     flavor: 'single', action: '/get', deploy: 'Place index.html where your firmware expects the portal page (Bruce: SD card; Marauder: the portal HTML slot). Start the Evil Portal. Single self-contained file; the form posts to /get for the firmware to capture. Bruce SD support is board-dependent (Cardputer has it built-in; M5Stick needs an added SD reader).' },
+    pico:        { label: 'Pico Portal (Raspberry Pi Pico W)',       flavor: 'single', action: '/get', deploy: 'Copy index.html to the Pico filesystem, replacing the default portal index.html. Single-file and self-contained.' },
+    pineapple:   { label: 'Wi-Fi Pineapple — Evil Portal module',    flavor: 'folder', action: '/',    deploy: 'Create a portal in the Evil Portal module and replace its index.html with this one, keeping the module capture handlers (MyPortal.php / helper.php). The page posts to the portal root so the module logs the submission.' },
+    raspberrypi: { label: 'Raspberry Pi (RaspyJack / P4wnP1 / nginx)', flavor: 'folder', action: '/capture', deploy: 'Serve index.html from the Pi web root (nginx, Flask, or python3 -m http.server). Point the form action (/capture) at your own logging endpoint, or front it with a captive-portal handler.' },
+    mobile_sms:  { label: 'Mobile / SMS (smishing)',                 flavor: 'single', action: '',     deploy: 'Host index.html wherever your lure link points. A mobile viewport is included so it renders well on phones. message.txt holds sample SMS copy — swap {{.URL}} for your short link.' }
+};
+
+// ── Build the file set for a target ──
+async function buildExportFiles(cfg) {
+    const sourceType = cfg.sourceType, id = cfg.id, target = cfg.target, opts = cfg.opts || {};
+    const notes = []; let files = [];
+    let title = '', baseHtml = '', emailMeta = null;
+    if (sourceType === 'login') {
+        const lp = getLoginPage(id); if (!lp) throw new Error('login page not found');
+        title = lp.title || id;
+        baseHtml = await _resolveLoginHtml(id);
+        if (target === 'portable' || target === 'evilginx') baseHtml = applyLoginBehavior(baseHtml, getLoginBehavior(id));
+    } else {
+        const it = getAllEmailItems().find(x => x.id === id);
+        title = (it && it.title) || id;
+        baseHtml = await buildEmailHtmlResolved(id, null, { imageMode: 'embed' });
+        emailMeta = getEmailForTemplate(id);
+    }
+    const slug = _slug(title);
+    // fonts (page/login targets only; emails largely ignore @font-face)
+    const inlineFonts = (target !== 'portable');
+    if (sourceType === 'login' && opts.bundleFonts) {
+        const det = _detectFonts(baseHtml);
+        if (det.matched.length) {
+            const fa = await _buildFontAssets(det.matched, inlineFonts);
+            baseHtml = _injectHeadStyle(baseHtml, fa.css);
+            baseHtml = baseHtml.replace(/<link\b[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>/gi, '');
+            fa.files.forEach(f => files.push(f));
+            notes.push('Fonts bundled: ' + det.matched.map(k => EXPORT_FONTS[k].family).join(', ') + ' (SIL OFL / Apache 2.0).');
+        } else if (det.external.length) {
+            notes.push('External web font referenced but not in the curated set — left as-is; may not render offline.');
+        } else {
+            notes.push('Page uses system fonts — no font bundled.');
+        }
+    }
+    const RH = 'Pretext export — authorized simulation use only.\n\n';
+    const TOK = '\nTokens left intact: {{.URL}} is the per-target link — fill it with your campaign/lure URL.\n';
+    const LIC = () => files.some(f => String(f.name).indexOf('fonts/') === 0) ? 'Bundled fonts are SIL OFL 1.1 / Apache 2.0 — keep this notice with any redistribution.\n' : '';
+    let zipName = 'pretext-' + slug + '-' + target + '.zip';
+
+    if (target === 'portable') {
+        if (sourceType === 'login') {
+            files.unshift({ name: 'index.html', data: baseHtml });
+            files.push({ name: 'README.txt', data: RH + 'PORTABLE PAGE BUNDLE\n\n• index.html is self-contained (CSS + images inlined).\n• The form posts to capture.php with a hidden _redirect={{.URL}} field. Serve capture.php alongside it, or rewire the form action to your own collector.\n' + (files.some(f => f.name.indexOf('fonts/') === 0) ? '• fonts/ holds the bundled open-source fonts referenced via @font-face.\n' : '') + TOK + LIC() });
+        } else {
+            files.unshift({ name: 'email.html', data: baseHtml });
+            files.push({ name: 'email.eml', data: _buildEml(emailMeta, baseHtml) });
+            files.push({ name: 'README.txt', data: RH + 'PORTABLE EMAIL BUNDLE\n\n• email.html — the message body / full HTML.\n• email.eml — RFC822 source; import into a mailer or send to yourself to preview.\n' + TOK });
+        }
+    } else if (target === 'gophish') {
+        if (sourceType === 'login') {
+            files.unshift({ name: 'landing_page.html', data: _setFormAction(baseHtml, '') });
+            files.push({ name: 'README.txt', data: RH + 'GOPHISH LANDING PAGE\n\n1. GoPhish > Landing Pages > New Page > Source: paste landing_page.html (or Import Site).\n2. Enable "Capture Submitted Data" (and "Capture Passwords" if wanted).\n3. Set "Redirect to" to your post-submit URL.\n\nThe form posts to the page itself so GoPhish captures it.\nGoPhish tokens: {{.URL}} {{.FirstName}} {{.LastName}} {{.Email}} {{.TrackingURL}} {{.Tracker}}.\n' + LIC() });
+        } else {
+            files.unshift({ name: 'email.html', data: baseHtml });
+            files.push({ name: 'email.eml', data: _buildEml(emailMeta, baseHtml) });
+            files.push({ name: 'README.txt', data: RH + 'GOPHISH EMAIL TEMPLATE\n\n1. GoPhish > Email Templates > New > Import Email: paste email.eml ("Change Links to Point to Landing Page" on).\n   — or paste email.html into the HTML editor.\n2. Keep {{.URL}} where the click-through should go.\n\nTokens: {{.URL}} {{.FirstName}} {{.LastName}} {{.Email}} {{.From}}.\n' });
+        }
+    } else if (target === 'phishingclub') {
+        if (sourceType === 'login') {
+            const h = _setFormAction(baseHtml, '');
+            files.unshift({ name: slug + '/landing.html', data: h });
+            files.push({ name: slug + '/index.html', data: h });
+            files.push({ name: 'assets/README.txt', data: 'Optional shared assets folder. Put images/fonts here if you split them out of the page.' });
+            files.push({ name: 'README.txt', data: RH + 'PHISHINGCLUB IMPORT (ZIP)\n\nLayout follows the phishingclub/templates convention:\n  ' + slug + '/landing.html   (the page)\n  ' + slug + '/index.html     (copy, as a fallback filename)\n  assets/                     (optional shared assets)\n\nImport: PhishingClub > Settings > Templates > import this .zip. A folder with landing.html / index.html imports without a data.yaml; add a data.yaml in ' + slug + '/ to set sender metadata.\n' });
+        } else {
+            files.unshift({ name: slug + '/email.html', data: baseHtml });
+            files.push({ name: 'README.txt', data: RH + 'PHISHINGCLUB EMAIL IMPORT (ZIP)\n\n  ' + slug + '/email.html   (the message)\n\nImport the .zip from PhishingClub > Settings > Templates. A folder with email.html imports by convention; add a data.yaml for sender details if needed.\n' });
+        }
+    } else if (target === 'evilginx') {
+        const lure = (opts.lureUrl || '').trim();
+        if (!lure) throw new Error('Evilginx lure URL required');
+        if (!/\{\{\.URL\}\}/.test(baseHtml)) notes.push('No {{.URL}} token found — lure URL could not be auto-placed; edit the link manually.');
+        const baked = baseHtml.split('{{.URL}}').join(lure);
+        if (sourceType === 'login') {
+            files.unshift({ name: 'index.html', data: baked });
+            files.push({ name: 'README.txt', data: RH + 'EVILGINX COMPANION PAGE\n\nEvilginx proxies the real site — it does NOT use a static login page. Use this file as either:\n• a pre-proxy redirector (served before the proxy from a lure redirector / redirect_url), or\n• a post-capture landing page (where Evilginx sends the target after the session is captured).\nThe primary link points to your lure:\n  ' + lure + '\n\nDo NOT use this as a credential/MFA capture page — that is Evilginx’s own proxy and is out of scope here.\n' + LIC() });
+        } else {
+            files.unshift({ name: 'email.html', data: baked });
+            files.push({ name: 'email.eml', data: _buildEml(emailMeta, baked) });
+            files.push({ name: 'README.txt', data: RH + 'EVILGINX LURE EMAIL\n\nEvilginx has no mailer — this is the delivery email. The click-through points to your lure:\n  ' + lure + '\nSend it via your mailer or GoPhish. email.eml is the RFC822 source.\n' });
+        }
+    } else if (target === 'device') {
+        const dev = EXPORT_DEVICES[opts.device] || EXPORT_DEVICES.flipper;
+        let h = baseHtml;
+        if (sourceType === 'login' && dev.action != null && dev.action !== '') h = _setFormAction(h, dev.action);
+        if (opts.device === 'mobile_sms') h = _ensureViewport(h);
+        files.unshift({ name: 'index.html', data: h });
+        if (opts.device === 'mobile_sms') files.push({ name: 'message.txt', data: 'Sample SMS / message copy (edit before use):\n\nAlert: verify your account to avoid service interruption: {{.URL}}\n\nReplace {{.URL}} with your short lure link.\n' });
+        files.push({ name: 'README.txt', data: RH + 'DEVICE CAPTIVE PORTAL — ' + dev.label + '\n\n' + dev.deploy + '\n\nCredential logging is handled by the device firmware, not by this page. Benign simulation use only — no MFA / 2FA capture.\n' + LIC() });
+        zipName = 'pretext-' + slug + '-' + opts.device + '.zip';
+    } else {
+        throw new Error('unknown export target');
+    }
+    return { files, zipName, notes };
+}
+
+// ── Export Center UI ──
+let expState = { sourceType: 'login' };
+function showExportCenter() {
+    const dd = document.getElementById('tools-dropdown'); if (dd) dd.classList.remove('open');
+    showView('export'); setNavActive('nav-tools'); expInit();
+}
+function expInit() {
+    const dv = document.getElementById('exp-device');
+    if (dv && !dv.options.length) dv.innerHTML = Object.keys(EXPORT_DEVICES).map(k => '<option value="' + k + '">' + escHtml(EXPORT_DEVICES[k].label) + '</option>').join('');
+    expSetSourceType(expState.sourceType || 'login');
+}
+function _expSeg(el, on) { if (!el) return; el.style.background = on ? 'var(--accent)' : 'transparent'; el.style.color = on ? '#fff' : 'var(--text)'; }
+function expSetSourceType(t) {
+    expState.sourceType = t;
+    _expSeg(document.getElementById('exp-src-login'), t === 'login');
+    _expSeg(document.getElementById('exp-src-email'), t === 'email');
+    expRenderSources(); expSync(); expUpdateFontPreview();
+}
+function expRenderSources() {
+    const sel = document.getElementById('exp-source'); if (!sel) return;
+    let items;
+    if (expState.sourceType === 'login') items = allLoginPages().map(p => ({ id: p.id, label: (p.manual ? '★ ' : '') + (p.title || p.id) }));
+    else items = getAllEmailItems().map(e => ({ id: e.id, label: (e.custom ? '★ ' : '') + (e.title || e.id) }));
+    sel.innerHTML = items.map(i => '<option value="' + escHtml(i.id) + '">' + escHtml(i.label) + '</option>').join('');
+}
+function expSync() {
+    const target = (document.getElementById('exp-target') || {}).value || 'portable';
+    const dr = document.getElementById('exp-device-row'); if (dr) dr.style.display = target === 'device' ? 'block' : 'none';
+    const lr = document.getElementById('exp-lure-row'); if (lr) lr.style.display = target === 'evilginx' ? 'block' : 'none';
+    const fr = document.getElementById('exp-fonts-row'); if (fr) fr.style.display = expState.sourceType === 'login' ? 'block' : 'none';
+}
+function expOnSourceChange() { expUpdateFontPreview(); }
+async function expUpdateFontPreview() {
+    const el = document.getElementById('exp-fonts-note'); if (!el) return;
+    if (expState.sourceType !== 'login') { el.textContent = ''; return; }
+    const id = (document.getElementById('exp-source') || {}).value; if (!id) { el.textContent = ''; return; }
+    el.textContent = 'Scanning fonts…';
+    try {
+        const det = _detectFonts(await _resolveLoginHtml(id));
+        if (det.matched.length) el.innerHTML = 'Will bundle: <strong>' + det.matched.map(k => escHtml(EXPORT_FONTS[k].family)).join(', ') + '</strong> — offline-ready.';
+        else if (det.external.length) el.textContent = 'An external web font is referenced but isn’t in the curated set, so it won’t be bundled.';
+        else el.textContent = 'This page uses system fonts — nothing to bundle.';
+    } catch (e) { el.textContent = ''; }
+}
+function _expCfg() {
+    return {
+        sourceType: expState.sourceType,
+        id: (document.getElementById('exp-source') || {}).value || '',
+        target: (document.getElementById('exp-target') || {}).value || 'portable',
+        opts: {
+            bundleFonts: !!(document.getElementById('exp-fonts') || {}).checked,
+            device: (document.getElementById('exp-device') || {}).value || 'flipper',
+            lureUrl: ((document.getElementById('exp-lure') || {}).value || '').trim()
+        }
+    };
+}
+function _fmtSize(n) { n = n || 0; return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
+function _expShowResult(files, zipName, notes) {
+    const el = document.getElementById('exp-result'); if (!el) return;
+    const list = files.map(f => '<li><code>' + escHtml(f.name) + '</code> — ' + _fmtSize(_toBytes(f.data).length) + '</li>').join('');
+    el.innerHTML = '<div class="settings-card"><div class="settings-card-head"><h3>Last export</h3><p><strong>' + escHtml(zipName) + '</strong> &middot; ' + files.length + ' file' + (files.length !== 1 ? 's' : '') + '</p></div><ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.8;">' + list + '</ul>' + ((notes && notes.length) ? '<p style="font-size:12px;color:var(--text2);margin-top:10px;">' + notes.map(escHtml).join('<br>') + '</p>' : '') + '</div>';
+}
+async function expRun() {
+    const cfg = _expCfg();
+    if (!cfg.id) { showToast('Pick a source first'); return; }
+    if (cfg.target === 'evilginx' && !cfg.opts.lureUrl) { showToast('Enter the Evilginx lure URL first'); return; }
+    const btn = document.getElementById('exp-run'); if (btn) { btn.disabled = true; btn.textContent = 'Building…'; }
+    try {
+        const r = await buildExportFiles(cfg);
+        _downloadBlob(_zipBlob(r.files), r.zipName);
+        _expShowResult(r.files, r.zipName, r.notes);
+        showToast('Export ready: ' + r.zipName);
+    } catch (e) { showToast('Export failed: ' + (e && e.message ? e.message : e)); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = 'Build & download export'; } }
 }
 
 function showReChainTool() {
