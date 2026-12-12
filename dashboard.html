@@ -3523,7 +3523,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.40.0';
+const APP_VERSION = '2.41.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -3609,6 +3609,7 @@ const loginPageCategories = {
     'Gaming':          { icon: icon('gamepad'),color: '#a07bc4' },
     'Entertainment':   { icon: icon('film'),   color: '#d94f3d' },
     'Finance & Shopping': { icon: icon('bag'), color: '#7a9e4f' },
+    'Captive Portals': { icon: icon('globe'), color: '#3f9ec9' },
     'Other':           { icon: icon('box'),    color: '#8a7f74' }
 };
 
@@ -3741,6 +3742,18 @@ const builtinLoginPages = [
     { id: "lp-wa-zoom", title: "Zoom Sign-in", desc: "Zoom account sign-in (email + password).", file: "login-pages/imported/zoom-login.html", logo: 'generic', isClone: false, category: "Email & Cloud" },
     { id: "lp-wa-venmo", title: "Venmo Sign-in", desc: "Venmo login (email/phone + password).", file: "login-pages/imported/venmo-login.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
     { id: "lp-chase-signin", title: "Chase — Sign In", desc: "Chase online banking sign-in (username + password), with FDIC banner and skyline hero. Rebuilt clean and self-contained.", file: "login-pages/imported/chase-signin.html", logo: 'generic', isClone: false, category: "Finance & Shopping" },
+
+    // ── Captive Portals (Wi-Fi splash / "evil portal" style — from CodyTolene/Red-Portals, MIT) ──
+    { id: "lp-cp-spectrum",  title: "Spectrum — Wi-Fi Portal",        desc: "Captive Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/spectrum.html",          logo: 'generic', isClone: false, category: "Captive Portals" },
+    { id: "lp-cp-starbucks", title: "Starbucks — Wi-Fi Portal",       desc: "Captive Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/starbucks.html",         logo: 'generic', isClone: false, category: "Captive Portals" },
+    { id: "lp-cp-tmobile",   title: "T-Mobile — Wi-Fi Portal",        desc: "Captive Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/t-mobile.html",          logo: 'generic', isClone: false, category: "Captive Portals" },
+    { id: "lp-cp-att",       title: "AT&T — Wi-Fi Portal",            desc: "Captive Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/att.html",               logo: 'generic', isClone: false, category: "Captive Portals" },
+    { id: "lp-cp-verizon",   title: "Verizon — Wi-Fi Portal",         desc: "Captive Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/verizon.html",           logo: 'generic', isClone: false, category: "Captive Portals" },
+    { id: "lp-cp-starlink",  title: "Starlink — Wi-Fi Portal",        desc: "Captive Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/starlink.html",          logo: 'generic', isClone: false, category: "Captive Portals" },
+    { id: "lp-cp-delta",     title: "Delta — In-Flight Wi-Fi Portal", desc: "Captive in-flight Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/delta-airlines.html",    logo: 'generic', isClone: false, category: "Captive Portals" },
+    { id: "lp-cp-southwest", title: "Southwest — In-Flight Wi-Fi Portal", desc: "Captive in-flight Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/southwest-airline.html", logo: 'generic', isClone: false, category: "Captive Portals" },
+    { id: "lp-cp-spirit",    title: "Spirit Airlines — Wi-Fi Portal", desc: "Captive in-flight Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/spirit-airlines.html",   logo: 'generic', isClone: false, category: "Captive Portals" },
+    { id: "lp-cp-alaska",    title: "Alaska Airlines — Wi-Fi Portal", desc: "Captive in-flight Wi-Fi portal (username + password). Self-contained, inline SVG logo, no JS.", file: "login-pages/captive-portals/alaska-airlines.html",   logo: 'generic', isClone: false, category: "Captive Portals" },
 ];
 
 // ── MFA Pages ─────────────────────────────────────────────────────────────────

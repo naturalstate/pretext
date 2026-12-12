@@ -1,6 +1,6 @@
 # Pretext — Working To-Do
 
-> The shared backlog we work off of. Current build: **v2.40.0**. Add anything under **Inbox / to triage** and I'll fold it into the right section.
+> The shared backlog we work off of. Current build: **v2.41.0**. Add anything under **Inbox / to triage** and I'll fold it into the right section.
 > Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `(?)` needs a decision from you first.
 >
 > Three sections: the **Active feature backlog** (what's next), the **Completed changelog** (everything shipped, for review/planning), and the preserved **Engineering backlog** (the 2026-11-28 analysis pass).
@@ -56,6 +56,7 @@
 Everything shipped, newest first. Versioned releases are tagged in `git` (subject = `vX.Y.Z — …`); the running build shows in the nav bar and Settings. 110 commits total.
 
 ## Login-page test & recent features
+- **v2.41.0** — **Captive Portals** category + 10 Wi-Fi splash pages (Spectrum, Starbucks, T-Mobile, AT&T, Verizon, Starlink, Delta, Southwest, Spirit, Alaska) adapted from CodyTolene/Red-Portals (MIT): self-contained, inline SVG logos, no JS, form rewired to `/capture.php` + `_redirect={{.URL}}`. *Follow-up:* real thumbnails (currently title-card placeholders); optionally the 7 other Red-Portals brands (Amazon/Apple/Discord/Facebook/Google/Instagram/Microsoft) as second versions of existing logins.
 - **v2.40.0** — **Inline body shortcodes** `{{BUTTON}}` / `{{LINK}}` in the Email Wizard body and RE: chain message editor: drop styled buttons and links straight into the text (multiple buttons with copy between them), with forgiving `:Label|URL` args and sensible defaults. Shared `renderBodyWithTokens()` engine; dedicated form fields and GoPhish merge tags left intact. *(X2a)*
 - **v2.39.0** — Per-page **Post-submit & gating** (A3/B2): configure the after-submit redirect (real site / custom URL / capture-only) + capture endpoint, and a GoPhish-style **RID gate** that hides the payload from non-targets — injected into the exported HTML and reflected in the live test.
 - **v2.38.0** — Login-page **live test**: submitting a login page in Preview/Test captures the entered fields and advances to a branded "Pretext — Login Page Preview" result; Simulate-submit button for JS/SPA logins. *(A1/A2)*
