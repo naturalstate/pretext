@@ -2439,7 +2439,7 @@
                 <div class="pw-sec">
                     <div class="pw-sec-h">Content</div>
                     <div><label class="field-label" for="pwe-heading">Heading</label><input type="text" id="pwe-heading" oninput="pweCapture()" placeholder="Hello [FirstName],"></div>
-                    <div style="margin-top:12px;"><label class="field-label" for="pwe-intro">Body <span style="font-weight:400;color:var(--text3)">(blank line = new paragraph)</span></label><textarea id="pwe-intro" oninput="pweCapture()" rows="6" style="width:100%;font-family:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);box-sizing:border-box;resize:vertical;"></textarea><div class="field-hint">Merge tags: <code>[FirstName]</code>, <code>[Company Name]</code>, <code>[Date]</code>, <code>{{.URL}}</code>. Inline shortcodes: <code>{{BUTTON:Label|URL}}</code> and <code>{{LINK:text|URL}}</code> — a line that is just <code>{{BUTTON}}</code> becomes a centered button (bare tags reuse the Button fields below; default URL is <code>{{.URL}}</code>).</div></div>
+                    <div style="margin-top:12px;"><label class="field-label" for="pwe-intro">Body <span style="font-weight:400;color:var(--text3)">(blank line = new paragraph)</span></label><textarea id="pwe-intro" oninput="pweCapture()" rows="6" style="width:100%;font-family:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);box-sizing:border-box;resize:vertical;"></textarea><div class="field-hint">Merge tags: <code>[FirstName]</code>, <code>[Company Name]</code>, <code>[Date]</code>, <code>{{.URL}}</code>. Inline shortcodes: <code>{{BUTTON:Label|URL}}</code>, <code>{{LINK:text|URL}}</code>, <code>{{QR:https://your-link}}</code> — a line that is just <code>{{BUTTON}}</code> or <code>{{QR}}</code> becomes centered (bare BUTTON/LINK reuse the Button fields below; default URL is <code>{{.URL}}</code>). QR needs a real URL (it bakes into an image, so no <code>{{.URL}}</code> token), and some mail clients block inline images.</div></div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
                         <div><label class="field-label" for="pwe-btn-text">Button text <span style="font-weight:400;color:var(--text3)">(blank = none)</span></label><input type="text" id="pwe-btn-text" oninput="pweCapture()" placeholder="Review now"></div>
                         <div><label class="field-label" for="pwe-btn-url">Button URL</label><input type="text" id="pwe-btn-url" value="{{.URL}}" oninput="pweCapture()"></div>
@@ -3658,7 +3658,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.43.0';
+const APP_VERSION = '2.43.1';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -11013,14 +11013,40 @@ function _tokLinkHtml(label, url, ctx) {
     const text = label || ctx.linkText || resolvedUrl;
     return '<a href="' + href + '" style="color:' + accent + ';text-decoration:underline;">' + escHtml(text) + '</a>';
 }
-function _hasEditorToken(txt) { return /\{\{\s*(button|link)\b[^}]*\}\}/i.test(String(txt || '')); }
+// QR shortcode — a QR is a static image, so it must encode a CONCRETE url at
+// build time; a late-bound token like {{.URL}} can't go in the pixels.
+function _qrDataUri(text, px) {
+    try {
+        if (typeof qrcode !== 'function') return null;
+        const qr = qrcode(0, 'M'); qr.addData(String(text)); qr.make();
+        const n = qr.getModuleCount(), margin = 4, total = n + margin * 2;
+        const scale = Math.max(1, Math.floor(px / total)), size = total * scale;
+        const cv = document.createElement('canvas'); cv.width = size; cv.height = size;
+        const g = cv.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000000';
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect((c + margin) * scale, (r + margin) * scale, scale, scale);
+        return cv.toDataURL('image/png');
+    } catch (e) { return null; }
+}
+function _tokQrHtml(arg, ctx, inline) {
+    let url = (arg.url || arg.label || '').trim();
+    if (!url) { const b = ctx.btnUrl || ''; url = (b && b.indexOf('{{') < 0) ? b : ''; }
+    if (!url || url.indexOf('{{') >= 0) {
+        return '<span style="display:inline-block;border:1px dashed #b45309;color:#b45309;font-size:12px;padding:6px 10px;border-radius:6px;">QR needs a literal URL &mdash; use {{QR:https://your-link}}</span>';
+    }
+    const px = inline ? 120 : 180;
+    const png = _qrDataUri(url, px);
+    if (!png) return '<span style="color:#b45309;font-size:12px;">[QR unavailable]</span>';
+    const img = '<img src="' + png + '" width="' + px + '" height="' + px + '" alt="Scan this QR code" style="display:inline-block;width:' + px + 'px;height:' + px + 'px;border:0;" />';
+    return inline ? img : '<p style="text-align:center;margin:22px 0;">' + img + '</p>';
+}
+function _hasEditorToken(txt) { return /\{\{\s*(button|link|qr)\b[^}]*\}\}/i.test(String(txt || '')); }
 function _expandInlineTokens(text, ctx) {
-    const re = /\{\{\s*(button|link)\b([^}]*)\}\}/gi;
+    const re = /\{\{\s*(button|link|qr)\b([^}]*)\}\}/gi;
     let out = '', last = 0, m;
     while ((m = re.exec(text)) !== null) {
         out += escHtml(text.slice(last, m.index)).replace(/\n/g, '<br>');
-        const a = _tokArgs(m[2]);
-        out += (m[1].toLowerCase() === 'button') ? _tokBtnHtml(a.label, a.url, ctx, true) : _tokLinkHtml(a.label, a.url, ctx);
+        const a = _tokArgs(m[2]), tk = m[1].toLowerCase();
+        out += tk === 'button' ? _tokBtnHtml(a.label, a.url, ctx, true) : tk === 'qr' ? _tokQrHtml(a, ctx, true) : _tokLinkHtml(a.label, a.url, ctx);
         last = re.lastIndex;
     }
     out += escHtml(text.slice(last)).replace(/\n/g, '<br>');
@@ -11034,8 +11060,8 @@ function renderBodyWithTokens(raw, ctx) {
     String(raw || '').split(/\n\s*\n/).forEach(para => {
         const trimmed = para.trim();
         if (!trimmed) return;
-        const solo = trimmed.match(/^\{\{\s*button\b([^}]*)\}\}$/i);
-        if (solo) { const a = _tokArgs(solo[1]); out.push(_tokBtnHtml(a.label, a.url, ctx, false)); return; }
+        const solo = trimmed.match(/^\{\{\s*(button|qr)\b([^}]*)\}\}$/i);
+        if (solo) { const a = _tokArgs(solo[2]); out.push(solo[1].toLowerCase() === 'qr' ? _tokQrHtml(a, ctx, false) : _tokBtnHtml(a.label, a.url, ctx, false)); return; }
         out.push('<p style="margin:' + pMargin + ';">' + _expandInlineTokens(para, ctx) + '</p>');
     });
     return out.join('');
