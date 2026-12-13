@@ -1779,6 +1779,7 @@
     <script src="email-content.js"></script>
     <script src="qrcode.js"></script>
     <script src="codeedit.js"></script>
+    <script src="imagetracer.js"></script>
 </head>
 <body>
 
@@ -1934,6 +1935,7 @@
                 </div>
                 <div style="margin-top:12px;">
                     <label class="field-label" for="proj-signature">Email signature HTML <span style="font-weight:400;color:var(--text3)">(appended to the email body in preview &amp; export)</span></label>
+                    <select id="proj-sig-picker" onchange="detailApplySavedSignature(this.value)" style="width:100%;margin-bottom:8px;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;"><option value="">Use a saved signature…</option></select>
                     <textarea id="proj-signature" class="b64-ta" rows="3" placeholder="&lt;table&gt;…&lt;/table&gt;"></textarea>
                 </div>
                 <div style="margin-top:12px;max-width:340px;">
@@ -2326,15 +2328,68 @@
                         <div><label class="field-label" for="pw-subtitle">Subtitle</label><input type="text" id="pw-subtitle" placeholder="to continue to your account" oninput="pwCapture()"></div>
                     </div>
                     <div style="margin-top:12px;"><label class="field-label" for="pw-footer">Footer text</label><input type="text" id="pw-footer" placeholder="© 2026 Acme Corp. All rights reserved." oninput="pwCapture()"></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+                        <div><label class="field-label" for="pw-footer-style">Footer design</label>
+                            <select id="pw-footer-style" onchange="pwCapture()">
+                                <option value="simple">Simple — centered line</option>
+                                <option value="rule">Top rule + centered</option>
+                                <option value="links">Legal links row</option>
+                                <option value="columns">Two-column (© + links)</option>
+                                <option value="social">© + social row</option>
+                                <option value="none">None</option>
+                            </select>
+                        </div>
+                        <div><label class="field-label" for="pw-footer-links">Footer links <span style="font-weight:400;color:var(--text3)">(comma-sep)</span></label><input type="text" id="pw-footer-links" placeholder="Privacy, Terms, Help" oninput="pwCapture()"></div>
+                    </div>
                 </div>
 
                 <!-- Logo -->
                 <div class="pw-sec">
                     <div class="pw-sec-h">Logo</div>
                     <label class="field-label" for="pw-logo-mode">Source</label>
-                    <select id="pw-logo-mode" onchange="pwCapture()"><option value="none">None</option><option value="text">Text wordmark</option><option value="image">Image URL / data URI</option><option value="project">Reuse project logo</option></select>
-                    <div id="pw-logo-text-wrap" style="margin-top:10px;display:none;"><label class="field-label" for="pw-logo-text">Wordmark text</label><input type="text" id="pw-logo-text" placeholder="ACME" oninput="pwCapture()"></div>
+                    <select id="pw-logo-mode" onchange="pwCapture()"><option value="none">None</option><option value="text">Text wordmark</option><option value="image">Image URL / data URI</option><option value="svg">Paste SVG code</option><option value="project">Reuse project logo</option></select>
+                    <div id="pw-logo-text-wrap" style="margin-top:10px;display:none;">
+                        <label class="field-label" for="pw-logo-text">Wordmark text</label>
+                        <input type="text" id="pw-logo-text" placeholder="ACME" oninput="pwCapture()">
+                        <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px;">
+                            <div><label class="field-label" for="pw-logo-font">Font</label>
+                                <select id="pw-logo-font" onchange="pwCapture()">
+                                    <option value="Arial, Helvetica, sans-serif">Arial</option>
+                                    <option value="'Segoe UI', Tahoma, sans-serif">Segoe UI</option>
+                                    <option value="'Helvetica Neue', Helvetica, Arial, sans-serif">Helvetica Neue</option>
+                                    <option value="Verdana, Geneva, sans-serif">Verdana</option>
+                                    <option value="Tahoma, Geneva, sans-serif">Tahoma</option>
+                                    <option value="'Trebuchet MS', Verdana, sans-serif">Trebuchet MS</option>
+                                    <option value="Georgia, 'Times New Roman', serif">Georgia</option>
+                                    <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                                    <option value="Garamond, Georgia, serif">Garamond</option>
+                                    <option value="'Courier New', Courier, monospace">Courier New</option>
+                                    <option value="'Gill Sans', 'Gill Sans MT', Calibri, sans-serif">Gill Sans</option>
+                                    <option value="Impact, Haettenschweiler, sans-serif">Impact</option>
+                                    <option value="'Century Gothic', 'Apple Gothic', sans-serif">Century Gothic</option>
+                                </select>
+                            </div>
+                            <div><label class="field-label" for="pw-logo-weight">Weight</label>
+                                <select id="pw-logo-weight" onchange="pwCapture()"><option value="400">Regular</option><option value="600">Semibold</option><option value="700" selected>Bold</option><option value="800">Extrabold</option><option value="900">Black</option></select>
+                            </div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px;align-items:end;">
+                            <div><label class="field-label" for="pw-logo-size">Size (px)</label><input type="number" id="pw-logo-size" value="22" min="12" max="64" oninput="pwCapture()"></div>
+                            <div><label class="field-label" for="pw-logo-spacing">Letter-spacing</label><input type="number" id="pw-logo-spacing" value="0.5" step="0.5" min="-2" max="10" oninput="pwCapture()"></div>
+                            <label style="font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px;padding-bottom:7px;"><input type="checkbox" id="pw-logo-upper" onchange="pwCapture()"> UPPER</label>
+                        </div>
+                        <label style="font-size:12px;color:var(--text2);display:flex;align-items:center;gap:8px;margin-top:8px;"><input type="checkbox" id="pw-logo-usetheme" checked onchange="pwCapture()"> Use theme color</label>
+                    </div>
                     <div id="pw-logo-url-wrap" style="margin-top:10px;display:none;"><label class="field-label" for="pw-logo-url">Image URL or data URI</label><input type="text" id="pw-logo-url" placeholder="https://… or data:image/png;base64,…" oninput="pwCapture()"></div>
+                    <div id="pw-logo-svg-wrap" style="margin-top:10px;display:none;">
+                        <label class="field-label" for="pw-logo-svg">SVG code</label>
+                        <textarea id="pw-logo-svg" rows="4" placeholder="&lt;svg xmlns=…&gt;…&lt;/svg&gt;" oninput="pwCapture()" style="width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-input);color:var(--text);box-sizing:border-box;resize:vertical;"></textarea>
+                        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('pw-logo-trace-file').click()">Trace image &rarr; SVG</button>
+                            <input type="file" id="pw-logo-trace-file" accept="image/*" style="display:none;" onchange="pwTraceImage(this.files[0])">
+                            <span id="pw-logo-trace-note" style="font-size:11px;color:var(--text3);">Flat / high-contrast logos trace best; the result is approximate.</span>
+                        </div>
+                    </div>
                     <div id="pw-logo-proj-note" class="field-hint" style="display:none;"></div>
                 </div>
 
@@ -2747,6 +2802,7 @@
                             </div>
                             <div style="margin-top:12px;">
                                 <label class="field-label" for="wiz-proj-signature">Email signature HTML <span style="font-weight:400;color:var(--text3)">(appended to the email body in preview &amp; export)</span></label>
+                                <select id="wiz-sig-picker" onchange="wizApplySavedSignature(this.value)" style="width:100%;margin-bottom:8px;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;"><option value="">Use a saved signature…</option></select>
                                 <textarea id="wiz-proj-signature" class="b64-ta" rows="3" placeholder="&lt;table&gt;…&lt;/table&gt;" oninput="onProjInput()"></textarea>
                                 <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
                                     <button type="button" class="btn btn-secondary btn-sm" onclick="openSignatureForWizard()">Build with Signature Creator</button>
@@ -3247,6 +3303,17 @@
 </div>
 
 <!-- ═══════════════════════════════════════════
+     SAVE RESULT (consistent hand-off after a builder/wizard save)
+═══════════════════════════════════════════ -->
+<div id="save-result-modal" class="ep-overlay" style="display:none;z-index:5600;align-items:center;justify-content:center;" onclick="if(event.target===this)closeSaveResult()">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;max-width:460px;width:92%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+        <div style="font-size:16px;font-weight:700;margin-bottom:6px;">&#10003; Saved to the library</div>
+        <div id="sr-name" style="color:var(--text2);font-size:13px;margin-bottom:18px;"></div>
+        <div id="sr-actions" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
      BASE64 IMAGE CONVERTER (Tools)
 ═══════════════════════════════════════════ -->
 <div id="view-base64" class="view">
@@ -3734,7 +3801,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.46.0';
+const APP_VERSION = '2.47.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5094,6 +5161,7 @@ function toggleProjectSettings() {
         document.getElementById('proj-website').value   = p.website || '';
         document.getElementById('proj-domain').value    = p.domain || '';
         document.getElementById('proj-signature').value = p.signatureHtml || '';
+        detailRenderSigPicker();
         document.getElementById('proj-imagemode').value = (p.imageMode === 'separate') ? 'separate' : 'embed';
         _projLogoDraft = p.logo || '';
         document.getElementById('proj-logo-status').textContent = p.logo ? 'Logo set (base64)' : 'No logo set';
@@ -7227,6 +7295,7 @@ function startWizard() {
     document.getElementById('wiz-proj-website').value = '';
     document.getElementById('wiz-proj-domain').value = '';
     document.getElementById('wiz-proj-signature').value = '';
+    wizRenderSigPicker();
     document.getElementById('wiz-proj-logo-status').textContent = 'No logo set';
     document.getElementById('wiz-proj-imagemode').value = 'embed';
     document.getElementById('btn-info-next').disabled = true;
@@ -9352,7 +9421,41 @@ function sigCancelToWizard() {
 function clearWizSignature() {
     const ta = document.getElementById('wiz-proj-signature');
     if (ta) ta.value = '';
+    const sel = document.getElementById('wiz-sig-picker'); if (sel) sel.value = '';
     if (typeof onProjInput === 'function') onProjInput();
+}
+// Populate a signature <select> from the saved-signature library.
+function _sigPickerOptions(selectedHtml) {
+    const arr = (typeof loadSignatures === 'function') ? loadSignatures() : [];
+    let opts = '<option value="">Use a saved signature…</option>';
+    opts += arr.map(s => `<option value="${escHtml(s.id)}">${escHtml(s.name || 'Signature')}</option>`).join('');
+    return opts;
+}
+function wizRenderSigPicker() {
+    const sel = document.getElementById('wiz-sig-picker');
+    if (sel) sel.innerHTML = _sigPickerOptions();
+}
+function wizApplySavedSignature(id) {
+    if (!id) return;
+    const m = (typeof loadSignatures === 'function' ? loadSignatures() : []).find(x => x.id === id);
+    if (!m) return;
+    const ta = document.getElementById('wiz-proj-signature');
+    if (ta) ta.value = m.html || '';
+    if (typeof onProjInput === 'function') onProjInput();
+    showToast('Applied saved signature “' + (m.name || 'Signature') + '”');
+}
+// Mirror in the campaign-detail project settings.
+function detailRenderSigPicker() {
+    const sel = document.getElementById('proj-sig-picker');
+    if (sel) sel.innerHTML = _sigPickerOptions();
+}
+function detailApplySavedSignature(id) {
+    if (!id) return;
+    const m = (typeof loadSignatures === 'function' ? loadSignatures() : []).find(x => x.id === id);
+    if (!m) return;
+    const ta = document.getElementById('proj-signature');
+    if (ta) ta.value = m.html || '';
+    showToast('Applied saved signature “' + (m.name || 'Signature') + '”');
 }
 
 // Generic clipboard copy with visual feedback (reuses fallbackCopy from the cloner).
@@ -10449,6 +10552,7 @@ function _returnToCampaignLogin(id) {
     if (typeof toPanel === 'function') toPanel('login');
     if (typeof renderWizLoginCats === 'function') renderWizLoginCats();
     if (typeof renderWizLoginList === 'function') renderWizLoginList();
+    _wizFlashSelected('wiz-login-list');
 }
 function _returnToCampaignEmail(id) {
     createReturnToCampaign = false;
@@ -10458,6 +10562,60 @@ function _returnToCampaignEmail(id) {
     if (typeof toPanel === 'function') toPanel('email');
     if (typeof renderWizEmailCats === 'function') renderWizEmailCats();
     if (typeof renderWizEmailList === 'function') renderWizEmailList();
+    _wizFlashSelected('wiz-email-list');
+}
+// Scroll the just-selected wizard row into view and flash it, so a freshly built
+// template is never something the user has to hunt for.
+function _wizFlashSelected(listId) {
+    setTimeout(() => {
+        const list = document.getElementById(listId); if (!list) return;
+        const sel = list.querySelector('.sel, .selected, [data-selected="1"]') || list.querySelector('[style*="var(--accent)"]');
+        if (!sel) return;
+        try { sel.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { sel.scrollIntoView(); }
+        const prev = sel.style.boxShadow;
+        sel.style.transition = 'box-shadow .3s'; sel.style.boxShadow = '0 0 0 2px var(--accent)';
+        setTimeout(() => { sel.style.boxShadow = prev; }, 1400);
+    }, 60);
+}
+
+// ── Consistent post-save hand-off (both wizards + both Create-New flows) ─────────
+let _saveResult = null;
+function showSaveResult(opts) {
+    // opts: { kind:'login'|'email', id, title, toCampaign:bool }
+    _saveResult = opts || {};
+    document.getElementById('sr-name').innerHTML =
+        (opts.title ? '<strong>' + escHtml(opts.title) + '</strong> — ' : '') +
+        (opts.kind === 'email' ? 'email template' : 'login page') + ' is in your library.';
+    const acts = [];
+    if (opts.toCampaign) {
+        acts.push(['btn btn-primary', 'Use in this campaign &rarr;', 'srUseInCampaign()']);
+        acts.push(['btn btn-ghost', 'Open in Library', 'srOpenLibrary()']);
+    } else {
+        acts.push(['btn btn-primary', 'Use in a new campaign &rarr;', 'srUseInNewCampaign()']);
+        acts.push(['btn btn-ghost', 'Open in Library', 'srOpenLibrary()']);
+        acts.push(['btn btn-ghost', 'Stay here &amp; build another', 'closeSaveResult()']);
+    }
+    document.getElementById('sr-actions').innerHTML = acts.map(a => `<button class="${a[0]}" onclick="${a[2]}" style="width:100%;">${a[1]}</button>`).join('');
+    document.getElementById('save-result-modal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+function closeSaveResult() {
+    document.getElementById('save-result-modal').style.display = 'none';
+    document.body.style.overflow = '';
+}
+function srOpenLibrary() { const k = _saveResult && _saveResult.kind; closeSaveResult(); showLibrary(k === 'email' ? 'email' : 'login'); }
+function srUseInCampaign() {
+    const r = _saveResult; closeSaveResult();
+    if (!r) return;
+    if (r.kind === 'email') _returnToCampaignEmail(r.id); else _returnToCampaignLogin(r.id);
+}
+function srUseInNewCampaign() {
+    const r = _saveResult; closeSaveResult();
+    if (!r) return;
+    startWizard();
+    if (r.kind === 'email') { const t = getEmailTpl(r.id); if (t) wiz.emailTemplate = t; }
+    else if (typeof selectWizLogin === 'function') { selectWizLogin(r.id); }
+    showToast('New campaign — your template is pre-selected on its step');
 }
 
 function showCreateNew(type) {
@@ -10575,8 +10733,9 @@ async function saveCreateTemplate() {
         const ok = await saveCustomEmails(emails);
         if (!ok) return setErr('Could not save — this email is too large for browser storage. Use Download to keep it as a file.');
         showToast('Email added to the library');
-        if (createReturnToCampaign) { _returnToCampaignEmail(id); return; }
-        showLibrary('email');
+        const _toC = createReturnToCampaign; createReturnToCampaign = false;
+        const _crb = document.getElementById('create-return-banner'); if (_crb) _crb.style.display = 'none';
+        showSaveResult({ kind: 'email', id, title: name, toCampaign: _toC });
     } else {
         const tpls = loadTemplates();
         const id = 'lpc-' + Date.now().toString(36) + rand;
@@ -10587,8 +10746,9 @@ async function saveCreateTemplate() {
         const ok = await saveTemplates(tpls);
         if (!ok) return setErr('Could not save — this page is too large for browser storage. Use Download to keep it as a file.');
         showToast('Login page added to the library');
-        if (createReturnToCampaign) { _returnToCampaignLogin(id); return; }
-        showLibrary('login');
+        const _toC2 = createReturnToCampaign; createReturnToCampaign = false;
+        const _crb2 = document.getElementById('create-return-banner'); if (_crb2) _crb2.style.display = 'none';
+        showSaveResult({ kind: 'login', id, title: name, toCampaign: _toC2 });
     }
 }
 
@@ -10943,7 +11103,9 @@ const PW_SSO_DEFAULT = ['google','microsoft'];
 
 const pwState = {
     company:'', heading:'Sign in', subtitle:'', footer:'',
-    logoMode:'none', logoText:'', logoUrl:'', projectLogo:'',
+    footerStyle:'simple', footerLinks:'',
+    logoMode:'none', logoText:'', logoUrl:'', logoSvg:'', projectLogo:'',
+    logoFont:'Arial, Helvetica, sans-serif', logoWeight:'700', logoSize:22, logoSpacing:0.5, logoUpper:false, logoUseTheme:true,
     bgType:'solid', bgColor:'#f3f4f6', gradFrom:'#1e3a8a', gradTo:'#2563eb', gradAngle:135, bgImage:'', bgDim:35,
     theme:'#2563eb', style:'card-center',
     idField:'email', flow:'single', btnText:'Sign in', btnStyle:'solid', remember:false, redirect:'https://login.microsoftonline.com/',
@@ -11029,7 +11191,11 @@ function pwCapture() {
     if (pwMode === 'email') { pweCapture(); return; }
     pwOverride = null;   // a control changed — drop any hand-edited HTML and regenerate
     pwState.company  = g('pw-company');  pwState.heading = g('pw-heading'); pwState.subtitle = g('pw-subtitle'); pwState.footer = g('pw-footer');
-    pwState.logoMode = g('pw-logo-mode') || 'none'; pwState.logoText = g('pw-logo-text'); pwState.logoUrl = g('pw-logo-url');
+    pwState.footerStyle = g('pw-footer-style') || 'simple'; pwState.footerLinks = g('pw-footer-links');
+    pwState.logoMode = g('pw-logo-mode') || 'none'; pwState.logoText = g('pw-logo-text'); pwState.logoUrl = g('pw-logo-url'); pwState.logoSvg = g('pw-logo-svg');
+    pwState.logoFont = g('pw-logo-font') || 'Arial, Helvetica, sans-serif'; pwState.logoWeight = g('pw-logo-weight') || '700';
+    pwState.logoSize = parseInt(g('pw-logo-size'), 10) || 22; pwState.logoSpacing = parseFloat(g('pw-logo-spacing')); if (isNaN(pwState.logoSpacing)) pwState.logoSpacing = 0.5;
+    pwState.logoUpper = ck('pw-logo-upper'); pwState.logoUseTheme = ck('pw-logo-usetheme');
     pwState.bgType   = g('pw-bg-type') || 'solid'; pwState.bgColor = pwNorm(g('pw-bg-color')) || '#f3f4f6';
     pwState.gradFrom = pwNorm(g('pw-grad-from')) || '#1e3a8a'; pwState.gradTo = pwNorm(g('pw-grad-to')) || '#2563eb'; pwState.gradAngle = parseInt(g('pw-grad-angle'), 10) || 135;
     pwState.bgImage  = g('pw-bg-image'); pwState.bgDim = isNaN(parseInt(g('pw-bg-dim'), 10)) ? 35 : parseInt(g('pw-bg-dim'), 10);
@@ -11044,6 +11210,7 @@ function pwCapture() {
     const show = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? 'block' : 'none'; };
     show('pw-logo-text-wrap', pwState.logoMode === 'text');
     show('pw-logo-url-wrap',  pwState.logoMode === 'image');
+    show('pw-logo-svg-wrap',  pwState.logoMode === 'svg');
     const pn = document.getElementById('pw-logo-proj-note');
     if (pn) { pn.style.display = pwState.logoMode === 'project' ? 'block' : 'none';
         pn.innerHTML = pwState.projectLogo ? 'Using the uploaded project logo.' : 'No project logo uploaded yet — add one in a campaign’s Project settings, or choose Image URL.'; }
@@ -11074,6 +11241,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Ar
 .pw-card{width:100%;max-width:400px;}
 .pw-logo-img{max-height:46px;max-width:210px;margin-bottom:18px;display:block;}
 .pw-logo-text{font-size:22px;font-weight:700;color:${c.accent};margin-bottom:18px;letter-spacing:.5px;}
+.pw-logo-svg{margin-bottom:18px;line-height:0;}
+.pw-logo-svg svg{max-height:46px;max-width:210px;height:auto;width:auto;display:block;}
+.pw-footer-links{margin-top:6px;}
+.pw-footer-links a{color:inherit;text-decoration:none;margin:0 7px;}
+.pw-footer-links a:first-child{margin-left:0;}
+.pw-footer-social a{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:${c.accent};color:#fff;font-size:11px;font-weight:700;text-decoration:none;margin:0 3px;}
 .pw-company{font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px;}
 h1{font-size:24px;font-weight:600;margin-bottom:6px;color:#111827;}
 .pw-sub{font-size:14px;color:#6b7280;margin-bottom:24px;}
@@ -11128,6 +11301,62 @@ h1{font-size:24px;font-weight:600;margin-bottom:6px;color:#111827;}
     return base;
 }
 
+// Strip anything executable from pasted/traced SVG before inlining it as a logo.
+function _pwSanitizeSvg(svg) {
+    if (!svg) return '';
+    let s = String(svg);
+    const i = s.search(/<svg[\s>]/i), j = s.toLowerCase().lastIndexOf('</svg>');
+    if (i >= 0 && j > i) s = s.slice(i, j + 6);
+    s = s.replace(/<script[\s\S]*?<\/script>/gi, '');
+    s = s.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    s = s.replace(/((?:xlink:)?href)\s*=\s*("javascript:[^"]*"|'javascript:[^']*')/gi, '');
+    return s;
+}
+// Footer designs for the generated login page.
+function pwFooterHtml(s, esc) {
+    esc = esc || escHtml;
+    const style = s.footerStyle || 'simple';
+    if (style === 'none') return '';
+    const text = s.footer ? esc(s.footer) : '';
+    const items = String(s.footerLinks || '').split(',').map(x => x.trim()).filter(Boolean);
+    const linksRow = items.length
+        ? `<div class="pw-footer-links">${items.map(t => `<a href="{{.URL}}">${esc(t)}</a>`).join('')}</div>`
+        : `<div class="pw-footer-links"><a href="{{.URL}}">Privacy</a><a href="{{.URL}}">Terms</a><a href="{{.URL}}">Help</a></div>`;
+    if (style === 'simple') return text ? `<div class="pw-footer">${text}</div>` : '';
+    if (style === 'rule') return (text || items.length) ? `<div class="pw-footer" style="border-top:1px solid #e5e7eb;padding-top:12px;">${text}</div>` : '';
+    if (style === 'links') return `<div class="pw-footer">${text}${linksRow}</div>`;
+    if (style === 'columns') return `<div class="pw-footer" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;text-align:left;"><span>${text || ''}</span>${linksRow}</div>`;
+    if (style === 'social') return `<div class="pw-footer"><div class="pw-footer-social"><a href="{{.URL}}" title="LinkedIn">in</a><a href="{{.URL}}" title="Facebook">f</a><a href="{{.URL}}" title="X">X</a></div>${text ? `<div style="margin-top:8px;">${text}</div>` : ''}</div>`;
+    return text ? `<div class="pw-footer">${text}</div>` : '';
+}
+// Image -> SVG tracer (offline, approximate) via vendored ImageTracer.
+function pwTraceImage(file) {
+    if (!file) return;
+    const note = document.getElementById('pw-logo-trace-note');
+    if (typeof ImageTracer === 'undefined') { if (note) note.textContent = 'Tracer not available.'; return; }
+    if (note) note.textContent = 'Tracing…';
+    const reader = new FileReader();
+    reader.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+            try {
+                const maxW = 480; let w = img.width, h = img.height;
+                if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+                const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                cv.getContext('2d').drawImage(img, 0, 0, w, h);
+                const imgd = cv.getContext('2d').getImageData(0, 0, w, h);
+                const svg = ImageTracer.imagedataToSVG(imgd, { numberofcolors: 8, ltres: 1, qtres: 1, scale: 1, strokewidth: 0, pathomit: 8, roundcoords: 1 });
+                const ta = document.getElementById('pw-logo-svg'); if (ta) ta.value = svg;
+                pwCapture();
+                if (note) note.textContent = 'Traced (~' + Math.round(svg.length / 1024) + ' KB) — approximate; tidy in the box if needed.';
+            } catch (e) { if (note) note.textContent = 'Could not trace this image.'; }
+        };
+        img.onerror = function () { if (note) note.textContent = 'Could not read that image.'; };
+        img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+}
+
 function pwGen(s) {
     const esc = escHtml;
     const accent = pwNorm(s.theme) || '#2563eb';
@@ -11147,8 +11376,14 @@ function pwGen(s) {
 
     let logo = '';
     if (s.logoMode === 'image' && s.logoUrl) logo = `<img src="${esc(s.logoUrl)}" alt="${esc(s.company || 'Logo')}" class="pw-logo-img">`;
+    else if (s.logoMode === 'svg' && s.logoSvg) logo = `<div class="pw-logo-svg">${_pwSanitizeSvg(s.logoSvg)}</div>`;
     else if (s.logoMode === 'project' && s.projectLogo) logo = `<img src="${esc(s.projectLogo)}" alt="${esc(s.company || 'Logo')}" class="pw-logo-img">`;
-    else if (s.logoMode === 'text' && (s.logoText || s.company)) logo = `<div class="pw-logo-text">${esc(s.logoText || s.company)}</div>`;
+    else if (s.logoMode === 'text' && (s.logoText || s.company)) {
+        let txt = s.logoText || s.company; if (s.logoUpper) txt = String(txt).toUpperCase();
+        const wmColor = (s.logoUseTheme === false) ? '#111827' : accent;
+        const wmStyle = `font-family:${s.logoFont || 'Arial, Helvetica, sans-serif'};font-weight:${s.logoWeight || 700};font-size:${s.logoSize || 22}px;letter-spacing:${(s.logoSpacing != null ? s.logoSpacing : 0.5)}px;color:${wmColor};`;
+        logo = `<div class="pw-logo-text" style="${wmStyle}">${esc(txt)}</div>`;
+    }
 
     const idType = s.idField === 'username' ? 'text' : 'email';
     const idLabel = s.idField === 'username' ? 'Username' : 'Email';
@@ -11162,7 +11397,7 @@ function pwGen(s) {
     const ssoHtml = s.ssoOn ? pwSsoHtml(s) : '';
     const linksHtml = (s.links && s.links.filter(l => l.text).length)
         ? `<div class="pw-extra">${s.links.filter(l => l.text).map(l => `<a href="${String(l.url || '{{.URL}}').replace(/"/g, '&quot;')}">${esc(l.text)}</a>`).join('')}</div>` : '';
-    const footerHtml = s.footer ? `<div class="pw-footer">${esc(s.footer)}</div>` : '';
+    const footerHtml = pwFooterHtml(s, esc);
 
     const fieldId = `<div class="pw-field"><label for="email">${idLabel}</label><input type="${idType}" id="email" name="email" placeholder="${esc(idPh)}" required></div>`;
     const fieldPw = `<div class="pw-field"><label for="password">Password</label><input type="password" id="password" name="password" placeholder="Password" required></div>`;
@@ -11342,8 +11577,9 @@ async function pwSave() {
         const ok = await saveCustomEmails(emails);
         if (!ok) return setErr('Could not save — too large for browser storage. Use Download instead.');
         showToast('Email added to the library');
-        if (pwReturnToCampaign) { _returnToCampaignEmail(id); return; }
-        showLibrary('email');
+        const toC = pwReturnToCampaign; pwReturnToCampaign = false;
+        const _rb = document.getElementById('pw-return-banner'); if (_rb) _rb.style.display = 'none';
+        showSaveResult({ kind: 'email', id, title, toCampaign: toC });
         return;
     }
     const title = (document.getElementById('pw-title').value || '').trim();
@@ -11357,8 +11593,9 @@ async function pwSave() {
     const ok = await saveTemplates(tpls);
     if (!ok) return setErr('Could not save — too large for browser storage. Use Download instead.');
     showToast('Login page added to the library');
-    if (pwReturnToCampaign) { _returnToCampaignLogin(id); return; }
-    showLibrary('login');
+    const toC2 = pwReturnToCampaign; pwReturnToCampaign = false;
+    const _rb2 = document.getElementById('pw-return-banner'); if (_rb2) _rb2.style.display = 'none';
+    showSaveResult({ kind: 'login', id, title, toCampaign: toC2 });
 }
 
 function pwDownload() {
