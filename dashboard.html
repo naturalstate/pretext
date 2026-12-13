@@ -3331,24 +3331,63 @@
                     <div><label class="field-label" for="sig-cta-label">CTA button text (optional)</label><input type="text" id="sig-cta-label" value="" placeholder="Book a meeting" oninput="sigRender()"></div>
                     <div><label class="field-label" for="sig-cta-url">CTA link (optional)</label><input type="text" id="sig-cta-url" value="" placeholder="https://…" oninput="sigRender()"></div>
                 </div>
-                <div class="field-hint">The <strong>Headshot</strong> layout uses the logo image as a round photo. LinkedIn + one CTA are used by <strong>Modern</strong> (CTA also by Card). Leave blank to omit.</div>
+                <div class="field-hint">LinkedIn + CTA button are used by <strong>Modern, Card, Banner, Badge</strong> (CTA also by Headshot/Sidebar). <strong>Headshot</strong> and <strong>Sidebar</strong> use the logo as a round photo; <strong>Monogram</strong> builds a tile from initials. Leave blank to omit.</div>
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
                     <div>
-                        <label class="field-label">Brand color</label>
-                        <input type="color" id="sig-color" value="#0067b8" oninput="sigRender()" style="width:100%;height:38px;padding:3px;cursor:pointer;">
+                        <label class="field-label" for="sig-style">Design</label>
+                        <select id="sig-style" onchange="sigRender()" style="width:100%;">
+                            <optgroup label="Essentials">
+                                <option value="classic">Classic — logo left, bar</option>
+                                <option value="stacked">Stacked — logo on top</option>
+                                <option value="minimal">Minimal — text only, accent line</option>
+                                <option value="compact">Compact — tight single block</option>
+                            </optgroup>
+                            <optgroup label="With photo / logo">
+                                <option value="headshot">Headshot — round photo left</option>
+                                <option value="sidebar">Sidebar — accent column left</option>
+                                <option value="mono">Monogram — initials tile</option>
+                            </optgroup>
+                            <optgroup label="Branded">
+                                <option value="card">Card — brand header strip</option>
+                                <option value="banner">Banner — full-width header</option>
+                                <option value="modern">Modern — CTA button + social</option>
+                                <option value="badge">Badge — pill role + social</option>
+                                <option value="elegant">Elegant — serif, centered</option>
+                            </optgroup>
+                        </select>
                     </div>
                     <div>
-                        <label class="field-label" for="sig-style">Layout</label>
-                        <select id="sig-style" onchange="sigRender()" style="width:100%;">
-                            <option value="classic">Classic — logo left, bar</option>
-                            <option value="stacked">Stacked — logo on top</option>
-                            <option value="minimal">Minimal — text only, accent line</option>
-                            <option value="headshot">Headshot — round photo left</option>
-                            <option value="card">Card — brand header strip</option>
-                            <option value="compact">Compact — tight single block</option>
-                            <option value="modern">Modern — CTA button + social</option>
+                        <label class="field-label" for="sig-font">Font</label>
+                        <select id="sig-font" onchange="sigRender()" style="width:100%;">
+                            <option value="arial">Arial / Helvetica (sans)</option>
+                            <option value="segoe">Segoe UI (sans)</option>
+                            <option value="verdana">Verdana (sans)</option>
+                            <option value="tahoma">Tahoma (sans)</option>
+                            <option value="trebuchet">Trebuchet MS (sans)</option>
+                            <option value="georgia">Georgia (serif)</option>
+                            <option value="times">Times New Roman (serif)</option>
+                            <option value="garamond">Garamond (serif)</option>
+                            <option value="courier">Courier New (mono)</option>
                         </select>
+                    </div>
+                </div>
+
+                <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <label class="field-label" style="margin:0;">Element colors</label>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="sigResetColors()" style="font-size:12px;">Reset to theme default</button>
+                    </div>
+                    <div id="sig-themes" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;"></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;">
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;"><input type="color" id="sig-color" value="#0067b8" oninput="sigRender()" style="width:30px;height:26px;padding:2px;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--bg-input);flex:none;">Accent / brand</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;"><input type="color" id="sig-color-name" value="#222222" oninput="sigRender()" style="width:30px;height:26px;padding:2px;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--bg-input);flex:none;">Name</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;"><input type="color" id="sig-color-title" value="#0067b8" oninput="sigRender()" style="width:30px;height:26px;padding:2px;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--bg-input);flex:none;">Job title</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;"><input type="color" id="sig-color-text" value="#555555" oninput="sigRender()" style="width:30px;height:26px;padding:2px;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--bg-input);flex:none;">Body text</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;"><input type="color" id="sig-color-link" value="#0067b8" oninput="sigRender()" style="width:30px;height:26px;padding:2px;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--bg-input);flex:none;">Links</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;"><input type="color" id="sig-color-tagline" value="#999999" oninput="sigRender()" style="width:30px;height:26px;padding:2px;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--bg-input);flex:none;">Tagline</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;"><input type="color" id="sig-color-cta-text" value="#ffffff" oninput="sigRender()" style="width:30px;height:26px;padding:2px;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--bg-input);flex:none;">Button / badge text</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;"><input type="color" id="sig-color-bg" value="#ffffff" oninput="sigRender()" style="width:30px;height:26px;padding:2px;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--bg-input);flex:none;">Card background</label>
                     </div>
                 </div>
 
@@ -3658,7 +3697,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.43.1';
+const APP_VERSION = '2.44.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -9007,6 +9046,7 @@ function showSignatureTool() {
     if (banner) banner.style.display = 'none';
     showView('signature');
     setNavActive('nav-tools');
+    sigRenderThemes();
     sigRenderSavedList();
     sigRender();
 }
@@ -9026,6 +9066,7 @@ function openSignatureForWizard() {
     if (campEl) campEl.textContent = (wiz && wiz.name) ? wiz.name : 'your campaign';
     showView('signature');
     setNavActive('nav-new');
+    sigRenderThemes();
     sigRender();
     window.scrollTo(0, 0);
 }
@@ -9188,109 +9229,201 @@ function sigClearLogo() {
     sigRender();
 }
 
+const SIG_FONTS = {
+    arial:     'Arial,Helvetica,sans-serif',
+    segoe:     "'Segoe UI',Arial,Helvetica,sans-serif",
+    verdana:   'Verdana,Geneva,sans-serif',
+    tahoma:    'Tahoma,Geneva,sans-serif',
+    trebuchet: "'Trebuchet MS',Helvetica,sans-serif",
+    georgia:   "Georgia,'Times New Roman',serif",
+    times:     "'Times New Roman',Times,serif",
+    garamond:  "Garamond,Georgia,serif",
+    courier:   "'Courier New',Courier,monospace"
+};
+
 function sigBuildHTML() {
-    const g = id => (document.getElementById(id).value || '').trim();
+    const g = id => { const el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
     const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const name = esc(g('sig-name')), title = esc(g('sig-title')), company = esc(g('sig-company'));
     const email = esc(g('sig-email')), phone = esc(g('sig-phone')), website = esc(g('sig-website'));
-    const tagline = esc(g('sig-tagline')), color = g('sig-color') || '#0067b8';
+    const tagline = esc(g('sig-tagline'));
     const style = g('sig-style');
+
+    // Per-element palette (each falls back sensibly when its input is blank).
+    const accent  = g('sig-color')          || '#0067b8';
+    const cName   = g('sig-color-name')     || '#222222';
+    const cTitle  = g('sig-color-title')    || accent;
+    const cText   = g('sig-color-text')     || '#555555';
+    const cLink   = g('sig-color-link')     || accent;
+    const cTag    = g('sig-color-tagline')  || '#999999';
+    const cCta    = g('sig-color-cta-text') || '#ffffff';
+    const cBg     = g('sig-color-bg')       || '#ffffff';
+    const cMuted  = cText;                              // company / secondary line
+
+    let ff = "font-family:" + (SIG_FONTS[g('sig-font')] || SIG_FONTS.arial) + ";";
+    if (style === 'elegant') ff = "font-family:" + SIG_FONTS.georgia + ";";
+
     const webHref = website ? (/^https?:\/\//i.test(website) ? website : 'https://' + website) : '';
     const logoImg = sigState.logo ? `<img src="${sigState.logo}" alt="${company || name} logo" style="display:block;border:0;max-height:56px;max-width:180px;">` : '';
-    const ff = "font-family:Arial,Helvetica,sans-serif;";
+    const avatarImg = sigState.logo ? `<img src="${sigState.logo}" alt="${name}" width="72" height="72" style="display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;">` : '';
+    const initials = (g('sig-name').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('') || '?').toUpperCase();
+
     const contactRows = [];
-    if (phone)   contactRows.push(`<span style="color:#555;">${phone}</span>`);
-    if (email)   contactRows.push(`<a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a>`);
-    if (website) contactRows.push(`<a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a>`);
+    if (phone)   contactRows.push(`<span style="color:${cText};">${phone}</span>`);
+    if (email)   contactRows.push(`<a href="mailto:${email}" style="color:${cLink};text-decoration:none;">${email}</a>`);
+    if (website) contactRows.push(`<a href="${webHref}" style="color:${cLink};text-decoration:none;">${website}</a>`);
     const contactLine = contactRows.join(' &nbsp;&bull;&nbsp; ');
 
-    // Optional LinkedIn + single CTA (used by headshot / card / modern layouts).
+    // Optional LinkedIn + single CTA.
     const linkedin = g('sig-linkedin');
     const liHref = linkedin ? (/^https?:\/\//i.test(linkedin) ? linkedin : 'https://' + linkedin) : '';
-    const liIcon = liHref ? `<a href="${esc(liHref)}" style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:${color};color:#fff;font-weight:bold;font-size:12px;text-decoration:none;border-radius:3px;">in</a>` : '';
+    const liIcon = liHref ? `<a href="${esc(liHref)}" style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:${accent};color:${cCta};font-weight:bold;font-size:12px;text-decoration:none;border-radius:3px;">in</a>` : '';
     const ctaLabel = esc(g('sig-cta-label'));
     const ctaUrlRaw = g('sig-cta-url');
     const ctaHref = ctaUrlRaw ? (/^https?:\/\//i.test(ctaUrlRaw) ? ctaUrlRaw : 'https://' + ctaUrlRaw) : '';
-    const ctaBtn = (ctaLabel && ctaHref) ? `<a href="${esc(ctaHref)}" style="display:inline-block;background:${color};color:#fff;text-decoration:none;font-weight:bold;font-size:12px;padding:8px 16px;border-radius:4px;">${ctaLabel} &rarr;</a>` : '';
-    const avatarImg = sigState.logo ? `<img src="${sigState.logo}" alt="${name}" width="72" height="72" style="display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;">` : '';
+    const ctaBtn = (ctaLabel && ctaHref) ? `<a href="${esc(ctaHref)}" style="display:inline-block;background:${accent};color:${cCta};text-decoration:none;font-weight:bold;font-size:12px;padding:8px 16px;border-radius:4px;">${ctaLabel} &rarr;</a>` : '';
+
+    const contactBlock =
+        (phone?`<div style="color:${cText};">${phone}</div>`:'') +
+        (email?`<div><a href="mailto:${email}" style="color:${cLink};text-decoration:none;">${email}</a></div>`:'') +
+        (website?`<div><a href="${webHref}" style="color:${cLink};text-decoration:none;">${website}</a></div>`:'');
 
     if (style === 'headshot') {
-        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr>
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};"><tr>
 ${avatarImg?`<td style="vertical-align:middle;padding-right:16px;">${avatarImg}</td>`:''}
 <td style="vertical-align:middle;">
-<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
-<div style="color:${color};font-weight:bold;">${title}${title&&company?' <span style="color:#666;font-weight:normal;">· '+company+'</span>':(company?'<span style="color:#666;font-weight:normal;">'+company+'</span>':'')}</div>
-${phone?`<div style="color:#555;margin-top:4px;">${phone}</div>`:''}
-${email?`<div><a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a></div>`:''}
-${website?`<div><a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a></div>`:''}
-${liIcon?`<div style="margin-top:6px;">${liIcon}</div>`:''}
-${tagline?`<div style="margin-top:8px;color:#999;font-size:11px;">${tagline}</div>`:''}
+<div style="font-weight:bold;font-size:16px;color:${cName};">${name}</div>
+<div style="color:${cTitle};font-weight:bold;">${title}${title&&company?' <span style="color:'+cMuted+';font-weight:normal;">· '+company+'</span>':(company?'<span style="color:'+cMuted+';font-weight:normal;">'+company+'</span>':'')}</div>
+${phone?`<div style="color:${cText};margin-top:4px;">${phone}</div>`:''}
+${email?`<div><a href="mailto:${email}" style="color:${cLink};text-decoration:none;">${email}</a></div>`:''}
+${website?`<div><a href="${webHref}" style="color:${cLink};text-decoration:none;">${website}</a></div>`:''}
+${(liIcon||ctaBtn)?`<div style="margin-top:6px;">${liIcon}${liIcon&&ctaBtn?'&nbsp;&nbsp;':''}${ctaBtn}</div>`:''}
+${tagline?`<div style="margin-top:8px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
 </td></tr></table>`;
     }
     if (style === 'card') {
-        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;border:1px solid #e3e3e3;border-radius:8px;overflow:hidden;"><tr><td style="background:${color};height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
-<tr><td style="padding:16px 18px;">
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};border:1px solid #e3e3e3;border-radius:8px;overflow:hidden;background:${cBg};"><tr><td style="background:${accent};height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+<tr><td style="padding:16px 18px;background:${cBg};">
 ${logoImg?`<div style="margin-bottom:8px;">${logoImg}</div>`:''}
-<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
-<div style="color:${color};font-weight:bold;">${title}</div>
-<div style="color:#666;margin-bottom:6px;">${company}</div>
-${phone?`<div style="color:#555;">${phone}</div>`:''}
-${email?`<div><a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a></div>`:''}
-${website?`<div><a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a></div>`:''}
+<div style="font-weight:bold;font-size:16px;color:${cName};">${name}</div>
+<div style="color:${cTitle};font-weight:bold;">${title}</div>
+<div style="color:${cMuted};margin-bottom:6px;">${company}</div>
+${contactBlock}
 ${ctaBtn?`<div style="margin-top:12px;">${ctaBtn}</div>`:''}
-${tagline?`<div style="margin-top:10px;color:#999;font-size:11px;">${tagline}</div>`:''}
+${tagline?`<div style="margin-top:10px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
 </td></tr></table>`;
     }
     if (style === 'compact') {
         const parts = [title, company].filter(Boolean).join(', ');
-        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr><td>
-<span style="font-weight:bold;color:#222;">${name}</span>${parts?` <span style="color:#666;">| ${parts}</span>`:''}
-${contactLine?`<div style="margin-top:3px;color:#555;">${contactLine}</div>`:''}
-${tagline?`<div style="margin-top:4px;color:#aaa;font-size:11px;">${tagline}</div>`:''}
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};"><tr><td>
+<span style="font-weight:bold;color:${cName};">${name}</span>${parts?` <span style="color:${cMuted};">| ${parts}</span>`:''}
+${contactLine?`<div style="margin-top:3px;color:${cText};">${contactLine}</div>`:''}
+${tagline?`<div style="margin-top:4px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
 </td></tr></table>`;
     }
     if (style === 'modern') {
-        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr>
-${logoImg?`<td style="vertical-align:top;padding-right:16px;border-right:2px solid ${color};">${logoImg}</td>`:''}
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};"><tr>
+${logoImg?`<td style="vertical-align:top;padding-right:16px;border-right:2px solid ${accent};">${logoImg}</td>`:''}
 <td style="vertical-align:top;padding-left:${logoImg?'16px':'0'};">
-<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
-<div style="color:#666;">${title}${title&&company?', ':''}${company}</div>
-<div style="margin-top:6px;">${phone?`<span style="color:#555;">${phone}</span>${email?'&nbsp;&nbsp;':''}`:''}${email?`<a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a>`:''}</div>
-${website?`<div><a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a></div>`:''}
+<div style="font-weight:bold;font-size:16px;color:${cName};">${name}</div>
+<div style="color:${cTitle};font-weight:bold;">${title}${title&&company?` <span style="color:${cMuted};font-weight:normal;">· ${company}</span>`:(company?`<span style="color:${cMuted};">${company}</span>`:'')}</div>
+<div style="margin-top:6px;">${phone?`<span style="color:${cText};">${phone}</span>${email?'&nbsp;&nbsp;':''}`:''}${email?`<a href="mailto:${email}" style="color:${cLink};text-decoration:none;">${email}</a>`:''}</div>
+${website?`<div><a href="${webHref}" style="color:${cLink};text-decoration:none;">${website}</a></div>`:''}
 ${(liIcon||ctaBtn)?`<div style="margin-top:10px;">${liIcon}${liIcon&&ctaBtn?'&nbsp;&nbsp;':''}${ctaBtn}</div>`:''}
-${tagline?`<div style="margin-top:8px;color:#999;font-size:11px;">${tagline}</div>`:''}
+${tagline?`<div style="margin-top:8px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
 </td></tr></table>`;
     }
-
     if (style === 'minimal') {
-        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr><td style="border-left:3px solid ${color};padding:2px 0 2px 12px;">
-<div style="font-weight:bold;font-size:15px;color:#222;">${name}</div>
-<div style="color:#666;">${title}${title&&company?', ':''}${company}</div>
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};"><tr><td style="border-left:3px solid ${accent};padding:2px 0 2px 12px;">
+<div style="font-weight:bold;font-size:15px;color:${cName};">${name}</div>
+<div style="color:${cTitle};">${title}${title&&company?` <span style="color:${cMuted};">· ${company}</span>`:(company?`<span style="color:${cMuted};">${company}</span>`:'')}</div>
 ${contactLine?`<div style="margin-top:4px;">${contactLine}</div>`:''}
-${tagline?`<div style="margin-top:6px;color:#999;font-size:11px;">${tagline}</div>`:''}
+${tagline?`<div style="margin-top:6px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
 </td></tr></table>`;
     }
     if (style === 'stacked') {
-        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr><td>
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};"><tr><td>
 ${logoImg?`<div style="margin-bottom:8px;">${logoImg}</div>`:''}
-<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
-<div style="color:${color};font-weight:bold;">${title}</div>
-<div style="color:#666;">${company}</div>
+<div style="font-weight:bold;font-size:16px;color:${cName};">${name}</div>
+<div style="color:${cTitle};font-weight:bold;">${title}</div>
+<div style="color:${cMuted};">${company}</div>
 ${contactLine?`<div style="margin-top:6px;">${contactLine}</div>`:''}
-${tagline?`<div style="margin-top:8px;color:#999;font-size:11px;border-top:1px solid #eee;padding-top:6px;">${tagline}</div>`:''}
+${tagline?`<div style="margin-top:8px;color:${cTag};font-size:11px;border-top:1px solid #eee;padding-top:6px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    if (style === 'banner') {
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};border:1px solid #e3e3e3;border-radius:8px;overflow:hidden;background:${cBg};">
+<tr><td style="background:${accent};padding:14px 18px;">
+<div style="font-weight:bold;font-size:17px;color:${cCta};">${name}</div>
+<div style="color:${cCta};font-size:13px;">${title}${title&&company?' · '+company:(company||'')}</div>
+</td></tr>
+<tr><td style="padding:14px 18px;background:${cBg};">
+${logoImg?`<div style="margin-bottom:8px;">${logoImg}</div>`:''}
+${contactBlock}
+${(liIcon||ctaBtn)?`<div style="margin-top:12px;">${liIcon}${liIcon&&ctaBtn?'&nbsp;&nbsp;':''}${ctaBtn}</div>`:''}
+${tagline?`<div style="margin-top:10px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    if (style === 'sidebar') {
+        const sideInner = avatarImg
+            ? avatarImg
+            : `<span style="display:inline-block;color:${cCta};font-weight:bold;font-size:26px;">${initials}</span>`;
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};border:1px solid #e3e3e3;border-radius:8px;overflow:hidden;"><tr>
+<td style="background:${accent};vertical-align:middle;text-align:center;padding:16px;width:96px;">${sideInner}</td>
+<td style="vertical-align:top;padding:14px 18px;background:${cBg};">
+<div style="font-weight:bold;font-size:16px;color:${cName};">${name}</div>
+<div style="color:${cTitle};font-weight:bold;">${title}</div>
+<div style="color:${cMuted};margin-bottom:6px;">${company}</div>
+${contactBlock}
+${ctaBtn?`<div style="margin-top:10px;">${ctaBtn}</div>`:''}
+${tagline?`<div style="margin-top:8px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    if (style === 'mono') {
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};"><tr>
+<td style="vertical-align:top;padding-right:16px;">
+<table cellpadding="0" cellspacing="0" border="0"><tr><td style="width:64px;height:64px;background:${accent};border-radius:10px;text-align:center;vertical-align:middle;">
+<span style="color:${cCta};font-weight:bold;font-size:26px;">${initials}</span>
+</td></tr></table>
+</td>
+<td style="vertical-align:top;">
+<div style="font-weight:bold;font-size:16px;color:${cName};">${name}</div>
+<div style="color:${cTitle};font-weight:bold;">${title}${title&&company?` <span style="color:${cMuted};font-weight:normal;">· ${company}</span>`:(company?`<span style="color:${cMuted};">${company}</span>`:'')}</div>
+<div style="margin-top:6px;">${contactBlock}</div>
+${tagline?`<div style="margin-top:8px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    if (style === 'badge') {
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};"><tr>
+${avatarImg?`<td style="vertical-align:middle;padding-right:16px;">${avatarImg}</td>`:''}
+<td style="vertical-align:middle;">
+<div style="font-weight:bold;font-size:16px;color:${cName};">${name}</div>
+${title?`<div style="margin:4px 0;"><span style="display:inline-block;background:${accent};color:${cCta};border-radius:12px;padding:3px 10px;font-size:11px;font-weight:bold;">${title}</span>${company?` <span style="color:${cMuted};">${company}</span>`:''}</div>`:(company?`<div style="color:${cMuted};">${company}</div>`:'')}
+${contactBlock}
+${(liIcon||ctaBtn)?`<div style="margin-top:8px;">${liIcon}${liIcon&&ctaBtn?'&nbsp;&nbsp;':''}${ctaBtn}</div>`:''}
+${tagline?`<div style="margin-top:8px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
+</td></tr></table>`;
+    }
+    if (style === 'elegant') {
+        const parts = [title, company].filter(Boolean).join(' &mdash; ');
+        return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};"><tr><td style="text-align:center;padding:4px 2px;">
+<div style="border-top:1px solid ${accent};width:44px;margin:0 auto 10px;line-height:0;font-size:0;">&nbsp;</div>
+<div style="font-weight:bold;font-size:17px;color:${cName};letter-spacing:.5px;">${name}</div>
+${parts?`<div style="color:${cTitle};font-size:11px;text-transform:uppercase;letter-spacing:1.5px;margin-top:3px;">${parts}</div>`:''}
+${contactLine?`<div style="margin-top:8px;color:${cText};font-size:12px;">${contactLine}</div>`:''}
+<div style="border-top:1px solid #e3e3e3;width:64px;margin:10px auto 0;line-height:0;font-size:0;">&nbsp;</div>
+${tagline?`<div style="margin-top:8px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
 </td></tr></table>`;
     }
     // classic — logo left, vertical bar, details right
-    return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:#333;"><tr>
-${logoImg?`<td style="vertical-align:top;padding-right:16px;">${logoImg}</td><td style="width:1px;background:${color};"></td>`:''}
+    return `<table cellpadding="0" cellspacing="0" border="0" style="${ff}font-size:13px;color:${cText};"><tr>
+${logoImg?`<td style="vertical-align:top;padding-right:16px;">${logoImg}</td><td style="width:1px;background:${accent};"></td>`:''}
 <td style="vertical-align:top;padding-left:${logoImg?'16px':'0'};">
-<div style="font-weight:bold;font-size:16px;color:#222;">${name}</div>
-<div style="color:${color};font-weight:bold;">${title}</div>
-<div style="color:#666;margin-bottom:6px;">${company}</div>
-${phone?`<div style="color:#555;">${phone}</div>`:''}
-${email?`<div><a href="mailto:${email}" style="color:${color};text-decoration:none;">${email}</a></div>`:''}
-${website?`<div><a href="${webHref}" style="color:${color};text-decoration:none;">${website}</a></div>`:''}
-${tagline?`<div style="margin-top:8px;color:#999;font-size:11px;">${tagline}</div>`:''}
+<div style="font-weight:bold;font-size:16px;color:${cName};">${name}</div>
+<div style="color:${cTitle};font-weight:bold;">${title}</div>
+<div style="color:${cMuted};margin-bottom:6px;">${company}</div>
+${contactBlock}
+${tagline?`<div style="margin-top:8px;color:${cTag};font-size:11px;">${tagline}</div>`:''}
 </td></tr></table>`;
 }
 
@@ -9304,14 +9437,42 @@ function sigRender() {
 
 // ── Signature library: save / load / download ────────────────────────────────────
 const SIG_KEY = 'pretext_signatures';
-const SIG_FIELDS = ['sig-name','sig-title','sig-company','sig-email','sig-phone','sig-website','sig-tagline','sig-linkedin','sig-cta-label','sig-cta-url','sig-color','sig-style'];
+const SIG_FIELDS = ['sig-name','sig-title','sig-company','sig-email','sig-phone','sig-website','sig-tagline','sig-linkedin','sig-cta-label','sig-cta-url','sig-color','sig-color-name','sig-color-title','sig-color-text','sig-color-link','sig-color-tagline','sig-color-cta-text','sig-color-bg','sig-font','sig-style'];
+// Defaults applied when a (possibly older) saved signature omits a field.
+const SIG_DEFAULTS = { 'sig-color':'#0067b8','sig-color-name':'#222222','sig-color-title':'#0067b8','sig-color-text':'#555555','sig-color-link':'#0067b8','sig-color-tagline':'#999999','sig-color-cta-text':'#ffffff','sig-color-bg':'#ffffff','sig-font':'arial','sig-style':'classic' };
+// Quick-apply colour themes — set every element colour at once.
+const SIG_THEMES = [
+    { name: 'Corporate blue', colors: { 'sig-color':'#0067b8','sig-color-name':'#1a2733','sig-color-title':'#0067b8','sig-color-text':'#55606b','sig-color-link':'#0067b8','sig-color-tagline':'#9aa4ae','sig-color-cta-text':'#ffffff','sig-color-bg':'#ffffff' } },
+    { name: 'Slate', colors: { 'sig-color':'#334155','sig-color-name':'#0f172a','sig-color-title':'#334155','sig-color-text':'#475569','sig-color-link':'#2563eb','sig-color-tagline':'#94a3b8','sig-color-cta-text':'#ffffff','sig-color-bg':'#ffffff' } },
+    { name: 'Emerald', colors: { 'sig-color':'#059669','sig-color-name':'#064e3b','sig-color-title':'#059669','sig-color-text':'#4b5563','sig-color-link':'#059669','sig-color-tagline':'#9ca3af','sig-color-cta-text':'#ffffff','sig-color-bg':'#ffffff' } },
+    { name: 'Crimson', colors: { 'sig-color':'#dc2626','sig-color-name':'#1f2937','sig-color-title':'#dc2626','sig-color-text':'#4b5563','sig-color-link':'#dc2626','sig-color-tagline':'#9ca3af','sig-color-cta-text':'#ffffff','sig-color-bg':'#ffffff' } },
+    { name: 'Gold', colors: { 'sig-color':'#b45309','sig-color-name':'#3f2d16','sig-color-title':'#b45309','sig-color-text':'#6b5b45','sig-color-link':'#b45309','sig-color-tagline':'#b8a888','sig-color-cta-text':'#ffffff','sig-color-bg':'#fdfaf3' } },
+    { name: 'Graphite (dark card)', colors: { 'sig-color':'#60a5fa','sig-color-name':'#f9fafb','sig-color-title':'#93c5fd','sig-color-text':'#d1d5db','sig-color-link':'#93c5fd','sig-color-tagline':'#9ca3af','sig-color-cta-text':'#0b1220','sig-color-bg':'#1f2937' } }
+];
+function sigApplyTheme(idx) {
+    const t = SIG_THEMES[idx]; if (!t) return;
+    Object.keys(t.colors).forEach(id => { const el = document.getElementById(id); if (el) el.value = t.colors[id]; });
+    sigRender();
+}
+function sigResetColors() { sigApplyTheme(0); }
+function sigRenderThemes() {
+    const wrap = document.getElementById('sig-themes'); if (!wrap) return;
+    wrap.innerHTML = SIG_THEMES.map((t, i) =>
+        `<button type="button" title="${escHtml(t.name)}" onclick="sigApplyTheme(${i})" style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;font-size:11px;border:1px solid var(--border);border-radius:14px;background:var(--bg-input);color:var(--text2);cursor:pointer;">`
+        + `<span style="width:12px;height:12px;border-radius:50%;background:${t.colors['sig-color']};border:1px solid rgba(0,0,0,.15);flex:none;"></span>${escHtml(t.name)}</button>`
+    ).join('');
+}
 function loadSignatures() { try { return JSON.parse(localStorage.getItem(SIG_KEY) || '[]'); } catch { return []; } }
 function saveSignatures(a) { localStorage.setItem(SIG_KEY, JSON.stringify(a)); }
 function sigStatus(m) { const el = document.getElementById('sig-save-status'); if (el) el.textContent = m; }
 function sigGetState() { const s = { logo: sigState.logo || '' }; SIG_FIELDS.forEach(id => { const el = document.getElementById(id); s[id] = el ? el.value : ''; }); return s; }
 function sigSetState(s) {
     if (!s) return;
-    SIG_FIELDS.forEach(id => { const el = document.getElementById(id); if (el && s[id] != null) el.value = s[id]; });
+    SIG_FIELDS.forEach(id => {
+        const el = document.getElementById(id); if (!el) return;
+        if (s[id] != null) el.value = s[id];
+        else if (SIG_DEFAULTS[id] != null) el.value = SIG_DEFAULTS[id];   // older saves lack the new colour/font fields
+    });
     sigState.logo = s.logo || '';
     sigLogoStatus(sigState.logo ? 'Logo embedded (base64).' : 'No logo set. Logos are embedded as base64 so they render without external calls.');
     sigRender();
