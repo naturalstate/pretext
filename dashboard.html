@@ -2003,7 +2003,7 @@
                 <input type="text" id="lib-login-search" placeholder="Search login pages..." oninput="renderLibLoginPages()" class="lib-search">
                 <div id="lib-login-cats" class="lib-cat-row"></div>
             </div>
-            <div class="lib-countbar"><div class="lib-count" id="lib-login-count"></div><div class="lib-viewtoggle" id="lib-login-viewtoggle"></div></div>
+            <div class="lib-countbar"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><div class="lib-count" id="lib-login-count"></div><span class="lib-sortslot" id="lib-login-sort"></span></div><div class="lib-viewtoggle" id="lib-login-viewtoggle"></div></div>
             <div class="lib-grid" id="lib-login-grid"></div>
         </div>
 
@@ -2013,7 +2013,7 @@
                 <input type="text" id="lib-email-search" placeholder="Search email templates..." oninput="renderLibEmails()" class="lib-search">
                 <div id="lib-email-cats" class="lib-cat-row"></div>
             </div>
-            <div class="lib-countbar"><div class="lib-count" id="lib-email-count"></div><div class="lib-viewtoggle" id="lib-email-viewtoggle"></div></div>
+            <div class="lib-countbar"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><div class="lib-count" id="lib-email-count"></div><span class="lib-sortslot" id="lib-email-sort"></span></div><div class="lib-viewtoggle" id="lib-email-viewtoggle"></div></div>
             <div class="lib-grid" id="lib-email-grid"></div>
         </div>
 
@@ -2023,7 +2023,7 @@
                 <input type="text" id="lib-mfa-search" placeholder="Search MFA pages..." oninput="renderLibMfaPages()" class="lib-search">
                 <div id="lib-mfa-cats" class="lib-cat-row"></div>
             </div>
-            <div class="lib-count" id="lib-mfa-count"></div>
+            <div class="lib-countbar"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><div class="lib-count" id="lib-mfa-count"></div><span class="lib-sortslot" id="lib-mfa-sort"></span></div></div>
             <div class="lib-grid" id="lib-mfa-grid"></div>
         </div>
     </div>
@@ -3096,9 +3096,8 @@
         </div>
         <div id="lpc-test-banner" style="display:none;align-items:center;gap:12px;padding:9px 16px;background:rgba(88,166,255,.08);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--text2);">
             <span style="color:var(--accent);font-weight:700;white-space:nowrap;">&#9654; Live test</span>
-            <span style="flex:1;">Submit the login form — or click Simulate — to see what gets captured and where the flow goes next.</span>
-            <button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;white-space:nowrap;" onclick="openLoginBehaviorFromTest()">&#9881; Post-submit &amp; gating</button>
-            <button class="btn btn-primary" style="padding:4px 10px;font-size:12px;white-space:nowrap;" onclick="pretextSimulateSubmit()">&#9654; Simulate submit</button>
+            <span style="flex:1;">Type a username and password in the form and press its Submit button to see what gets captured and where the flow goes next.</span>
+            <button id="lpc-test-behavior-btn" class="btn btn-ghost" style="padding:4px 10px;font-size:12px;white-space:nowrap;" onclick="openLoginBehaviorFromTest()">&#9881; Post-submit &amp; gating</button>
             <button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;white-space:nowrap;" onclick="pretextRetestLogin()">&#8635; Reset</button>
         </div>
         <div class="lpc-body">
@@ -3156,7 +3155,7 @@
 <!-- ═══════════════════════════════════════════
      LOGIN PAGE BEHAVIOR (A3 post-submit + B2 gating)
 ═══════════════════════════════════════════ -->
-<div id="login-behavior-modal" class="ep-overlay" style="display:none;" onclick="if(event.target===this)closeLoginBehavior()">
+<div id="login-behavior-modal" class="ep-overlay" style="display:none;z-index:6000;" onclick="if(event.target===this)closeLoginBehavior()">
     <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;max-width:580px;width:92%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5);">
         <div class="ep-modal-header">
             <span class="ep-modal-title">Post-submit &amp; gating &mdash; <span id="lbh-page-name"></span></span>
@@ -3697,7 +3696,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.44.0';
+const APP_VERSION = '2.45.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -6472,13 +6471,14 @@ function renderLibLoginCats() {
         const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '<svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Recommended' : c;
         return `<button onclick="libCatFilter='${c}';renderLibLoginCats();renderLibLoginPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
-    document.getElementById('lib-login-cats').innerHTML = chips + sortLibHtml('renderLibLoginPages()');
+    document.getElementById('lib-login-cats').innerHTML = chips;
+    { const _s = document.getElementById('lib-login-sort'); if (_s) _s.innerHTML = sortLibHtml('renderLibLoginPages()'); }
 }
 
 function renderLibLoginPages() {
     const search = (document.getElementById('lib-login-search')?.value || '').toLowerCase();
     const pages = sortLibItems(allLoginPages().filter(lp => {
-        if (search && !lp.title.toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
+        if (search && !(lp.title||'').toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
         if (libCatFilter === 'All') return true;
         if (libCatFilter === 'Starred') return isFav('login', lp.id);
         if (libCatFilter === 'New') return !!lp.isNew;
@@ -6501,15 +6501,13 @@ function renderLibLoginPages() {
         const starred = isFav('login', lp.id);
         let previewBtn = '';
         if (lp.isDesign) {
-            previewBtn = `<button onclick="event.stopPropagation();openLoginCustomizer('${lp.id}')">Customize &amp; Preview</button>`;
+            previewBtn = `<button onclick="event.stopPropagation();openLoginDesignPreview('${lp.id}')">Preview</button>`;
         } else if (lp.file || lp.html) {
             previewBtn = `<button onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview / Test</button>`;
         }
         const downloadBtn = (lp.file || lp.html) ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
         const copyBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
         const delBtn = (lp.isCustom || lp.isClone) ? `<button onclick="event.stopPropagation();deleteCustomLoginPage('${escHtml(lp.id)}')" title="Remove from library">Delete</button>` : '';
-        const _bhv = hasLoginBehavior(lp.id);
-        const behaviorBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();openLoginBehavior('${escHtml(lp.id)}')" title="Post-submit & gating behavior" style="${_bhv ? 'border-color:#0ea5e9;color:#0ea5e9;' : ''}">&#9881; Behavior${_bhv ? ' &#9679;' : ''}</button>` : '';
         const thumb = (lp.html && (lp.isCustom || lp.isClone)) ? libThumbIframe(lp.html) : libThumbHtml('login-pages/thumbs/' + encodeURIComponent(lp.id) + '.png', lp.title);
         return `<div class="lib-card">
             ${thumb}
@@ -6521,7 +6519,7 @@ function renderLibLoginPages() {
             <div class="lib-card-desc">${escHtml(lp.desc)}</div>
             <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.hasDark?'<span class="lib-card-tag" style="background:#1f2937;color:#c9d4e3;" title="Includes a light/dark toggle">&#9680; Dark mode</span>':''}${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}</div>
             </div>
-            <div class="lib-card-actions">${previewBtn}${behaviorBtn}${downloadBtn}${copyBtn}${delBtn}</div>
+            <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}${delBtn}</div>
         </div>`;
     }).join('');
 }
@@ -6629,7 +6627,8 @@ function renderLibEmailCats() {
         const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '<svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Recommended' : escHtml(c);
         return `<button onclick="libEmailCatFilter='${escHtml(c)}';renderLibEmailCats();renderLibEmails();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
-    document.getElementById('lib-email-cats').innerHTML = chips + sortLibHtml('renderLibEmails()');
+    document.getElementById('lib-email-cats').innerHTML = chips;
+    { const _s = document.getElementById('lib-email-sort'); if (_s) _s.innerHTML = sortLibHtml('renderLibEmails()'); }
 }
 
 function renderLibEmails() {
@@ -6709,7 +6708,8 @@ function renderLibMfaCats() {
         const label = c === 'Starred' ? '&#9733; Starred' : c === 'New' ? '&#9679; New' : c === 'Recommended' ? '<svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Recommended' : c;
         return `<button onclick="libMfaCatFilter='${c}';renderLibMfaCats();renderLibMfaPages();" style="padding:3px 12px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid ${active ? col : 'var(--border)'};background:${active ? col : 'transparent'};color:${active ? '#fff' : 'var(--text2)'};cursor:pointer;white-space:nowrap;font-family:inherit;">${label}</button>`;
     }).join('');
-    document.getElementById('lib-mfa-cats').innerHTML = chips + sortLibHtml('renderLibMfaPages()');
+    document.getElementById('lib-mfa-cats').innerHTML = chips;
+    { const _s = document.getElementById('lib-mfa-sort'); if (_s) _s.innerHTML = sortLibHtml('renderLibMfaPages()'); }
 }
 
 function renderLibMfaPages() {
@@ -7164,7 +7164,7 @@ function renderWizLoginCats() {
 function renderWizLoginList() {
     const search = (document.getElementById('wiz-login-search')?.value || '').toLowerCase();
     const pages = allLoginPages().filter(lp => {
-        if (search && !lp.title.toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
+        if (search && !(lp.title||'').toLowerCase().includes(search) && !(lp.desc||'').toLowerCase().includes(search)) return false;
         if (wizLoginCatFilter === 'All') return true;
         if (wizLoginCatFilter === 'Starred') return isFav('login', lp.id);
         if (wizLoginCatFilter === 'New') return !!lp.isNew;
@@ -7702,15 +7702,6 @@ function pretextRetestLogin() {
     if (loginTest.html != null || loginTest.file != null) _loadLoginTest(loginTest.html, loginTest.file, loginTest.title);
 }
 
-// Works for any page (incl. JS/SPA logins with no native <form> submit): scan every
-// field currently in the preview doc and show the capture + advance result.
-function pretextSimulateSubmit() {
-    const iframe = document.getElementById('lpc-iframe');
-    let doc; try { doc = iframe.contentDocument; } catch (e) {}
-    if (!doc) return;
-    const fields = _loginTestFields(doc);
-    iframe.srcdoc = brandedTestResultHtml(fields, loginTest.title, loginTest.behavior);
-}
 function openLoginBehaviorFromTest() { if (loginTest.id) openLoginBehavior(loginTest.id); else showToast('Open a library page to configure its behavior'); }
 
 function brandedTestResultHtml(fields, title, behavior) {
@@ -7752,27 +7743,41 @@ function brandedTestResultHtml(fields, title, behavior) {
     </body></html>`;
 }
 
-function _openLoginTestModal(title) {
+function _openLoginTestModal(title, opts) {
+    opts = opts || {};
     lpcDesignId = null;
     document.getElementById('lpc-title').textContent = 'Preview / Test — ' + title;
     document.querySelector('.lpc-sidebar').style.display = 'none';
     document.getElementById('lpc-footer').style.display = 'none';
     const banner = document.getElementById('lpc-test-banner');
     if (banner) banner.style.display = 'flex';
+    // Behavior (post-submit & gating) is a per-campaign config — never offered from the Library.
+    const behBtn = document.getElementById('lpc-test-behavior-btn');
+    if (behBtn) behBtn.style.display = opts.allowBehavior ? '' : 'none';
     document.getElementById('login-customizer-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
 
-function openLoginPagePreview(loginPageId) {
+function openLoginPagePreview(loginPageId, opts) {
     const lp = getLoginPage(loginPageId);
     if (!lp || (!lp.file && !lp.html)) return;
-    _openLoginTestModal(lp.title || lp.file || 'Cloned page');
+    _openLoginTestModal(lp.title || lp.file || 'Cloned page', opts);
     _loadLoginTest(lp.html, lp.file, lp.title || lp.file || 'this login page', lp.id);
 }
 
-function openLoginPagePreviewByFile(filePath, title) {
-    _openLoginTestModal(title || filePath);
+function openLoginPagePreviewByFile(filePath, title, opts) {
+    _openLoginTestModal(title || filePath, opts);
     _loadLoginTest(null, filePath, title || filePath);
+}
+
+// Read-only Library preview for customizable Design pages: render with saved-or-default
+// branding and show it in the test modal. Customization itself lives in the campaign flow.
+function openLoginDesignPreview(designId) {
+    const c = getSavedLoginCustomizations(designId) || defaultLoginCustomizations();
+    const lp = getLoginPage(designId);
+    const html = generateLoginPageHTML(designId, c);
+    _openLoginTestModal((lp && lp.title) || designId, { allowBehavior: false });
+    _loadLoginTest(html, null, (lp && lp.title) || 'this login page', designId);
 }
 
 // Override close to restore sidebar visibility
