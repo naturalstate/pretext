@@ -1023,6 +1023,7 @@
         .pw-fs { position: fixed !important; inset: 0 !important; z-index: 9000; margin: 0 !important; border-radius: 0 !important; max-height: none !important; overflow: auto; }
         .pw-fs #pw-preview-holder, .pw-fs #pw-code-ta,
         .pw-fs #create-preview-holder, .pw-fs #create-code-ta { height: calc(100vh - 70px) !important; }
+        .pw-fs #pw-code-wrap.ce-wrap { height: calc(100vh - 70px) !important; }
         .pw-fs #create-preview-frame { height: 100% !important; }
         .wiz-action-row { border: 1.5px dashed var(--accent) !important; background: var(--accent-dim); cursor: pointer; }
         .wiz-action-row:hover { background: var(--accent); }
@@ -1243,6 +1244,8 @@
             z-index: 1000; display: flex;
             padding: 0;
         }
+        #ie-code { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; border: 0; background: var(--bg2); color: var(--text); font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; padding: 12px; resize: none; }
+        @media (max-width: 860px) { .ie-split { grid-template-columns: 1fr !important; } }
         .ep-modal {
             background: var(--bg-card); border: none;
             border-radius: 0; box-shadow: none;
@@ -1775,6 +1778,7 @@
     </style>
     <script src="email-content.js"></script>
     <script src="qrcode.js"></script>
+    <script src="codeedit.js"></script>
 </head>
 <body>
 
@@ -3209,6 +3213,40 @@
 </div>
 
 <!-- ═══════════════════════════════════════════
+     ITEM CODE EDITOR (campaign login page / email)
+═══════════════════════════════════════════ -->
+<div id="item-editor-modal" class="ep-overlay" style="display:none;z-index:5200;">
+    <div style="background:var(--card);border:1px solid var(--border);width:100%;height:100%;display:flex;flex-direction:column;">
+        <div class="ep-modal-header">
+            <span class="ep-modal-title">Edit &mdash; <span id="ie-title"></span></span>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <button id="ie-reset" class="btn btn-ghost btn-sm" style="display:none;" onclick="itemEditorReset()">Reset to original</button>
+                <button class="ep-modal-close" onclick="closeItemEditor()">&#10005;</button>
+            </div>
+        </div>
+        <div class="ie-split" style="flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;">
+            <div style="display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--border);">
+                <div style="padding:7px 14px;font-size:12px;color:var(--text2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <span>HTML <span style="color:var(--text3)">&mdash; CSS &amp; JS appear inline</span></span>
+                    <span id="ie-status" style="color:var(--text3);font-size:11px;"></span>
+                </div>
+                <textarea id="ie-code" spellcheck="false"></textarea>
+            </div>
+            <div style="display:flex;flex-direction:column;min-height:0;">
+                <div style="padding:7px 14px;font-size:12px;color:var(--text2);border-bottom:1px solid var(--border);">Live preview</div>
+                <iframe id="ie-preview" sandbox="allow-same-origin" style="flex:1;border:0;background:#fff;min-height:0;"></iframe>
+            </div>
+        </div>
+        <div class="ep-modal-header" style="border-bottom:none;border-top:1px solid var(--border);justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-ghost" onclick="itemEditorCopy(this)">Copy HTML</button>
+            <button class="btn btn-ghost" onclick="itemEditorDownload()">Download</button>
+            <button class="btn btn-ghost" onclick="closeItemEditor()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveItemEditor()">Save changes</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
      BASE64 IMAGE CONVERTER (Tools)
 ═══════════════════════════════════════════ -->
 <div id="view-base64" class="view">
@@ -3696,7 +3734,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.45.0';
+const APP_VERSION = '2.46.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5118,13 +5156,15 @@ function renderProjEmails(c) {
     cnt.textContent = emails.length ? '· ' + emails.length : '';
     if (!emails.length) { list.innerHTML = `<div style="color:var(--text3);font-size:13px;">No emails yet — add one above.</div>`; return; }
     list.innerHTML = emails.map((e, i) => {
+        const edited = e.htmlOverride ? ' <span style="color:var(--accent);font-size:11px;">· edited</span>' : '';
         const actions =
-            `<button class="btn-preview-email" onclick="openEmailPreview('${escHtml(e.id)}', getCampaignCtx('${c.id}'))">Preview</button>` +
-            `<button class="btn-preview-email" onclick="downloadEmailHTML('${escHtml(e.id)}', getCampaignCtx('${c.id}'))">Download</button>` +
-            `<button class="btn-preview-email" onclick="copyEmailHTML('${escHtml(e.id)}')">Copy</button>` +
+            `<button class="btn-preview-email" onclick="projPreviewEmail('${c.id}','${escHtml(e.uid)}')">Preview</button>` +
+            `<button class="btn-preview-email" onclick="openEmailItemEditor('${c.id}','${escHtml(e.uid)}')">Edit</button>` +
+            `<button class="btn-preview-email" onclick="projDownloadEmail('${c.id}','${escHtml(e.uid)}')">Download</button>` +
+            `<button class="btn-preview-email" onclick="projCopyEmail('${c.id}','${escHtml(e.uid)}', this)">Copy</button>` +
             `<button class="btn-preview-email" style="color:var(--danger);border-color:var(--danger)" onclick="projRemoveEmail('${escHtml(e.uid)}')">Remove</button>`;
         return `<div class="proj-item"><div><span style="font-weight:600;">${i + 1}. ${escHtml(e.title)}</span>` +
-            ` <span style="font-weight:400;color:var(--text2);font-size:12px">— ${escHtml(e.ref || e.category || '')}</span></div>` +
+            ` <span style="font-weight:400;color:var(--text2);font-size:12px">— ${escHtml(e.ref || e.category || '')}</span>${edited}</div>` +
             projItemActions(actions) + `</div>`;
     }).join('');
 }
@@ -5139,12 +5179,16 @@ function renderProjLoginPages(c) {
         const meta = p.file ? ` <span style="font-family:monospace;font-weight:400;font-size:12px;color:var(--text2)">${escHtml(p.file)}</span>`
                    : p.isClone ? ` <span style="color:var(--text2);font-size:12px">(cloned)</span>`
                    : p.isDesign ? ` <span style="color:var(--text2);font-size:12px">(custom design)</span>` : '';
+        const bhvOn = _lbhHasBehavior(p.behavior);
+        const edited = p.edited ? ' <span style="color:var(--accent);font-size:11px;">· edited</span>' : '';
         const actions =
             `<button class="btn-preview-email" onclick="projPreviewLp('${c.id}','${escHtml(p.uid)}')">Preview</button>` +
+            `<button class="btn-preview-email" onclick="openLoginItemEditor('${c.id}','${escHtml(p.uid)}')">Edit</button>` +
+            `<button class="btn-preview-email" style="${bhvOn ? 'border-color:#0ea5e9;color:#0ea5e9;' : ''}" onclick="openCampaignBehavior('${c.id}','${escHtml(p.uid)}')" title="Post-submit & gating">&#9881; Behavior${bhvOn ? ' &#9679;' : ''}</button>` +
             `<button class="btn-preview-email" onclick="projDownloadLp('${c.id}','${escHtml(p.uid)}')">Download</button>` +
             `<button class="btn-preview-email" onclick="projCopyLp('${c.id}','${escHtml(p.uid)}', this)">Copy</button>` +
             `<button class="btn-preview-email" style="color:var(--danger);border-color:var(--danger)" onclick="projRemoveLoginPage('${escHtml(p.uid)}')">Remove</button>`;
-        return `<div class="proj-item"><div><span style="font-weight:600;">${i + 1}. ${escHtml(p.title)}</span>${meta}</div>` +
+        return `<div class="proj-item"><div><span style="font-weight:600;">${i + 1}. ${escHtml(p.title)}</span>${meta}${edited}</div>` +
             projItemActions(actions) + `</div>`;
     }).join('');
 }
@@ -5321,12 +5365,19 @@ function projPreviewLp(cid, uid) {
     document.getElementById('login-customizer-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
-async function _projLpResolveHtml(item) {
+// Base page HTML (override / clone / design / fetched file), WITHOUT behavior.
+async function _projLpBaseHtml(item) {
     let html = _projLpInlineHtml(item);
     if (!html && item.file) {
         try { html = await fetch(item.file).then(r => r.text()); } catch (e) { html = ''; }
         if (html) html = await inlineHtmlAssets(html, _baseDirOf(item.file));
     }
+    return html;
+}
+async function _projLpResolveHtml(item) {
+    let html = await _projLpBaseHtml(item);
+    // Campaign landing pages carry their own post-submit / gating behavior.
+    if (html && item.behavior) html = applyLoginBehavior(html, item.behavior);
     return html;
 }
 async function projDownloadLp(cid, uid) {
@@ -5346,6 +5397,161 @@ async function projCopyLp(cid, uid, btn) {
     if (html) copyText(html, btn);
 }
 
+// ── Campaign emails: honor a hand-edited override, else build from the template ──
+function _projEmailItem(cid, uid) {
+    const c = loadCampaigns().find(x => x.id === cid);
+    return c ? (c.emails || []).find(e => e.uid === uid) : null;
+}
+async function _projEmailResolveHtml(cid, uid) {
+    const e = _projEmailItem(cid, uid);
+    if (!e) return '';
+    if (e.htmlOverride) return e.htmlOverride;
+    return await buildEmailHtmlResolved(e.id, getCampaignCtx(cid), { imageMode: 'embed' });
+}
+function projPreviewEmail(cid, uid) {
+    const e = _projEmailItem(cid, uid);
+    if (!e) return;
+    if (e.htmlOverride) { _openSimpleHtmlPreview(e.htmlOverride, 'Email — ' + (e.title || '')); return; }
+    openEmailPreview(e.id, getCampaignCtx(cid));
+}
+async function projDownloadEmail(cid, uid) {
+    const e = _projEmailItem(cid, uid);
+    if (!e) return;
+    if (!e.htmlOverride) { downloadEmailHTML(e.id, getCampaignCtx(cid)); return; }
+    _downloadHtmlFile(e.htmlOverride, 'email-' + (e.title || 'template').trim().replace(/[^\w.-]+/g, '-') + '.html');
+}
+async function projCopyEmail(cid, uid, btn) {
+    const e = _projEmailItem(cid, uid);
+    if (!e) return;
+    if (e.htmlOverride) { copyText(e.htmlOverride, btn); return; }
+    copyEmailHTML(e.id);
+}
+
+// Minimal full-page HTML preview overlay (used for hand-edited email overrides).
+function _openSimpleHtmlPreview(html, title) {
+    let modal = document.getElementById('simple-html-preview');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'simple-html-preview';
+        modal.className = 'ep-overlay';
+        modal.style.cssText = 'display:none;z-index:5500;';
+        modal.onclick = (ev) => { if (ev.target === modal) _closeSimpleHtmlPreview(); };
+        modal.innerHTML = '<div class="ep-modal"><div class="ep-modal-header"><span class="ep-modal-title" id="shp-title"></span><button class="ep-modal-close" onclick="_closeSimpleHtmlPreview()">&#10005;</button></div><div class="ep-preview-area" style="padding:0;"><iframe id="shp-iframe" sandbox="allow-same-origin" style="width:100%;height:100%;border:0;background:#fff;"></iframe></div></div>';
+        document.body.appendChild(modal);
+    }
+    document.getElementById('shp-title').textContent = title || 'Preview';
+    document.getElementById('shp-iframe').srcdoc = html;
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+function _closeSimpleHtmlPreview() {
+    const m = document.getElementById('simple-html-preview');
+    if (m) m.style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+// ── Item code editor: hand-edit a campaign's landing page or email ───────────────
+// Saves a campaign-local override (login -> item.html+edited; email -> item.htmlOverride).
+// Never touches disk or the shared library/templates.
+let itemEditor = null;      // { kind:'login'|'email', campaignId, uid, canReset }
+let _ieCtl = null, _iePrevT = null;
+function _ieEnsureEditor() {
+    const ta = document.getElementById('ie-code');
+    if (!_ieCtl && window.CodeEdit) {
+        _ieCtl = CodeEdit.attach(ta, { lang: 'html' });
+        const w = ta.closest('.ce-wrap');
+        if (w) { w.style.flex = '1'; w.style.minHeight = '0'; w.style.border = '0'; w.style.borderRadius = '0'; }
+        ta.addEventListener('input', _iePreviewDebounced);
+    }
+    return _ieCtl;
+}
+function _ieValue() { return _ieCtl ? _ieCtl.getValue() : document.getElementById('ie-code').value; }
+function _ieSetValue(v) { if (_ieCtl) _ieCtl.setValue(v); else document.getElementById('ie-code').value = v; _iePreview(); }
+function _iePreviewDebounced() { clearTimeout(_iePrevT); _iePrevT = setTimeout(_iePreview, 300); }
+function _iePreview() { const f = document.getElementById('ie-preview'); if (f) f.srcdoc = _ieValue(); }
+
+function _ieShow(meta, html) {
+    _ieEnsureEditor();
+    itemEditor = meta;
+    document.getElementById('ie-title').textContent = meta.title || '';
+    const rb = document.getElementById('ie-reset'); if (rb) rb.style.display = meta.canReset ? 'inline-flex' : 'none';
+    document.getElementById('ie-status').textContent = '';
+    _ieSetValue(html || '');
+    document.getElementById('item-editor-modal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+async function openLoginItemEditor(cid, uid) {
+    const p = _projLpItem(cid, uid); if (!p) return;
+    document.getElementById('item-editor-modal').style.display = 'flex';   // show immediately (fetch may take a tick)
+    const html = await _projLpBaseHtml(p);
+    _ieShow({ kind: 'login', campaignId: cid, uid: uid, title: p.title || 'Login page', canReset: !!(p.edited && (p.file || p.isDesign)) }, html);
+}
+async function openEmailItemEditor(cid, uid) {
+    const e = _projEmailItem(cid, uid); if (!e) return;
+    document.getElementById('item-editor-modal').style.display = 'flex';
+    const html = e.htmlOverride ? e.htmlOverride : await buildEmailHtmlResolved(e.id, getCampaignCtx(cid), { imageMode: 'embed' });
+    _ieShow({ kind: 'email', campaignId: cid, uid: uid, title: e.title || 'Email', canReset: !!e.htmlOverride }, html);
+}
+function closeItemEditor() {
+    document.getElementById('item-editor-modal').style.display = 'none';
+    document.body.style.overflow = '';
+    itemEditor = null;
+}
+function saveItemEditor() {
+    if (!itemEditor) return;
+    const val = _ieValue();
+    const campaigns = loadCampaigns();
+    const c = campaigns.find(x => x.id === itemEditor.campaignId);
+    if (!c) return;
+    if (itemEditor.kind === 'login') {
+        const p = (c.loginPages || []).find(x => x.uid === itemEditor.uid); if (!p) return;
+        p.html = val; p.edited = true;
+    } else {
+        const e = (c.emails || []).find(x => x.uid === itemEditor.uid); if (!e) return;
+        e.htmlOverride = val;
+    }
+    saveCampaigns(campaigns);
+    try { renderProjLoginPages(c); renderProjEmails(c); } catch (e) {}
+    showToast('Saved — this campaign now uses your edited version');
+    closeItemEditor();
+}
+async function itemEditorReset() {
+    if (!itemEditor) return;
+    const campaigns = loadCampaigns();
+    const c = campaigns.find(x => x.id === itemEditor.campaignId);
+    if (!c) return;
+    let fresh = '';
+    if (itemEditor.kind === 'login') {
+        const p = (c.loginPages || []).find(x => x.uid === itemEditor.uid); if (!p) return;
+        delete p.html; delete p.edited;
+        saveCampaigns(campaigns);
+        fresh = await _projLpBaseHtml(p);
+    } else {
+        const e = (c.emails || []).find(x => x.uid === itemEditor.uid); if (!e) return;
+        delete e.htmlOverride;
+        saveCampaigns(campaigns);
+        fresh = await buildEmailHtmlResolved(e.id, getCampaignCtx(c.id), { imageMode: 'embed' });
+    }
+    itemEditor.canReset = false;
+    const rb = document.getElementById('ie-reset'); if (rb) rb.style.display = 'none';
+    _ieSetValue(fresh);
+    try { renderProjLoginPages(c); renderProjEmails(c); } catch (e) {}
+    showToast('Reverted to the original — save to keep the revert');
+}
+function itemEditorCopy(btn) { copyText(_ieValue(), btn); }
+function itemEditorDownload() {
+    const base = ((itemEditor && itemEditor.title) || 'item').trim().replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'item';
+    _downloadHtmlFile(_ieValue(), base + '.html');
+}
+
+// ── Reusable: attach syntax highlighting to any code <textarea> (app-wide) ───────
+function _ceAttach(id, lang) {
+    const ta = document.getElementById(id);
+    if (ta && window.CodeEdit && !ta.__ceCtl) return CodeEdit.attach(ta, { lang: lang || 'html' });
+    return ta && ta.__ceCtl;
+}
+function _ceRefresh(id) { const ta = document.getElementById(id); if (ta && ta.__ceCtl) ta.__ceCtl.refresh(); }
+function _ceSet(id, v) { const ta = document.getElementById(id); if (ta && ta.__ceCtl) ta.__ceCtl.setValue(v); else if (ta) ta.value = v; }
 
 
 function editCampaignDetail() {
@@ -7479,11 +7685,9 @@ async function _resolveLoginHtml(id) {
 }
 
 let lbhPageId = null;
-function openLoginBehavior(id) {
-    lbhPageId = id;
-    const lp = getLoginPage(id);
-    const b = getLoginBehavior(id);
-    document.getElementById('lbh-page-name').textContent = lp ? lp.title : id;
+let lbhCtx = null;   // { campaignId, uid } when configuring a campaign landing page
+function _lbhPopulate(b, title) {
+    document.getElementById('lbh-page-name').textContent = title || '';
     document.getElementById('lbh-redirect').value = b.redirect || 'none';
     document.getElementById('lbh-realUrl').value = b.realUrl || '';
     document.getElementById('lbh-customUrl').value = b.customUrl || '';
@@ -7495,9 +7699,29 @@ function openLoginBehavior(id) {
     document.getElementById('login-behavior-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
+// Legacy per-template path (no longer surfaced from the Library; kept for safety).
+function openLoginBehavior(id) {
+    lbhPageId = id; lbhCtx = null;
+    const lp = getLoginPage(id);
+    _lbhPopulate(getLoginBehavior(id), lp ? lp.title : id);
+}
+// Per-campaign landing-page behavior — the primary entry point.
+function openCampaignBehavior(cid, uid) {
+    const p = _projLpItem(cid, uid);
+    if (!p) return;
+    lbhPageId = null; lbhCtx = { campaignId: cid, uid: uid };
+    const b = Object.assign(_defaultLoginBehavior(), p.behavior || {});
+    b.gating = Object.assign({}, _defaultLoginBehavior().gating, (p.behavior && p.behavior.gating) || {});
+    _lbhPopulate(b, p.title || 'this page');
+}
+function _lbhHasBehavior(b) {
+    if (!b) return false;
+    return (b.redirect && b.redirect !== 'none') || (b.captureUrl && b.captureUrl !== '/capture.php') || (b.gating && b.gating.enabled);
+}
 function closeLoginBehavior() {
     document.getElementById('login-behavior-modal').style.display = 'none';
     document.body.style.overflow = '';
+    lbhCtx = null; lbhPageId = null;
 }
 function _lbhSync() {
     const mode = document.getElementById('lbh-redirect').value;
@@ -7519,23 +7743,50 @@ function _lbhCollect() {
     };
 }
 function saveLoginBehaviorFromModal() {
+    const b = _lbhCollect();
+    if (lbhCtx) {
+        const campaigns = loadCampaigns();
+        const c = campaigns.find(x => x.id === lbhCtx.campaignId);
+        const p = c && (c.loginPages || []).find(x => x.uid === lbhCtx.uid);
+        if (!p) { closeLoginBehavior(); return; }
+        p.behavior = b;
+        saveCampaigns(campaigns);
+        showToast('Behavior saved for this landing page');
+        try { renderProjLoginPages(c); } catch (e) {}
+        closeLoginBehavior();
+        return;
+    }
     if (!lbhPageId) return;
-    setLoginBehavior(lbhPageId, _lbhCollect());
+    setLoginBehavior(lbhPageId, b);
     showToast('Behavior saved for this page');
     try { renderLibLoginPages(); } catch (e) {}
     closeLoginBehavior();
 }
+// Resolve the behavior modal's current target to HTML (base + behavior snippet).
+async function _lbhResolveHtml() {
+    const b = _lbhCollect();
+    if (lbhCtx) {
+        const p = _projLpItem(lbhCtx.campaignId, lbhCtx.uid);
+        if (!p) return { html: '', title: 'page' };
+        let base = _projLpInlineHtml(p);
+        if (!base && p.file) { try { base = await fetch(p.file).then(r => r.text()); base = await inlineHtmlAssets(base, _baseDirOf(p.file)); } catch (e) { base = ''; } }
+        return { html: applyLoginBehavior(base, b), title: p.title || 'login-page' };
+    }
+    if (lbhPageId) {
+        const lp = getLoginPage(lbhPageId);
+        let base = await _resolveLoginHtml(lbhPageId);
+        return { html: applyLoginBehavior(base, b), title: (lp && lp.title) || lbhPageId };
+    }
+    return { html: '', title: 'login-page' };
+}
 async function copyBehaviorHtml() {
-    if (!lbhPageId) return;
-    try { let html = await _resolveLoginHtml(lbhPageId); html = applyLoginBehavior(html, _lbhCollect()); copyToClipboard(html, 'Login page HTML copied (with behavior)!'); }
+    try { const r = await _lbhResolveHtml(); if (r.html) copyToClipboard(r.html, 'Login page HTML copied (with behavior)!'); }
     catch (e) { showToast('Could not resolve page HTML'); }
 }
 async function downloadBehaviorHtml() {
-    if (!lbhPageId) return;
     try {
-        const lp = getLoginPage(lbhPageId);
-        let html = await _resolveLoginHtml(lbhPageId); html = applyLoginBehavior(html, _lbhCollect());
-        _downloadHtmlFile(html, ((lp && lp.title) || lbhPageId).replace(/[^a-zA-Z0-9]/g, '_') + '.html');
+        const r = await _lbhResolveHtml();
+        if (r.html) _downloadHtmlFile(r.html, (r.title).replace(/[^a-zA-Z0-9]/g, '_') + '.html');
     } catch (e) { showToast('Could not resolve page HTML'); }
 }
 
@@ -7934,9 +8185,9 @@ async function exportProjectZip(cid) {
     const seenAssets = new Set();
     for (let i = 0; i < (c.emails || []).length; i++) {
         const e = c.emails[i];
-        const html = await buildEmailHtmlResolved(e.id, ctx, { imageMode });
+        const html = e.htmlOverride ? e.htmlOverride : await buildEmailHtmlResolved(e.id, ctx, { imageMode });
         add(`emails/${String(i + 1).padStart(2, '0')}-${_slug(e.title)}.html`, html);
-        if (imageMode === 'separate') {
+        if (imageMode === 'separate' && !e.htmlOverride) {
             const assets = await _collectEmailAssets(html);
             for (const a of assets) {
                 if (seenAssets.has(a.path)) continue;
@@ -10221,6 +10472,11 @@ function showCreateNew(type) {
     setCreateType(createState.type);
     showView('create');
     setNavActive('nav-library');
+    // Syntax highlighting on the paste box.
+    _ceAttach('create-html');
+    const _cw = document.getElementById('create-html'); const _cwrap = _cw && _cw.closest('.ce-wrap');
+    if (_cwrap) { _cwrap.style.minHeight = '300px'; _cwrap.style.marginTop = '6px'; }
+    _ceSet('create-html', '');
     window.scrollTo(0, 0);
 }
 
@@ -10265,6 +10521,7 @@ function insertCreateToken(tok) {
     ta.value = ta.value.slice(0, s) + tok + ta.value.slice(e);
     ta.focus();
     ta.selectionStart = ta.selectionEnd = s + tok.length;
+    _ceRefresh('create-html');
     createPreview();
 }
 
@@ -10645,6 +10902,7 @@ function blkInsertToCreate() {
     document.getElementById('blk-insert-banner').style.display = 'none';
     showView('create');
     setNavActive('nav-library');
+    _ceRefresh('create-html');
     if (typeof createPreview === 'function') createPreview();
     showToast('Block inserted');
 }
@@ -10949,7 +11207,7 @@ function pwRender() {
     if (frame) frame.srcdoc = html;
     const note = document.getElementById('pw-flow-note');
     if (note) note.textContent = (pwMode === 'login' && pwState.flow === 'two-step') ? 'Two-step — preview shows step 1' : '';
-    if (pwCodeMode) { const ta = document.getElementById('pw-code-ta'); if (ta && document.activeElement !== ta) ta.value = html; }
+    if (pwCodeMode) { const ta = document.getElementById('pw-code-ta'); if (ta && document.activeElement !== ta) { if (ta.__ceCtl) ta.__ceCtl.setValue(html); else ta.value = html; } }
 }
 
 // Code view: show/edit the generated HTML. Edits override generation until a control changes.
@@ -10957,13 +11215,19 @@ function pwToggleCode() {
     pwCodeMode = !pwCodeMode;
     const ta = document.getElementById('pw-code-ta'), holder = document.getElementById('pw-preview-holder'),
           note = document.getElementById('pw-code-note'), btn = document.getElementById('pw-code-btn');
+    // Lazily add syntax highlighting the first time the code view opens.
+    const ctl = _ceAttach('pw-code-ta');
+    const wrap = ta ? ta.closest('.ce-wrap') : null;
+    if (wrap && !wrap.id) { wrap.id = 'pw-code-wrap'; wrap.style.height = '540px'; if (ta) ta.style.display = ''; }
+    const codeEl = wrap || ta;
     if (pwCodeMode) {
-        if (ta) { ta.value = pwCurrentHtml(); ta.style.display = 'block'; }
+        if (ctl) ctl.setValue(pwCurrentHtml()); else if (ta) ta.value = pwCurrentHtml();
+        if (codeEl) codeEl.style.display = 'block';
         if (holder) holder.style.display = 'none';
         if (note) note.style.display = 'block';
         if (btn) { btn.style.background = 'var(--accent)'; btn.style.color = '#fff'; }
     } else {
-        if (ta) ta.style.display = 'none';
+        if (codeEl) codeEl.style.display = 'none';
         if (holder) holder.style.display = 'block';
         if (note) note.style.display = 'none';
         if (btn) { btn.style.background = ''; btn.style.color = ''; }
