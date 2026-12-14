@@ -1245,7 +1245,11 @@
             padding: 0;
         }
         #ie-code { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; border: 0; background: var(--bg2); color: var(--text); font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; padding: 12px; resize: none; }
-        @media (max-width: 860px) { .ie-split { grid-template-columns: 1fr !important; } }
+        #ie-divider:hover { background: var(--accent); }
+        #ie-preview-holder.mobile { padding: 16px 0; }
+        #ie-preview-holder.mobile #ie-preview { width: 390px; max-width: 100%; height: 760px; max-height: 100%; border-radius: 14px; box-shadow: 0 6px 30px rgba(0,0,0,.4); background: #fff; }
+        .ie-split.ie-fs #ie-code-pane, .ie-split.ie-fs #ie-divider { display: none !important; }
+        @media (max-width: 860px) { .ie-split { flex-direction: column !important; } #ie-divider { display: none; } #ie-code-pane { flex: 1 1 0 !important; } }
         .ep-modal {
             background: var(--bg-card); border: none;
             border-radius: 0; box-shadow: none;
@@ -2766,9 +2770,12 @@
                 <div class="panel-sub">Name this campaign and provide client details for personalized emails.</div>
                 <div class="name-input-wrap" style="max-width:600px;">
                     <label class="field-label" for="campaign-name-input">Campaign name</label>
-                    <input type="text" id="campaign-name-input" placeholder="e.g. Q1 2026 Finance Phish"
-                        oninput="onNameInput()" onkeydown="if(event.key==='Enter'&amp;&amp;wiz.name) toPanel('login')" />
-                    <div class="field-hint">Client name, department, and quarter makes a good format.</div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <input type="text" id="campaign-name-input" placeholder="e.g. Q1 2026 Finance Phish" style="flex:1;"
+                            oninput="onNameInput()" onkeydown="if(event.key==='Enter'&amp;&amp;wiz.name) toPanel('login')" />
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="wizRandomName()" title="Generate a random codename" style="flex-shrink:0;white-space:nowrap;">&#127922; Random</button>
+                    </div>
+                    <div class="field-hint">Prefilled with a random codename so you can start instantly &mdash; or type your own (client, department, quarter).</div>
 
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;">
                         <div>
@@ -3296,17 +3303,29 @@
                 <button class="ep-modal-close" onclick="closeItemEditor()">&#10005;</button>
             </div>
         </div>
-        <div class="ie-split" style="flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;">
-            <div style="display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--border);">
+        <div class="ie-split" id="ie-split" style="flex:1;display:flex;min-height:0;">
+            <div id="ie-code-pane" style="flex:0 0 50%;display:flex;flex-direction:column;min-height:0;min-width:0;">
                 <div style="padding:7px 14px;font-size:12px;color:var(--text2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
                     <span>HTML <span style="color:var(--text3)">&mdash; CSS &amp; JS appear inline</span></span>
                     <span id="ie-status" style="color:var(--text3);font-size:11px;"></span>
                 </div>
                 <textarea id="ie-code" spellcheck="false"></textarea>
             </div>
-            <div style="display:flex;flex-direction:column;min-height:0;">
-                <div style="padding:7px 14px;font-size:12px;color:var(--text2);border-bottom:1px solid var(--border);">Live preview</div>
-                <iframe id="ie-preview" sandbox="allow-same-origin" style="flex:1;border:0;background:#fff;min-height:0;"></iframe>
+            <div id="ie-divider" onmousedown="ieSplitStart(event)" ondblclick="ieSplitReset()" title="Drag to resize · double-click to reset" style="flex:0 0 7px;cursor:col-resize;background:var(--border);border-left:1px solid var(--card);border-right:1px solid var(--card);"></div>
+            <div id="ie-preview-pane" style="flex:1 1 0;display:flex;flex-direction:column;min-height:0;min-width:0;">
+                <div style="padding:5px 14px;font-size:12px;color:var(--text2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <span>Live preview</span>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                        <div style="display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;">
+                            <button id="ie-dev-desktop" class="ie-devbtn" onclick="ieSetDevice('desktop')" style="padding:3px 9px;font-size:11px;border:0;background:var(--accent);color:#fff;cursor:pointer;font-family:inherit;">Desktop</button>
+                            <button id="ie-dev-mobile" class="ie-devbtn" onclick="ieSetDevice('mobile')" style="padding:3px 9px;font-size:11px;border:0;background:transparent;color:var(--text2);cursor:pointer;font-family:inherit;">Mobile</button>
+                        </div>
+                        <button id="ie-fs-btn" class="btn btn-ghost btn-sm" onclick="ieToggleFullscreen()" title="Full-screen preview (hide editor)" style="font-size:11px;padding:3px 9px;">&#9974; Full</button>
+                    </div>
+                </div>
+                <div id="ie-preview-holder" style="flex:1;min-height:0;overflow:auto;background:#525659;display:flex;justify-content:center;align-items:flex-start;">
+                    <iframe id="ie-preview" sandbox="allow-same-origin" style="width:100%;height:100%;border:0;background:#fff;"></iframe>
+                </div>
             </div>
         </div>
         <div class="ep-modal-header" style="border-bottom:none;border-top:1px solid var(--border);justify-content:flex-end;gap:10px;flex-wrap:wrap;">
@@ -3820,7 +3839,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.48.0';
+const APP_VERSION = '2.49.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5461,7 +5480,7 @@ function projPreviewLp(cid, uid) {
     document.getElementById('lpc-footer').style.display = 'none';
     const iframe = document.getElementById('lpc-iframe');
     iframe.removeAttribute('src');
-    iframe.srcdoc = html;
+    iframe.srcdoc = _previewSafeHtml(html);
     document.getElementById('login-customizer-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
@@ -5540,9 +5559,16 @@ function _openSimpleHtmlPreview(html, title) {
         document.body.appendChild(modal);
     }
     document.getElementById('shp-title').textContent = title || 'Preview';
-    document.getElementById('shp-iframe').srcdoc = html;
+    document.getElementById('shp-iframe').srcdoc = _previewSafeHtml(html);
     modal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
+}
+// In previews, make links/forms whose target is still an unresolved merge token
+// ({{.URL}}, {{.FirstName}}, …) inert, so clicking one doesn't navigate the iframe
+// to a broken URL and blow away the preview.
+function _previewSafeHtml(html) {
+    if (!html) return html;
+    return String(html).replace(/\b(href|action|src)\s*=\s*("|')([^"']*\{\{[^"']*)\2/gi, '$1="#"');
 }
 function _closeSimpleHtmlPreview() {
     const m = document.getElementById('simple-html-preview');
@@ -5568,7 +5594,40 @@ function _ieEnsureEditor() {
 function _ieValue() { return _ieCtl ? _ieCtl.getValue() : document.getElementById('ie-code').value; }
 function _ieSetValue(v) { if (_ieCtl) _ieCtl.setValue(v); else document.getElementById('ie-code').value = v; _iePreview(); }
 function _iePreviewDebounced() { clearTimeout(_iePrevT); _iePrevT = setTimeout(_iePreview, 300); }
-function _iePreview() { const f = document.getElementById('ie-preview'); if (f) f.srcdoc = _ieValue(); }
+function _iePreview() { const f = document.getElementById('ie-preview'); if (f) f.srcdoc = _previewSafeHtml(_ieValue()); }
+
+// Draggable divider between the code and preview panes.
+function ieSplitStart(e) {
+    e.preventDefault();
+    const split = document.getElementById('ie-split'), pane = document.getElementById('ie-code-pane');
+    if (!split || !pane) return;
+    const rect = split.getBoundingClientRect();
+    const move = ev => {
+        let pct = ((ev.clientX - rect.left) / rect.width) * 100;
+        pct = Math.max(20, Math.min(80, pct));
+        pane.style.flex = '0 0 ' + pct + '%';
+    };
+    const up = () => { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); document.body.style.userSelect = ''; };
+    document.body.style.userSelect = 'none';
+    document.addEventListener('mousemove', move);
+    document.addEventListener('mouseup', up);
+}
+function ieSplitReset() { const pane = document.getElementById('ie-code-pane'); if (pane) pane.style.flex = '0 0 50%'; }
+// Desktop / mobile preview sizing.
+function ieSetDevice(dev) {
+    const holder = document.getElementById('ie-preview-holder');
+    if (holder) holder.classList.toggle('mobile', dev === 'mobile');
+    const db = document.getElementById('ie-dev-desktop'), mb = document.getElementById('ie-dev-mobile');
+    const on = b => { b.style.background = 'var(--accent)'; b.style.color = '#fff'; };
+    const off = b => { b.style.background = 'transparent'; b.style.color = 'var(--text2)'; };
+    if (db && mb) { if (dev === 'mobile') { on(mb); off(db); } else { on(db); off(mb); } }
+}
+// Full-screen preview: hide the code pane so the preview fills the modal.
+function ieToggleFullscreen() {
+    const split = document.getElementById('ie-split'); if (!split) return;
+    const on = split.classList.toggle('ie-fs');
+    const btn = document.getElementById('ie-fs-btn'); if (btn) btn.innerHTML = on ? '✕ Exit full' : '⛶ Full';
+}
 
 function _ieShow(meta, html) {
     _ieEnsureEditor();
@@ -5576,6 +5635,10 @@ function _ieShow(meta, html) {
     document.getElementById('ie-title').textContent = meta.title || '';
     const rb = document.getElementById('ie-reset'); if (rb) rb.style.display = meta.canReset ? 'inline-flex' : 'none';
     document.getElementById('ie-status').textContent = '';
+    // Reset view state for each open.
+    const split = document.getElementById('ie-split'); if (split) split.classList.remove('ie-fs');
+    const fsb = document.getElementById('ie-fs-btn'); if (fsb) fsb.innerHTML = '⛶ Full';
+    ieSplitReset(); ieSetDevice('desktop');
     _ieSetValue(html || '');
     document.getElementById('item-editor-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
@@ -7331,6 +7394,7 @@ function startWizard() {
     document.getElementById('wiz-proj-logo-status').textContent = 'No logo set';
     document.getElementById('wiz-proj-imagemode').value = 'embed';
     document.getElementById('btn-info-next').disabled = true;
+    wizRandomName();   // prefill a codename (after the disable above) so Next is enabled and the user can start instantly
     wizLoginCatFilter = 'All';
     wizEmailCatFilter = 'All';
     wizMfaCatFilter = 'All';
@@ -7963,7 +8027,7 @@ function updateLoginPreview() {
     const c = getLpcCustomizations();
     const html = generateLoginPageHTML(lpcDesignId, c);
     const iframe = document.getElementById('lpc-iframe');
-    iframe.srcdoc = html;
+    iframe.srcdoc = _previewSafeHtml(html);
 }
 
 function getCurrentLoginHTML() {
@@ -8046,7 +8110,7 @@ function _loadLoginTest(html, file, title, id) {
     loginTest = { html: (html != null ? html : null), file: file || null, title: title || '', id: id || null, behavior: id ? getLoginBehavior(id) : null };
     const iframe = document.getElementById('lpc-iframe');
     iframe.onload = function () { _attachLoginTestHarness(iframe); };
-    if (loginTest.html != null) { iframe.removeAttribute('src'); iframe.srcdoc = loginTest.html; }
+    if (loginTest.html != null) { iframe.removeAttribute('src'); iframe.srcdoc = _previewSafeHtml(loginTest.html); }
     else { iframe.removeAttribute('srcdoc'); iframe.src = loginTest.file; }
 }
 
@@ -9464,6 +9528,23 @@ function clearWizSignature() {
     const sel = document.getElementById('wiz-sig-picker'); if (sel) sel.value = '';
     if (typeof onProjInput === 'function') onProjInput();
 }
+
+// Random passphrase-style campaign codename (anonymous quick-start).
+const _CAMPAIGN_WORDS = ['amber','harbor','quartz','falcon','cedar','ember','nimbus','cobalt','willow','onyx','marble','tundra','vortex','meadow','copper','zephyr','granite','lunar','maple','raven','slate','basalt','cypress','drift','flint','glacier','hazel','indigo','juniper','kelp','lagoon','mesa','nectar','opal','pike','quill','ridge','sable','thorn','umbra','verde','walnut','xenon','yarrow','zinc','aspen','birch','cove','delta','echo'];
+function _randomCampaignName() {
+    const pick = () => _CAMPAIGN_WORDS[Math.floor(Math.random() * _CAMPAIGN_WORDS.length)];
+    const cap = w => w.charAt(0).toUpperCase() + w.slice(1);
+    let a = pick(), b = pick(); while (b === a) b = pick();
+    const n = Math.floor(10 + Math.random() * 90);
+    return cap(a) + '-' + cap(b) + '-' + n;
+}
+function wizRandomName() {
+    const el = document.getElementById('campaign-name-input');
+    if (!el) return;
+    el.value = _randomCampaignName();
+    if (typeof onNameInput === 'function') onNameInput();   // sets wiz.name + enables Next
+    try { el.focus(); el.select(); } catch (e) {}
+}
 // Populate a signature <select> from the saved-signature library.
 function _sigPickerOptions(selectedHtml) {
     const arr = (typeof loadSignatures === 'function') ? loadSignatures() : [];
@@ -10737,9 +10818,9 @@ function createPreview() {
     const frame = document.getElementById('create-preview-frame');
     if (!frame) return;
     if (createState.type === 'email') {
-        frame.srcdoc = /<html|<body/i.test(html) ? _stripScripts(html) : _wrapEmailDoc(_stripScripts(html));
+        frame.srcdoc = _previewSafeHtml(/<html|<body/i.test(html) ? _stripScripts(html) : _wrapEmailDoc(_stripScripts(html)));
     } else {
-        frame.srcdoc = html;
+        frame.srcdoc = _previewSafeHtml(html);
     }
 }
 
@@ -11506,7 +11587,7 @@ function pwGen(s) {
 function pwRender() {
     const html = pwCurrentHtml();
     const frame = document.getElementById('pw-preview-frame');
-    if (frame) frame.srcdoc = html;
+    if (frame) frame.srcdoc = _previewSafeHtml(html);
     const note = document.getElementById('pw-flow-note');
     if (note) note.textContent = (pwMode === 'login' && pwState.flow === 'two-step') ? 'Two-step — preview shows step 1' : '';
     if (pwCodeMode) { const ta = document.getElementById('pw-code-ta'); if (ta && document.activeElement !== ta) { if (ta.__ceCtl) ta.__ceCtl.setValue(html); else ta.value = html; } }
