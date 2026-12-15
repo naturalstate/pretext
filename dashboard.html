@@ -1266,6 +1266,16 @@
         #ie-preview-holder.mobile { padding: 16px 0; }
         #ie-preview-holder.mobile #ie-preview { width: 390px; max-width: 100%; height: 760px; max-height: 100%; border-radius: 14px; box-shadow: 0 6px 30px rgba(0,0,0,.4); background: #fff; }
         .ie-split.ie-fs #ie-code-pane, .ie-split.ie-fs #ie-divider { display: none !important; }
+        /* Project settings slide-over */
+        .ps-drawer { position: fixed; inset: 0; z-index: 5400; display: none; }
+        .ps-drawer.open { display: block; }
+        .ps-drawer-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+        .ps-drawer-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 94vw); background: var(--card); border-left: 1px solid var(--border); box-shadow: -10px 0 40px rgba(0,0,0,.4); display: flex; flex-direction: column; animation: psIn .18s ease; }
+        @keyframes psIn { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+        .ps-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-bottom: 1px solid var(--border); }
+        .ps-drawer-head h3 { margin: 0; font-size: 15px; }
+        .ps-drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+        .ps-drawer-foot { display: flex; gap: 8px; justify-content: flex-end; padding: 14px 20px; border-top: 1px solid var(--border); }
         /* Stacked (top/bottom) orientation */
         .ie-split.vertical { flex-direction: column !important; }
         .ie-split.vertical > #ie-code-pane { border-right: 0; border-bottom: 1px solid var(--border); }
@@ -1967,36 +1977,6 @@
                 <button class="btn-preview-email" id="proj-settings-toggle" onclick="toggleProjectSettings()">Edit</button>
             </div>
             <div id="proj-settings-view" style="margin-top:10px;"></div>
-            <div id="proj-settings-edit" style="display:none;margin-top:12px;">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                    <div><label class="field-label" for="proj-company">Target company</label><input type="text" id="proj-company"></div>
-                    <div><label class="field-label" for="proj-short">Short name</label><input type="text" id="proj-short"></div>
-                    <div><label class="field-label" for="proj-website">Website</label><input type="text" id="proj-website" placeholder="www.client.com"></div>
-                    <div><label class="field-label" for="proj-domain">Phishing domain</label><input type="text" id="proj-domain" placeholder="client-secure.com"></div>
-                </div>
-                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">
-                    <button class="btn btn-secondary" onclick="document.getElementById('proj-logo-file').click()" style="font-size:13px;">Upload logo</button>
-                    <input type="file" id="proj-logo-file" accept="image/*" style="display:none;" onchange="projHandleLogo(this.files[0])">
-                    <span id="proj-logo-status" style="font-size:12px;color:var(--text3);">No logo set</span>
-                    <button class="btn btn-ghost" onclick="projClearLogo()" style="font-size:12px;">Clear logo</button>
-                </div>
-                <div style="margin-top:12px;">
-                    <label class="field-label" for="proj-signature">Email signature HTML <span style="font-weight:400;color:var(--text3)">(appended to the email body in preview &amp; export)</span></label>
-                    <select id="proj-sig-picker" onchange="detailApplySavedSignature(this.value)" style="width:100%;margin-bottom:8px;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;"><option value="">Use a saved signature…</option></select>
-                    <textarea id="proj-signature" class="b64-ta" rows="3" placeholder="&lt;table&gt;…&lt;/table&gt;"></textarea>
-                </div>
-                <div style="margin-top:12px;max-width:340px;">
-                    <label class="field-label" for="proj-imagemode">Image handling in exports</label>
-                    <select id="proj-imagemode" style="width:100%;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;">
-                        <option value="embed">Embed images (base64, self-contained)</option>
-                        <option value="separate">Separate image files (bundled in ZIP)</option>
-                    </select>
-                </div>
-                <div style="margin-top:12px;display:flex;gap:8px;">
-                    <button class="btn btn-primary" onclick="saveProjectSettings()" style="font-size:13px;">Save settings</button>
-                    <button class="btn btn-ghost" onclick="toggleProjectSettings()" style="font-size:13px;">Cancel</button>
-                </div>
-            </div>
         </div>
 
         <!-- Emails (multiple) -->
@@ -2345,6 +2325,7 @@
                 <h2 id="pw-heading-h2">Login Page Wizard</h2>
                 <p>Build a custom login page or email step by step, then save it to the library as a regular template. Forgot-password, SSO, links and buttons wire to <code>{{.URL}}</code>; login forms capture to <code>capture.php</code>.</p>
             </div>
+            <button class="btn btn-secondary btn-sm" onclick="showCollection()" style="margin-left:auto;flex-shrink:0;white-space:nowrap;align-self:center;" title="Generate a whole set of branded portals at once">&#9638; Portal Collection &#8594;</button>
         </div>
 
         <!-- Mode toggle -->
@@ -3398,6 +3379,49 @@
 <button id="fs-exit-btn" onclick="exitAnyFullscreen()" style="display:none;position:fixed;top:12px;right:14px;z-index:10050;background:#111827;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);">&#10005; Exit full screen <span style="opacity:.7;font-weight:400;">(Esc)</span></button>
 
 <!-- ═══════════════════════════════════════════
+     PROJECT SETTINGS slide-over
+═══════════════════════════════════════════ -->
+<div id="project-settings-drawer" class="ps-drawer" onclick="if(event.target===this||event.target.classList.contains('ps-drawer-backdrop'))closeProjectSettings()">
+    <div class="ps-drawer-backdrop"></div>
+    <div class="ps-drawer-panel">
+        <div class="ps-drawer-head">
+            <h3>Project settings <span style="font-weight:400;color:var(--text3);font-size:12px;">(optional)</span></h3>
+            <button class="ep-modal-close" onclick="closeProjectSettings()">&#10005;</button>
+        </div>
+        <div class="ps-drawer-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div><label class="field-label" for="proj-company">Target company</label><input type="text" id="proj-company"></div>
+                <div><label class="field-label" for="proj-short">Short name</label><input type="text" id="proj-short"></div>
+                <div><label class="field-label" for="proj-website">Website</label><input type="text" id="proj-website" placeholder="www.client.com"></div>
+                <div><label class="field-label" for="proj-domain">Phishing domain</label><input type="text" id="proj-domain" placeholder="client-secure.com"></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;">
+                <button class="btn btn-secondary" onclick="document.getElementById('proj-logo-file').click()" style="font-size:13px;">Upload logo</button>
+                <input type="file" id="proj-logo-file" accept="image/*" style="display:none;" onchange="projHandleLogo(this.files[0])">
+                <span id="proj-logo-status" style="font-size:12px;color:var(--text3);">No logo set</span>
+                <button class="btn btn-ghost" onclick="projClearLogo()" style="font-size:12px;">Clear logo</button>
+            </div>
+            <div style="margin-top:14px;">
+                <label class="field-label" for="proj-signature">Email signature HTML <span style="font-weight:400;color:var(--text3)">(appended to the email body in preview &amp; export)</span></label>
+                <select id="proj-sig-picker" onchange="detailApplySavedSignature(this.value)" style="width:100%;margin-bottom:8px;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;"><option value="">Use a saved signature…</option></select>
+                <textarea id="proj-signature" class="b64-ta" rows="3" placeholder="&lt;table&gt;…&lt;/table&gt;"></textarea>
+            </div>
+            <div style="margin-top:14px;">
+                <label class="field-label" for="proj-imagemode">Image handling in exports</label>
+                <select id="proj-imagemode" style="width:100%;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;">
+                    <option value="embed">Embed images (base64, self-contained)</option>
+                    <option value="separate">Separate image files (bundled in ZIP)</option>
+                </select>
+            </div>
+        </div>
+        <div class="ps-drawer-foot">
+            <button class="btn btn-ghost" onclick="closeProjectSettings()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveProjectSettings()">Save settings</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
      PORTAL COLLECTION (variations generator)
 ═══════════════════════════════════════════ -->
 <div id="view-collection" class="view">
@@ -3873,6 +3897,7 @@
 
         <div class="lib-tabs">
             <button class="lib-tab active" id="set-tab-new" onclick="settingsTab('new')">New Project</button>
+            <button class="lib-tab" id="set-tab-export" onclick="settingsTab('export')">Export</button>
             <button class="lib-tab" id="set-tab-appearance" onclick="settingsTab('appearance')">Appearance</button>
             <button class="lib-tab" id="set-tab-backup" onclick="settingsTab('backup')">Backup</button>
             <button class="lib-tab" id="set-tab-data" onclick="settingsTab('data')">Data</button>
@@ -3888,6 +3913,22 @@
             <div class="settings-card">
                 <div class="settings-card-head"><h3>Your projects</h3><p>Open an existing project to keep working on it.</p></div>
                 <div id="set-projects-list"></div>
+            </div>
+        </div>
+
+        <!-- Export -->
+        <div class="set-panel" id="set-panel-export" style="display:none;">
+            <div class="settings-card">
+                <div class="settings-card-head"><h3>Export a project</h3><p>Package a whole project &mdash; every email and landing page, plus a README &mdash; into a single <code>.zip</code>.</p></div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <select id="set-export-project" style="min-width:220px;padding:8px 10px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;font-size:13px;"></select>
+                    <button class="settings-action" onclick="settingsExportProject()">&#8681;&nbsp; Export project (.zip)</button>
+                </div>
+                <div id="set-export-empty" style="display:none;color:var(--text3);font-size:13px;">No projects yet — start one on the New Project tab.</div>
+            </div>
+            <div class="settings-card">
+                <div class="settings-card-head"><h3>Platform &amp; device exports</h3><p>Package a saved login page or email for GoPhish, PhishingClub, an Evilginx lure, or a captive-portal device.</p></div>
+                <button class="settings-action" onclick="showExportCenter()">Open Export Center &#8599;</button>
             </div>
         </div>
 
@@ -3951,7 +3992,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.55.0-workspace';
+const APP_VERSION = '2.56.0-workspace';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -4992,11 +5033,26 @@ function showSettings() {
     settingsTab('new');   // New Project is the default tab
 }
 function settingsTab(name) {
-    ['new', 'appearance', 'backup', 'data', 'about'].forEach(t => {
+    ['new', 'export', 'appearance', 'backup', 'data', 'about'].forEach(t => {
         const p = document.getElementById('set-panel-' + t); if (p) p.style.display = (t === name) ? 'block' : 'none';
         const b = document.getElementById('set-tab-' + t); if (b) b.classList.toggle('active', t === name);
     });
     if (name === 'new') renderSettingsProjects();
+    if (name === 'export') renderSettingsExport();
+}
+function renderSettingsExport() {
+    const sel = document.getElementById('set-export-project'); if (!sel) return;
+    const campaigns = loadCampaigns();
+    const empty = document.getElementById('set-export-empty');
+    if (!campaigns.length) { sel.innerHTML = ''; sel.style.display = 'none'; if (empty) empty.style.display = 'block'; return; }
+    sel.style.display = ''; if (empty) empty.style.display = 'none';
+    const active = getActiveProjectId();
+    sel.innerHTML = campaigns.map(c => `<option value="${c.id}"${c.id === active ? ' selected' : ''}>${escHtml(c.name)} (${(c.emails || []).length + (c.loginPages || []).length} items)</option>`).join('');
+}
+function settingsExportProject() {
+    const sel = document.getElementById('set-export-project');
+    const id = sel && sel.value; if (!id) { showToast('No project to export'); return; }
+    exportProjectZip(id);
 }
 function renderSettingsProjects() {
     const host = document.getElementById('set-projects-list'); if (!host) return;
@@ -5322,33 +5378,28 @@ function renderProjectSettingsView(c) {
         row('Logo', p.logo ? `<img src="${p.logo}" alt="logo" style="max-height:28px;max-width:120px;vertical-align:middle;border-radius:3px;">` : dash) +
         row('Signature', p.signatureHtml ? '<span style="color:var(--success)">Set</span>' : dash) +
         row('Export images', (p.imageMode === 'separate') ? 'Separate files' : 'Embedded (base64)');
-    // Collapse editor if open
-    document.getElementById('proj-settings-edit').style.display = 'none';
-    document.getElementById('proj-settings-view').style.display = 'block';
-    document.getElementById('proj-settings-toggle').textContent = 'Edit';
+    const vw = document.getElementById('proj-settings-view'); if (vw) vw.style.display = 'block';
 }
 
-function toggleProjectSettings() {
-    const editEl = document.getElementById('proj-settings-edit');
-    const viewEl = document.getElementById('proj-settings-view');
-    const btn = document.getElementById('proj-settings-toggle');
-    const opening = editEl.style.display === 'none';
-    if (opening) {
-        const c = loadCampaigns().find(x => x.id === currentDetailId);
-        const p = (c && c.project) || {};
-        document.getElementById('proj-company').value   = p.companyName || '';
-        document.getElementById('proj-short').value     = p.companyShort || '';
-        document.getElementById('proj-website').value   = p.website || '';
-        document.getElementById('proj-domain').value    = p.domain || '';
-        document.getElementById('proj-signature').value = p.signatureHtml || '';
-        detailRenderSigPicker();
-        document.getElementById('proj-imagemode').value = (p.imageMode === 'separate') ? 'separate' : 'embed';
-        _projLogoDraft = p.logo || '';
-        document.getElementById('proj-logo-status').textContent = p.logo ? 'Logo set (base64)' : 'No logo set';
-        editEl.style.display = 'block'; viewEl.style.display = 'none'; btn.textContent = 'Close';
-    } else {
-        editEl.style.display = 'none'; viewEl.style.display = 'block'; btn.textContent = 'Edit';
-    }
+function toggleProjectSettings() { openProjectSettings(); }
+function openProjectSettings() {
+    const c = loadCampaigns().find(x => x.id === currentDetailId);
+    const p = (c && c.project) || {};
+    document.getElementById('proj-company').value   = p.companyName || '';
+    document.getElementById('proj-short').value     = p.companyShort || '';
+    document.getElementById('proj-website').value   = p.website || '';
+    document.getElementById('proj-domain').value    = p.domain || '';
+    document.getElementById('proj-signature').value = p.signatureHtml || '';
+    detailRenderSigPicker();
+    document.getElementById('proj-imagemode').value = (p.imageMode === 'separate') ? 'separate' : 'embed';
+    _projLogoDraft = p.logo || '';
+    document.getElementById('proj-logo-status').textContent = p.logo ? 'Logo set (base64)' : 'No logo set';
+    document.getElementById('project-settings-drawer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeProjectSettings() {
+    document.getElementById('project-settings-drawer').classList.remove('open');
+    document.body.style.overflow = '';
 }
 
 function projHandleLogo(file) {
@@ -5376,6 +5427,7 @@ function saveProjectSettings() {
     c.companyName = c.project.companyName;
     c.companyShort = c.project.companyShort;
     saveCampaigns(campaigns);
+    closeProjectSettings();
     renderCampaignDetail(c);
     showToast('Project settings saved');
 }
@@ -9806,6 +9858,7 @@ document.addEventListener('keydown', function(e) {
     if (document.querySelector('#pw-preview-panel.pw-fs') && typeof pwToggleFullscreen === 'function') { pwToggleFullscreen(); return; }
     if (document.querySelector('#create-preview-panel.pw-fs') && typeof createToggleFullscreen === 'function') { createToggleFullscreen(); return; }
     // Modals, top-most first.
+    { const psd = document.getElementById('project-settings-drawer'); if (psd && psd.classList.contains('open')) { closeProjectSettings(); return; } }
     if (isOpen('save-result-modal')) { closeSaveResult(); return; }
     if (isOpen('item-editor-modal') && typeof closeItemEditor === 'function') { closeItemEditor(); return; }
     if (isOpen('login-behavior-modal')) { closeLoginBehavior(); return; }
@@ -10976,6 +11029,7 @@ function libLoginActionCards(forCampaign) {
     const c  = forCampaign ? "openCreateForCampaign('login')"     : "showCreateNew('login')";
     const cl = forCampaign ? 'openClonerForCampaign()'            : 'showCloner()';
     return _libActionCard(w,  'layout',      'Build with Wizard',      'Guided custom login page')
+         + _libActionCard('showCollection()', 'grid', 'Portal Collection', 'Generate a branded set of portals')
          + _libActionCard(c,  'plus-square', 'Create New (HTML)',      'Paste full HTML into the library')
          + _libActionCard(cl, 'link',        'Clone from URL',         'Import an existing page');
 }
