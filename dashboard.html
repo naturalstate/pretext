@@ -3899,7 +3899,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.51.0';
+const APP_VERSION = '2.52.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5950,6 +5950,7 @@ function collRender() {
                 <div class="lib-card-desc">Layout: ${escHtml(p.style)}</div>
             </div>
             <div class="lib-card-actions">
+                <button onclick="collUseInProject(${i})" title="Save to library &amp; start a campaign with this">+ Campaign</button>
                 <button onclick="collPreviewOne(${i})">Preview</button>
                 <button onclick="collCopyOne(${i}, this)">Copy</button>
                 <button onclick="collDownloadOne(${i})">Download</button>
@@ -7148,6 +7149,7 @@ function renderLibLoginPages() {
             previewBtn = `<button onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview / Test</button>`;
         }
         const editBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();openLibraryLoginEditor('${escHtml(lp.id)}')" title="Edit the HTML${(lp.isCustom || lp.isClone || lp.manual) ? '' : ' (saves an editable copy)'}">Edit</button>` : '';
+        const useBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();promoteToProject('login','${escHtml(lp.id)}')" title="Start a new campaign with this page">+ Campaign</button>` : '';
         const downloadBtn = (lp.file || lp.html) ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
         const copyBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
         const delBtn = (lp.isCustom || lp.isClone) ? `<button onclick="event.stopPropagation();deleteCustomLoginPage('${escHtml(lp.id)}')" title="Remove from library">Delete</button>` : '';
@@ -7162,7 +7164,7 @@ function renderLibLoginPages() {
             <div class="lib-card-desc">${escHtml(lp.desc)}</div>
             <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.hasDark?'<span class="lib-card-tag" style="background:#1f2937;color:#c9d4e3;" title="Includes a light/dark toggle">&#9680; Dark mode</span>':''}${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}</div>
             </div>
-            <div class="lib-card-actions">${previewBtn}${editBtn}${downloadBtn}${copyBtn}${delBtn}</div>
+            <div class="lib-card-actions">${useBtn}${previewBtn}${editBtn}${downloadBtn}${copyBtn}${delBtn}</div>
         </div>`;
     }).join('');
 }
@@ -7314,6 +7316,7 @@ function renderLibEmails() {
             </div>
             </div>
             <div class="lib-card-actions">
+                <button onclick="promoteToProject('email','${t.id}')" title="Start a new campaign with this email">+ Campaign</button>
                 <button onclick="previewLibEmail('${t.id}')">Preview</button>
                 <button onclick="openEmailPreview('${t.id}', null, 'inbox')" title="Preview inside a fake Gmail/Outlook inbox">In Inbox</button>
                 <button onclick="openEmailEditor('${t.id}')">Edit</button>
@@ -11011,10 +11014,35 @@ function srUseInCampaign() {
 function srUseInNewCampaign() {
     const r = _saveResult; closeSaveResult();
     if (!r) return;
+    if (r.kind === 'email') promoteToProject('email', r.id);
+    else promoteToProject('login', r.id);
+}
+
+// ── Promote-to-project: turn a library page/email, a generated page, or a tool
+//    output into the starting point of a brand-new campaign. ──
+function promoteToProject(kind, id) {
+    startWizard();   // fresh wizard, auto-named, lands on step 1
+    if (kind === 'email') { const t = getEmailTpl(id); if (t) wiz.emailTemplate = Object.assign({}, t); if (typeof renderWizEmailList === 'function') try { renderWizEmailList(); } catch (e) {} }
+    else { if (typeof selectWizLogin === 'function') selectWizLogin(id); }
+    showToast('New campaign started — your ' + (kind === 'email' ? 'email' : 'login page') + ' is pre-selected');
+}
+// A generated/in-memory login page (e.g. a Portal Collection card) → new campaign.
+function promoteLoginHtmlToProject(title, html) {
+    if (!html) return;
     startWizard();
-    if (r.kind === 'email') { const t = getEmailTpl(r.id); if (t) wiz.emailTemplate = t; }
-    else if (typeof selectWizLogin === 'function') { selectWizLogin(r.id); }
-    showToast('New campaign — your template is pre-selected on its step');
+    wiz.loginPage = { id: 'promo-' + Date.now().toString(36), title: title || 'Login page', html: html, isClone: true, outputFormat: /capture\.php/i.test(html) ? 'php' : 'html' };
+    if (typeof renderWizLoginList === 'function') try { renderWizLoginList(); } catch (e) {}
+    showToast('New campaign started — "' + (title || 'your page') + '" is pre-selected');
+}
+// From a Portal Collection card: save the page to the library, then start a campaign with it.
+async function collUseInProject(i) {
+    const p = collState.pages[i]; if (!p) return;
+    const tpls = loadTemplates();
+    const id = 'lpc-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    tpls.push({ id, name: p.name, html: p.html, outputFormat: /capture\.php/i.test(p.html) ? 'php' : 'html', category: 'Custom', desc: 'From Portal Collection', manual: true, createdAt: Date.now() });
+    const ok = await saveTemplates(tpls);
+    if (!ok) { promoteLoginHtmlToProject(p.name, p.html); return; }   // fallback: stage without saving
+    promoteToProject('login', id);
 }
 
 function showCreateNew(type) {
