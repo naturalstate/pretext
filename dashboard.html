@@ -1885,7 +1885,6 @@
 
     <div class="sb-label">Projects</div>
     <div id="sb-projects"></div>
-    <button class="sb-item" onclick="wsNewProject()"><span data-icon="plus-square" data-icon-size="16"></span> New project</button>
 </aside>
 
 <!-- ═══════════════════════════════════════════
@@ -3865,76 +3864,86 @@
 ═══════════════════════════════════════════ -->
 <div id="view-settings" class="view">
     <div class="page" style="max-width:720px;">
-        <div class="home-header" style="margin-bottom:22px;">
+        <div class="home-header" style="margin-bottom:16px;">
             <div>
                 <h2>Settings</h2>
-                <p>Preferences for this browser. Theme, local data, and API keys are stored only on this device.</p>
+                <p>Start a project or adjust preferences. Everything is stored only on this device.</p>
+            </div>
+        </div>
+
+        <div class="lib-tabs">
+            <button class="lib-tab active" id="set-tab-new" onclick="settingsTab('new')">New Project</button>
+            <button class="lib-tab" id="set-tab-appearance" onclick="settingsTab('appearance')">Appearance</button>
+            <button class="lib-tab" id="set-tab-backup" onclick="settingsTab('backup')">Backup</button>
+            <button class="lib-tab" id="set-tab-data" onclick="settingsTab('data')">Data</button>
+            <button class="lib-tab" id="set-tab-about" onclick="settingsTab('about')">About</button>
+        </div>
+
+        <!-- New Project (default tab) -->
+        <div class="set-panel" id="set-panel-new">
+            <div class="settings-card">
+                <div class="settings-card-head"><h3>Start a new project</h3><p>Create a blank project, then fill it from the Library or Tools. Nothing is required up front.</p></div>
+                <button class="settings-action" onclick="wsNewProject()">&#43;&nbsp; New project</button>
+            </div>
+            <div class="settings-card">
+                <div class="settings-card-head"><h3>Your projects</h3><p>Open an existing project to keep working on it.</p></div>
+                <div id="set-projects-list"></div>
             </div>
         </div>
 
         <!-- Appearance -->
-        <div class="settings-card">
-            <div class="settings-card-head">
-                <h3>Appearance</h3>
-                <p>Switch between the dark and light interface themes.</p>
-            </div>
-            <button class="settings-action" id="theme-btn" onclick="toggleTheme()">&#9788; Switch to Light Mode</button>
-        </div>
-
-        <!-- API Keys -->
-        <div class="settings-card">
-            <div class="settings-card-head">
-                <h3>API Keys</h3>
-                <p>Optional keys used by the Domain Builder for availability and registration lookups.</p>
-            </div>
-            <div class="api-key-label">Namecheap</div>
-            <div class="api-key-row">
-                <input type="password" id="api-key-namecheap" placeholder="Not configured" />
-                <button onclick="saveApiKey('namecheap')">Save</button>
-            </div>
-            <div class="api-key-label">Domainr</div>
-            <div class="api-key-row">
-                <input type="password" id="api-key-domainr" placeholder="Not configured" />
-                <button onclick="saveApiKey('domainr')">Save</button>
+        <div class="set-panel" id="set-panel-appearance" style="display:none;">
+            <div class="settings-card">
+                <div class="settings-card-head"><h3>Appearance</h3><p>Switch between the dark and light interface themes.</p></div>
+                <button class="settings-action" id="theme-btn" onclick="toggleTheme()">&#9788; Switch to Light Mode</button>
             </div>
         </div>
 
-        <!-- Backup & Restore -->
-        <div class="settings-card">
-            <div class="settings-card-head">
-                <h3>Backup &amp; Restore</h3>
-                <p>Save everything &mdash; your saved login pages, custom emails, campaigns, customizations, signatures and preferences &mdash; to a single file, or restore it on this or another machine. The file never leaves your device unless you move it.</p>
+        <!-- Backup -->
+        <div class="set-panel" id="set-panel-backup" style="display:none;">
+            <div class="settings-card">
+                <div class="settings-card-head"><h3>Backup &amp; Restore</h3><p>Save everything &mdash; your saved login pages, custom emails, projects, customizations, signatures and preferences &mdash; to a single file, or restore it on this or another machine. The file never leaves your device unless you move it.</p></div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button class="settings-action" onclick="downloadBackup()">&#8681;&nbsp; Download backup</button>
+                    <button class="settings-action" onclick="triggerBackupImport()">&#8679;&nbsp; Import backup&hellip;</button>
+                    <input type="file" id="backup-import-file" accept="application/json,.json" style="display:none" onchange="handleBackupFile(this)">
+                </div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button class="settings-action" onclick="downloadBackup()">&#8681;&nbsp; Download backup</button>
-                <button class="settings-action" onclick="triggerBackupImport()">&#8679;&nbsp; Import backup&hellip;</button>
-                <input type="file" id="backup-import-file" accept="application/json,.json" style="display:none" onchange="handleBackupFile(this)">
+            <div class="settings-card">
+                <div class="settings-card-head"><h3>API Keys</h3><p>Optional keys used by the Domain Builder for availability and registration lookups.</p></div>
+                <div class="api-key-label">Namecheap</div>
+                <div class="api-key-row">
+                    <input type="password" id="api-key-namecheap" placeholder="Not configured" />
+                    <button onclick="saveApiKey('namecheap')">Save</button>
+                </div>
+                <div class="api-key-label">Domainr</div>
+                <div class="api-key-row">
+                    <input type="password" id="api-key-domainr" placeholder="Not configured" />
+                    <button onclick="saveApiKey('domainr')">Save</button>
+                </div>
             </div>
         </div>
 
         <!-- Data -->
-        <div class="settings-card">
-            <div class="settings-card-head">
-                <h3>Data</h3>
-                <p>Remove locally stored data. This cannot be undone &mdash; download a backup first if you might want it back.</p>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button class="settings-action danger" onclick="clearCampaigns()">Clear all campaigns</button>
-                <button class="settings-action danger" onclick="clearTemplates()">Clear login page templates</button>
-                <button class="settings-action danger" onclick="factoryReset()">Factory reset &mdash; erase everything</button>
+        <div class="set-panel" id="set-panel-data" style="display:none;">
+            <div class="settings-card">
+                <div class="settings-card-head"><h3>Data</h3><p>Remove locally stored data. This cannot be undone &mdash; download a backup first if you might want it back.</p></div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button class="settings-action danger" onclick="clearCampaigns()">Clear all projects</button>
+                    <button class="settings-action danger" onclick="clearTemplates()">Clear login page templates</button>
+                    <button class="settings-action danger" onclick="factoryReset()">Factory reset &mdash; erase everything</button>
+                </div>
             </div>
         </div>
 
-        <!-- Project -->
-        <div class="settings-card">
-            <div class="settings-card-head">
-                <h3>Project</h3>
-                <p>Pretext is open source. View the code, track changes, or report an issue on GitHub.</p>
+        <!-- About -->
+        <div class="set-panel" id="set-panel-about" style="display:none;">
+            <div class="settings-card">
+                <div class="settings-card-head"><h3>Project</h3><p>Pretext is open source. View the code, track changes, or report an issue on GitHub.</p></div>
+                <a class="settings-action" href="https://github.com/naturalstate/pretext" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
             </div>
-            <a class="settings-action" href="https://github.com/naturalstate/pretext" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
+            <div class="settings-note" id="settings-version-note" style="margin-top:18px;">Pretext &mdash; Authorized Use Only</div>
         </div>
-
-        <div class="settings-note" id="settings-version-note" style="margin-top:18px;">Pretext &mdash; Authorized Use Only</div>
     </div>
 </div>
 
@@ -3942,7 +3951,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.54.0-workspace';
+const APP_VERSION = '2.55.0-workspace';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -4980,6 +4989,22 @@ function toggleTheme() {
 function showSettings() {
     showView('settings');
     setNavActive('nav-settings');
+    settingsTab('new');   // New Project is the default tab
+}
+function settingsTab(name) {
+    ['new', 'appearance', 'backup', 'data', 'about'].forEach(t => {
+        const p = document.getElementById('set-panel-' + t); if (p) p.style.display = (t === name) ? 'block' : 'none';
+        const b = document.getElementById('set-tab-' + t); if (b) b.classList.toggle('active', t === name);
+    });
+    if (name === 'new') renderSettingsProjects();
+}
+function renderSettingsProjects() {
+    const host = document.getElementById('set-projects-list'); if (!host) return;
+    const campaigns = loadCampaigns();
+    host.innerHTML = campaigns.length ? campaigns.map(c => {
+        const n = (c.emails || []).length + (c.loginPages || []).length;
+        return `<button class="settings-action" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin-bottom:6px;" onclick="openProject('${c.id}')"><span>${escHtml(c.name)}</span><span style="color:var(--text3);font-size:12px;">${n} item${n !== 1 ? 's' : ''}</span></button>`;
+    }).join('') : '<div style="color:var(--text3);font-size:13px;">No projects yet — click &ldquo;New project&rdquo; above.</div>';
 }
 
 document.addEventListener('click', function() {
@@ -12334,7 +12359,7 @@ function renderSidebar() {
         projHost.innerHTML = campaigns.length ? campaigns.slice(0, 15).map(c => {
             const n = (c.emails || []).length + (c.loginPages || []).length;
             return `<button class="sb-item sb-proj ${c.id === active ? 'active' : ''}" onclick="openProject('${c.id}')"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(c.name)}</span><span class="sb-badge">${n}</span><span class="sb-proj-del" title="Delete project" onclick="wsDeleteProject(event,'${c.id}')">&#10005;</span></button>`;
-        }).join('') : '<div class="sb-empty">No saved projects yet — add a template or click New project.</div>';
+        }).join('') : '<div class="sb-empty">No saved projects yet — add a template, or start one in Settings &rarr; New Project.</div>';
     }
 }
 function initWorkspace() { document.body.classList.add('ws'); renderSidebar(); }
