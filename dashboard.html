@@ -248,7 +248,7 @@
         .tools-dropdown {
             position: absolute;
             top: calc(100% + 8px);
-            left: 0;
+            right: 0;
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 6px;
@@ -1814,7 +1814,11 @@
     <nav class="nav-center">
         <button class="nav-item nav-item-primary" id="nav-new" onclick="startWizard()">+ New Campaign</button>
         <button class="nav-item" id="nav-library" onclick="showLibrary()">Library</button>
-        <!-- Metrics nav item removed — coming soon -->
+    </nav>
+
+    <!-- Right: version + Tools menu + Settings -->
+    <div class="nav-right">
+        <span id="nav-version" title="App version" style="font-size:11px;color:var(--text3);margin-right:12px;font-variant-numeric:tabular-nums;letter-spacing:.3px;"></span>
         <div class="tools-wrap">
             <button class="nav-item" id="nav-tools" onclick="toggleTools(event)">Tools &#9662;</button>
             <div class="tools-dropdown" id="tools-dropdown">
@@ -1831,11 +1835,6 @@
                 <button class="tools-dropdown-item" onclick="showCreateNew('login')"><span data-icon="plus-square"></span> Create New — paste HTML</button>
             </div>
         </div>
-    </nav>
-
-    <!-- Right: version + Settings page link -->
-    <div class="nav-right">
-        <span id="nav-version" title="App version" style="font-size:11px;color:var(--text3);margin-right:12px;font-variant-numeric:tabular-nums;letter-spacing:.3px;"></span>
         <button class="nav-item" id="nav-settings" onclick="showSettings()">Settings</button>
     </div>
 
@@ -1870,15 +1869,11 @@
     <button class="sb-item" onclick="goHome()"><span data-icon="home" data-icon-size="16"></span> Home</button>
     <button class="sb-item" id="sb-nav-library" onclick="showLibrary()"><span data-icon="grid" data-icon-size="16"></span> Library</button>
 
+    <div style="flex:1;min-height:12px;"></div>
+
     <div class="sb-label">Projects</div>
     <div id="sb-projects"></div>
     <button class="sb-item" onclick="wsNewProject()"><span data-icon="plus-square" data-icon-size="16"></span> New project</button>
-
-    <div class="sb-label">Tools</div>
-    <div id="sb-tools"></div>
-
-    <div style="flex:1;min-height:12px;"></div>
-    <button class="sb-item" onclick="showSettings()"><span data-icon="settings" data-icon-size="16"></span> Settings</button>
 </aside>
 
 <!-- ═══════════════════════════════════════════
@@ -3934,7 +3929,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.53.0-workspace';
+const APP_VERSION = '2.53.1-workspace';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -12316,19 +12311,7 @@ function renderSidebar() {
         projHost.innerHTML = campaigns.length ? campaigns.slice(0, 15).map(c => {
             const n = (c.emails || []).length + (c.loginPages || []).length;
             return `<button class="sb-item sb-proj ${c.id === active ? 'active' : ''}" onclick="openProject('${c.id}')"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(c.name)}</span><span class="sb-badge">${n}</span><span class="sb-proj-del" title="Delete project" onclick="wsDeleteProject(event,'${c.id}')">&#10005;</span></button>`;
-        }).join('') : '<div class="sb-empty">No projects yet — add a template or click New project.</div>';
-    }
-    const toolsHost = document.getElementById('sb-tools');
-    if (toolsHost && !toolsHost.children.length) {
-        const tools = [
-            ['Portal Collection', 'showCollection()'],
-            ['Login / Email Wizard', "showPageWizard('login')"],
-            ['Create New (HTML)', "showCreateNew('login')"],
-            ['Clone a Page', 'showClonerFromTools()'],
-            ['Signature Creator', 'showSignatureTool()'],
-            ['Export Center', 'showExportCenter()']
-        ];
-        toolsHost.innerHTML = tools.map(t => `<button class="sb-item sb-proj" onclick="${t[1]}">${escHtml(t[0])}</button>`).join('');
+        }).join('') : '<div class="sb-empty">No saved projects yet — add a template or click New project.</div>';
     }
 }
 function initWorkspace() { document.body.classList.add('ws'); renderSidebar(); }
