@@ -133,6 +133,23 @@
             gap: 16px;
         }
 
+        /* ── Persistent workspace sidebar (experiment) ── */
+        .app-sidebar { position: fixed; top: 52px; left: 0; bottom: 0; width: 232px; background: var(--panel, #161b22); border-right: 1px solid var(--border); overflow-y: auto; z-index: 150; padding: 12px 10px; display: none; flex-direction: column; gap: 2px; }
+        .app-sidebar .sb-label { font-size: 10px; text-transform: uppercase; letter-spacing: .09em; color: var(--text3); margin: 14px 8px 4px; }
+        .app-sidebar .sb-item { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 8px 10px; border: 0; background: transparent; color: var(--text2); border-radius: 7px; font: inherit; font-size: 13px; cursor: pointer; }
+        .app-sidebar .sb-item:hover { background: var(--accent-dim); color: var(--text); }
+        .app-sidebar .sb-item.active { background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+        .app-sidebar .sb-item .sb-badge { margin-left: auto; font-size: 11px; color: var(--text3); background: var(--bg2); border-radius: 10px; padding: 1px 7px; }
+        .app-sidebar .sb-proj { font-size: 12.5px; padding: 7px 10px; }
+        .app-sidebar .sb-proj .sb-proj-del { margin-left: auto; opacity: 0; color: var(--text3); font-size: 12px; }
+        .app-sidebar .sb-proj:hover .sb-proj-del { opacity: .7; }
+        .app-sidebar .sb-empty { font-size: 12px; color: var(--text3); padding: 4px 10px; }
+        @media (min-width: 981px) {
+            body.ws .app-sidebar { display: flex; }
+            body.ws .view { padding-left: 232px; }
+            body.ws .nav-center { display: none; }
+        }
+
         .nav-brand {
             background: none;
             border: none;
@@ -1845,6 +1862,24 @@
     <button class="mobile-nav-item" onclick="mnav(showSettings)">Settings</button>
     <div class="mobile-nav-version" id="mobile-nav-version"></div>
 </div>
+
+<!-- ═══════════════════════════════════════════
+     WORKSPACE SIDEBAR (experiment — persistent left nav)
+═══════════════════════════════════════════ -->
+<aside class="app-sidebar" id="app-sidebar">
+    <button class="sb-item" onclick="goHome()"><span data-icon="home" data-icon-size="16"></span> Home</button>
+    <button class="sb-item" id="sb-nav-library" onclick="showLibrary()"><span data-icon="grid" data-icon-size="16"></span> Library</button>
+
+    <div class="sb-label">Projects</div>
+    <div id="sb-projects"></div>
+    <button class="sb-item" onclick="wsNewProject()"><span data-icon="plus-square" data-icon-size="16"></span> New project</button>
+
+    <div class="sb-label">Tools</div>
+    <div id="sb-tools"></div>
+
+    <div style="flex:1;min-height:12px;"></div>
+    <button class="sb-item" onclick="showSettings()"><span data-icon="settings" data-icon-size="16"></span> Settings</button>
+</aside>
 
 <!-- ═══════════════════════════════════════════
      HOME VIEW
@@ -3899,7 +3934,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.52.1';
+const APP_VERSION = '2.53.0-workspace';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5081,6 +5116,7 @@ function renderHomeStats() {
 // ── Home: campaigns ────────────────────────────────────────────────────────────
 
 function renderCampaigns() {
+    if (typeof renderSidebar === 'function') renderSidebar();   // keep the workspace sidebar's project list/badges current
     const list      = document.getElementById('campaign-list');
     const campaigns = loadCampaigns();
 
@@ -5950,7 +5986,7 @@ function collRender() {
                 <div class="lib-card-desc">Layout: ${escHtml(p.style)}</div>
             </div>
             <div class="lib-card-actions">
-                <button onclick="collUseInProject(${i})" title="Save to library &amp; start a campaign with this">+ Campaign</button>
+                <button onclick="collAddToProject(${i})" title="Add this page to your current project">+ Add</button>
                 <button onclick="collPreviewOne(${i})">Preview</button>
                 <button onclick="collCopyOne(${i}, this)">Copy</button>
                 <button onclick="collDownloadOne(${i})">Download</button>
@@ -7149,7 +7185,7 @@ function renderLibLoginPages() {
             previewBtn = `<button onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview / Test</button>`;
         }
         const editBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();openLibraryLoginEditor('${escHtml(lp.id)}')" title="Edit the HTML${(lp.isCustom || lp.isClone || lp.manual) ? '' : ' (saves an editable copy)'}">Edit</button>` : '';
-        const useBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();promoteToProject('login','${escHtml(lp.id)}')" title="Start a new campaign with this page">+ Campaign</button>` : '';
+        const useBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();addToActiveProject('login','${escHtml(lp.id)}')" title="Add this page to your current project">+ Add</button>` : '';
         const downloadBtn = (lp.file || lp.html) ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
         const copyBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
         const delBtn = (lp.isCustom || lp.isClone) ? `<button onclick="event.stopPropagation();deleteCustomLoginPage('${escHtml(lp.id)}')" title="Remove from library">Delete</button>` : '';
@@ -7316,7 +7352,7 @@ function renderLibEmails() {
             </div>
             </div>
             <div class="lib-card-actions">
-                <button onclick="promoteToProject('email','${t.id}')" title="Start a new campaign with this email">+ Campaign</button>
+                <button onclick="addToActiveProject('email','${t.id}')" title="Add this email to your current project">+ Add</button>
                 <button onclick="previewLibEmail('${t.id}')">Preview</button>
                 <button onclick="openEmailPreview('${t.id}', null, 'inbox')" title="Preview inside a fake Gmail/Outlook inbox">In Inbox</button>
                 <button onclick="openEmailEditor('${t.id}')">Edit</button>
@@ -12214,6 +12250,89 @@ function pwGenEmail(s) {
     return `<!DOCTYPE html>\n<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${esc(s.subject || 'Email')}</title></head>\n<body style="margin:0;background:#f3f4f6;padding:24px 12px;font-family:${font};">\n<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:10px;padding:32px 30px;font-size:14px;line-height:1.6;color:#374151;">\n${body}\n</div>\n</body></html>`;
 }
 
+// ── Workspace (experiment): persistent sidebar + active-project "cart" ──────────
+const ACTIVE_PROJECT_KEY = 'pretext_active_project';
+function getActiveProjectId() { try { return localStorage.getItem(ACTIVE_PROJECT_KEY) || null; } catch (e) { return null; } }
+function setActiveProjectId(id) { try { if (id) localStorage.setItem(ACTIVE_PROJECT_KEY, id); else localStorage.removeItem(ACTIVE_PROJECT_KEY); } catch (e) {} renderSidebar(); }
+function getActiveProject() { const id = getActiveProjectId(); if (!id) return null; return loadCampaigns().find(c => c.id === id) || null; }
+function _newProjectObj() { return { id: Date.now().toString() + Math.random().toString(36).slice(2, 5), createdAt: new Date().toISOString(), name: _randomCampaignName(), emails: [], loginPages: [], project: {} }; }
+function ensureActiveProject() {
+    let c = getActiveProject(); if (c) return c;
+    const campaigns = loadCampaigns(); const nc = _newProjectObj();
+    campaigns.unshift(nc); saveCampaigns(campaigns); setActiveProjectId(nc.id); return nc;
+}
+function wsNewProject() {
+    const campaigns = loadCampaigns(); const nc = _newProjectObj();
+    campaigns.unshift(nc); saveCampaigns(campaigns); setActiveProjectId(nc.id);
+    viewCampaign(nc.id); showToast('New project: ' + nc.name);
+}
+function openProject(id) { setActiveProjectId(id); viewCampaign(id); }
+function wsDeleteProject(ev, id) {
+    if (ev) ev.stopPropagation();
+    const c = loadCampaigns().find(x => x.id === id); if (!c) return;
+    if (!confirm('Delete project "' + c.name + '"? This cannot be undone.')) return;
+    saveCampaigns(loadCampaigns().filter(x => x.id !== id));
+    if (getActiveProjectId() === id) setActiveProjectId(null);
+    renderSidebar();
+    if (currentDetailId === id) goHome();
+}
+// Add a library item (by id) to the ACTIVE project, creating one if needed.
+function addToActiveProject(kind, id) {
+    const c = ensureActiveProject();
+    const campaigns = loadCampaigns(); const proj = campaigns.find(x => x.id === c.id); if (!proj) return;
+    if (kind === 'email') {
+        const tpl = getEmailTpl(id); if (!tpl) return;
+        proj.emails = proj.emails || [];
+        proj.emails.push({ uid: _uid('e'), id: tpl.id, title: tpl.title, category: tpl.category, ref: tpl.ref });
+        proj.emailTemplate = proj.emails[0];
+    } else {
+        const lp = allLoginPages().find(p => p.id === id) || getLoginPage(id); if (!lp) return;
+        proj.loginPages = proj.loginPages || [];
+        proj.loginPages.push({ uid: _uid('p'), id: lp.id, title: lp.title, file: lp.file || null, isDesign: lp.isDesign || false, isClone: lp.isClone || false, html: lp.html || null, outputFormat: lp.outputFormat || null, loginCustomizations: lp.isDesign ? defaultLoginCustomizations() : null });
+        proj.loginPage = proj.loginPages[0];
+    }
+    saveCampaigns(campaigns);
+    renderSidebar();
+    if (currentDetailId === proj.id) { try { renderProjEmails(proj); renderProjLoginPages(proj); } catch (e) {} }
+    showToast((kind === 'email' ? 'Email' : 'Login page') + ' added to ' + proj.name);
+}
+// Add an in-memory login page (e.g. a Portal Collection card) to the active project.
+function addLoginHtmlToActiveProject(title, html) {
+    if (!html) return;
+    const c = ensureActiveProject();
+    const campaigns = loadCampaigns(); const proj = campaigns.find(x => x.id === c.id); if (!proj) return;
+    proj.loginPages = proj.loginPages || [];
+    proj.loginPages.push({ uid: _uid('p'), id: 'coll-' + Date.now().toString(36), title: title || 'Login page', html: html, isClone: true, outputFormat: /capture\.php/i.test(html) ? 'php' : 'html' });
+    proj.loginPage = proj.loginPages[0];
+    saveCampaigns(campaigns); renderSidebar();
+    if (currentDetailId === proj.id) { try { renderProjLoginPages(proj); } catch (e) {} }
+    showToast('Added "' + (title || 'page') + '" to ' + proj.name);
+}
+function collAddToProject(i) { const p = collState.pages[i]; if (p) addLoginHtmlToActiveProject(p.name, p.html); }
+function renderSidebar() {
+    const projHost = document.getElementById('sb-projects');
+    if (projHost) {
+        const campaigns = loadCampaigns(); const active = getActiveProjectId();
+        projHost.innerHTML = campaigns.length ? campaigns.slice(0, 15).map(c => {
+            const n = (c.emails || []).length + (c.loginPages || []).length;
+            return `<button class="sb-item sb-proj ${c.id === active ? 'active' : ''}" onclick="openProject('${c.id}')"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(c.name)}</span><span class="sb-badge">${n}</span><span class="sb-proj-del" title="Delete project" onclick="wsDeleteProject(event,'${c.id}')">&#10005;</span></button>`;
+        }).join('') : '<div class="sb-empty">No projects yet — add a template or click New project.</div>';
+    }
+    const toolsHost = document.getElementById('sb-tools');
+    if (toolsHost && !toolsHost.children.length) {
+        const tools = [
+            ['Portal Collection', 'showCollection()'],
+            ['Login / Email Wizard', "showPageWizard('login')"],
+            ['Create New (HTML)', "showCreateNew('login')"],
+            ['Clone a Page', 'showClonerFromTools()'],
+            ['Signature Creator', 'showSignatureTool()'],
+            ['Export Center', 'showExportCenter()']
+        ];
+        toolsHost.innerHTML = tools.map(t => `<button class="sb-item sb-proj" onclick="${t[1]}">${escHtml(t[0])}</button>`).join('');
+    }
+}
+function initWorkspace() { document.body.classList.add('ws'); renderSidebar(); }
+
 // ── Boot ───────────────────────────────────────────────────────────────────────
 
 hydrateStores();
@@ -12223,6 +12342,7 @@ renderAppVersion();
 renderHomeStats();
 renderCampaigns();
 renderTemplates();
+initWorkspace();
 
 </script>
 <footer class="app-footer">
