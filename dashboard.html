@@ -2859,6 +2859,7 @@
                     </div>
                     <div style="display:flex;gap:8px;flex-shrink:0;margin-top:2px;">
                         <button class="btn btn-secondary btn-sm" onclick="toPanel('info')">Back</button>
+                        <button class="btn btn-ghost btn-sm" id="btn-login-edit" onclick="openWizLoginEditor()" title="Edit the selected page's HTML for this campaign" disabled>&#9998; Edit</button>
                         <button class="btn btn-primary btn-sm" id="btn-login-next-top" onclick="toPanel('email')" disabled>Next</button>
                     </div>
                 </div>
@@ -2883,6 +2884,7 @@
                     </div>
                     <div style="display:flex;gap:8px;flex-shrink:0;margin-top:2px;">
                         <button class="btn btn-secondary btn-sm" onclick="toPanel('login')">Back</button>
+                        <button class="btn btn-ghost btn-sm" id="btn-email-edit" onclick="openWizEmailEditor()" title="Edit the selected email's HTML for this campaign" disabled>&#9998; Edit</button>
                         <button class="btn btn-primary btn-sm" id="btn-email-next-top" onclick="toPanel('mfa')" disabled>Next</button>
                     </div>
                 </div>
@@ -3897,7 +3899,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.50.0';
+const APP_VERSION = '2.51.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5701,26 +5703,69 @@ function _ieShow(meta, html) {
     document.getElementById('item-editor-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
+// ── Campaign item editing (mode:'campaign') ──
 async function openLoginItemEditor(cid, uid) {
     const p = _projLpItem(cid, uid); if (!p) return;
     document.getElementById('item-editor-modal').style.display = 'flex';   // show immediately (fetch may take a tick)
     const html = await _projLpBaseHtml(p);
-    _ieShow({ kind: 'login', campaignId: cid, uid: uid, title: p.title || 'Login page', canReset: !!(p.edited && (p.file || p.isDesign)) }, html);
+    _ieShow({ mode: 'campaign', kind: 'login', campaignId: cid, uid: uid, title: p.title || 'Login page', canReset: !!(p.edited && (p.file || p.isDesign)) }, html);
 }
 async function openEmailItemEditor(cid, uid) {
     const e = _projEmailItem(cid, uid); if (!e) return;
     document.getElementById('item-editor-modal').style.display = 'flex';
     const html = e.htmlOverride ? e.htmlOverride : await buildEmailHtmlResolved(e.id, getCampaignCtx(cid), { imageMode: 'embed' });
-    _ieShow({ kind: 'email', campaignId: cid, uid: uid, title: e.title || 'Email', canReset: !!e.htmlOverride }, html);
+    _ieShow({ mode: 'campaign', kind: 'email', campaignId: cid, uid: uid, title: e.title || 'Email', canReset: !!e.htmlOverride }, html);
+}
+// ── Library template editing (mode:'library') — edit a user template in place,
+//    or save an edited copy of a built-in (we can't write the shipped files). ──
+async function openLibraryLoginEditor(id) {
+    const lp = getLoginPage(id); if (!lp) return;
+    document.getElementById('item-editor-modal').style.display = 'flex';
+    let html = ''; try { html = await _resolveLoginHtml(id); } catch (e) {}
+    const owned = loadTemplates().some(t => t.id === id);
+    _ieShow({ mode: 'library', kind: 'login', libId: id, owned: owned, title: lp.title || 'Login page', canReset: false }, html);
+}
+async function openLibraryEmailEditor(id) {
+    const t = getEmailTpl(id);
+    document.getElementById('item-editor-modal').style.display = 'flex';
+    let html = ''; try { html = await buildEmailHtmlResolved(id, null, { imageMode: 'embed' }); } catch (e) {}
+    const owned = loadCustomEmails().some(e => e.id === id);
+    _ieShow({ mode: 'library', kind: 'email', libId: id, owned: owned, title: (t && t.title) || 'Email', canReset: false }, html);
+}
+// ── Wizard selection editing (mode:'wizard') — stage a campaign-local override
+//    on the picked login/email so it carries into the saved campaign. ──
+async function openWizLoginEditor() {
+    if (!wiz.loginPage) return;
+    document.getElementById('item-editor-modal').style.display = 'flex';
+    let html = ''; try { html = wiz.loginPage.html ? wiz.loginPage.html : await _resolveLoginHtml(wiz.loginPage.id); } catch (e) {}
+    _ieShow({ mode: 'wizard', kind: 'login', title: wiz.loginPage.title || 'Login page', canReset: !!wiz.loginPage.html }, html);
+}
+async function openWizEmailEditor() {
+    if (!wiz.emailTemplate) return;
+    document.getElementById('item-editor-modal').style.display = 'flex';
+    const ctx = { companyName: wiz.companyName, companyShort: wiz.companyShort, targetName: wiz.targetName, targetRole: wiz.targetRole, loginPage: wiz.loginPage, signatureHtml: wiz.signatureHtml || '' };
+    let html = ''; try { html = wiz.emailTemplate.htmlOverride ? wiz.emailTemplate.htmlOverride : await buildEmailHtmlResolved(wiz.emailTemplate.id, ctx, { imageMode: 'embed' }); } catch (e) {}
+    _ieShow({ mode: 'wizard', kind: 'email', title: wiz.emailTemplate.title || 'Email', canReset: !!wiz.emailTemplate.htmlOverride }, html);
 }
 function closeItemEditor() {
     document.getElementById('item-editor-modal').style.display = 'none';
     document.body.style.overflow = '';
     itemEditor = null;
 }
-function saveItemEditor() {
+async function saveItemEditor() {
     if (!itemEditor) return;
     const val = _ieValue();
+    const mode = itemEditor.mode || 'campaign';
+    if (mode === 'wizard') {
+        // Replace with a COPY carrying the override — never mutate the shared library template.
+        if (itemEditor.kind === 'login' && wiz.loginPage) { wiz.loginPage = Object.assign({}, wiz.loginPage, { html: val, edited: true }); try { renderWizLoginList(); } catch (e) {} }
+        else if (wiz.emailTemplate) { wiz.emailTemplate = Object.assign({}, wiz.emailTemplate, { htmlOverride: val }); try { renderWizEmailList(); } catch (e) {} }
+        showToast('Edited — this version will be used for the campaign');
+        closeItemEditor();
+        return;
+    }
+    if (mode === 'library') { await _saveLibraryEdit(val); return; }
+    // campaign
     const campaigns = loadCampaigns();
     const c = campaigns.find(x => x.id === itemEditor.campaignId);
     if (!c) return;
@@ -5736,27 +5781,53 @@ function saveItemEditor() {
     showToast('Saved — this campaign now uses your edited version');
     closeItemEditor();
 }
+async function _saveLibraryEdit(val) {
+    const rand = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    if (itemEditor.kind === 'login') {
+        const tpls = loadTemplates();
+        const t = tpls.find(x => x.id === itemEditor.libId);
+        if (t) { t.html = val; t.outputFormat = /capture\.php/i.test(val) ? 'php' : (t.outputFormat || 'html'); await saveTemplates(tpls); showToast('Saved to the library template'); }
+        else { tpls.push({ id: 'lpc-' + rand(), name: (itemEditor.title || 'Login page') + ' (edited)', html: val, outputFormat: /capture\.php/i.test(val) ? 'php' : 'html', category: 'Custom', desc: 'Edited copy of a built-in page', manual: true, createdAt: Date.now() }); await saveTemplates(tpls); showToast('Saved as a new library copy (built-ins can’t be changed in place)'); }
+        try { renderLibLoginCats(); renderLibLoginPages(); } catch (e) {}
+    } else {
+        const emails = loadCustomEmails();
+        const clean = _stripScripts(val);
+        const body = _stripStyleBlocks(_extractBody(clean));
+        const e = emails.find(x => x.id === itemEditor.libId);
+        if (e) { e.fullHtml = val; e.body = body; const ok = await saveCustomEmails(emails); showToast(ok ? 'Saved to the library email' : 'Too large for browser storage — use Download'); }
+        else {
+            const t = getEmailTpl(itemEditor.libId) || {};
+            emails.push({ id: 'eml-' + rand(), title: (itemEditor.title || 'Email') + ' (edited)', category: 'Custom', desc: 'Edited copy of a built-in email', tags: [], fromName: t.fromName || '', fromEmail: t.fromEmail || '', subject: t.subject || itemEditor.title || 'Email', previewText: t.previewText || '', avatarColor: t.avatarColor || '#555', body: body, fullHtml: val, custom: true, createdAt: Date.now() });
+            const ok = await saveCustomEmails(emails); showToast(ok ? 'Saved as a new library copy (built-ins can’t be changed in place)' : 'Too large for browser storage — use Download');
+        }
+        try { renderLibEmails(); } catch (e) {}
+    }
+    closeItemEditor();
+}
 async function itemEditorReset() {
     if (!itemEditor) return;
-    const campaigns = loadCampaigns();
-    const c = campaigns.find(x => x.id === itemEditor.campaignId);
-    if (!c) return;
+    const mode = itemEditor.mode || 'campaign';
     let fresh = '';
-    if (itemEditor.kind === 'login') {
-        const p = (c.loginPages || []).find(x => x.uid === itemEditor.uid); if (!p) return;
-        delete p.html; delete p.edited;
-        saveCampaigns(campaigns);
-        fresh = await _projLpBaseHtml(p);
+    if (mode === 'wizard') {
+        if (itemEditor.kind === 'login' && wiz.loginPage) { wiz.loginPage = Object.assign({}, wiz.loginPage); delete wiz.loginPage.html; delete wiz.loginPage.edited; try { fresh = await _resolveLoginHtml(wiz.loginPage.id); } catch (e) {} try { renderWizLoginList(); } catch (e) {} }
+        else if (wiz.emailTemplate) { wiz.emailTemplate = Object.assign({}, wiz.emailTemplate); delete wiz.emailTemplate.htmlOverride; const ctx = { companyName: wiz.companyName, companyShort: wiz.companyShort, targetName: wiz.targetName, targetRole: wiz.targetRole, loginPage: wiz.loginPage, signatureHtml: wiz.signatureHtml || '' }; try { fresh = await buildEmailHtmlResolved(wiz.emailTemplate.id, ctx, { imageMode: 'embed' }); } catch (e) {} try { renderWizEmailList(); } catch (e) {} }
     } else {
-        const e = (c.emails || []).find(x => x.uid === itemEditor.uid); if (!e) return;
-        delete e.htmlOverride;
-        saveCampaigns(campaigns);
-        fresh = await buildEmailHtmlResolved(e.id, getCampaignCtx(c.id), { imageMode: 'embed' });
+        // campaign
+        const campaigns = loadCampaigns();
+        const c = campaigns.find(x => x.id === itemEditor.campaignId);
+        if (!c) return;
+        if (itemEditor.kind === 'login') {
+            const p = (c.loginPages || []).find(x => x.uid === itemEditor.uid); if (!p) return;
+            delete p.html; delete p.edited; saveCampaigns(campaigns); fresh = await _projLpBaseHtml(p);
+        } else {
+            const e = (c.emails || []).find(x => x.uid === itemEditor.uid); if (!e) return;
+            delete e.htmlOverride; saveCampaigns(campaigns); fresh = await buildEmailHtmlResolved(e.id, getCampaignCtx(c.id), { imageMode: 'embed' });
+        }
+        try { renderProjLoginPages(c); renderProjEmails(c); } catch (e) {}
     }
     itemEditor.canReset = false;
     const rb = document.getElementById('ie-reset'); if (rb) rb.style.display = 'none';
     _ieSetValue(fresh);
-    try { renderProjLoginPages(c); renderProjEmails(c); } catch (e) {}
     showToast('Reverted to the original — save to keep the revert');
 }
 function itemEditorCopy(btn) { copyText(_ieValue(), btn); }
@@ -5982,8 +6053,11 @@ function editCampaignObj(campaign) {
     wiz.customTab       = 'templates';
     wiz.customCategory  = Object.keys(pretextScenarios)[0];
     wiz.selectedSet     = null;
-    wiz.loginPage       = getLoginPage(campaign.loginPage.id) || campaign.loginPage;
-    wiz.emailTemplate   = getEmailTpl(campaign.emailTemplate.id) || campaign.emailTemplate;
+    // Copy the base template, then re-apply any campaign-local edits so re-editing keeps them.
+    wiz.loginPage       = Object.assign({}, getLoginPage(campaign.loginPage.id) || campaign.loginPage, { title: campaign.loginPage.title });
+    if (campaign.loginPage.html) { wiz.loginPage.html = campaign.loginPage.html; wiz.loginPage.edited = true; }
+    wiz.emailTemplate   = Object.assign({}, getEmailTpl(campaign.emailTemplate.id) || campaign.emailTemplate);
+    if (campaign.emailTemplate.htmlOverride) wiz.emailTemplate.htmlOverride = campaign.emailTemplate.htmlOverride;
 
     // Restore company/target fields
     wiz.companyName  = campaign.companyName  || '';
@@ -7073,6 +7147,7 @@ function renderLibLoginPages() {
         } else if (lp.file || lp.html) {
             previewBtn = `<button onclick="event.stopPropagation();openLoginPagePreview('${escHtml(lp.id)}')">Preview / Test</button>`;
         }
+        const editBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();openLibraryLoginEditor('${escHtml(lp.id)}')" title="Edit the HTML${(lp.isCustom || lp.isClone || lp.manual) ? '' : ' (saves an editable copy)'}">Edit</button>` : '';
         const downloadBtn = (lp.file || lp.html) ? `<button onclick="event.stopPropagation();downloadLibLoginPage('${escHtml(lp.id)}')">Download</button>` : '';
         const copyBtn = (lp.file || lp.html || lp.isDesign) ? `<button onclick="event.stopPropagation();copyLibLoginPage('${escHtml(lp.id)}')">Copy</button>` : '';
         const delBtn = (lp.isCustom || lp.isClone) ? `<button onclick="event.stopPropagation();deleteCustomLoginPage('${escHtml(lp.id)}')" title="Remove from library">Delete</button>` : '';
@@ -7087,7 +7162,7 @@ function renderLibLoginPages() {
             <div class="lib-card-desc">${escHtml(lp.desc)}</div>
             <div class="lib-card-tags"><span class="lib-card-tag" style="${tagStyle}">${tagLabel}</span>${lp.hasDark?'<span class="lib-card-tag" style="background:#1f2937;color:#c9d4e3;" title="Includes a light/dark toggle">&#9680; Dark mode</span>':''}${lp.isNew?'<span class="lib-card-tag" style="background:#16a34a22;color:#16a34a;">&#9679; New</span>':''}${lp.rec?'<span class="lib-card-tag" style="background:#b8860b22;color:#b8860b;"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg> Rec</span>':''}</div>
             </div>
-            <div class="lib-card-actions">${previewBtn}${downloadBtn}${copyBtn}${delBtn}</div>
+            <div class="lib-card-actions">${previewBtn}${editBtn}${downloadBtn}${copyBtn}${delBtn}</div>
         </div>`;
     }).join('');
 }
@@ -7780,6 +7855,7 @@ function renderWizLoginList() {
     }).join('');
     document.getElementById('btn-login-next').disabled = !wiz.loginPage;
     document.getElementById('btn-login-next-top').disabled = !wiz.loginPage;
+    { const eb = document.getElementById('btn-login-edit'); if (eb) eb.disabled = !wiz.loginPage; }
 }
 
 function selectWizLogin(id) {
@@ -7902,6 +7978,7 @@ function renderWizEmailList() {
     }).join('');
     document.getElementById('btn-email-next').disabled = !wiz.emailTemplate;
     document.getElementById('btn-email-next-top').disabled = !wiz.emailTemplate;
+    { const eb = document.getElementById('btn-email-edit'); if (eb) eb.disabled = !wiz.emailTemplate; }
 }
 
 function selectWizEmail(id, type, category) {
@@ -8687,9 +8764,9 @@ function saveCampaign() {
         targetRole:      wiz.targetRole,
         approach:        'custom',
         selectedSet:     null,
-        loginPage:       { id: lp.id, title: lp.title, file: lp.file || null, isDesign: lp.isDesign || false, isClone: lp.isClone || false, html: lp.html || null, outputFormat: lp.outputFormat || null },
+        loginPage:       { id: lp.id, title: lp.title, file: lp.file || null, isDesign: lp.isDesign || false, isClone: lp.isClone || false, html: lp.html || null, edited: lp.edited || false, outputFormat: lp.outputFormat || null },
         loginCustomizations: wiz.loginCustomizations || null,
-        emailTemplate:   { id: tpl.id, title: tpl.title, category: tpl.category, ref: tpl.ref },
+        emailTemplate:   { id: tpl.id, title: tpl.title, category: tpl.category, ref: tpl.ref, htmlOverride: tpl.htmlOverride || null },
         mfaPage:         wiz.mfaPage ? { id: wiz.mfaPage.id, title: wiz.mfaPage.title, file: wiz.mfaPage.file } : null,
         loginOverridden: false,
         emailOverridden: false,
@@ -9051,10 +9128,12 @@ function openEmailEditor(tplId) {
     document.getElementById('ee-fromEmail').value = cur.fromEmail || '';
     document.getElementById('ee-subject').value   = cur.subject || '';
     document.getElementById('ee-preview').value   = cur.previewText || '';
-    document.getElementById('ee-body').value      = cur.body || '';
+    _ceSet('ee-body', cur.body || '');
     document.getElementById('ee-reset').style.display = isEmailEdited(tplId) ? 'inline-block' : 'none';
     document.getElementById('email-editor-modal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
+    // Syntax highlighting on the body HTML (attach once); keep the live preview in sync.
+    const _eb = _ceAttach('ee-body'); if (_eb && !_eb.__wired) { _eb.__wired = true; document.getElementById('ee-body').addEventListener('input', renderEmailEditorPreview); const w = document.getElementById('ee-body').closest('.ce-wrap'); if (w) w.style.minHeight = '220px'; }
     renderEmailEditorPreview();
 }
 function renderEmailEditorPreview() {
