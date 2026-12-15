@@ -1809,6 +1809,7 @@
                 <button class="tools-dropdown-item" onclick="showSignatureTool()"><span data-icon="mail"></span> Email Signature Creator</button>
                 <button class="tools-dropdown-item" onclick="showReChainTool()"><span data-icon="mail"></span> RE: Reply-Chain Builder</button>
                 <button class="tools-dropdown-item" onclick="showBlocksTool()"><span data-icon="grid"></span> Page Blocks (Forgot / SSO)</button>
+                <button class="tools-dropdown-item" onclick="showCollection()"><span data-icon="layout"></span> Portal Collection (variations)</button>
                 <button class="tools-dropdown-item" onclick="showPageWizard('login')"><span data-icon="layout"></span> Email / Login Page Wizard</button>
                 <button class="tools-dropdown-item" onclick="showCreateNew('login')"><span data-icon="plus-square"></span> Create New — paste HTML</button>
             </div>
@@ -1864,6 +1865,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:26px;">
             <div onclick="startWizard()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span data-icon="plus-square" data-icon-size="20" style="color:var(--accent);margin-bottom:8px;"></span><span style="font-weight:600;font-size:15px;">New Campaign</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Build a full campaign</small></div>
             <div onclick="showLibrary()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span data-icon="grid" data-icon-size="20" style="color:var(--accent);margin-bottom:8px;"></span><span style="font-weight:600;font-size:15px;">Library</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Login pages, emails &amp; MFA</small></div>
+            <div onclick="showCollection()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span data-icon="layout" data-icon-size="20" style="color:var(--accent);margin-bottom:8px;"></span><span style="font-weight:600;font-size:15px;">Portal Collection</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Generate a branded set of portals</small></div>
             <div onclick="showCloner()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span data-icon="link" data-icon-size="20" style="color:var(--accent);margin-bottom:8px;"></span><span style="font-weight:600;font-size:15px;">Clone a Page</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Clone a login page from a URL</small></div>
             <div onclick="showDomainBuilder()" style="background:var(--panel,#161b22);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><span data-icon="globe" data-icon-size="20" style="color:var(--accent);margin-bottom:8px;"></span><span style="font-weight:600;font-size:15px;">Domain Builder</span><small style="font-weight:400;color:var(--text2);font-size:12px;">Check look-alike domains</small></div>
         </div>
@@ -3352,6 +3354,62 @@
 <button id="fs-exit-btn" onclick="exitAnyFullscreen()" style="display:none;position:fixed;top:12px;right:14px;z-index:10050;background:#111827;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);">&#10005; Exit full screen <span style="opacity:.7;font-weight:400;">(Esc)</span></button>
 
 <!-- ═══════════════════════════════════════════
+     PORTAL COLLECTION (variations generator)
+═══════════════════════════════════════════ -->
+<div id="view-collection" class="view">
+    <div class="page">
+        <div class="home-header" style="margin-bottom:18px;">
+            <h2>Portal Collection</h2>
+            <p>Define a brand once &mdash; company, target URL, logo &mdash; and generate a whole set of branded login portals (VPN, HR, intranet, CRM, webmail&hellip;). Preview them, grab the ones you want, or download the lot as a <code>.zip</code>.</p>
+        </div>
+
+        <div class="settings-card">
+            <div class="settings-card-head"><h3>1 &middot; Brand</h3><p>Applied to every page in the set.</p></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div><label class="field-label" for="coll-company">Company name</label><input type="text" id="coll-company" placeholder="Acme Corporation" style="width:100%;"></div>
+                <div><label class="field-label" for="coll-url">Target URL <span style="font-weight:400;color:var(--text3)">(redirect after submit)</span></label><input type="text" id="coll-url" placeholder="https://login.realsite.com/" style="width:100%;"></div>
+            </div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-top:12px;">
+                <div><label class="field-label" for="coll-theme">Accent color</label>
+                    <input type="color" id="coll-theme" value="#2563eb" style="width:54px;height:34px;padding:2px;vertical-align:middle;"></div>
+                <div>
+                    <label class="field-label">Logo <span style="font-weight:400;color:var(--text3)">(optional)</span></label>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('coll-logo-file').click()">Upload</button>
+                        <input type="file" id="coll-logo-file" accept="image/*" style="display:none;" onchange="collHandleLogo(this.files[0])">
+                        <input type="text" id="coll-logo-url" placeholder="…or image URL / data URI" style="min-width:200px;flex:1;">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="collClearLogo()">Clear</button>
+                        <span id="coll-logo-status" style="font-size:12px;color:var(--text3);">No logo</span>
+                    </div>
+                </div>
+                <label style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px;"><input type="checkbox" id="coll-vary" checked> Vary layouts for visual variety</label>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <div class="settings-card-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><h3>2 &middot; Portals</h3><p>Pick which portal types to generate.</p></div><button class="btn btn-ghost btn-sm" onclick="collToggleAllTypes()">Toggle all</button></div>
+            <div id="coll-types" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 14px;"></div>
+            <div style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="collGenerate()">Generate collection</button>
+                <span id="coll-gen-status" style="font-size:12px;color:var(--text3);"></span>
+            </div>
+        </div>
+
+        <div id="coll-results" style="display:none;">
+            <div class="settings-card-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div><h3 style="margin:0;">3 &middot; Your set <span id="coll-count" style="font-weight:400;color:var(--text2);font-size:13px;"></span></h3></div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button class="btn btn-ghost btn-sm" onclick="collSelectAll(true)">Select all</button>
+                    <button class="btn btn-ghost btn-sm" onclick="collSelectAll(false)">None</button>
+                    <button class="btn btn-primary btn-sm" onclick="collDownloadAll()">&#8681; Download selected (.zip)</button>
+                </div>
+            </div>
+            <div class="lib-grid mode-grid" id="coll-grid" style="margin-top:14px;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
      BASE64 IMAGE CONVERTER (Tools)
 ═══════════════════════════════════════════ -->
 <div id="view-base64" class="view">
@@ -3839,7 +3897,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.49.0';
+const APP_VERSION = '2.50.0';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5715,6 +5773,147 @@ function _ceAttach(id, lang) {
 }
 function _ceRefresh(id) { const ta = document.getElementById(id); if (ta && ta.__ceCtl) ta.__ceCtl.refresh(); }
 function _ceSet(id, v) { const ta = document.getElementById(id); if (ta && ta.__ceCtl) ta.__ceCtl.setValue(v); else if (ta) ta.value = v; }
+
+// ── Portal Collection: generate a branded set of login portals in one shot ───────
+const PORTAL_TYPES = [
+    { key: 'vpn',      name: 'VPN Portal',           heading: 'VPN Sign-in',        subtitle: 'Connect to the corporate network', id: 'username', btn: 'Connect' },
+    { key: 'hr',       name: 'HR Self-Service',      heading: 'HR Portal',          subtitle: 'Sign in to your HR dashboard',     id: 'email',    btn: 'Sign in' },
+    { key: 'intranet', name: 'Employee Intranet',    heading: 'Employee Intranet',  subtitle: 'Sign in to continue',              id: 'email',    btn: 'Sign in' },
+    { key: 'lms',      name: 'Learning Management',  heading: 'Learning Portal',    subtitle: 'Sign in to your courses',          id: 'email',    btn: 'Sign in' },
+    { key: 'sales',    name: 'Sales Portal',         heading: 'Sales Portal',       subtitle: 'Sign in to your pipeline',         id: 'email',    btn: 'Sign in' },
+    { key: 'crm',      name: 'CRM',                  heading: 'CRM Sign-in',        subtitle: 'Access your customer records',      id: 'email',    btn: 'Sign in' },
+    { key: 'erp',      name: 'ERP',                  heading: 'ERP Login',          subtitle: 'Enterprise resource planning',     id: 'username', btn: 'Sign in' },
+    { key: 'extranet', name: 'Partner Extranet',     heading: 'Partner Extranet',   subtitle: 'Partner sign-in',                  id: 'email',    btn: 'Sign in' },
+    { key: 'itsm',     name: 'IT Service Desk',      heading: 'IT Service Desk',    subtitle: 'Sign in to raise a ticket',        id: 'email',    btn: 'Sign in' },
+    { key: 'webmail',  name: 'Webmail',              heading: 'Webmail',            subtitle: 'Sign in to your mailbox',          id: 'email',    btn: 'Sign in' }
+];
+const _COLL_STYLES = ['card-center', 'top-bar', 'split-panel', 'minimal', 'glass'];
+let collState = { logo: '', pages: [] };
+
+function showCollection() {
+    const dd = document.getElementById('tools-dropdown'); if (dd) dd.classList.remove('open');
+    // Seed from the active campaign's project, if any.
+    try {
+        const c = (typeof currentDetailId !== 'undefined' && currentDetailId) ? loadCampaigns().find(x => x.id === currentDetailId) : null;
+        const p = c && c.project;
+        if (p) {
+            if (p.companyName && !document.getElementById('coll-company').value) document.getElementById('coll-company').value = p.companyName;
+            if (p.domain && !document.getElementById('coll-url').value) document.getElementById('coll-url').value = (/^https?:/i.test(p.domain) ? p.domain : 'https://' + p.domain);
+            if (p.logo && !collState.logo) { collState.logo = p.logo; document.getElementById('coll-logo-status').textContent = 'Using project logo'; }
+        }
+    } catch (e) {}
+    collRenderTypes();
+    showView('collection');
+    setNavActive('nav-tools');
+    window.scrollTo(0, 0);
+}
+function collRenderTypes() {
+    const host = document.getElementById('coll-types'); if (!host) return;
+    if (host.children.length) return;   // build once
+    host.innerHTML = PORTAL_TYPES.map(t =>
+        `<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;"><input type="checkbox" class="coll-type" value="${t.key}" checked> ${escHtml(t.name)}</label>`
+    ).join('');
+}
+function collToggleAllTypes() {
+    const boxes = Array.from(document.querySelectorAll('.coll-type'));
+    const anyOff = boxes.some(b => !b.checked);
+    boxes.forEach(b => b.checked = anyOff);
+}
+function collHandleLogo(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { collState.logo = String(r.result); document.getElementById('coll-logo-status').textContent = 'Logo embedded (' + humanBytes(file.size) + ')'; document.getElementById('coll-logo-url').value = ''; };
+    r.readAsDataURL(file);
+}
+function collClearLogo() { collState.logo = ''; document.getElementById('coll-logo-url').value = ''; document.getElementById('coll-logo-status').textContent = 'No logo'; }
+
+function _collState(cfg, type, style) {
+    const logo = cfg.logo || '';
+    const isSvg = /^\s*<svg/i.test(logo);
+    return {
+        company: cfg.company || '', heading: type.heading, subtitle: type.subtitle,
+        footer: '© ' + new Date().getFullYear() + ' ' + (cfg.company || '') + '. All rights reserved.', footerStyle: 'simple', footerLinks: '',
+        logoMode: isSvg ? 'svg' : (logo ? 'image' : (cfg.company ? 'text' : 'none')), logoText: cfg.company || '', logoUrl: isSvg ? '' : logo, logoSvg: isSvg ? logo : '', projectLogo: '',
+        logoFont: 'Arial, Helvetica, sans-serif', logoWeight: '700', logoSize: 22, logoSpacing: 0.5, logoUpper: false, logoUseTheme: true,
+        bgType: 'solid', bgColor: '#f3f4f6', gradFrom: '#1e3a8a', gradTo: '#2563eb', gradAngle: 135, bgImage: '', bgDim: 35,
+        theme: cfg.theme || '#2563eb', style: style,
+        cardWidth: 400, cardMinH: 0, cardPad: '', cardRadius: '', fieldSize: 11, inputWidth: 100, validate: type.id === 'email',
+        idField: type.id, flow: 'single', btnText: type.btn, btnStyle: 'solid', remember: false, redirect: cfg.url || 'https://login.microsoftonline.com/',
+        forgotOn: true, forgotText: 'Forgot password?',
+        ssoOn: false, ssoProviders: ['google', 'microsoft'], ssoDivider: 'or', links: []
+    };
+}
+function collGenerate() {
+    const cfg = {
+        company: (document.getElementById('coll-company').value || '').trim(),
+        url: (document.getElementById('coll-url').value || '').trim(),
+        theme: pwNorm(document.getElementById('coll-theme').value) || '#2563eb',
+        logo: collState.logo || (document.getElementById('coll-logo-url').value || '').trim()
+    };
+    const status = document.getElementById('coll-gen-status');
+    const keys = Array.from(document.querySelectorAll('.coll-type:checked')).map(b => b.value);
+    if (!keys.length) { if (status) { status.textContent = 'Pick at least one portal type.'; status.style.color = 'var(--danger)'; } return; }
+    const vary = document.getElementById('coll-vary').checked;
+    collState.pages = keys.map((k, i) => {
+        const t = PORTAL_TYPES.find(x => x.key === k);
+        const style = vary ? _COLL_STYLES[i % _COLL_STYLES.length] : 'card-center';
+        const html = pwGen(_collState(cfg, t, style));
+        return { key: k, name: t.name, style: style, html: html, filename: _slug((cfg.company ? cfg.company + '-' : '') + t.name) + '.html', sel: true };
+    });
+    if (status) { status.textContent = ''; }
+    collRender();
+    document.getElementById('coll-results').style.display = 'block';
+    document.getElementById('coll-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function collRender() {
+    const grid = document.getElementById('coll-grid'); if (!grid) return;
+    document.getElementById('coll-count').textContent = '· ' + collState.pages.length + ' page' + (collState.pages.length !== 1 ? 's' : '');
+    grid.innerHTML = collState.pages.map((p, i) => `
+        <div class="lib-card">
+            ${libThumbIframe(_previewSafeHtml(p.html))}
+            <div class="lib-card-body">
+                <div class="lib-card-title" style="display:flex;align-items:center;gap:8px;">
+                    <input type="checkbox" class="coll-sel" data-i="${i}" ${p.sel ? 'checked' : ''} onchange="collState.pages[${i}].sel=this.checked;collUpdateCount()">
+                    <span>${escHtml(p.name)}</span>
+                </div>
+                <div class="lib-card-desc">Layout: ${escHtml(p.style)}</div>
+            </div>
+            <div class="lib-card-actions">
+                <button onclick="collPreviewOne(${i})">Preview</button>
+                <button onclick="collCopyOne(${i}, this)">Copy</button>
+                <button onclick="collDownloadOne(${i})">Download</button>
+            </div>
+        </div>`).join('');
+}
+function collUpdateCount() {
+    const n = collState.pages.filter(p => p.sel).length;
+    document.getElementById('coll-count').textContent = '· ' + n + ' of ' + collState.pages.length + ' selected';
+}
+function collSelectAll(on) {
+    collState.pages.forEach(p => p.sel = on);
+    Array.from(document.querySelectorAll('.coll-sel')).forEach(b => b.checked = on);
+    collUpdateCount();
+}
+function collPreviewOne(i) { const p = collState.pages[i]; if (p) _openSimpleHtmlPreview(p.html, p.name); }
+function collCopyOne(i, btn) { const p = collState.pages[i]; if (p) copyText(p.html, btn); }
+function collDownloadOne(i) { const p = collState.pages[i]; if (p) _downloadHtmlFile(p.html, p.filename); }
+function collDownloadAll() {
+    const sel = collState.pages.filter(p => p.sel);
+    if (!sel.length) { showToast('Select at least one page'); return; }
+    const enc = new TextEncoder();
+    const root = 'portal-collection';
+    const files = sel.map(p => ({ name: root + '/' + p.filename, bytes: enc.encode(p.html) }));
+    let readme = 'Pretext — Portal Collection\n===========================\nGenerated: ' + new Date().toISOString() + '\n\nPages (' + sel.length + '):\n';
+    sel.forEach(p => readme += '  - ' + p.name + ' (' + p.style + ') → ' + p.filename + '\n');
+    readme += '\nEach form posts to capture.php; after submit the page redirects to the target URL.\nFor authorized penetration testing only.\n';
+    files.unshift({ name: root + '/README.txt', bytes: enc.encode(readme) });
+    const blob = zipStore(files);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = root + '.zip'; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 2000);
+    showToast('Downloaded ' + sel.length + ' pages to ' + root + '.zip');
+}
 
 
 function editCampaignDetail() {
