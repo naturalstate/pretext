@@ -1266,7 +1266,19 @@
         #ie-preview-holder.mobile { padding: 16px 0; }
         #ie-preview-holder.mobile #ie-preview { width: 390px; max-width: 100%; height: 760px; max-height: 100%; border-radius: 14px; box-shadow: 0 6px 30px rgba(0,0,0,.4); background: #fff; }
         .ie-split.ie-fs #ie-code-pane, .ie-split.ie-fs #ie-divider { display: none !important; }
+        /* Stacked (top/bottom) orientation */
+        .ie-split.vertical { flex-direction: column !important; }
+        .ie-split.vertical > #ie-code-pane { border-right: 0; border-bottom: 1px solid var(--border); }
+        .ie-split.vertical > #ie-divider { cursor: row-resize; width: auto; border-left: 0; border-right: 0; border-top: 1px solid var(--card); border-bottom: 1px solid var(--card); }
         @media (max-width: 860px) { .ie-split { flex-direction: column !important; } #ie-divider { display: none; } #ie-code-pane { flex: 1 1 0 !important; } }
+        /* Editing takes over the page: collapse the workspace sidebar to an icon rail, slide the editor over beside it. */
+        @media (min-width: 981px) {
+            body.ws.editor-open .app-sidebar { width: 54px; padding: 12px 6px; }
+            body.ws.editor-open .app-sidebar .sb-item { font-size: 0; justify-content: center; padding: 9px 0; }
+            body.ws.editor-open .app-sidebar .sb-item [data-icon] { font-size: 16px; }
+            body.ws.editor-open .app-sidebar .sb-label, body.ws.editor-open .app-sidebar #sb-projects, body.ws.editor-open .app-sidebar .sb-item span:not([data-icon]) { display: none; }
+            body.ws.editor-open #item-editor-modal { left: 54px; }
+        }
         .ep-modal {
             background: var(--bg-card); border: none;
             border-radius: 0; box-shadow: none;
@@ -3333,6 +3345,7 @@
         <div class="ep-modal-header">
             <span class="ep-modal-title">Edit &mdash; <span id="ie-title"></span></span>
             <div style="display:flex;gap:8px;align-items:center;">
+                <button id="ie-orient-btn" class="btn btn-ghost btn-sm" onclick="ieToggleOrient()" title="Switch code/preview between side-by-side and stacked" style="font-size:12px;">&#8596; Side by side</button>
                 <button id="ie-reset" class="btn btn-ghost btn-sm" style="display:none;" onclick="itemEditorReset()">Reset to original</button>
                 <button class="ep-modal-close" onclick="closeItemEditor()">&#10005;</button>
             </div>
@@ -3929,7 +3942,7 @@
 
 // ── App version ────────────────────────────────────────────────────────────────
 // Bump on every commit so the running build can be verified against the repo.
-const APP_VERSION = '2.53.1-workspace';
+const APP_VERSION = '2.54.0-workspace';
 function renderAppVersion() {
     const nav = document.getElementById('nav-version');
     if (nav) nav.textContent = 'v' + APP_VERSION;
@@ -5687,14 +5700,16 @@ function _ieSetValue(v) { if (_ieCtl) _ieCtl.setValue(v); else document.getEleme
 function _iePreviewDebounced() { clearTimeout(_iePrevT); _iePrevT = setTimeout(_iePreview, 300); }
 function _iePreview() { const f = document.getElementById('ie-preview'); if (f) f.srcdoc = _previewSafeHtml(_ieValue()); }
 
-// Draggable divider between the code and preview panes.
+// Draggable divider between the code and preview panes (works in both orientations).
+let ieOrient = 'h';   // 'h' = side-by-side, 'v' = stacked (persists across opens)
 function ieSplitStart(e) {
     e.preventDefault();
     const split = document.getElementById('ie-split'), pane = document.getElementById('ie-code-pane');
     if (!split || !pane) return;
+    const vertical = split.classList.contains('vertical');
     const rect = split.getBoundingClientRect();
     const move = ev => {
-        let pct = ((ev.clientX - rect.left) / rect.width) * 100;
+        let pct = vertical ? ((ev.clientY - rect.top) / rect.height) * 100 : ((ev.clientX - rect.left) / rect.width) * 100;
         pct = Math.max(20, Math.min(80, pct));
         pane.style.flex = '0 0 ' + pct + '%';
     };
@@ -5704,6 +5719,12 @@ function ieSplitStart(e) {
     document.addEventListener('mouseup', up);
 }
 function ieSplitReset() { const pane = document.getElementById('ie-code-pane'); if (pane) pane.style.flex = '0 0 50%'; }
+function _ieApplyOrient() {
+    const split = document.getElementById('ie-split'); if (split) split.classList.toggle('vertical', ieOrient === 'v');
+    const div = document.getElementById('ie-divider'); if (div) div.title = 'Drag to resize · double-click to reset';
+    const btn = document.getElementById('ie-orient-btn'); if (btn) btn.innerHTML = ieOrient === 'v' ? '&#8597; Stacked' : '&#8596; Side by side';
+}
+function ieToggleOrient() { ieOrient = (ieOrient === 'v') ? 'h' : 'v'; ieSplitReset(); _ieApplyOrient(); }
 // Desktop / mobile preview sizing.
 function ieSetDevice(dev) {
     const holder = document.getElementById('ie-preview-holder');
@@ -5726,12 +5747,13 @@ function _ieShow(meta, html) {
     document.getElementById('ie-title').textContent = meta.title || '';
     const rb = document.getElementById('ie-reset'); if (rb) rb.style.display = meta.canReset ? 'inline-flex' : 'none';
     document.getElementById('ie-status').textContent = '';
-    // Reset view state for each open.
+    // Reset view state for each open (keep the chosen split orientation).
     const split = document.getElementById('ie-split'); if (split) split.classList.remove('ie-fs');
     const fsb = document.getElementById('ie-fs-btn'); if (fsb) fsb.innerHTML = '⛶ Full';
-    ieSplitReset(); ieSetDevice('desktop');
+    ieSplitReset(); ieSetDevice('desktop'); _ieApplyOrient();
     _ieSetValue(html || '');
     document.getElementById('item-editor-modal').style.display = 'flex';
+    document.body.classList.add('editor-open');   // collapse the workspace sidebar to a rail
     document.body.style.overflow = 'hidden';
 }
 // ── Campaign item editing (mode:'campaign') ──
@@ -5780,6 +5802,7 @@ async function openWizEmailEditor() {
 }
 function closeItemEditor() {
     document.getElementById('item-editor-modal').style.display = 'none';
+    document.body.classList.remove('editor-open');
     document.body.style.overflow = '';
     itemEditor = null;
 }
