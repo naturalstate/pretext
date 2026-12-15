@@ -133,10 +133,10 @@
     if (document.getElementById(STYLE_ID)) return;
     var css =
       '.ce-wrap{position:relative;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg2,#0d1117);}' +
-      '.ce-wrap .ce-pre,.ce-wrap .ce-ta{margin:0;border:0;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;tab-size:2;white-space:pre;overflow:auto;}' +
+      '.ce-wrap .ce-pre,.ce-wrap .ce-ta{margin:0;border:0;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;tab-size:2;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;overflow-x:hidden;overflow-y:auto;scrollbar-gutter:stable;}' +
       '.ce-wrap .ce-pre{position:absolute;inset:0;pointer-events:none;color:#c9d1d9;z-index:1;}' +
-      '.ce-wrap .ce-pre code{font:inherit;white-space:pre;}' +
-      '.ce-wrap .ce-ta{position:relative;display:block;width:100%;height:100%;min-height:inherit;background:transparent;color:transparent;caret-color:var(--accent,#f06a52);resize:none;z-index:2;outline:none;}' +
+      '.ce-wrap .ce-pre code{font:inherit;white-space:inherit;word-break:inherit;overflow-wrap:inherit;}' +
+      '.ce-wrap .ce-ta{position:relative;display:block;width:100%;height:100%;min-height:inherit;resize:none;z-index:2;outline:none;}' +
       '.ce-wrap .ce-ta::selection{background:rgba(88,166,255,.3);}' +
       '.ce-tag{color:#7ee787;} .ce-tagp{color:#8b949e;} .ce-attr{color:#79c0ff;} .ce-str{color:#a5d6ff;}' +
       '.ce-com{color:#8b949e;font-style:italic;} .ce-kw{color:#ff7b72;} .ce-num{color:#f0883e;}' +
@@ -163,6 +163,13 @@
     wrap.appendChild(pre); wrap.appendChild(ta);
     ta.classList.add('ce-ta'); ta.spellcheck = false;
     ta.setAttribute('autocomplete', 'off'); ta.setAttribute('autocapitalize', 'off'); ta.setAttribute('autocorrect', 'off');
+    // Force the overlay essentials INLINE with !important so a host page's own
+    // inline/id rules (e.g. a textarea's own color:var(--text)) can't make the
+    // caret-layer text opaque and show a second copy on top of the highlight.
+    ta.style.setProperty('color', 'transparent', 'important');
+    ta.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
+    ta.style.setProperty('background', 'transparent', 'important');
+    ta.style.setProperty('caret-color', 'var(--accent,#f06a52)', 'important');
 
     function render() { code.innerHTML = highlight(ta.value, lang) + '\n'; }
     function sync() { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; }
